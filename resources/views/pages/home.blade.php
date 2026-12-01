@@ -9,7 +9,7 @@
     @endphp
 
     {{-- 1. Full-Width Atmospheric Banner (Just Below Header) --}}
-    <section class="relative w-full overflow-hidden" style="background-color: #2C1633; min-height: 560px;">
+    <section class="hero-banner">
         <img
             src="{{ $heroBg }}"
             alt="Divine Astrology Sacred Crystals"
@@ -20,19 +20,19 @@
             style="background: linear-gradient(90deg, #2C1633 0%, rgba(44, 22, 51, 0.94) 38%, rgba(44, 22, 51, 0.55) 68%, rgba(44, 22, 51, 0.20) 100%);"
         ></div>
 
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32 flex items-center" style="min-height: 560px;">
-            <div class="max-w-xl text-white">
+        <div class="hero-banner-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-xl">
                 <span class="eyebrow-label" style="color: #C8A46B;">
                     <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                     {{ $hero?->badge_text ?? 'Listen to What Lies Within' }}
                 </span>
 
-                <h1 class="mt-4 font-serif text-5xl sm:text-6xl lg:text-[64px] font-medium leading-[1.04] text-white">
+                <h1 class="mt-4 text-5xl sm:text-6xl lg:text-[64px] font-medium hero-banner-title">
                     Guidance Beyond<br>
-                    <span class="italic font-normal" style="color: #C8A46B;">the Ordinary</span>
+                    <span class="hero-banner-title-accent">the Ordinary</span>
                 </h1>
 
-                <p class="mt-6 text-sm sm:text-base leading-relaxed text-white/85 max-w-md">
+                <p class="mt-6 text-sm sm:text-base leading-relaxed max-w-md hero-banner-subtitle">
                     {{ $hero?->subtitle ?? 'Experience authentic spiritual wisdom, ethically sourced crystals, and thoughtful rituals for calm and clarity.' }}
                 </p>
 
@@ -40,7 +40,7 @@
                     <a href="{{ $hero?->button_url ?? route('shop') }}" class="btn-gold px-6 py-3 text-sm inline-flex items-center gap-2">
                         {{ $hero?->button_text ?? 'Explore Collection' }} &rarr;
                     </a>
-                    <a href="{{ route('pages.about') }}" class="inline-flex items-center justify-center rounded-md border border-white/35 px-6 py-3 text-sm font-medium text-white hover:bg-white/10 transition">
+                    <a href="{{ route('pages.about') }}" class="hero-banner-outline-btn">
                         About Our Sanctuary
                     </a>
                 </div>
@@ -49,7 +49,7 @@
     </section>
 
     {{-- 2. Introduction Section --}}
-    <section class="bg-cream-band py-16 sm:py-20 px-4">
+    <section class="bg-cream-band section-band-compact px-4">
         <div class="max-w-3xl mx-auto text-center">
             <p class="font-serif italic text-lg text-[#7A6B7F]">Welcome to</p>
             <h2 class="mt-1 font-serif text-4xl sm:text-5xl font-medium text-ink">Divine Astrology</h2>
@@ -318,50 +318,56 @@
     </section>
 
     {{-- 9. The Divine Journal --}}
-    @if ($blogs->isNotEmpty())
-        <section class="bg-lavender-band py-20">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-12">
-                    <span class="eyebrow-label justify-center">
-                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                        The Divine Journal
-                    </span>
-                    <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-ink">A little wisdom for your journey</h2>
-                    <p class="mt-2 text-sm text-ink-muted">Reflections, crystal guides, and rituals for a more intentional life.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    @foreach ($blogs as $blog)
-                        <a href="{{ route('blog.show', $blog->slug) }}" class="group bg-white border border-[#E6DCEB] overflow-hidden flex flex-col justify-between shadow-card">
-                            <div>
-                                <div class="aspect-[16/10] bg-[#2C1633] overflow-hidden">
-                                    <img
-                                        src="{{ $blog->featured_image ? asset('storage/' . $blog->featured_image) : asset('images/sanctuary-ritual.jpg') }}"
-                                        alt="{{ $blog->title }}"
-                                        class="h-full w-full object-cover group-hover:scale-105 transition duration-500"
-                                    >
-                                </div>
-                                <div class="p-6">
-                                    <span class="eyebrow-label">{{ $blog->category ?: 'Crystal Wisdom' }}</span>
-                                    <h3 class="mt-2 font-serif text-2xl font-medium text-ink group-hover:text-[#5B3A62] transition">{{ $blog->title }}</h3>
-                                    @if ($blog->excerpt)
-                                        <p class="mt-2 text-xs leading-relaxed text-ink-muted line-clamp-2">{{ $blog->excerpt }}</p>
-                                    @endif
-                                </div>
-                            </div>
-                            <div class="px-6 pb-6 text-xs font-semibold text-[#5B3A62]">Read the story &rarr;</div>
-                        </a>
-                    @endforeach
-                </div>
-
-                <div class="mt-10 text-center">
-                    <a href="{{ route('blog.index') }}" class="btn-secondary px-6 py-2.5 text-xs font-semibold">
-                        Explore the Journal &rarr;
-                    </a>
-                </div>
+    <section class="bg-lavender-band section-band">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto section-heading-gap">
+                <span class="eyebrow-label justify-center">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    The Divine Journal
+                </span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-ink">A little wisdom for your journey</h2>
+                <p class="mt-2 text-sm text-ink-muted">Reflections, crystal guides, and rituals for a more intentional life.</p>
             </div>
-        </section>
-    @endif
+
+            @php
+                $journalItems = $blogs->count() >= 3 ? $blogs : $blogs->concat(collect([
+                    (object) ['title' => 'What Your Daily Stone Reveals About Intention', 'slug' => null, 'category' => 'Crystal Guides', 'excerpt' => 'Explore how natural minerals like Pyrite and Rose Quartz serve as gentle tactile reminders for clarity.', 'featured_image' => null],
+                    (object) ['title' => 'Creating a Quiet Evening Sanctuary With Amethyst', 'slug' => null, 'category' => 'Mindful Rituals', 'excerpt' => 'Simple ways to pair violet amethyst clusters and candlelight for restful evening reflection.', 'featured_image' => null],
+                    (object) ['title' => 'Understanding Authentic 5 Mukhi Rudraksha', 'slug' => null, 'category' => 'Sacred Traditions', 'excerpt' => 'How traditional Nepalese Rudraksha beads are knotted, cleansed, and worn during daily meditation.', 'featured_image' => null],
+                ]))->take(3);
+            @endphp
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                @foreach ($journalItems as $blog)
+                    <a href="{{ $blog->slug ? route('blog.show', $blog->slug) : route('blog.index') }}" class="group bg-white border border-[#E6DCEB] overflow-hidden flex flex-col justify-between shadow-card">
+                        <div>
+                            <div class="aspect-[16/10] bg-[#2C1633] overflow-hidden">
+                                <img
+                                    src="{{ !empty($blog->featured_image) ? asset('storage/' . $blog->featured_image) : asset('images/sanctuary-ritual.jpg') }}"
+                                    alt="{{ $blog->title }}"
+                                    class="h-full w-full object-cover group-hover:scale-105 transition duration-500"
+                                >
+                            </div>
+                            <div class="p-6">
+                                <span class="eyebrow-label">{{ $blog->category ?: 'Crystal Wisdom' }}</span>
+                                <h3 class="mt-2 font-serif text-2xl font-medium text-ink group-hover:text-[#5B3A62] transition">{{ $blog->title }}</h3>
+                                @if (!empty($blog->excerpt))
+                                    <p class="mt-2 text-xs leading-relaxed text-ink-muted line-clamp-2">{{ $blog->excerpt }}</p>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 text-xs font-semibold text-[#5B3A62]">Read the story &rarr;</div>
+                    </a>
+                @endforeach
+            </div>
+
+            <div class="mt-10 text-center">
+                <a href="{{ route('blog.index') }}" class="btn-secondary px-6 py-2.5 text-xs font-semibold">
+                    Explore the Journal &rarr;
+                </a>
+            </div>
+        </div>
+    </section>
 
     {{-- 10. FAQ Accordion --}}
     <section class="bg-cream-band py-20" x-data="{ openFaq: 0 }">

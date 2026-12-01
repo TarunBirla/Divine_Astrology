@@ -106,12 +106,6 @@
                     Spiritual crystals and traditional astrological tools are offered strictly as mindful companions for personal reflection and cultural tradition. They do not replace medical, legal, or financial advice, and carry no guaranteed outcomes—your own discernment and well-being always come first.
                 </p>
             </div>
-
-            @if (trim(strip_tags($page->content)) !== '')
-                <div class="pt-6 border-t border-[#EAE0F0] prose prose-stone max-w-none text-sm text-ink-muted">
-                    {!! $page->content !!}
-                </div>
-            @endif
         </div>
     </section>
 

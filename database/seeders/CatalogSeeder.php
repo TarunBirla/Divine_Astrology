@@ -260,17 +260,38 @@ class CatalogSeeder extends Seeder
             ]
         );
 
-        Blog::updateOrCreate(
-            ['slug' => 'how-to-choose-crystal-by-your-daily-intention'],
+        $blogs = [
             [
+                'slug' => 'how-to-choose-crystal-by-your-daily-intention',
                 'title' => 'How to Choose a Crystal by Your Daily Intention',
                 'category' => 'Crystal Guides',
                 'excerpt' => 'A calm beginner-friendly guide to pairing Pyrite, Amethyst, Rose Quartz, and Black Tourmaline with your space.',
                 'content' => '<p>Choosing a crystal begins with clarity of intention—whether you seek a calmer bedside corner with Amethyst or a grounded workspace with Pyrite and Black Tourmaline.</p>',
                 'read_time_minutes' => 4,
-                'is_published' => true,
-                'published_at' => now(),
-            ]
-        );
+            ],
+            [
+                'slug' => 'creating-a-quiet-evening-sanctuary-with-amethyst',
+                'title' => 'Creating a Quiet Evening Sanctuary With Amethyst',
+                'category' => 'Mindful Rituals',
+                'excerpt' => 'Simple ways to pair violet amethyst clusters and gentle candlelight for restful evening reflection.',
+                'content' => '<p>Setting aside ten quiet minutes each evening beside a natural amethyst cluster helps transition from busy work hours into calm presence.</p>',
+                'read_time_minutes' => 3,
+            ],
+            [
+                'slug' => 'understanding-authentic-5-mukhi-rudraksha',
+                'title' => 'Understanding Authentic 5 Mukhi Rudraksha',
+                'category' => 'Sacred Traditions',
+                'excerpt' => 'How traditional Nepalese Rudraksha beads are knotted, cleansed, and worn during daily meditation.',
+                'content' => '<p>Traditionally revered across Vedic culture, the 5 Mukhi Rudraksha is worn for steady focus, prayer, and mindful everyday grounding.</p>',
+                'read_time_minutes' => 5,
+            ],
+        ];
+
+        foreach ($blogs as $blogItem) {
+            Blog::updateOrCreate(
+                ['slug' => $blogItem['slug']],
+                $blogItem + ['is_published' => true, 'published_at' => now()]
+            );
+        }
     }
 }
