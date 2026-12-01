@@ -295,6 +295,61 @@ code, pre, .font-mono {
 .aspect-\[4\/3\] { aspect-ratio: 4 / 3; }
 .aspect-\[16\/10\] { aspect-ratio: 16 / 10; }
 .object-right { object-position: right; }
+.object-top { object-position: top center; }
+
+/* Hero Auto-Slider Controls & Active Dots */
+.hero-dots {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 9999px;
+    background: rgba(20, 10, 24, 0.35);
+    backdrop-filter: blur(6px);
+}
+
+.hero-dot {
+    height: 0.55rem;
+    width: 0.55rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.45);
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.hero-dot-active {
+    width: 1.75rem;
+    background: #C8A46B;
+}
+
+.hero-arrow-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    height: 2.5rem;
+    width: 2.5rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.hero-arrow-btn:hover {
+    background: rgba(200, 164, 107, 0.85);
+    color: #2C1633;
+}
 .leading-\[1\.04\] { line-height: 1.04; }
 .leading-\[1\.12\] { line-height: 1.12; }
 .tracking-\[0\.18em\] { letter-spacing: 0.18em; }

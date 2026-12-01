@@ -13,6 +13,7 @@
     <meta property="og:description" content="@yield('meta_description', 'Discover ethically sourced healing crystals, Rudraksha, crystal bracelets, spiritual jewelry, and thoughtful gifting at Divine Astrology.')">
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:url" content="{{ url()->current() }}">
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo.jpg') }}">
     @stack('meta')
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +21,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=3">
     <script src="{{ asset('js/lucide.min.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
     <script src="{{ asset('js/alpine.min.js') }}" defer></script>
@@ -53,15 +54,12 @@
 
                 {{-- Brand Logo --}}
                 <a href="{{ route('home') }}" class="flex items-center gap-3 group shrink-0">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-full border border-champagne/40 bg-white shadow-sm group-hover:border-champagne transition">
-                        <svg class="w-5 h-5 text-celestial" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="12" cy="12" r="2.2" class="fill-champagne stroke-champagne"/>
-                        </svg>
+                    <span class="h-12 w-12 rounded-full overflow-hidden border border-[#C8A46B]/60 bg-white shadow-sm shrink-0">
+                        <img src="{{ asset('images/logo.jpg') }}" alt="Divine Blessing by Ankita Garg" class="h-full w-full object-cover">
                     </span>
                     <div class="leading-none">
                         <span class="block font-serif text-xl sm:text-2xl font-semibold tracking-tight text-celestial">Divine Astrology</span>
-                        <span class="block text-[10px] uppercase tracking-[0.22em] text-champagne-dark mt-0.5">Sacred Crystals &amp; Jewels</span>
+                        <span class="block text-[10px] uppercase tracking-[0.2em] text-champagne-dark mt-0.5">By Ankita Garg</span>
                     </div>
                 </a>
 
@@ -334,8 +332,14 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
                 <div>
-                    <h3 class="font-serif text-2xl font-semibold text-white">Divine Astrology</h3>
-                    <p class="mt-3 text-sm leading-relaxed text-white/80">
+                    <div class="flex items-center gap-3">
+                        <img src="{{ asset('images/logo.jpg') }}" alt="Divine Blessing by Ankita Garg" class="h-12 w-12 rounded-full object-cover border border-[#C8A46B]/50 shrink-0">
+                        <div>
+                            <h3 class="font-serif text-2xl font-semibold text-white leading-none">Divine Astrology</h3>
+                            <span class="text-[10px] uppercase tracking-[0.18em]" style="color: #C8A46B;">Divine Blessing by Ankita Garg</span>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-sm leading-relaxed text-white/80">
                         Thoughtfully curated crystals, Rudraksha beads, spiritual jewelry, and meaningful gift hampers designed to bring serenity and intention into everyday life.
                     </p>
                 </div>

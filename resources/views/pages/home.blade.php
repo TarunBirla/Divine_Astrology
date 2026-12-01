@@ -4,47 +4,103 @@
 
 @section('content')
     @php
-        $hero = $banners->first();
-        $heroBg = $hero?->image_path ? asset('storage/' . $hero->image_path) : asset('images/hero-crystals.jpg');
+        $heroSlides = $banners->isNotEmpty() ? $banners->values() : collect([
+            (object) [
+                'badge_text' => 'Listen to What Lies Within',
+                'title' => 'Guidance Beyond the Ordinary',
+                'subtitle' => 'Experience authentic spiritual wisdom, ethically sourced crystals, and thoughtful rituals for calm and clarity.',
+                'button_text' => 'Explore Collection',
+                'button_url' => route('shop'),
+                'image_path' => null,
+            ],
+        ]);
     @endphp
 
-    {{-- 1. Full-Width Atmospheric Banner (Just Below Header) --}}
-    <section class="hero-banner">
-        <img
-            src="{{ $heroBg }}"
-            alt="Divine Astrology Sacred Crystals"
-            class="absolute inset-0 h-full w-full object-cover object-right opacity-90"
-        >
-        <div
-            class="absolute inset-0"
-            style="background: linear-gradient(90deg, #2C1633 0%, rgba(44, 22, 51, 0.94) 38%, rgba(44, 22, 51, 0.55) 68%, rgba(44, 22, 51, 0.20) 100%);"
-        ></div>
+    {{-- 1. Full-Width Dynamic Admin Banner Auto-Slider (Just Below Header) --}}
+    <section
+        class="hero-banner"
+        x-data="heroBannerSlider({{ $heroSlides->count() }})"
+        @mouseenter="pause()"
+        @mouseleave="resume()"
+    >
+        @foreach ($heroSlides as $idx => $slide)
+            @php
+                $slideBg = !empty($slide->image_path) ? asset('storage/' . $slide->image_path) : asset('images/hero-crystals.jpg');
+            @endphp
+            <div
+                x-show="active === {{ $idx }}"
+                x-transition:enter="transition ease-out duration-500"
+                x-transition:enter-start="opacity-0"
+                x-transition:enter-end="opacity-100"
+                class="relative w-full"
+                @if ($idx > 0) x-cloak @endif
+            >
+                <img
+                    src="{{ $slideBg }}"
+                    alt="{{ $slide->title }}"
+                    class="absolute inset-0 h-full w-full object-cover object-right opacity-90"
+                >
+                <div
+                    class="absolute inset-0"
+                    style="background: linear-gradient(90deg, #2C1633 0%, rgba(44, 22, 51, 0.94) 38%, rgba(44, 22, 51, 0.55) 68%, rgba(44, 22, 51, 0.20) 100%);"
+                ></div>
 
-        <div class="hero-banner-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-xl">
-                <span class="eyebrow-label" style="color: #C8A46B;">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                    {{ $hero?->badge_text ?? 'Listen to What Lies Within' }}
-                </span>
+                <div class="hero-banner-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-xl">
+                        @if (!empty($slide->badge_text))
+                            <span class="eyebrow-label" style="color: #C8A46B;">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                {{ $slide->badge_text }}
+                            </span>
+                        @endif
 
-                <h1 class="mt-4 text-5xl sm:text-6xl lg:text-[64px] font-medium hero-banner-title">
-                    Guidance Beyond<br>
-                    <span class="hero-banner-title-accent">the Ordinary</span>
-                </h1>
+                        <h1 class="mt-4 text-5xl sm:text-6xl lg:text-[64px] font-medium hero-banner-title">
+                            @if (trim($slide->title) === 'Guidance Beyond the Ordinary')
+                                Guidance Beyond<br>
+                                <span class="hero-banner-title-accent">the Ordinary</span>
+                            @else
+                                {{ $slide->title }}
+                            @endif
+                        </h1>
 
-                <p class="mt-6 text-sm sm:text-base leading-relaxed max-w-md hero-banner-subtitle">
-                    {{ $hero?->subtitle ?? 'Experience authentic spiritual wisdom, ethically sourced crystals, and thoughtful rituals for calm and clarity.' }}
-                </p>
+                        @if (!empty($slide->subtitle))
+                            <p class="mt-6 text-sm sm:text-base leading-relaxed max-w-md hero-banner-subtitle">
+                                {{ $slide->subtitle }}
+                            </p>
+                        @endif
 
-                <div class="mt-8 flex flex-wrap items-center gap-4">
-                    <a href="{{ $hero?->button_url ?? route('shop') }}" class="btn-gold px-6 py-3 text-sm inline-flex items-center gap-2">
-                        {{ $hero?->button_text ?? 'Explore Collection' }} &rarr;
-                    </a>
-                    <a href="{{ route('pages.about') }}" class="hero-banner-outline-btn">
-                        About Our Sanctuary
-                    </a>
+                        <div class="mt-8 flex flex-wrap items-center gap-4">
+                            <a href="{{ $slide->button_url ?: route('shop') }}" class="btn-gold px-6 py-3 text-sm inline-flex items-center gap-2">
+                                {{ $slide->button_text ?: 'Explore Collection' }} &rarr;
+                            </a>
+                            <a href="{{ route('pages.about') }}" class="hero-banner-outline-btn">
+                                About Our Sanctuary
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
+        @endforeach
+
+        @if ($heroSlides->count() > 1)
+            <button type="button" @click="prev()" class="hero-arrow-btn left-4 hidden sm:flex" aria-label="Previous banner">
+                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button type="button" @click="next()" class="hero-arrow-btn right-4 hidden sm:flex" aria-label="Next banner">
+                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+        @endif
+
+        {{-- Active Banner Dots --}}
+        <div class="hero-dots" aria-label="Banner slide indicators">
+            @foreach ($heroSlides as $idx => $slide)
+                <button
+                    type="button"
+                    @click="goTo({{ $idx }})"
+                    :class="active === {{ $idx }} ? 'hero-dot hero-dot-active' : 'hero-dot'"
+                    aria-label="Go to slide {{ $idx + 1 }}"
+                ></button>
+            @endforeach
         </div>
     </section>
 
@@ -110,19 +166,19 @@
         </div>
     </section>
 
-    {{-- 4. Vision & Sanctuary Story (Arched Image + Narrative) --}}
-    <section class="bg-white py-20">
+    {{-- 4. Vision & Founder Story (Ankita Garg Arched Portrait + Narrative) --}}
+    <section class="bg-white section-band">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
                 <div class="lg:col-span-5">
                     <div class="arch-frame-wrap">
                         <div class="arch-frame-outline"></div>
                         <div class="arch-frame-img shadow-luxury">
-                            <img src="{{ asset('images/sanctuary-ritual.jpg') }}" alt="Divine Astrology Sanctuary" class="h-full w-full object-cover">
+                            <img src="{{ asset('images/founder-ankita.jpg') }}" alt="Ankita Garg — Founder, Divine Blessing" class="h-full w-full object-cover object-top">
                         </div>
                         <div class="arch-caption-card">
-                            <p class="font-serif italic text-xl text-[#5B3A62]">Divine Astrology</p>
-                            <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A68249] mt-0.5">Vision &amp; Sanctuary</p>
+                            <p class="font-serif italic text-xl text-[#5B3A62]">Ankita Garg</p>
+                            <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A68249] mt-0.5">Founder, Divine Blessing</p>
                         </div>
                     </div>
                 </div>
@@ -130,23 +186,23 @@
                 <div class="lg:col-span-7">
                     <span class="eyebrow-label">
                         <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                        Our Vision
+                        Meet Your Guide &bull; Our Vision
                     </span>
                     <h2 class="mt-3 font-serif text-4xl sm:text-5xl font-medium leading-[1.12] text-ink">
                         A compassionate heart.<br>
                         A meaningful connection.
                     </h2>
                     <p class="mt-5 text-sm sm:text-base leading-relaxed text-ink-muted">
-                        Divine Astrology was created as a calm sanctuary for intentional living. Through ethically sourced crystals, authentic Rudraksha, and mindful spiritual tools, our vision is simple: to help you pause, reflect, and reconnect with what matters most.
+                        Divine Astrology &amp; Divine Blessing is a calm sanctuary founded by Ankita Garg. Through ethically sourced crystals, authentic Rudraksha, and mindful spiritual tools, our vision is simple: to help you pause, reflect, and reconnect with what matters most.
                     </p>
                     <p class="mt-4 text-sm sm:text-base leading-relaxed text-ink-muted">
-                        Every journey is personal. Whether you are building a daily meditation ritual or choosing a thoughtful gift, you are met with warmth, transparency, and respect for your own intuition.
+                        Every journey is personal. Every conversation begins with listening. Here, you are met with warmth, transparency, and an approach that keeps your own choices at the center.
                     </p>
                     <p class="mt-5 font-serif italic text-xl text-[#5B3A62]">With light &amp; intention</p>
 
                     <div class="mt-7">
                         <a href="{{ route('pages.about') }}" class="btn-secondary px-6 py-2.5 text-xs font-semibold">
-                            More About Divine Astrology &rarr;
+                            More About Ankita &rarr;
                         </a>
                     </div>
                 </div>
@@ -430,4 +486,37 @@
             </div>
         </div>
     </section>
+
+    <script>
+        function heroBannerSlider(total) {
+            return {
+                active: 0,
+                total: total,
+                timer: null,
+                init() {
+                    this.resume();
+                },
+                next() {
+                    this.active = (this.active + 1) % this.total;
+                },
+                prev() {
+                    this.active = (this.active - 1 + this.total) % this.total;
+                },
+                goTo(index) {
+                    this.active = index;
+                },
+                pause() {
+                    if (this.timer) {
+                        clearInterval(this.timer);
+                        this.timer = null;
+                    }
+                },
+                resume() {
+                    if (this.total > 1 && !this.timer) {
+                        this.timer = setInterval(() => this.next(), 5000);
+                    }
+                },
+            };
+        }
+    </script>
 @endsection

@@ -26,6 +26,7 @@ class BannerController extends Controller
     {
         $data = $this->validateData($request);
         $data['is_active'] = $request->boolean('is_active', true);
+        $data['sort_order'] = (int) ($data['sort_order'] ?? 0);
 
         if ($request->hasFile('image')) {
             $data['image_path'] = $request->file('image')->store('banners', 'public');
@@ -45,6 +46,7 @@ class BannerController extends Controller
     {
         $data = $this->validateData($request);
         $data['is_active'] = $request->boolean('is_active');
+        $data['sort_order'] = (int) ($data['sort_order'] ?? 0);
 
         if ($request->hasFile('image')) {
             $data['image_path'] = $request->file('image')->store('banners', 'public');

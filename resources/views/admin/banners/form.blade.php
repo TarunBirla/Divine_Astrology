@@ -18,7 +18,13 @@
                 </div>
                 <div><label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Button Text</label><input type="text" name="button_text" value="{{ old('button_text', $banner->button_text) }}" class="input-luxury"></div>
                 <div><label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Button URL</label><input type="text" name="button_url" value="{{ old('button_url', $banner->button_url) }}" class="input-luxury"></div>
+                <div><label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Slide Sort Order</label><input type="number" name="sort_order" value="{{ old('sort_order', $banner->sort_order ?? 1) }}" min="0" class="input-luxury"></div>
             </div>
+            @if ($banner->image_path)
+                <div class="rounded-xl border border-ivory-deep p-2 inline-block">
+                    <img src="{{ asset('storage/' . $banner->image_path) }}" alt="{{ $banner->title }}" class="h-24 w-44 object-cover rounded-lg">
+                </div>
+            @endif
             <div><label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Banner Image</label><input type="file" name="image" accept="image/*" class="input-luxury"></div>
             <label class="flex items-center gap-2 text-xs"><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $banner->exists ? $banner->is_active : true))> Active</label>
             <button type="submit" class="btn-primary">{{ $banner->exists ? 'Update Banner' : 'Create Banner' }}</button>

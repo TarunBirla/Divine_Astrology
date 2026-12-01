@@ -18,14 +18,29 @@ class StorefrontDiscoveryTest extends TestCase
 
     public function test_homepage_renders_editorial_sections_without_product_listings(): void
     {
+        \App\Models\Banner::create([
+            'title' => 'Festive Sacred Crystals',
+            'subtitle' => 'Second admin slide for auto carousel.',
+            'badge_text' => 'Admin Highlight',
+            'button_text' => 'View Gifts',
+            'button_url' => '/gifting',
+            'placement' => 'hero',
+            'sort_order' => 2,
+            'is_active' => true,
+        ]);
+
         $this->get('/')
             ->assertStatus(200)
-            ->assertSee('Guidance Beyond')
+            ->assertSee('Sacred Crystals &amp; Intentional Luxury', false)
+            ->assertSee('Festive Sacred Crystals')
+            ->assertSee('hero-dots')
+            ->assertSee('Ankita Garg')
+            ->assertSee('Founder, Divine Blessing')
+            ->assertSee('images/logo.jpg')
+            ->assertSee('images/founder-ankita.jpg')
             ->assertSee('Welcome to')
-            ->assertSee('Our Vision')
             ->assertSee('Client Reviews')
             ->assertSee('Certifications &amp; Standards', false)
-            ->assertSee('How to Choose a Crystal by Your Daily Intention')
             ->assertDontSee('DA-BRC-PYR-001');
     }
 

@@ -23,19 +23,19 @@
         </div>
     </section>
 
-    {{-- 2. Sanctuary / Guide Story (Warm Cream Band) --}}
-    <section class="bg-cream-band py-20">
+    {{-- 2. Founder Story (Warm Cream Band) --}}
+    <section class="bg-cream-band section-band">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
                 <div class="lg:col-span-5">
                     <div class="arch-frame-wrap">
                         <div class="arch-frame-outline"></div>
                         <div class="arch-frame-img shadow-luxury">
-                            <img src="{{ asset('images/sanctuary-ritual.jpg') }}" alt="Divine Astrology Sanctuary" class="h-full w-full object-cover">
+                            <img src="{{ asset('images/founder-ankita.jpg') }}" alt="Ankita Garg — Founder, Divine Blessing" class="h-full w-full object-cover object-top">
                         </div>
                         <div class="arch-caption-card">
-                            <p class="font-serif italic text-xl text-[#5B3A62]">Divine Astrology</p>
-                            <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A68249] mt-0.5">Sanctuary &amp; Craft</p>
+                            <p class="font-serif italic text-xl text-[#5B3A62]">Ankita Garg</p>
+                            <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A68249] mt-0.5">Founder, Divine Blessing</p>
                         </div>
                     </div>
                 </div>
@@ -43,17 +43,17 @@
                 <div class="lg:col-span-7">
                     <span class="eyebrow-label">
                         <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                        Meet Your Sanctuary
+                        Meet Your Guide
                     </span>
                     <h2 class="mt-3 font-serif text-4xl sm:text-5xl font-medium leading-[1.12] text-ink">
                         A compassionate heart.<br>
                         A meaningful connection.
                     </h2>
                     <p class="mt-5 text-sm sm:text-base leading-relaxed text-ink-muted">
-                        Divine Astrology is a space for thoughtful spiritual living. Through ethically sourced natural crystals, authentic Rudraksha beads, and intention-led keepsakes, our focus is simple: to help you pause, reflect, and reconnect with what matters to you.
+                        Divine Astrology &amp; Divine Blessing is a space for thoughtful spiritual living, founded by Ankita Garg. Through ethically sourced natural crystals, authentic Rudraksha beads, and intention-led keepsakes, our focus is simple: to help you pause, reflect, and reconnect with what matters to you.
                     </p>
                     <p class="mt-4 text-sm sm:text-base leading-relaxed text-ink-muted">
-                        Every journey is personal. Every curation begins with listening. Here, you are met with warmth, transparency, and an approach that keeps your own choices at the center.
+                        Every journey is personal. Every conversation begins with listening. Here, you are met with warmth, transparency, and an approach that keeps your own choices at the center.
                     </p>
                     <p class="mt-5 font-serif italic text-xl text-[#5B3A62]">With light &amp; intention</p>
                 </div>
