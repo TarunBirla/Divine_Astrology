@@ -17,18 +17,19 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
     <script src="{{ asset('js/lucide.min.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
     <script src="{{ asset('js/alpine.min.js') }}" defer></script>
     @stack('styles')
 </head>
-<body class="min-h-screen flex flex-col bg-ivory text-ink" x-data="storefrontShell()">
+<body class="min-h-screen flex flex-col bg-white text-ink" x-data="storefrontShell()">
 
     {{-- Announcement Bar --}}
-    <div class="bg-celestial text-ivory text-xs tracking-wide">
+    <div style="background-color: #4A2852;" class="text-white text-xs tracking-wide">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-center">
             <p class="truncate text-center font-medium">
                 {{ $announcement ?? 'Complimentary Pan-India Shipping on Orders Above ₹1,499 • Energized & Ethically Sourced Crystals' }}
@@ -37,7 +38,7 @@
     </div>
 
     {{-- Main Sticky Header --}}
-    <header class="sticky top-0 z-40 border-b border-ivory-deep/80 bg-ivory/95 backdrop-blur-md">
+    <header class="sticky top-0 z-40 border-b border-ivory-deep/80 bg-white/95 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex h-20 items-center justify-between gap-4">
                 {{-- Mobile Menu Button --}}
@@ -66,13 +67,14 @@
 
                 {{-- Desktop Navigation --}}
                 <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-ink">
-                    <a href="{{ route('home') }}" class="hover:text-celestial transition {{ request()->routeIs('home') ? 'text-celestial font-semibold' : '' }}">Home</a>
-                    <a href="{{ route('shop') }}" class="hover:text-celestial transition {{ request()->routeIs('shop') ? 'text-celestial font-semibold' : '' }}">Shop All</a>
-                    <a href="{{ route('categories.index') }}" class="hover:text-celestial transition {{ request()->routeIs('categories.*') ? 'text-celestial font-semibold' : '' }}">Categories</a>
-                    <a href="{{ route('meanings.index') }}" class="hover:text-celestial transition {{ request()->routeIs('meanings.*') ? 'text-celestial font-semibold' : '' }}">Shop by Meaning</a>
-                    <a href="{{ route('crystals.index') }}" class="hover:text-celestial transition {{ request()->routeIs('crystals.*') ? 'text-celestial font-semibold' : '' }}">Crystals</a>
-                    <a href="{{ route('gifting.index') }}" class="hover:text-celestial transition {{ request()->routeIs('gifting.*') ? 'text-celestial font-semibold' : '' }}">Gifting</a>
-                    <a href="{{ route('blog.index') }}" class="hover:text-celestial transition {{ request()->routeIs('blog.*') ? 'text-celestial font-semibold' : '' }}">Journal</a>
+                    <a href="{{ route('home') }}" class="hover:text-celestial transition {{ request()->routeIs('home') ? 'text-celestial font-semibold underline decoration-[#C8A46B] underline-offset-8' : '' }}">Home</a>
+                    <a href="{{ route('pages.about') }}" class="hover:text-celestial transition {{ request()->routeIs('pages.about') ? 'text-celestial font-semibold underline decoration-[#C8A46B] underline-offset-8' : '' }}">About</a>
+                    <a href="{{ route('shop') }}" class="hover:text-celestial transition {{ request()->routeIs('shop') ? 'text-celestial font-semibold underline decoration-[#C8A46B] underline-offset-8' : '' }}">Shop</a>
+                    <a href="{{ route('categories.index') }}" class="hover:text-celestial transition {{ request()->routeIs('categories.*') ? 'text-celestial font-semibold underline decoration-[#C8A46B] underline-offset-8' : '' }}">Categories</a>
+                    <a href="{{ route('meanings.index') }}" class="hover:text-celestial transition {{ request()->routeIs('meanings.*') ? 'text-celestial font-semibold underline decoration-[#C8A46B] underline-offset-8' : '' }}">Meanings</a>
+                    <a href="{{ route('crystals.index') }}" class="hover:text-celestial transition {{ request()->routeIs('crystals.*') ? 'text-celestial font-semibold underline decoration-[#C8A46B] underline-offset-8' : '' }}">Crystals</a>
+                    <a href="{{ route('gifting.index') }}" class="hover:text-celestial transition {{ request()->routeIs('gifting.*') ? 'text-celestial font-semibold underline decoration-[#C8A46B] underline-offset-8' : '' }}">Gifting</a>
+                    <a href="{{ route('blog.index') }}" class="hover:text-celestial transition {{ request()->routeIs('blog.*') ? 'text-celestial font-semibold underline decoration-[#C8A46B] underline-offset-8' : '' }}">Journal</a>
                 </nav>
 
                 {{-- Action Icons --}}
@@ -222,11 +224,13 @@
                 </div>
                 <div class="mt-6 flex flex-col gap-4 text-base font-medium text-ink">
                     <a href="{{ route('home') }}" class="py-1 hover:text-celestial">Home</a>
+                    <a href="{{ route('pages.about') }}" class="py-1 hover:text-celestial">About Us</a>
                     <a href="{{ route('shop') }}" class="py-1 hover:text-celestial">Shop All</a>
                     <a href="{{ route('categories.index') }}" class="py-1 hover:text-celestial">Shop by Category</a>
                     <a href="{{ route('meanings.index') }}" class="py-1 hover:text-celestial">Shop by Meaning</a>
                     <a href="{{ route('crystals.index') }}" class="py-1 hover:text-celestial">Crystal Collection</a>
                     <a href="{{ route('gifting.index') }}" class="py-1 hover:text-celestial">Gifting</a>
+                    <a href="{{ route('blog.index') }}" class="py-1 hover:text-celestial">Journal</a>
                 </div>
             </div>
             <div class="pt-6 border-t border-ivory-deep text-xs text-ink-muted">
@@ -325,54 +329,54 @@
         @yield('content')
     </main>
 
-    {{-- Footer --}}
-    <footer class="mt-20 border-t border-ivory-deep bg-ivory-soft">
+    {{-- Footer (#4A2852) --}}
+    <footer class="site-footer mt-0">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
                 <div>
-                    <h3 class="font-serif text-2xl font-semibold text-celestial">Divine Astrology</h3>
-                    <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+                    <h3 class="font-serif text-2xl font-semibold text-white">Divine Astrology</h3>
+                    <p class="mt-3 text-sm leading-relaxed text-white/80">
                         Thoughtfully curated crystals, Rudraksha beads, spiritual jewelry, and meaningful gift hampers designed to bring serenity and intention into everyday life.
                     </p>
                 </div>
                 <div>
-                    <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-champagne-dark">Explore</h4>
-                    <ul class="mt-4 space-y-2.5 text-sm text-ink-muted">
-                        <li><a href="{{ route('shop') }}" class="hover:text-celestial transition">Shop All</a></li>
-                        <li><a href="{{ route('categories.index') }}" class="hover:text-celestial transition">Shop by Category</a></li>
-                        <li><a href="{{ route('meanings.index') }}" class="hover:text-celestial transition">Shop by Meaning</a></li>
-                        <li><a href="{{ route('crystals.index') }}" class="hover:text-celestial transition">Crystal Collection</a></li>
-                        <li><a href="{{ route('gifting.index') }}" class="hover:text-celestial transition">Gifting &amp; Corporate</a></li>
+                    <h4 class="text-xs font-semibold uppercase tracking-[0.18em]" style="color: #C8A46B;">Explore</h4>
+                    <ul class="mt-4 space-y-2.5 text-sm">
+                        <li><a href="{{ route('shop') }}" class="transition">Shop All</a></li>
+                        <li><a href="{{ route('categories.index') }}" class="transition">Shop by Category</a></li>
+                        <li><a href="{{ route('meanings.index') }}" class="transition">Shop by Meaning</a></li>
+                        <li><a href="{{ route('crystals.index') }}" class="transition">Crystal Collection</a></li>
+                        <li><a href="{{ route('gifting.index') }}" class="transition">Gifting &amp; Corporate</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-champagne-dark">Customer Care</h4>
-                    <ul class="mt-4 space-y-2.5 text-sm text-ink-muted">
-                        <li><a href="{{ route('order.track') }}" class="hover:text-celestial transition">Track Your Order</a></li>
-                        <li><a href="{{ route('pages.about') }}" class="hover:text-celestial transition">About Us</a></li>
-                        <li><a href="{{ route('contact') }}" class="hover:text-celestial transition">Contact Us</a></li>
-                        <li><a href="{{ route('pages.faq') }}" class="hover:text-celestial transition">FAQ</a></li>
-                        <li><a href="{{ route('pages.shipping') }}" class="hover:text-celestial transition">Shipping Policy</a></li>
-                        <li><a href="{{ route('pages.returns') }}" class="hover:text-celestial transition">Returns &amp; Refunds</a></li>
+                    <h4 class="text-xs font-semibold uppercase tracking-[0.18em]" style="color: #C8A46B;">Customer Care</h4>
+                    <ul class="mt-4 space-y-2.5 text-sm">
+                        <li><a href="{{ route('order.track') }}" class="transition">Track Your Order</a></li>
+                        <li><a href="{{ route('pages.about') }}" class="transition">About Us</a></li>
+                        <li><a href="{{ route('contact') }}" class="transition">Contact Us</a></li>
+                        <li><a href="{{ route('pages.faq') }}" class="transition">FAQ</a></li>
+                        <li><a href="{{ route('pages.shipping') }}" class="transition">Shipping Policy</a></li>
+                        <li><a href="{{ route('pages.returns') }}" class="transition">Returns &amp; Refunds</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-champagne-dark">Stay Connected</h4>
-                    <p class="mt-4 text-sm text-ink-muted">Receive crystal guides, new arrivals, and festive gifting inspirations.</p>
+                    <h4 class="text-xs font-semibold uppercase tracking-[0.18em]" style="color: #C8A46B;">Stay Connected</h4>
+                    <p class="mt-4 text-sm text-white/80">Receive crystal guides, new arrivals, and festive gifting inspirations.</p>
                     <form method="POST" action="{{ route('newsletter.subscribe') }}" class="mt-4 flex gap-2">
                         @csrf
-                        <input type="email" name="email" required placeholder="Your email address" class="input-luxury !py-2">
-                        <button type="submit" class="btn-primary !px-4 !py-2">Join</button>
+                        <input type="email" name="email" required placeholder="Your email address" class="input-luxury !py-2 !bg-white/95 !text-ink">
+                        <button type="submit" class="btn-gold !px-4 !py-2">Join</button>
                     </form>
                 </div>
             </div>
 
-            <div class="mt-12 pt-8 border-t border-ivory-deep flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-muted">
+            <div class="mt-12 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
                 <p>&copy; {{ date('Y') }} Divine Astrology. All rights reserved.</p>
                 <div class="flex flex-wrap items-center gap-5">
-                    <a href="{{ route('pages.privacy') }}" class="hover:text-celestial">Privacy Policy</a>
-                    <a href="{{ route('pages.terms') }}" class="hover:text-celestial">Terms &amp; Conditions</a>
-                    <span class="text-[11px] text-ink-subtle">Spiritual descriptions reflect traditional beliefs, not medical claims.</span>
+                    <a href="{{ route('pages.privacy') }}">Privacy Policy</a>
+                    <a href="{{ route('pages.terms') }}">Terms &amp; Conditions</a>
+                    <span class="text-[11px] text-white/60">Spiritual descriptions reflect traditional beliefs, not medical claims.</span>
                 </div>
             </div>
         </div>

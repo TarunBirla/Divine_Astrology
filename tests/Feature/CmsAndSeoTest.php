@@ -19,7 +19,11 @@ class CmsAndSeoTest extends TestCase
 
     public function test_cms_pages_and_contact_form_work(): void
     {
-        $this->get('/about-us')->assertStatus(200)->assertSee('About Us');
+        $this->get('/about-us')
+            ->assertStatus(200)
+            ->assertSee('A space to reconnect')
+            ->assertSee('Our Mission')
+            ->assertSee('Our Vision');
         $this->get('/faq')->assertStatus(200)->assertSee('Frequently Asked Questions');
         $this->get('/privacy-policy')->assertStatus(200)->assertSee('Privacy Policy');
         $this->get('/terms-and-conditions')->assertStatus(200)->assertSee('Terms and Conditions');

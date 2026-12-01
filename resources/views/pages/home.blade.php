@@ -1,333 +1,427 @@
 @extends('layouts.app')
 
-@section('title', 'Divine Astrology — Sacred Crystals, Rudraksha & Spiritual Luxury')
+@section('title', 'Divine Astrology — Sacred Guidance, Crystals & Mindful Living')
 
 @section('content')
-    @php $hero = $banners->first(); @endphp
+    @php
+        $hero = $banners->first();
+        $heroBg = $hero?->image_path ? asset('storage/' . $hero->image_path) : asset('images/hero-crystals.jpg');
+    @endphp
 
-    {{-- Hero Section --}}
-    <section class="relative overflow-hidden bg-gradient-to-br from-ivory-soft via-ivory to-sage/40 border-b border-ivory-deep">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-7">
-                    <x-badge variant="gold">{{ $hero?->badge_text ?? 'Sacred Spiritual Luxury' }}</x-badge>
-                    <h1 class="mt-5 font-serif text-4xl sm:text-6xl font-semibold leading-[1.06] text-celestial">
-                        {{ $hero?->title ?? 'Authentic Crystals & Spiritual Jewels for Mindful Living' }}
-                    </h1>
-                    <p class="mt-6 text-base sm:text-lg leading-relaxed text-ink-muted max-w-2xl">
-                        {{ $hero?->subtitle ?? 'Ethically sourced crystal bracelets, Nepalese Rudraksha, raw clusters, and luxury gift hampers—thoughtfully cleansed and curated for intention.' }}
-                    </p>
-                    <div class="mt-8 flex flex-wrap items-center gap-4">
-                        <a href="{{ $hero?->button_url ?? route('shop') }}" class="btn-primary">
-                            {{ $hero?->button_text ?? 'Explore Shop' }}
-                        </a>
-                        <a href="{{ route('meanings.index') }}" class="btn-secondary">Shop by Meaning</a>
-                    </div>
+    {{-- 1. Full-Width Atmospheric Banner (Just Below Header) --}}
+    <section class="relative w-full overflow-hidden" style="background-color: #2C1633; min-height: 560px;">
+        <img
+            src="{{ $heroBg }}"
+            alt="Divine Astrology Sacred Crystals"
+            class="absolute inset-0 h-full w-full object-cover object-right opacity-90"
+        >
+        <div
+            class="absolute inset-0"
+            style="background: linear-gradient(90deg, #2C1633 0%, rgba(44, 22, 51, 0.94) 38%, rgba(44, 22, 51, 0.55) 68%, rgba(44, 22, 51, 0.20) 100%);"
+        ></div>
 
-                    <div class="mt-10 grid grid-cols-3 gap-6 pt-8 border-t border-ivory-deep/80 max-w-lg">
-                        <div>
-                            <p class="font-serif text-2xl font-semibold text-celestial">100%</p>
-                            <p class="text-xs text-ink-muted mt-0.5">Natural Stones</p>
-                        </div>
-                        <div>
-                            <p class="font-serif text-2xl font-semibold text-celestial">Cleansed</p>
-                            <p class="text-xs text-ink-muted mt-0.5">Before Dispatch</p>
-                        </div>
-                        <div>
-                            <p class="font-serif text-2xl font-semibold text-celestial">Pan-India</p>
-                            <p class="text-xs text-ink-muted mt-0.5">Tracked Delivery</p>
-                        </div>
-                    </div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32 flex items-center" style="min-height: 560px;">
+            <div class="max-w-xl text-white">
+                <span class="eyebrow-label" style="color: #C8A46B;">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    {{ $hero?->badge_text ?? 'Listen to What Lies Within' }}
+                </span>
+
+                <h1 class="mt-4 font-serif text-5xl sm:text-6xl lg:text-[64px] font-medium leading-[1.04] text-white">
+                    Guidance Beyond<br>
+                    <span class="italic font-normal" style="color: #C8A46B;">the Ordinary</span>
+                </h1>
+
+                <p class="mt-6 text-sm sm:text-base leading-relaxed text-white/85 max-w-md">
+                    {{ $hero?->subtitle ?? 'Experience authentic spiritual wisdom, ethically sourced crystals, and thoughtful rituals for calm and clarity.' }}
+                </p>
+
+                <div class="mt-8 flex flex-wrap items-center gap-4">
+                    <a href="{{ $hero?->button_url ?? route('shop') }}" class="btn-gold px-6 py-3 text-sm inline-flex items-center gap-2">
+                        {{ $hero?->button_text ?? 'Explore Collection' }} &rarr;
+                    </a>
+                    <a href="{{ route('pages.about') }}" class="inline-flex items-center justify-center rounded-md border border-white/35 px-6 py-3 text-sm font-medium text-white hover:bg-white/10 transition">
+                        About Our Sanctuary
+                    </a>
                 </div>
+            </div>
+        </div>
+    </section>
 
+    {{-- 2. Introduction Section --}}
+    <section class="bg-cream-band py-16 sm:py-20 px-4">
+        <div class="max-w-3xl mx-auto text-center">
+            <p class="font-serif italic text-lg text-[#7A6B7F]">Welcome to</p>
+            <h2 class="mt-1 font-serif text-4xl sm:text-5xl font-medium text-ink">Divine Astrology</h2>
+            <p class="mt-5 text-sm sm:text-base leading-relaxed text-ink-muted max-w-2xl mx-auto">
+                A sanctuary for self-discovery, mindful energy alignment, and sacred connection. Discover the wisdom of natural crystals, authentic Rudraksha, and intention-led rituals — curated with care, just for you.
+            </p>
+            <div class="mt-8 flex items-center justify-center gap-4 max-w-xs mx-auto">
+                <span class="h-px flex-1 bg-[#C8A46B]/40"></span>
+                <i data-lucide="sparkles" class="w-4 h-4 text-[#C8A46B]"></i>
+                <span class="h-px flex-1 bg-[#C8A46B]/40"></span>
+            </div>
+        </div>
+    </section>
+
+    {{-- 3. Sacred Guidance & Discovery Paths (5 Cards — No Product Prices on Home) --}}
+    <section class="bg-lavender-band py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="eyebrow-label justify-center">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    Paths to Clarity &amp; Harmony
+                </span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-ink">Find the guidance that calls to you</h2>
+                <p class="mt-2 text-sm text-ink-muted">Five thoughtful ways to explore crystals, intentions, and sacred gifts.</p>
+            </div>
+
+            @php
+                $paths = [
+                    ['title' => 'Crystal Wisdom', 'desc' => 'Explore raw stones, amethyst clusters, rose quartz, and pyrite profiles.', 'url' => route('crystals.index'), 'icon' => 'hexagon', 'img' => asset('images/hero-crystals.jpg')],
+                    ['title' => 'Shop by Meaning', 'desc' => 'Choose intentions centered on calm, confidence, love, wealth, or protection.', 'url' => route('meanings.index'), 'icon' => 'sparkles', 'img' => asset('images/sanctuary-ritual.jpg')],
+                    ['title' => 'Sacred Forms', 'desc' => 'Discover hand-strung bracelets, authentic Rudraksha, pendants, and altar art.', 'url' => route('categories.index'), 'icon' => 'gem', 'img' => asset('images/hero-crystals.jpg')],
+                    ['title' => 'Mindful Gifting', 'desc' => 'Curated keepsakes and bespoke hampers for celebrations and corporate teams.', 'url' => route('gifting.index'), 'icon' => 'gift', 'img' => asset('images/sanctuary-ritual.jpg')],
+                    ['title' => 'Full Sanctuary Shop', 'desc' => 'Filter our entire ethically sourced catalog by crystal, color, or intention.', 'url' => route('shop'), 'icon' => 'shopping-bag', 'img' => asset('images/sanctuary-ritual.jpg')],
+                ];
+            @endphp
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+                @foreach ($paths as $path)
+                    <a href="{{ $path['url'] }}" class="group bg-cream-band border border-[#E6DCEB] flex flex-col justify-between overflow-hidden hover:shadow-luxury transition">
+                        <div>
+                            <div class="relative aspect-[4/3] overflow-hidden bg-[#2C1633]">
+                                <img src="{{ $path['img'] }}" alt="{{ $path['title'] }}" class="h-full w-full object-cover group-hover:scale-105 transition duration-500">
+                                <span class="absolute bottom-3 left-3 h-8 w-8 rounded-full bg-white text-[#5B3A62] flex items-center justify-center shadow-sm">
+                                    <i data-lucide="{{ $path['icon'] }}" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-serif text-xl font-medium text-ink group-hover:text-[#5B3A62] transition">{{ $path['title'] }}</h3>
+                                <p class="mt-2 text-xs leading-relaxed text-ink-muted">{{ $path['desc'] }}</p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 text-xs font-semibold text-[#5B3A62]">
+                            Explore &rarr;
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 4. Vision & Sanctuary Story (Arched Image + Narrative) --}}
+    <section class="bg-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
                 <div class="lg:col-span-5">
-                    <div class="relative rounded-3xl border border-champagne/30 bg-white/80 p-6 sm:p-8 shadow-luxury">
-                        <div class="aspect-[4/5] rounded-2xl bg-gradient-to-br from-sage/50 via-ivory-soft to-champagne/20 flex flex-col items-center justify-center p-8 text-center overflow-hidden">
-                            @if ($hero?->image_path)
-                                <img src="{{ asset('storage/' . $hero->image_path) }}" alt="{{ $hero->title }}" class="h-full w-full object-cover rounded-xl">
-                            @else
-                                <div class="h-24 w-24 rounded-full bg-white shadow-card border border-champagne/40 flex items-center justify-center text-celestial">
-                                    <i data-lucide="sparkles" class="w-10 h-10 text-champagne-dark"></i>
-                                </div>
-                                <h2 class="mt-6 font-serif text-2xl font-semibold text-celestial">Curated by Intention</h2>
-                                <p class="mt-2 text-sm text-ink-muted max-w-xs">
-                                    Pair Pyrite for focus, Rose Quartz for harmony, or Amethyst for serene evenings.
-                                </p>
-                                <a href="{{ route('crystals.index') }}" class="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-champagne-dark hover:text-celestial transition">
-                                    Explore Crystal Guide &rarr;
-                                </a>
+                    <div class="arch-frame-wrap">
+                        <div class="arch-frame-outline"></div>
+                        <div class="arch-frame-img shadow-luxury">
+                            <img src="{{ asset('images/sanctuary-ritual.jpg') }}" alt="Divine Astrology Sanctuary" class="h-full w-full object-cover">
+                        </div>
+                        <div class="arch-caption-card">
+                            <p class="font-serif italic text-xl text-[#5B3A62]">Divine Astrology</p>
+                            <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A68249] mt-0.5">Vision &amp; Sanctuary</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <span class="eyebrow-label">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        Our Vision
+                    </span>
+                    <h2 class="mt-3 font-serif text-4xl sm:text-5xl font-medium leading-[1.12] text-ink">
+                        A compassionate heart.<br>
+                        A meaningful connection.
+                    </h2>
+                    <p class="mt-5 text-sm sm:text-base leading-relaxed text-ink-muted">
+                        Divine Astrology was created as a calm sanctuary for intentional living. Through ethically sourced crystals, authentic Rudraksha, and mindful spiritual tools, our vision is simple: to help you pause, reflect, and reconnect with what matters most.
+                    </p>
+                    <p class="mt-4 text-sm sm:text-base leading-relaxed text-ink-muted">
+                        Every journey is personal. Whether you are building a daily meditation ritual or choosing a thoughtful gift, you are met with warmth, transparency, and respect for your own intuition.
+                    </p>
+                    <p class="mt-5 font-serif italic text-xl text-[#5B3A62]">With light &amp; intention</p>
+
+                    <div class="mt-7">
+                        <a href="{{ route('pages.about') }}" class="btn-secondary px-6 py-2.5 text-xs font-semibold">
+                            More About Divine Astrology &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 5. The Divine Difference (3x2 Hairline Pillars) --}}
+    <section class="bg-lavender-band py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="eyebrow-label justify-center">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    The Divine Astrology Difference
+                </span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-ink">Guidance that feels personal</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
+                <div class="hairline-pillar">
+                    <i data-lucide="heart" class="w-5 h-5 text-[#C8A46B]"></i>
+                    <h3 class="mt-3 font-serif text-xl font-medium text-ink">You, at the center</h3>
+                    <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Your intentions, your questions, your individual spiritual journey.</p>
+                </div>
+                <div class="hairline-pillar">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-[#C8A46B]"></i>
+                    <h3 class="mt-3 font-serif text-xl font-medium text-ink">A trusted sanctuary</h3>
+                    <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Respectful guidance and natural stones curated with care and discretion.</p>
+                </div>
+                <div class="hairline-pillar">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-[#C8A46B]"></i>
+                    <h3 class="mt-3 font-serif text-xl font-medium text-ink">Calm &amp; considered</h3>
+                    <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">A peaceful moment to pause, ground yourself, and invite clarity.</p>
+                </div>
+                <div class="hairline-pillar">
+                    <i data-lucide="gem" class="w-5 h-5 text-[#C8A46B]"></i>
+                    <h3 class="mt-3 font-serif text-xl font-medium text-ink">Intention-led curation</h3>
+                    <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Thoughtfully paired crystals and beads aligned with your personal focus.</p>
+                </div>
+                <div class="hairline-pillar">
+                    <i data-lucide="gift" class="w-5 h-5 text-[#C8A46B]"></i>
+                    <h3 class="mt-3 font-serif text-xl font-medium text-ink">Meaningful gifting</h3>
+                    <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Keepsake presentation crafted for personal milestones and teams.</p>
+                </div>
+                <div class="hairline-pillar">
+                    <i data-lucide="check" class="w-5 h-5 text-[#C8A46B]"></i>
+                    <h3 class="mt-3 font-serif text-xl font-medium text-ink">Grounded in responsibility</h3>
+                    <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Traditional spiritual perspectives, without exaggerated or medical claims.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- 6. 5-Step Journey --}}
+    <section class="bg-cream-band py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-14">
+                <span class="eyebrow-label justify-center">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    Simple Steps, Meaningful Beginnings
+                </span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-ink">Your journey starts here</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+                @foreach ([
+                    ['01', 'Explore', 'Discover crystals and meanings that resonate with you.'],
+                    ['02', 'Choose', 'Select the piece or intention gift set tailored to your need.'],
+                    ['03', 'Order', 'Enjoy effortless guest or member checkout in minutes.'],
+                    ['04', 'Cleanse', 'Each piece is mindfully prepared and packed before dispatch.'],
+                    ['05', 'Begin', 'Welcome calm intention into your daily ritual and space.'],
+                ] as $step)
+                    <div class="border-t border-[#C8A46B]/45 pt-4">
+                        <span class="font-serif text-2xl text-[#C8A46B]">{{ $step[0] }}</span>
+                        <h3 class="mt-2 font-serif text-xl font-medium text-ink">{{ $step[1] }}</h3>
+                        <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">{{ $step[2] }}</p>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 7. Reviews Section --}}
+    <section class="bg-lavender-band py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="eyebrow-label justify-center">
+                    <i data-lucide="star" class="w-3.5 h-3.5"></i>
+                    Client Reviews
+                </span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-ink">Reflections from our community</h2>
+            </div>
+
+            @php
+                $displayReviews = $testimonials->isNotEmpty() ? $testimonials : collect([
+                    (object) ['reviewer_name' => 'Ananya Kapoor', 'rating' => 5, 'comment' => 'The amethyst cluster arrived beautifully packed and brings such a peaceful presence to my study corner.', 'product' => (object) ['name' => 'Amethyst Serenity Collection']],
+                    (object) ['reviewer_name' => 'Rohan Deshmukh', 'rating' => 5, 'comment' => 'Genuine stones, warm customer care, and effortless order tracking without even needing to create an account.', 'product' => (object) ['name' => 'Natural Pyrite Bracelet']],
+                    (object) ['reviewer_name' => 'Meera Nair', 'rating' => 5, 'comment' => 'Ordered corporate Diwali hampers for our leadership team—every box felt thoughtful, refined, and authentic.', 'product' => (object) ['name' => 'Corporate Crystal Hampers']],
+                ]);
+            @endphp
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                @foreach ($displayReviews as $rev)
+                    <div class="bg-white border border-[#E6DCEB] p-7 flex flex-col justify-between shadow-card">
+                        <div>
+                            <div class="flex items-center gap-1 text-[#C8A46B] text-xs font-semibold">
+                                @for ($s = 0; $s < (int) ($rev->rating ?? 5); $s++) ★ @endfor
+                            </div>
+                            <p class="mt-4 text-sm leading-relaxed text-ink">“{{ $rev->comment }}”</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-[#EFE8F5] text-xs text-ink-muted">
+                            <strong class="text-[#5B3A62]">{{ $rev->reviewer_name }}</strong>
+                            @if (!empty($rev->product?->name))
+                                &bull; {{ $rev->product->name }}
                             @endif
                         </div>
                     </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    {{-- 8. Certifications & Authenticity Standards --}}
+    <section class="bg-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="eyebrow-label justify-center">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                    Certifications &amp; Standards
+                </span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-ink">Verified authenticity in every piece</h2>
+                <p class="mt-2 text-sm text-ink-muted">Guided by transparent sourcing, traditional craftsmanship, and ethical presentation.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="border border-[#EAE0F0] bg-cream-band p-6 text-center">
+                    <div class="mx-auto h-12 w-12 rounded-full bg-white border border-[#C8A46B]/40 flex items-center justify-center text-[#5B3A62]">
+                        <i data-lucide="gem" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="mt-4 font-serif text-xl font-medium text-ink">Natural Mineral Grade</h3>
+                    <p class="mt-2 text-xs leading-relaxed text-ink-muted">100% genuine, hand-selected natural crystals without synthetic dyes.</p>
+                </div>
+
+                <div class="border border-[#EAE0F0] bg-cream-band p-6 text-center">
+                    <div class="mx-auto h-12 w-12 rounded-full bg-white border border-[#C8A46B]/40 flex items-center justify-center text-[#5B3A62]">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="mt-4 font-serif text-xl font-medium text-ink">Origin Verified</h3>
+                    <p class="mt-2 text-xs leading-relaxed text-ink-muted">Traceable Nepalese Rudraksha &amp; ethically mined global mineral origins.</p>
+                </div>
+
+                <div class="border border-[#EAE0F0] bg-cream-band p-6 text-center">
+                    <div class="mx-auto h-12 w-12 rounded-full bg-white border border-[#C8A46B]/40 flex items-center justify-center text-[#5B3A62]">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="mt-4 font-serif text-xl font-medium text-ink">Ritually Cleansed</h3>
+                    <p class="mt-2 text-xs leading-relaxed text-ink-muted">Every bracelet, cluster, and pendant is gently cleansed prior to sealing.</p>
+                </div>
+
+                <div class="border border-[#EAE0F0] bg-cream-band p-6 text-center">
+                    <div class="mx-auto h-12 w-12 rounded-full bg-white border border-[#C8A46B]/40 flex items-center justify-center text-[#5B3A62]">
+                        <i data-lucide="check" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="mt-4 font-serif text-xl font-medium text-ink">Ethical Disclosures</h3>
+                    <p class="mt-2 text-xs leading-relaxed text-ink-muted">Spiritual attributes shared respectfully as cultural traditions, never medical claims.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    {{-- Explore by Category --}}
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne-dark">Sacred Forms</span>
-                <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-celestial">Explore by Category</h2>
-            </div>
-            <a href="{{ route('categories.index') }}" class="text-sm font-medium text-celestial hover:text-champagne-dark transition">
-                View All Categories &rarr;
-            </a>
-        </div>
-
-        @if ($categories->isNotEmpty())
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                @foreach ($categories as $category)
-                    <x-category-card :category="$category" />
-                @endforeach
-            </div>
-        @else
-            <x-empty-state
-                icon="gem"
-                title="Curated categories coming soon"
-                message="Explore our sacred catalog while new collections are being prepared."
-                actionLabel="Explore Shop"
-                :actionUrl="route('shop')"
-            />
-        @endif
-    </section>
-
-    {{-- Shop by Meaning / Intention --}}
-    @if ($meanings->isNotEmpty())
-        <section class="bg-ivory-soft border-y border-ivory-deep/80 py-16">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne-dark">Intention-Led Discovery</span>
-                        <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-celestial">Shop by Meaning</h2>
-                    </div>
-                    <a href="{{ route('meanings.index') }}" class="text-sm font-medium text-celestial hover:text-champagne-dark transition">
-                        Explore All Meanings &rarr;
-                    </a>
-                </div>
-
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-                    @foreach ($meanings as $meaning)
-                        <a href="{{ route('meanings.show', $meaning->slug) }}" class="card-luxury p-5 text-center group hover:-translate-y-0.5">
-                            <div class="mx-auto h-11 w-11 rounded-full bg-sage/60 flex items-center justify-center text-celestial group-hover:bg-celestial group-hover:text-white transition">
-                                <i data-lucide="sparkles" class="w-5 h-5"></i>
-                            </div>
-                            <h3 class="mt-3 font-serif text-lg font-semibold text-celestial">{{ $meaning->name }}</h3>
-                            @if ($meaning->tagline)
-                                <p class="mt-1 text-[11px] text-ink-muted line-clamp-2">{{ $meaning->tagline }}</p>
-                            @endif
-                        </a>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
-
-    {{-- Tabbed Product Showcase: Bestsellers, New Arrivals, Trending --}}
-    @if ($bestsellers->isNotEmpty())
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" x-data="{ activeTab: 'bestsellers' }">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-                <div>
-                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne-dark">Curated Pieces</span>
-                    <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-celestial">Signature Collection</h2>
-                </div>
-
-                <div class="inline-flex rounded-full border border-ivory-deep bg-white p-1 shadow-sm self-start">
-                    <button
-                        type="button"
-                        @click="activeTab = 'bestsellers'"
-                        :class="activeTab === 'bestsellers' ? 'bg-celestial text-white' : 'text-ink-muted hover:text-celestial'"
-                        class="rounded-full px-4 py-2 text-xs font-semibold transition"
-                    >
-                        Best Sellers
-                    </button>
-                    <button
-                        type="button"
-                        @click="activeTab = 'new'"
-                        :class="activeTab === 'new' ? 'bg-celestial text-white' : 'text-ink-muted hover:text-celestial'"
-                        class="rounded-full px-4 py-2 text-xs font-semibold transition"
-                    >
-                        New Arrivals
-                    </button>
-                    <button
-                        type="button"
-                        @click="activeTab = 'trending'"
-                        :class="activeTab === 'trending' ? 'bg-celestial text-white' : 'text-ink-muted hover:text-celestial'"
-                        class="rounded-full px-4 py-2 text-xs font-semibold transition"
-                    >
-                        Trending
-                    </button>
-                </div>
-            </div>
-
-            <div x-show="activeTab === 'bestsellers'" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                @foreach ($bestsellers as $product)
-                    <x-product-card :product="$product" />
-                @endforeach
-            </div>
-
-            <div x-show="activeTab === 'new'" x-cloak class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                @foreach ($newArrivals as $product)
-                    <x-product-card :product="$product" />
-                @endforeach
-            </div>
-
-            <div x-show="activeTab === 'trending'" x-cloak class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                @foreach ($trendingProducts as $product)
-                    <x-product-card :product="$product" />
-                @endforeach
-            </div>
-
-            <div class="mt-10 text-center">
-                <a href="{{ route('shop') }}" class="btn-secondary">Browse Full Catalog</a>
-            </div>
-        </section>
-    @endif
-
-    {{-- Featured Crystal Guide --}}
-    @if ($crystals->isNotEmpty())
-        <section class="bg-sage/35 border-y border-sage-muted/50 py-16">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne-dark">Mineral Wisdom</span>
-                        <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-celestial">Featured Crystal Collection</h2>
-                    </div>
-                    <a href="{{ route('crystals.index') }}" class="text-sm font-medium text-celestial hover:text-champagne-dark transition">
-                        Explore All Crystals &rarr;
-                    </a>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    @foreach ($crystals as $crystal)
-                        <a href="{{ route('crystals.show', $crystal->slug) }}" class="card-luxury p-6 flex flex-col justify-between group">
-                            <div>
-                                <div class="flex items-center justify-between gap-2">
-                                    <x-badge variant="gold">{{ $crystal->chakra ?? 'Natural Mineral' }}</x-badge>
-                                    <span class="text-[11px] text-ink-subtle">{{ $crystal->origin }}</span>
-                                </div>
-                                <h3 class="mt-4 font-serif text-2xl font-semibold text-celestial group-hover:text-champagne-dark transition">{{ $crystal->name }}</h3>
-                                <p class="mt-2 text-sm text-ink-muted line-clamp-3">{{ $crystal->short_description }}</p>
-                            </div>
-                            <span class="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-celestial">
-                                Discover {{ $crystal->name }} &rarr;
-                            </span>
-                        </a>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
-
-    {{-- Gifting Collections & Corporate CTA --}}
-    @if ($giftingCategories->isNotEmpty())
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-            <div class="rounded-3xl border border-ivory-deep bg-white p-8 sm:p-12 shadow-luxury">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    <div class="lg:col-span-5">
-                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne-dark">Meaningful Presents</span>
-                        <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-celestial">Thoughtful Spiritual Gifting</h2>
-                        <p class="mt-4 text-sm sm:text-base leading-relaxed text-ink-muted">
-                            From milestone birthdays and anniversaries to bespoke corporate hampers, share beauty paired with positive intention.
-                        </p>
-                        <div class="mt-6 flex flex-wrap gap-3">
-                            <a href="{{ route('gifting.index') }}" class="btn-primary">Explore Gift Hampers</a>
-                            <a href="{{ route('gifting.index') }}#bulk-enquiry" class="btn-secondary">Corporate Bulk Enquiry</a>
-                        </div>
-                    </div>
-                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        @foreach ($giftingCategories as $gift)
-                            <a href="{{ route('gifting.show', $gift->slug) }}" class="rounded-2xl border border-ivory-deep bg-ivory/70 p-5 hover:border-champagne hover:bg-ivory-soft transition">
-                                <span class="text-[11px] font-semibold uppercase tracking-widest text-champagne-dark">{{ $gift->occasion ?? 'Gifting' }}</span>
-                                <h3 class="mt-1 font-serif text-xl font-semibold text-celestial">{{ $gift->name }}</h3>
-                                <p class="mt-1.5 text-xs text-ink-muted line-clamp-2">{{ $gift->description }}</p>
-                            </a>
-                        @endforeach
-                    </div>
-                </div>
-            </div>
-        </section>
-    @endif
-
-    {{-- Why Choose Divine Astrology --}}
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="card-luxury p-6">
-                <i data-lucide="gem" class="w-6 h-6 text-champagne-dark"></i>
-                <h3 class="mt-4 font-serif text-xl font-semibold text-celestial">Ethically Sourced</h3>
-                <p class="mt-2 text-sm text-ink-muted">Hand-selected natural stones and Rudraksha with honest origin notes.</p>
-            </div>
-            <div class="card-luxury p-6">
-                <i data-lucide="sparkles" class="w-6 h-6 text-champagne-dark"></i>
-                <h3 class="mt-4 font-serif text-xl font-semibold text-celestial">Mindfully Cleansed</h3>
-                <p class="mt-2 text-sm text-ink-muted">Prepared respectfully and packed in protective keepsake boxes.</p>
-            </div>
-            <div class="card-luxury p-6">
-                <i data-lucide="shield-check" class="w-6 h-6 text-champagne-dark"></i>
-                <h3 class="mt-4 font-serif text-xl font-semibold text-celestial">Flexible Checkout</h3>
-                <p class="mt-2 text-sm text-ink-muted">Order effortlessly as a guest or registered member with live tracking.</p>
-            </div>
-            <div class="card-luxury p-6">
-                <i data-lucide="gift" class="w-6 h-6 text-champagne-dark"></i>
-                <h3 class="mt-4 font-serif text-xl font-semibold text-celestial">Bespoke Gifting</h3>
-                <p class="mt-2 text-sm text-ink-muted">Curated hampers for personal celebrations and corporate teams.</p>
-            </div>
-        </div>
-    </section>
-
-    {{-- Customer Testimonials --}}
-    @if ($testimonials->isNotEmpty())
-        <section class="bg-ivory-soft border-y border-ivory-deep/80 py-16">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-10">
-                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne-dark">Community Reflections</span>
-                    <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-celestial">Loved by Mindful Buyers</h2>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    @foreach ($testimonials as $rev)
-                        <div class="card-luxury p-6 flex flex-col justify-between">
-                            <div>
-                                <p class="text-xs font-semibold text-champagne-dark">{{ $rev->rating }} / 5 ★</p>
-                                <p class="mt-3 text-sm text-ink leading-relaxed">“{{ $rev->comment }}”</p>
-                            </div>
-                            <div class="mt-5 pt-4 border-t border-ivory-deep text-xs text-ink-muted">
-                                <strong class="text-celestial">{{ $rev->reviewer_name }}</strong>
-                                @if ($rev->product) &bull; {{ $rev->product->name }} @endif
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
-
-    {{-- Divine Journal / Blog --}}
+    {{-- 9. The Divine Journal --}}
     @if ($blogs->isNotEmpty())
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-                <div>
-                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne-dark">Crystal Wisdom</span>
-                    <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-celestial">From the Divine Journal</h2>
+        <section class="bg-lavender-band py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="eyebrow-label justify-center">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        The Divine Journal
+                    </span>
+                    <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-ink">A little wisdom for your journey</h2>
+                    <p class="mt-2 text-sm text-ink-muted">Reflections, crystal guides, and rituals for a more intentional life.</p>
                 </div>
-                <a href="{{ route('blog.index') }}" class="text-sm font-medium text-celestial hover:text-champagne-dark transition">
-                    Read All Articles &rarr;
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    @foreach ($blogs as $blog)
+                        <a href="{{ route('blog.show', $blog->slug) }}" class="group bg-white border border-[#E6DCEB] overflow-hidden flex flex-col justify-between shadow-card">
+                            <div>
+                                <div class="aspect-[16/10] bg-[#2C1633] overflow-hidden">
+                                    <img
+                                        src="{{ $blog->featured_image ? asset('storage/' . $blog->featured_image) : asset('images/sanctuary-ritual.jpg') }}"
+                                        alt="{{ $blog->title }}"
+                                        class="h-full w-full object-cover group-hover:scale-105 transition duration-500"
+                                    >
+                                </div>
+                                <div class="p-6">
+                                    <span class="eyebrow-label">{{ $blog->category ?: 'Crystal Wisdom' }}</span>
+                                    <h3 class="mt-2 font-serif text-2xl font-medium text-ink group-hover:text-[#5B3A62] transition">{{ $blog->title }}</h3>
+                                    @if ($blog->excerpt)
+                                        <p class="mt-2 text-xs leading-relaxed text-ink-muted line-clamp-2">{{ $blog->excerpt }}</p>
+                                    @endif
+                                </div>
+                            </div>
+                            <div class="px-6 pb-6 text-xs font-semibold text-[#5B3A62]">Read the story &rarr;</div>
+                        </a>
+                    @endforeach
+                </div>
+
+                <div class="mt-10 text-center">
+                    <a href="{{ route('blog.index') }}" class="btn-secondary px-6 py-2.5 text-xs font-semibold">
+                        Explore the Journal &rarr;
+                    </a>
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- 10. FAQ Accordion --}}
+    <section class="bg-cream-band py-20" x-data="{ openFaq: 0 }">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="eyebrow-label justify-center">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    A Few Things You Might Be Wondering
+                </span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-ink">Let's bring a little clarity</h2>
+            </div>
+
+            @php
+                $faqs = [
+                    ['Are Divine Astrology crystals natural and authentic?', 'Yes. Every stone and Rudraksha bead is ethically sourced, quality-checked, and left natural without synthetic enhancement.'],
+                    ['Can I place an order without creating an account?', 'Yes. Both guest checkout and registered customer accounts are supported, and every guest receives a secure order tracking link.'],
+                    ['How are crystals prepared before shipping?', 'Each piece is carefully inspected, gently cleansed, and packed in protective keepsake packaging prior to dispatch.'],
+                    ['Do you offer bulk or corporate spiritual gifting?', 'Yes, we curate custom hampers for festivals, weddings, and corporate teams through our dedicated Gifting enquiry page.'],
+                ];
+            @endphp
+
+            <div class="divide-y divide-[#E3D9EA] border-y border-[#E3D9EA]">
+                @foreach ($faqs as $index => $faq)
+                    <div>
+                        <button
+                            type="button"
+                            @click="openFaq = openFaq === {{ $index }} ? null : {{ $index }}"
+                            class="w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:text-[#5B3A62] transition"
+                        >
+                            <span>{{ $faq[0] }}</span>
+                            <span class="text-lg text-[#5B3A62]" x-text="openFaq === {{ $index }} ? '−' : '+'"></span>
+                        </button>
+                        <div x-show="openFaq === {{ $index }}" x-cloak class="pb-5 text-sm leading-relaxed text-ink-muted">
+                            {{ $faq[1] }}
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            <div class="mt-8 text-center">
+                <a href="{{ route('pages.faq') }}" class="text-xs font-semibold text-[#5B3A62] hover:underline">
+                    View All Questions &rarr;
                 </a>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                @foreach ($blogs as $blog)
-                    <a href="{{ route('blog.show', $blog->slug) }}" class="card-luxury p-6 flex flex-col justify-between group">
-                        <div>
-                            <span class="text-[11px] font-semibold uppercase tracking-widest text-champagne-dark">{{ $blog->category ?: 'Journal' }} &bull; {{ $blog->read_time_minutes }} min read</span>
-                            <h3 class="mt-2 font-serif text-2xl font-semibold text-celestial group-hover:text-champagne-dark transition">{{ $blog->title }}</h3>
-                            @if ($blog->excerpt)
-                                <p class="mt-2 text-sm text-ink-muted line-clamp-3">{{ $blog->excerpt }}</p>
-                            @endif
-                        </div>
-                        <span class="mt-5 text-xs font-semibold text-celestial">Read More &rarr;</span>
-                    </a>
-                @endforeach
+        </div>
+    </section>
+
+    {{-- 11. Bottom Soft-Lavender CTA Band (Above #4A2852 Footer) --}}
+    <section class="bg-lavender-cta py-16 sm:py-20 text-center px-4">
+        <div class="max-w-2xl mx-auto">
+            <span class="eyebrow-label justify-center">A New Chapter Awaits</span>
+            <h2 class="mt-3 font-serif text-3xl sm:text-5xl font-medium leading-tight text-ink">
+                Your journey towards clarity and harmony begins here.
+            </h2>
+            <p class="mt-3 text-sm text-ink-muted">Take a moment for yourself. Explore our curated sanctuary.</p>
+            <div class="mt-7">
+                <a href="{{ route('shop') }}" class="btn-primary px-8 py-3.5 text-sm inline-flex items-center gap-2">
+                    Explore Sanctuary Shop &rarr;
+                </a>
             </div>
-        </section>
-    @endif
+        </div>
+    </section>
 @endsection

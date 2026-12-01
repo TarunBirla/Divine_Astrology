@@ -15,6 +15,10 @@ class PageController extends Controller
     {
         $page = Page::where('slug', $slug)->where('is_active', true)->firstOrFail();
 
+        if ($slug === 'about-us') {
+            return view('pages.cms.about', compact('page'));
+        }
+
         return view('pages.cms.show', compact('page'));
     }
 

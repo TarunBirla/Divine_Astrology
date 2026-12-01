@@ -16,14 +16,17 @@ class StorefrontDiscoveryTest extends TestCase
         $this->seed(DatabaseSeeder::class);
     }
 
-    public function test_homepage_renders_seeded_catalog_sections(): void
+    public function test_homepage_renders_editorial_sections_without_product_listings(): void
     {
         $this->get('/')
             ->assertStatus(200)
-            ->assertSee('Sacred Crystals')
-            ->assertSee('Crystal Bracelets')
-            ->assertSee('Wealth &amp; Abundance', false)
-            ->assertSee('Natural Pyrite Abundance Bracelet');
+            ->assertSee('Guidance Beyond')
+            ->assertSee('Welcome to')
+            ->assertSee('Our Vision')
+            ->assertSee('Client Reviews')
+            ->assertSee('Certifications &amp; Standards', false)
+            ->assertSee('How to Choose a Crystal by Your Daily Intention')
+            ->assertDontSee('DA-BRC-PYR-001');
     }
 
     public function test_shop_filters_and_ajax_search_suggestions_work(): void
