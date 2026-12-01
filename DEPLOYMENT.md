@@ -18,9 +18,8 @@
    DB_PASSWORD=
 
    FILESYSTEM_DISK=public
-   INSTALLATION_SECRET=change-this-to-a-strong-random-secret-before-deploy
    ```
-4. Start the Laravel server (`php artisan serve`) and visit **`http://127.0.0.1:8000/setup`**, enter `INSTALLATION_SECRET`, and click **Install Database & Seed Store**.
+4. Start the Laravel server (`php artisan serve`) and hit **`http://127.0.0.1:8000/setup`** once in your browser — all tables, settings, catalog, and Super Admin will be created automatically and `/setup` will lock permanently (`404`).
    * Alternatively, via CLI: `php artisan migrate --seed && php artisan storage:link`.
 
 ---
@@ -56,13 +55,10 @@
    DB_PASSWORD=YOUR_STRONG_DB_PASSWORD
 
    FILESYSTEM_DISK=public
-   INSTALLATION_SECRET=PUT_A_LONG_RANDOM_SECRET_HERE
    ```
 5. **Run One-Time Browser Database Installer**:
-   * Open **`https://yourdomain.com/setup`** in your browser.
-   * Confirm all environment checks show **OK / Connected**.
-   * Enter your `INSTALLATION_SECRET`, optionally customize your Super Admin email & password, and click **Install Database & Seed Store**.
-   * Once complete, `storage/app/installed.lock` is created and `/setup` permanently returns `404`.
+   * Open **`https://yourdomain.com/setup`** once in your browser.
+   * All MySQL migrations and idempotent seeders run automatically, `storage/app/installed.lock` is written, and `/setup` permanently locks itself (`404`).
 6. **If `symlink()` is disabled on cPanel**:
    * Create a symlink via cPanel Terminal (`ln -s /home/cpaneluser/divine-astrology/storage/app/public /home/cpaneluser/divine-astrology/public/storage`).
 
