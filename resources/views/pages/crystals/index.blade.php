@@ -15,9 +15,9 @@
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         @if ($crystals->isNotEmpty())
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-reveal-stagger>
                 @foreach ($crystals as $crystal)
-                    <a href="{{ route('crystals.show', $crystal->slug) }}" class="card-luxury p-7 flex flex-col justify-between group">
+                    <a href="{{ route('crystals.show', $crystal->slug) }}" class="card-luxury da-card-hover reveal p-7 flex flex-col justify-between group">
                         <div>
                             <div class="flex items-center justify-between gap-2">
                                 <x-badge variant="gold">{{ $crystal->color ?? 'Natural Stone' }}</x-badge>

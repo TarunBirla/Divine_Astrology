@@ -24,6 +24,7 @@
         @mouseleave="resume()"
     >
         <div class="hero-sparkles" aria-hidden="true"></div>
+        <div class="hero-aura-ring" aria-hidden="true"></div>
 
         @foreach ($heroSlides as $idx => $slide)
             @php
@@ -170,12 +171,12 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
                 <div class="lg:col-span-5">
-                    <div class="arch-frame-wrap">
+                    <div class="arch-frame-wrap arch-reveal">
                         <div class="arch-frame-outline"></div>
                         <div class="arch-frame-img shadow-luxury">
                             <img src="{{ asset('images/founder-ankita.jpg') }}" alt="Ankita Garg — Founder, Divine Blessing" class="h-full w-full object-cover object-top">
                         </div>
-                        <div class="arch-caption-card">
+                        <div class="arch-caption-card arch-caption-float">
                             <p class="font-serif italic text-xl text-[#5B3A62]">Ankita Garg</p>
                             <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A68249] mt-0.5">Founder, Divine Blessing</p>
                         </div>
@@ -220,34 +221,34 @@
                 <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-ink">Guidance that feels personal</h2>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
-                <div class="hairline-pillar">
-                    <i data-lucide="heart" class="w-5 h-5 text-[#C8A46B]"></i>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12" data-reveal-stagger>
+                <div class="hairline-pillar reveal">
+                    <i data-lucide="heart" class="w-5 h-5 text-[#C8A46B] icon-hover-pop"></i>
                     <h3 class="mt-3 font-serif text-xl font-medium text-ink">You, at the center</h3>
                     <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Your intentions, your questions, your individual spiritual journey.</p>
                 </div>
-                <div class="hairline-pillar">
-                    <i data-lucide="shield-check" class="w-5 h-5 text-[#C8A46B]"></i>
+                <div class="hairline-pillar reveal">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-[#C8A46B] icon-hover-pop"></i>
                     <h3 class="mt-3 font-serif text-xl font-medium text-ink">A trusted sanctuary</h3>
                     <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Respectful guidance and natural stones curated with care and discretion.</p>
                 </div>
-                <div class="hairline-pillar">
-                    <i data-lucide="sparkles" class="w-5 h-5 text-[#C8A46B]"></i>
+                <div class="hairline-pillar reveal">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-[#C8A46B] icon-hover-pop"></i>
                     <h3 class="mt-3 font-serif text-xl font-medium text-ink">Calm &amp; considered</h3>
                     <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">A peaceful moment to pause, ground yourself, and invite clarity.</p>
                 </div>
-                <div class="hairline-pillar">
-                    <i data-lucide="gem" class="w-5 h-5 text-[#C8A46B]"></i>
+                <div class="hairline-pillar reveal">
+                    <i data-lucide="gem" class="w-5 h-5 text-[#C8A46B] icon-hover-pop"></i>
                     <h3 class="mt-3 font-serif text-xl font-medium text-ink">Intention-led curation</h3>
                     <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Thoughtfully paired crystals and beads aligned with your personal focus.</p>
                 </div>
-                <div class="hairline-pillar">
-                    <i data-lucide="gift" class="w-5 h-5 text-[#C8A46B]"></i>
+                <div class="hairline-pillar reveal">
+                    <i data-lucide="gift" class="w-5 h-5 text-[#C8A46B] icon-hover-pop"></i>
                     <h3 class="mt-3 font-serif text-xl font-medium text-ink">Meaningful gifting</h3>
                     <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Keepsake presentation crafted for personal milestones and teams.</p>
                 </div>
-                <div class="hairline-pillar">
-                    <i data-lucide="check" class="w-5 h-5 text-[#C8A46B]"></i>
+                <div class="hairline-pillar reveal">
+                    <i data-lucide="check" class="w-5 h-5 text-[#C8A46B] icon-hover-pop"></i>
                     <h3 class="mt-3 font-serif text-xl font-medium text-ink">Grounded in responsibility</h3>
                     <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">Traditional spiritual perspectives, without exaggerated or medical claims.</p>
                 </div>
@@ -266,7 +267,7 @@
                 <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-ink">Your journey starts here</h2>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8" data-reveal-stagger>
                 @foreach ([
                     ['01', 'Explore', 'Discover crystals and meanings that resonate with you.'],
                     ['02', 'Choose', 'Select the piece or intention gift set tailored to your need.'],
@@ -274,7 +275,7 @@
                     ['04', 'Cleanse', 'Each piece is mindfully prepared and packed before dispatch.'],
                     ['05', 'Begin', 'Welcome calm intention into your daily ritual and space.'],
                 ] as $step)
-                    <div class="border-t border-[#C8A46B]/45 pt-4">
+                    <div class="step-draw-line reveal pt-4">
                         <span class="font-serif text-2xl text-[#C8A46B]">{{ $step[0] }}</span>
                         <h3 class="mt-2 font-serif text-xl font-medium text-ink">{{ $step[1] }}</h3>
                         <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">{{ $step[2] }}</p>
@@ -303,9 +304,9 @@
                 ]);
             @endphp
 
-            <div class="mobile-snap-row cols-3">
+            <div class="mobile-snap-row cols-3" data-reveal-stagger>
                 @foreach ($displayReviews as $rev)
-                    <div class="mobile-snap-card bg-white border border-[#E6DCEB] p-7 flex flex-col justify-between shadow-card">
+                    <div class="mobile-snap-card da-card-hover reveal bg-white border border-[#E6DCEB] p-7 flex flex-col justify-between shadow-card">
                         <div>
                             <div class="flex items-center gap-1 text-[#C8A46B] text-xs font-semibold">
                                 @for ($s = 0; $s < (int) ($rev->rating ?? 5); $s++) ★ @endfor
@@ -336,33 +337,33 @@
                 <p class="mt-2 text-sm text-ink-muted">Guided by transparent sourcing, traditional craftsmanship, and ethical presentation.</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="border border-[#EAE0F0] bg-cream-band p-6 text-center">
-                    <div class="mx-auto h-12 w-12 rounded-full bg-white border border-[#C8A46B]/40 flex items-center justify-center text-[#5B3A62]">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-reveal-stagger>
+                <div class="da-card-hover reveal border border-[#EAE0F0] bg-cream-band p-6 text-center">
+                    <div class="icon-hover-pop mx-auto h-12 w-12 rounded-full bg-white border border-[#C8A46B]/40 flex items-center justify-center text-[#5B3A62]">
                         <i data-lucide="gem" class="w-5 h-5"></i>
                     </div>
                     <h3 class="mt-4 font-serif text-xl font-medium text-ink">Natural Mineral Grade</h3>
                     <p class="mt-2 text-xs leading-relaxed text-ink-muted">100% genuine, hand-selected natural crystals without synthetic dyes.</p>
                 </div>
 
-                <div class="border border-[#EAE0F0] bg-cream-band p-6 text-center">
-                    <div class="mx-auto h-12 w-12 rounded-full bg-white border border-[#C8A46B]/40 flex items-center justify-center text-[#5B3A62]">
+                <div class="da-card-hover reveal border border-[#EAE0F0] bg-cream-band p-6 text-center">
+                    <div class="icon-hover-pop mx-auto h-12 w-12 rounded-full bg-white border border-[#C8A46B]/40 flex items-center justify-center text-[#5B3A62]">
                         <i data-lucide="shield-check" class="w-5 h-5"></i>
                     </div>
                     <h3 class="mt-4 font-serif text-xl font-medium text-ink">Origin Verified</h3>
                     <p class="mt-2 text-xs leading-relaxed text-ink-muted">Traceable Nepalese Rudraksha &amp; ethically mined global mineral origins.</p>
                 </div>
 
-                <div class="border border-[#EAE0F0] bg-cream-band p-6 text-center">
-                    <div class="mx-auto h-12 w-12 rounded-full bg-white border border-[#C8A46B]/40 flex items-center justify-center text-[#5B3A62]">
+                <div class="da-card-hover reveal border border-[#EAE0F0] bg-cream-band p-6 text-center">
+                    <div class="icon-hover-pop mx-auto h-12 w-12 rounded-full bg-white border border-[#C8A46B]/40 flex items-center justify-center text-[#5B3A62]">
                         <i data-lucide="sparkles" class="w-5 h-5"></i>
                     </div>
                     <h3 class="mt-4 font-serif text-xl font-medium text-ink">Ritually Cleansed</h3>
                     <p class="mt-2 text-xs leading-relaxed text-ink-muted">Every bracelet, cluster, and pendant is gently cleansed prior to sealing.</p>
                 </div>
 
-                <div class="border border-[#EAE0F0] bg-cream-band p-6 text-center">
-                    <div class="mx-auto h-12 w-12 rounded-full bg-white border border-[#C8A46B]/40 flex items-center justify-center text-[#5B3A62]">
+                <div class="da-card-hover reveal border border-[#EAE0F0] bg-cream-band p-6 text-center">
+                    <div class="icon-hover-pop mx-auto h-12 w-12 rounded-full bg-white border border-[#C8A46B]/40 flex items-center justify-center text-[#5B3A62]">
                         <i data-lucide="check" class="w-5 h-5"></i>
                     </div>
                     <h3 class="mt-4 font-serif text-xl font-medium text-ink">Ethical Disclosures</h3>
@@ -426,7 +427,7 @@
 
     {{-- 10. FAQ Accordion --}}
     <section class="bg-cream-band py-20" x-data="{ openFaq: 0 }">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
             <div class="text-center mb-12">
                 <span class="eyebrow-label justify-center">
                     <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
@@ -472,7 +473,7 @@
 
     {{-- 11. Bottom Soft-Lavender CTA Band (Above #4A2852 Footer) --}}
     <section class="bg-lavender-cta py-16 sm:py-20 text-center px-4">
-        <div class="max-w-2xl mx-auto">
+        <div class="max-w-2xl mx-auto reveal">
             <span class="eyebrow-label justify-center">A New Chapter Awaits</span>
             <h2 class="mt-3 font-serif text-3xl sm:text-5xl font-medium leading-tight text-ink">
                 Your journey towards clarity and harmony begins here.

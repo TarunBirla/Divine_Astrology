@@ -3,15 +3,25 @@
 
     var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function initNavbarScroll() {
+    function initScrollProgressAndNavbar() {
         var navbar = document.querySelector('.site-navbar');
-        if (!navbar) return;
+        var bar = document.querySelector('.scroll-progress-bar');
 
         function onScroll() {
-            if (window.scrollY > 18) {
-                navbar.classList.add('is-scrolled');
-            } else {
-                navbar.classList.remove('is-scrolled');
+            var y = window.scrollY || window.pageYOffset || 0;
+
+            if (navbar) {
+                if (y > 18) {
+                    navbar.classList.add('is-scrolled');
+                } else {
+                    navbar.classList.remove('is-scrolled');
+                }
+            }
+
+            if (bar && !prefersReduced) {
+                var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                var progress = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+                bar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
             }
         }
 
@@ -20,7 +30,7 @@
     }
 
     function initScrollReveal() {
-        var items = document.querySelectorAll('.reveal');
+        var items = document.querySelectorAll('.reveal, .arch-reveal, .step-draw-line');
         if (!items.length) return;
 
         if (prefersReduced || !('IntersectionObserver' in window)) {
@@ -30,11 +40,10 @@
             return;
         }
 
-        // Apply optional small stagger to grouped children
         document.querySelectorAll('[data-reveal-stagger]').forEach(function (group) {
-            var children = group.querySelectorAll('.reveal');
+            var children = group.querySelectorAll('.reveal, .step-draw-line');
             children.forEach(function (child, idx) {
-                child.style.transitionDelay = Math.min(idx * 75, 360) + 'ms';
+                child.style.transitionDelay = Math.min(idx * 80, 420) + 'ms';
             });
         });
 
@@ -47,7 +56,7 @@
                     }
                 });
             },
-            { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+            { threshold: 0.1, rootMargin: '0px 0px -28px 0px' }
         );
 
         items.forEach(function (el) {
@@ -62,12 +71,14 @@
         if (!container) return;
 
         var spots = [
-            { left: '14%', top: '26%', delay: '0s', dur: '7.2s' },
-            { left: '28%', top: '68%', delay: '1.4s', dur: '8.4s' },
-            { left: '46%', top: '22%', delay: '2.6s', dur: '6.8s' },
-            { left: '62%', top: '72%', delay: '0.8s', dur: '9.0s' },
-            { left: '78%', top: '32%', delay: '3.2s', dur: '7.6s' },
-            { left: '88%', top: '58%', delay: '1.9s', dur: '8.2s' },
+            { left: '11%', top: '24%', size: 5, delay: '0s', dur: '7.2s' },
+            { left: '22%', top: '72%', size: 4, delay: '1.2s', dur: '8.1s' },
+            { left: '36%', top: '18%', size: 6, delay: '2.1s', dur: '6.8s' },
+            { left: '48%', top: '64%', size: 4, delay: '0.6s', dur: '8.8s' },
+            { left: '58%', top: '28%', size: 5, delay: '2.9s', dur: '7.4s' },
+            { left: '70%', top: '74%', size: 6, delay: '1.7s', dur: '9.1s' },
+            { left: '81%', top: '22%', size: 4, delay: '3.4s', dur: '7.6s' },
+            { left: '90%', top: '56%', size: 5, delay: '0.9s', dur: '8.3s' },
         ];
 
         spots.forEach(function (s) {
@@ -75,15 +86,36 @@
             dot.className = 'hero-sparkle';
             dot.style.left = s.left;
             dot.style.top = s.top;
+            dot.style.width = s.size + 'px';
+            dot.style.height = s.size + 'px';
             dot.style.animationDelay = s.delay;
             dot.style.animationDuration = s.dur;
             container.appendChild(dot);
         });
     }
 
+    function initBagBadgePop() {
+        if (prefersReduced) return;
+        var bagBadges = document.querySelectorAll('[data-bag-badge]');
+        if (!bagBadges.length) return;
+
+        var observer = new MutationObserver(function () {
+            bagBadges.forEach(function (b) {
+                b.classList.remove('bag-pop');
+                void b.offsetWidth;
+                b.classList.add('bag-pop');
+            });
+        });
+
+        bagBadges.forEach(function (badge) {
+            observer.observe(badge, { characterData: true, childList: true, subtree: true });
+        });
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
-        initNavbarScroll();
+        initScrollProgressAndNavbar();
         initScrollReveal();
         initHeroSparkles();
+        initBagBadgePop();
     });
 })();

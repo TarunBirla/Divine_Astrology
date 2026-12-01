@@ -15,12 +15,12 @@
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         @if ($meanings->isNotEmpty())
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-reveal-stagger>
                 @foreach ($meanings as $meaning)
-                    <a href="{{ route('meanings.show', $meaning->slug) }}" class="card-luxury p-7 flex flex-col justify-between group">
+                    <a href="{{ route('meanings.show', $meaning->slug) }}" class="card-luxury da-card-hover reveal p-7 flex flex-col justify-between group">
                         <div>
                             <div class="flex items-center justify-between">
-                                <div class="h-12 w-12 rounded-full bg-sage/60 flex items-center justify-center text-celestial group-hover:bg-celestial group-hover:text-white transition">
+                                <div class="icon-hover-pop h-12 w-12 rounded-full bg-sage/60 flex items-center justify-center text-celestial group-hover:bg-celestial group-hover:text-white transition">
                                     <i data-lucide="sparkles" class="w-5 h-5"></i>
                                 </div>
                                 <x-badge variant="neutral">{{ $meaning->products_count }} items</x-badge>

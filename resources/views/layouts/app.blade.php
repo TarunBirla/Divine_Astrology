@@ -26,14 +26,15 @@
 
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=5">
-    <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=2">
     <script src="{{ asset('js/lucide.min.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
-    <script src="{{ asset('js/animations.js') }}" defer></script>
+    <script src="{{ asset('js/animations.js') }}?v=2" defer></script>
     <script src="{{ asset('js/alpine.min.js') }}" defer></script>
     @stack('styles')
 </head>
 <body class="min-h-screen flex flex-col bg-white text-ink" x-data="storefrontShell()">
+    <div class="scroll-progress-bar" aria-hidden="true"></div>
 
     {{-- Announcement Bar --}}
     <div style="background-color: #4A2852;" class="text-white text-xs tracking-wide">
@@ -106,7 +107,7 @@
                     >
                         <i data-lucide="shopping-bag" class="w-4 h-4"></i>
                         <span class="hidden sm:inline">Bag</span>
-                        <span class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-celestial px-1.5 text-[11px] font-semibold text-white" x-text="$store.cartDrawer.count">0</span>
+                        <span data-bag-badge class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-celestial px-1.5 text-[11px] font-semibold text-white" x-text="$store.cartDrawer.count">0</span>
                     </button>
                 </div>
             </div>
@@ -437,6 +438,7 @@
             <span class="relative">
                 <i data-lucide="shopping-bag" class="w-5 h-5"></i>
                 <span
+                    data-bag-badge
                     x-show="$store.cartDrawer.count > 0"
                     x-text="$store.cartDrawer.count"
                     x-cloak

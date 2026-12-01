@@ -23,15 +23,15 @@
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         @if ($blogs->isNotEmpty())
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" data-reveal-stagger>
                 @foreach ($blogs as $blog)
-                    <a href="{{ route('blog.show', $blog->slug) }}" class="card-luxury overflow-hidden flex flex-col justify-between group">
+                    <a href="{{ route('blog.show', $blog->slug) }}" class="card-luxury da-card-hover reveal overflow-hidden flex flex-col justify-between group">
                         <div>
                             <div class="aspect-[16/10] bg-ivory-soft overflow-hidden">
                                 @if ($blog->featured_image)
-                                    <img src="{{ asset('storage/' . $blog->featured_image) }}" alt="{{ $blog->title }}" class="h-full w-full object-cover group-hover:scale-105 transition duration-500">
+                                    <img src="{{ asset('storage/' . $blog->featured_image) }}" alt="{{ $blog->title }}" class="h-full w-full object-cover da-card-img">
                                 @else
-                                    <div class="h-full w-full flex items-center justify-center text-champagne-dark">
+                                    <div class="icon-hover-pop h-full w-full flex items-center justify-center text-champagne-dark">
                                         <i data-lucide="file-text" class="w-8 h-8"></i>
                                     </div>
                                 @endif

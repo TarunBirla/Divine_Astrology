@@ -15,13 +15,13 @@
     }
 @endphp
 
-<a href="{{ $url }}" class="card-luxury group overflow-hidden block">
+<a href="{{ $url }}" class="card-luxury da-card-hover reveal group overflow-hidden block">
     <div class="aspect-[4/3] bg-gradient-to-br from-ivory-soft via-ivory to-sage/40 overflow-hidden relative">
         @if ($image)
-            <img src="{{ $image }}" alt="{{ $name }}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+            <img src="{{ $image }}" alt="{{ $name }}" loading="lazy" class="h-full w-full object-cover da-card-img">
         @else
             <div class="h-full w-full flex items-center justify-center">
-                <div class="h-14 w-14 rounded-full bg-white/85 border border-champagne/30 flex items-center justify-center text-champagne-dark shadow-sm group-hover:scale-110 transition">
+                <div class="icon-hover-pop h-14 w-14 rounded-full bg-white/85 border border-champagne/30 flex items-center justify-center text-champagne-dark shadow-sm">
                     <i data-lucide="gem" class="w-6 h-6"></i>
                 </div>
             </div>

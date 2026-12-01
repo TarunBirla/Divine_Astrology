@@ -17,9 +17,9 @@
         @if ($giftingCategories->isNotEmpty())
             <section>
                 <h2 class="font-serif text-3xl font-semibold text-celestial mb-6">Shop by Occasion</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-reveal-stagger>
                     @foreach ($giftingCategories as $gift)
-                        <a href="{{ route('gifting.show', $gift->slug) }}" class="card-luxury p-6 flex flex-col justify-between group">
+                        <a href="{{ route('gifting.show', $gift->slug) }}" class="card-luxury da-card-hover reveal p-6 flex flex-col justify-between group">
                             <div>
                                 <x-badge variant="gold">{{ $gift->occasion ?? 'Gifting' }}</x-badge>
                                 <h3 class="mt-3 font-serif text-2xl font-semibold text-celestial group-hover:text-champagne-dark transition">{{ $gift->name }}</h3>
@@ -35,7 +35,7 @@
         @if ($featuredGifts->isNotEmpty())
             <section>
                 <h2 class="font-serif text-3xl font-semibold text-celestial mb-6">Curated Gift Favorites</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-reveal-stagger>
                     @foreach ($featuredGifts as $product)
                         <x-product-card :product="$product" />
                     @endforeach
@@ -91,7 +91,7 @@
                             <textarea name="message" rows="3" required class="input-luxury">{{ old('message') }}</textarea>
                         </div>
                         <div class="sm:col-span-2">
-                            <button type="submit" class="btn-primary">Submit Bulk Gifting Enquiry</button>
+                            <button type="submit" class="btn-primary btn-shimmer">Submit Bulk Gifting Enquiry</button>
                         </div>
                     </form>
                 </div>
