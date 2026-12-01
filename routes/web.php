@@ -3,6 +3,7 @@
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Auth\CustomerAuthController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CatalogDiscoveryController;
 use App\Http\Controllers\CheckoutController;
@@ -102,7 +103,10 @@ Route::post('/product/{product}/reviews', [ReviewController::class, 'store'])->n
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
-// Contact & CMS Pages
+// Contact, Consultation Booking & CMS Pages
+Route::get('/book', [BookingController::class, 'create'])->name('booking.create');
+Route::post('/book', [BookingController::class, 'store'])->name('booking.store');
+
 Route::get('/contact-us', [PageController::class, 'contact'])->name('contact');
 Route::post('/contact-us', [PageController::class, 'submitContact'])->name('contact.submit');
 

@@ -494,6 +494,21 @@ code, pre, .font-mono {
 .leading-\[1\.12\] { line-height: 1.12; }
 .tracking-\[0\.18em\] { letter-spacing: 0.18em; }
 .tracking-\[0\.22em\] { letter-spacing: 0.22em; }
+.min-h-\[72px\] { min-height: 72px; }
+.break-all { word-break: break-all; }
+.border-l-2 { border-left-width: 2px; }
+.border-\[\#C8A46B\] { border-color: #C8A46B; }
+.bg-lavender-band\/70 { background-color: rgba(244, 239, 247, 0.7); }
+.bg-cream-band\/60 { background-color: rgba(250, 247, 242, 0.6); }
+.flex-col-reverse { flex-direction: column-reverse; }
+.p-5 { padding: 1.25rem; }
+@media (min-width: 640px) {
+    .sm\:flex-row { flex-direction: row; }
+    .sm\:p-9 { padding: 2.25rem; }
+    .sm\:gap-8 { gap: 2rem; }
+    .sm\:items-center { align-items: center; }
+    .sm\:justify-between { justify-content: space-between; }
+}
 .underline-offset-8 { text-underline-offset: 8px; }
 .decoration-\[\#C8A46B\] { text-decoration-color: #C8A46B; }
 .border-\[\#E6DCEB\] { border-color: #E6DCEB; }

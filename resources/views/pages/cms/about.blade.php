@@ -164,11 +164,11 @@
             </h2>
             <p class="mt-3 text-sm text-ink-muted">Take a moment for yourself. Let’s connect.</p>
             <div class="mt-7 flex flex-wrap justify-center gap-3">
-                <a href="{{ route('shop') }}" class="btn-primary px-8 py-3.5 text-sm inline-flex items-center gap-2">
-                    Explore Sanctuary Shop &rarr;
+                <a href="{{ route('booking.create') }}" class="btn-primary btn-shimmer px-8 py-3.5 text-sm inline-flex items-center gap-2">
+                    Book Your Appointment &rarr;
                 </a>
-                <a href="{{ route('contact') }}" class="btn-secondary px-6 py-3.5 text-sm inline-flex items-center gap-2">
-                    Contact Us
+                <a href="{{ route('shop') }}" class="btn-secondary btn-shimmer px-6 py-3.5 text-sm inline-flex items-center gap-2">
+                    Explore Sanctuary Shop
                 </a>
             </div>
         </div>

@@ -47,6 +47,7 @@ class FullPlatformAuditTest extends TestCase
             '/register',
             '/forgot-password',
             '/about-us',
+            '/book',
             '/contact-us',
             '/faq',
             '/blog',

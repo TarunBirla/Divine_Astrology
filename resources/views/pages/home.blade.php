@@ -23,6 +23,8 @@
         @mouseenter="pause()"
         @mouseleave="resume()"
     >
+        <div class="hero-sparkles" aria-hidden="true"></div>
+
         @foreach ($heroSlides as $idx => $slide)
             @php
                 $slideBg = !empty($slide->image_path) ? asset('storage/' . $slide->image_path) : asset('images/hero-crystals.jpg');
@@ -38,12 +40,12 @@
                 <img
                     src="{{ $slideBg }}"
                     alt="{{ $slide->title }}"
-                    class="absolute inset-0 h-full w-full object-cover object-right opacity-90"
+                    class="hero-slide-img absolute inset-0 h-full w-full object-cover object-right opacity-90"
                 >
                 <div class="hero-banner-overlay"></div>
 
                 <div class="hero-banner-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="max-w-xl w-full">
+                    <div class="max-w-xl w-full hero-stagger">
                         @if (!empty($slide->badge_text))
                             <span class="eyebrow-label" style="color: #C8A46B;">
                                 <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
@@ -67,11 +69,11 @@
                         @endif
 
                         <div class="mt-7 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4">
-                            <a href="{{ $slide->button_url ?: route('shop') }}" class="btn-gold px-6 py-3 text-sm inline-flex items-center justify-center gap-2 w-full sm:w-auto">
+                            <a href="{{ $slide->button_url ?: route('shop') }}" class="btn-gold btn-cta-glow btn-shimmer px-6 py-3 text-sm inline-flex items-center justify-center gap-2 w-full sm:w-auto">
                                 {{ $slide->button_text ?: 'Explore Collection' }} &rarr;
                             </a>
-                            <a href="{{ route('pages.about') }}" class="hero-banner-outline-btn w-full sm:w-auto">
-                                About Our Sanctuary
+                            <a href="{{ route('booking.create') }}" class="hero-banner-outline-btn btn-shimmer w-full sm:w-auto">
+                                Book a Consultation
                             </a>
                         </div>
                     </div>
@@ -103,7 +105,7 @@
 
     {{-- 2. Introduction Section --}}
     <section class="bg-cream-band section-band-compact px-4">
-        <div class="max-w-3xl mx-auto text-center">
+        <div class="max-w-3xl mx-auto text-center reveal">
             <p class="font-serif italic text-lg text-[#7A6B7F]">Welcome to</p>
             <h2 class="mt-1 font-serif text-4xl sm:text-5xl font-medium text-ink">Divine Astrology</h2>
             <p class="mt-5 text-sm sm:text-base leading-relaxed text-ink-muted max-w-2xl mx-auto">
@@ -139,12 +141,12 @@
                 ];
             @endphp
 
-            <div class="mobile-snap-row cols-5">
+            <div class="mobile-snap-row cols-5" data-reveal-stagger>
                 @foreach ($paths as $path)
-                    <a href="{{ $path['url'] }}" class="mobile-snap-card group bg-cream-band border border-[#E6DCEB] flex flex-col justify-between overflow-hidden hover:shadow-luxury transition">
+                    <a href="{{ $path['url'] }}" class="mobile-snap-card da-card-hover reveal group bg-cream-band border border-[#E6DCEB] flex flex-col justify-between overflow-hidden transition">
                         <div>
                             <div class="relative aspect-[4/3] overflow-hidden bg-[#2C1633]">
-                                <img src="{{ $path['img'] }}" alt="{{ $path['title'] }}" class="h-full w-full object-cover group-hover:scale-105 transition duration-500">
+                                <img src="{{ $path['img'] }}" alt="{{ $path['title'] }}" class="h-full w-full object-cover da-card-img">
                                 <span class="absolute bottom-3 left-3 h-8 w-8 rounded-full bg-white text-[#5B3A62] flex items-center justify-center shadow-sm">
                                     <i data-lucide="{{ $path['icon'] }}" class="w-4 h-4"></i>
                                 </span>
@@ -165,7 +167,7 @@
 
     {{-- 4. Vision & Founder Story (Ankita Garg Arched Portrait + Narrative) --}}
     <section class="bg-white section-band">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
                 <div class="lg:col-span-5">
                     <div class="arch-frame-wrap">
@@ -390,15 +392,15 @@
                 ]))->take(3);
             @endphp
 
-            <div class="mobile-snap-row cols-3">
+            <div class="mobile-snap-row cols-3" data-reveal-stagger>
                 @foreach ($journalItems as $blog)
-                    <a href="{{ $blog->slug ? route('blog.show', $blog->slug) : route('blog.index') }}" class="mobile-snap-card group bg-white border border-[#E6DCEB] overflow-hidden flex flex-col justify-between shadow-card">
+                    <a href="{{ $blog->slug ? route('blog.show', $blog->slug) : route('blog.index') }}" class="mobile-snap-card da-card-hover reveal group bg-white border border-[#E6DCEB] overflow-hidden flex flex-col justify-between shadow-card">
                         <div>
                             <div class="aspect-[16/10] bg-[#2C1633] overflow-hidden">
                                 <img
                                     src="{{ !empty($blog->featured_image) ? asset('storage/' . $blog->featured_image) : asset('images/sanctuary-ritual.jpg') }}"
                                     alt="{{ $blog->title }}"
-                                    class="h-full w-full object-cover group-hover:scale-105 transition duration-500"
+                                    class="h-full w-full object-cover da-card-img"
                                 >
                             </div>
                             <div class="p-6">
@@ -476,9 +478,12 @@
                 Your journey towards clarity and harmony begins here.
             </h2>
             <p class="mt-3 text-sm text-ink-muted">Take a moment for yourself. Explore our curated sanctuary.</p>
-            <div class="mt-7">
-                <a href="{{ route('shop') }}" class="btn-primary px-8 py-3.5 text-sm inline-flex items-center gap-2">
-                    Explore Sanctuary Shop &rarr;
+            <div class="mt-7 flex flex-col sm:flex-row justify-center gap-3">
+                <a href="{{ route('booking.create') }}" class="btn-primary btn-shimmer btn-cta-glow px-8 py-3.5 text-sm inline-flex items-center justify-center gap-2">
+                    Book Your Appointment &rarr;
+                </a>
+                <a href="{{ route('shop') }}" class="btn-secondary btn-shimmer px-6 py-3.5 text-sm inline-flex items-center justify-center gap-2">
+                    Explore Sanctuary Shop
                 </a>
             </div>
         </div>

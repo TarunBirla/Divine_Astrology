@@ -31,11 +31,11 @@
         : null;
 @endphp
 
-<article class="card-luxury group overflow-hidden flex flex-col">
+<article class="card-luxury da-card-hover group overflow-hidden flex flex-col reveal">
     <div class="relative aspect-[4/5] bg-gradient-to-br from-ivory-soft via-ivory to-sage/40 overflow-hidden">
         <a href="{{ $url }}" class="block h-full w-full">
             @if ($image)
-                <img src="{{ $image }}" alt="{{ $title }}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                <img src="{{ $image }}" alt="{{ $title }}" loading="lazy" class="h-full w-full object-cover da-card-img">
             @else
                 <div class="h-full w-full flex flex-col items-center justify-center p-6 text-center">
                     <div class="h-16 w-16 rounded-full bg-white/80 border border-champagne/30 flex items-center justify-center text-champagne-dark shadow-sm group-hover:scale-110 transition">

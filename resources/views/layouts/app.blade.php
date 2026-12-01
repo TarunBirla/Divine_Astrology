@@ -25,9 +25,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=5">
+    <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=1">
     <script src="{{ asset('js/lucide.min.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
+    <script src="{{ asset('js/animations.js') }}" defer></script>
     <script src="{{ asset('js/alpine.min.js') }}" defer></script>
     @stack('styles')
 </head>
@@ -43,7 +45,7 @@
     </div>
 
     {{-- Main Sticky Header --}}
-    <header class="sticky top-0 z-40 border-b border-ivory-deep/80 bg-white/95 backdrop-blur-md">
+    <header class="site-navbar sticky top-0 z-40 border-b border-ivory-deep/80 bg-white/95 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex h-16 lg:h-20 items-center justify-between gap-3">
                 {{-- Mobile Menu Button --}}
@@ -69,14 +71,15 @@
 
                 {{-- Desktop Navigation --}}
                 <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-ink">
-                    <a href="{{ route('home') }}" class="hover:text-celestial transition {{ request()->routeIs('home') ? 'text-celestial font-semibold underline decoration-[#C8A46B] underline-offset-8' : '' }}">Home</a>
-                    <a href="{{ route('pages.about') }}" class="hover:text-celestial transition {{ request()->routeIs('pages.about') ? 'text-celestial font-semibold underline decoration-[#C8A46B] underline-offset-8' : '' }}">About</a>
-                    <a href="{{ route('shop') }}" class="hover:text-celestial transition {{ request()->routeIs('shop') ? 'text-celestial font-semibold underline decoration-[#C8A46B] underline-offset-8' : '' }}">Shop</a>
-                    <a href="{{ route('categories.index') }}" class="hover:text-celestial transition {{ request()->routeIs('categories.*') ? 'text-celestial font-semibold underline decoration-[#C8A46B] underline-offset-8' : '' }}">Categories</a>
-                    <a href="{{ route('meanings.index') }}" class="hover:text-celestial transition {{ request()->routeIs('meanings.*') ? 'text-celestial font-semibold underline decoration-[#C8A46B] underline-offset-8' : '' }}">Meanings</a>
-                    <a href="{{ route('crystals.index') }}" class="hover:text-celestial transition {{ request()->routeIs('crystals.*') ? 'text-celestial font-semibold underline decoration-[#C8A46B] underline-offset-8' : '' }}">Crystals</a>
-                    <a href="{{ route('gifting.index') }}" class="hover:text-celestial transition {{ request()->routeIs('gifting.*') ? 'text-celestial font-semibold underline decoration-[#C8A46B] underline-offset-8' : '' }}">Gifting</a>
-                    <a href="{{ route('blog.index') }}" class="hover:text-celestial transition {{ request()->routeIs('blog.*') ? 'text-celestial font-semibold underline decoration-[#C8A46B] underline-offset-8' : '' }}">Journal</a>
+                    <a href="{{ route('home') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('home') ? 'text-celestial font-semibold is-active' : '' }}">Home</a>
+                    <a href="{{ route('pages.about') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('pages.about') ? 'text-celestial font-semibold is-active' : '' }}">About</a>
+                    <a href="{{ route('shop') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('shop') ? 'text-celestial font-semibold is-active' : '' }}">Shop</a>
+                    <a href="{{ route('categories.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('categories.*') ? 'text-celestial font-semibold is-active' : '' }}">Categories</a>
+                    <a href="{{ route('meanings.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('meanings.*') ? 'text-celestial font-semibold is-active' : '' }}">Meanings</a>
+                    <a href="{{ route('crystals.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('crystals.*') ? 'text-celestial font-semibold is-active' : '' }}">Crystals</a>
+                    <a href="{{ route('gifting.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('gifting.*') ? 'text-celestial font-semibold is-active' : '' }}">Gifting</a>
+                    <a href="{{ route('booking.create') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('booking.*') ? 'text-celestial font-semibold is-active' : '' }}">Book</a>
+                    <a href="{{ route('blog.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('blog.*') ? 'text-celestial font-semibold is-active' : '' }}">Journal</a>
                 </nav>
 
                 {{-- Action Icons --}}
@@ -246,6 +249,9 @@
                     <a href="{{ route('gifting.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
                         <i data-lucide="gift" class="w-4 h-4 text-[#C8A46B]"></i> Gifting
                     </a>
+                    <a href="{{ route('booking.create') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-[#C8A46B]"></i> Book Consultation
+                    </a>
                     <a href="{{ route('blog.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
                         <i data-lucide="file-text" class="w-4 h-4 text-[#C8A46B]"></i> Journal
                     </a>
@@ -382,6 +388,7 @@
                 <div>
                     <h4 class="text-xs font-semibold uppercase tracking-[0.18em]" style="color: #C8A46B;">Customer Care</h4>
                     <ul class="mt-4 space-y-2.5 text-sm">
+                        <li><a href="{{ route('booking.create') }}" class="transition">Book a Consultation</a></li>
                         <li><a href="{{ route('order.track') }}" class="transition">Track Your Order</a></li>
                         <li><a href="{{ route('pages.about') }}" class="transition">About Us</a></li>
                         <li><a href="{{ route('contact') }}" class="transition">Contact Us</a></li>

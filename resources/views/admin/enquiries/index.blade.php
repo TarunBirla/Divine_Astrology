@@ -9,6 +9,7 @@
             <select name="type" class="input-luxury !w-44 !py-2">
                 <option value="">All Types</option>
                 <option value="contact" @selected(request('type') === 'contact')>Contact</option>
+                <option value="booking" @selected(request('type') === 'booking')>Appointment Booking</option>
                 <option value="bulk_gifting" @selected(request('type') === 'bulk_gifting')>Bulk Gifting</option>
             </select>
             <select name="status" class="input-luxury !w-40 !py-2">

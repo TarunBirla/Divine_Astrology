@@ -1,0 +1,240 @@
+/* ==========================================================================
+   Divine Astrology — Subtle Luxury Animations (#4A2852 & #C8A46B)
+   Animates only transform and opacity; respects prefers-reduced-motion.
+   ========================================================================== */
+
+/* 1. Scroll Reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 2. Hero Banner: Ken Burns + Staggered Intro + Soft CTA Glow */
+@keyframes daKenBurns {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.06);
+    }
+}
+
+.hero-slide-img {
+    transform: scale(1);
+    animation: daKenBurns 18s ease-out forwards;
+    will-change: transform;
+}
+
+@keyframes daHeroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-stagger > * {
+    opacity: 0;
+    animation: daHeroFadeUp 0.65s ease-out forwards;
+}
+
+.hero-stagger > *:nth-child(1) { animation-delay: 0.08s; }
+.hero-stagger > *:nth-child(2) { animation-delay: 0.2s; }
+.hero-stagger > *:nth-child(3) { animation-delay: 0.34s; }
+.hero-stagger > *:nth-child(4) { animation-delay: 0.48s; }
+
+.btn-cta-glow {
+    position: relative;
+}
+
+.btn-cta-glow::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    background: radial-gradient(circle, rgba(200, 164, 107, 0.55) 0%, rgba(200, 164, 107, 0) 72%);
+    opacity: 0.55;
+    z-index: -1;
+    transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+    pointer-events: none;
+}
+
+.btn-cta-glow:hover::before {
+    opacity: 0.9;
+    transform: scale(1.04);
+}
+
+/* 3. Cards (Guidance Cards & Product Cards): Lift + Gold Glow + Subtle Image Zoom */
+.da-card-hover {
+    position: relative;
+    transition: transform 0.45s ease-out;
+    will-change: transform;
+}
+
+.da-card-hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 18px 38px -12px rgba(74, 40, 82, 0.16), 0 0 0 1px rgba(200, 164, 107, 0.45);
+    opacity: 0;
+    transition: opacity 0.45s ease-out;
+    pointer-events: none;
+}
+
+.da-card-hover:hover {
+    transform: translateY(-4px);
+}
+
+.da-card-hover:hover::after {
+    opacity: 1;
+}
+
+.da-card-hover .da-card-img {
+    transition: transform 0.65s ease-out;
+    will-change: transform;
+}
+
+.da-card-hover:hover .da-card-img {
+    transform: scale(1.04);
+}
+
+/* 4. Navbar: Sticky Glass Effect & Sliding Gold Underline */
+.site-navbar {
+    transition: background-color 0.4s ease-out, backdrop-filter 0.4s ease-out, transform 0.4s ease-out;
+}
+
+.site-navbar.is-scrolled {
+    background-color: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 28px -14px rgba(74, 40, 82, 0.16);
+}
+
+.nav-link-underline {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 2px;
+}
+
+.nav-link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1.5px;
+    background-color: #C8A46B;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.4s ease-out;
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline.is-active::after {
+    transform: scaleX(1);
+}
+
+/* 5. Buttons: Shimmer Sweep on Hover + Subtle Press on Click */
+.btn-shimmer {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease-out, opacity 0.35s ease-out;
+}
+
+.btn-shimmer::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+    opacity: 1;
+    transform: translateX(260%) skewX(-18deg);
+    transition: transform 0.7s ease-out, opacity 0.2s ease-out;
+}
+
+.btn-shimmer:active {
+    transform: scale(0.98);
+}
+
+/* 6. Floating Gold Sparkles in Hero (Desktop Only, Very Light) */
+.hero-sparkles {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .hero-sparkles {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        display: block;
+        z-index: 5;
+    }
+
+    .hero-sparkle {
+        position: absolute;
+        width: 5px;
+        height: 5px;
+        border-radius: 9999px;
+        background: radial-gradient(circle, #F5DFB0 0%, #C8A46B 55%, rgba(200, 164, 107, 0) 100%);
+        opacity: 0;
+        animation: daFloatSparkle 7.5s ease-in-out infinite;
+        will-change: transform, opacity;
+    }
+
+    @keyframes daFloatSparkle {
+        0%, 100% {
+            opacity: 0;
+            transform: translateY(10px) scale(0.7);
+        }
+        45% {
+            opacity: 0.65;
+            transform: translateY(-14px) scale(1.05);
+        }
+        80% {
+            opacity: 0.25;
+            transform: translateY(-24px) scale(0.85);
+        }
+    }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .hero-stagger > *,
+    .hero-slide-img,
+    .da-card-hover,
+    .da-card-hover::after,
+    .da-card-hover .da-card-img,
+    .nav-link-underline::after,
+    .btn-shimmer::after,
+    .hero-sparkle {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+
+    .hero-sparkles {
+        display: none !important;
+    }
+}

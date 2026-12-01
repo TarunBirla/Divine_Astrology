@@ -95,4 +95,31 @@ class CmsAndSeoTest extends TestCase
             ->assertSee('Disallow: /setup')
             ->assertSee('Sitemap:');
     }
+
+    public function test_consultation_booking_page_renders_and_saves_request(): void
+    {
+        $this->get('/book')
+            ->assertStatus(200)
+            ->assertSee('A moment, just for you')
+            ->assertSee('Numerology Reading')
+            ->assertSee('animations.css')
+            ->assertSee('animations.js');
+
+        $this->post('/book', [
+            'practice' => 'Tarot Guidance',
+            'preferred_date' => now()->addDays(3)->format('Y-m-d'),
+            'preferred_time' => 'Evening',
+            'name' => 'Aarti Kulkarni',
+            'email' => 'aarti@example.com',
+            'phone' => '9876512345',
+            'message' => 'Career clarity and intention guidance.',
+            'consent' => '1',
+        ])->assertRedirect('/book');
+
+        $this->assertDatabaseHas('enquiries', [
+            'type' => 'booking',
+            'email' => 'aarti@example.com',
+            'subject' => 'Appointment Request: Tarot Guidance',
+        ]);
+    }
 }
