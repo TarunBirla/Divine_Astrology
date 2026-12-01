@@ -1,0 +1,175 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Address;
+use App\Models\Order;
+use App\Models\OrderItem;
+use App\Models\Payment;
+use App\Models\PaymentTransaction;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
+
+class CheckoutService extends BaseService
+{
+    public function __construct(
+        private readonly CartService $cartService,
+        private readonly CouponService $couponService,
+        private readonly InventoryService $inventoryService
+    ) {
+    }
+
+    public function placeOrder(array $data): Order
+    {
+        return DB::transaction(function () use ($data) {
+            $shippingMethodId = isset($data['shipping_method_id']) ? (int) $data['shipping_method_id'] : null;
+            $summary = $this->cartService->getSummary($shippingMethodId);
+
+            if ($summary['items']->isEmpty()) {
+                throw ValidationException::withMessages(['cart' => 'Your bag is empty.']);
+            }
+
+            $user = Auth::user();
+            $isGuest = $user === null;
+
+            // Optional account creation after guest checkout (never forced)
+            if ($isGuest && ! empty($data['create_account']) && ! empty($data['account_password'])) {
+                if (! User::where('email', $data['customer_email'])->exists()) {
+                    $user = User::create([
+                        'name' => $data['customer_name'],
+                        'email' => $data['customer_email'],
+                        'phone' => $data['customer_phone'],
+                        'password' => Hash::make($data['account_password']),
+                        'is_admin' => false,
+                        'is_active' => true,
+                    ]);
+                    Auth::login($user);
+                    $isGuest = false;
+                }
+            }
+
+            // Re-validate coupon using customer email if guest
+            $discountTotal = $summary['discount_total'];
+            $coupon = $summary['coupon'];
+            if ($coupon) {
+                $coupon = $this->couponService->validateForSubtotal(
+                    $coupon->code,
+                    $summary['subtotal'],
+                    $user?->id,
+                    $data['customer_email']
+                );
+                $discountTotal = $this->couponService->calculateDiscount($coupon, $summary['subtotal']);
+            }
+
+            // Save address for logged-in user if requested
+            if ($user && ! empty($data['save_address'])) {
+                Address::create([
+                    'user_id' => $user->id,
+                    'label' => 'Checkout Address',
+                    'full_name' => $data['customer_name'],
+                    'phone' => $data['customer_phone'],
+                    'address_line_1' => $data['shipping_address_line_1'],
+                    'address_line_2' => $data['shipping_address_line_2'] ?? null,
+                    'city' => $data['shipping_city'],
+                    'state' => $data['shipping_state'],
+                    'postal_code' => $data['shipping_postal_code'],
+                    'country' => $data['shipping_country'] ?? 'India',
+                    'is_default' => $user->addresses()->count() === 0,
+                ]);
+            }
+
+            $order = Order::create([
+                'order_number' => $this->generateOrderNumber(),
+                'tracking_token' => Str::random(64),
+                'user_id' => $user?->id,
+                'is_guest' => $isGuest,
+                'customer_name' => $data['customer_name'],
+                'customer_email' => strtolower($data['customer_email']),
+                'customer_phone' => $data['customer_phone'],
+                'shipping_address_line_1' => $data['shipping_address_line_1'],
+                'shipping_address_line_2' => $data['shipping_address_line_2'] ?? null,
+                'shipping_city' => $data['shipping_city'],
+                'shipping_state' => $data['shipping_state'],
+                'shipping_postal_code' => $data['shipping_postal_code'],
+                'shipping_country' => $data['shipping_country'] ?? 'India',
+                'coupon_id' => $coupon?->id,
+                'coupon_code' => $coupon?->code,
+                'shipping_method_id' => $summary['selected_shipping']?->id,
+                'shipping_method_name' => $summary['selected_shipping']?->name ?? 'Standard Delivery',
+                'subtotal' => $summary['subtotal'],
+                'discount_total' => $discountTotal,
+                'shipping_total' => $summary['shipping_total'],
+                'tax_total' => $summary['tax_total'],
+                'grand_total' => $summary['grand_total'],
+                'currency' => config('divine.currency', 'INR'),
+                'status' => 'pending',
+                'customer_notes' => $data['customer_notes'] ?? null,
+            ]);
+
+            foreach ($summary['items'] as $cartItem) {
+                $product = $cartItem->product;
+                $variant = $cartItem->variant;
+                $unitPrice = $cartItem->live_unit_price;
+
+                $this->inventoryService->deductStock($product, $variant, $cartItem->quantity, $order);
+
+                OrderItem::create([
+                    'order_id' => $order->id,
+                    'product_id' => $product->id,
+                    'product_variant_id' => $variant?->id,
+                    'product_name' => $product->name,
+                    'sku' => $variant ? $variant->sku : $product->sku,
+                    'variant_name' => $variant?->name,
+                    'variant_attributes' => $variant?->attributes,
+                    'unit_price' => $unitPrice,
+                    'quantity' => $cartItem->quantity,
+                    'line_total' => round($unitPrice * $cartItem->quantity, 2),
+                ]);
+            }
+
+            if ($coupon && $discountTotal > 0) {
+                $this->couponService->recordUsage($coupon, $order, $discountTotal);
+            }
+
+            // Database-only payment record: ALWAYS starts as pending until verified by admin
+            $payment = Payment::create([
+                'order_id' => $order->id,
+                'payment_method' => $data['payment_method'],
+                'transaction_reference' => $data['transaction_reference'] ?? null,
+                'amount' => $order->grand_total,
+                'currency' => $order->currency,
+                'status' => 'pending',
+                'paid_at' => null,
+                'notes' => $data['payment_method'] === 'cod'
+                    ? 'Cash on Delivery selected at checkout.'
+                    : 'Awaiting manual payment verification by admin.',
+            ]);
+
+            PaymentTransaction::create([
+                'payment_id' => $payment->id,
+                'previous_status' => null,
+                'new_status' => 'pending',
+                'transaction_reference' => $payment->transaction_reference,
+                'note' => 'Order placed; payment initialized as pending.',
+                'acted_by' => $user?->id,
+            ]);
+
+            $this->cartService->clearCart($summary['cart']);
+
+            return $order->load(['items', 'payment']);
+        });
+    }
+
+    private function generateOrderNumber(): string
+    {
+        do {
+            $code = 'DA-' . now()->format('Ymd') . '-' . strtoupper(Str::random(6));
+        } while (Order::where('order_number', $code)->exists());
+
+        return $code;
+    }
+}

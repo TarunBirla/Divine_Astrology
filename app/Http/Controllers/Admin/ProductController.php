@@ -1,0 +1,250 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Category;
+use App\Models\Crystal;
+use App\Models\GiftingCategory;
+use App\Models\InventoryTransaction;
+use App\Models\Meaning;
+use App\Models\Product;
+use App\Models\ProductImage;
+use App\Models\ProductVariant;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\View\View;
+
+class ProductController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $query = Product::with(['category', 'primaryImage'])->withCount('variants');
+
+        if ($search = trim((string) $request->input('q'))) {
+            $query->where(fn ($q) => $q->where('name', 'like', "%{$search}%")->orWhere('sku', 'like', "%{$search}%"));
+        }
+
+        if ($categoryId = $request->input('category_id')) {
+            $query->where('category_id', $categoryId);
+        }
+
+        $products = $query->latest()->paginate(15)->withQueryString();
+        $categories = Category::orderBy('name')->get();
+
+        return view('admin.products.index', compact('products', 'categories'));
+    }
+
+    public function create(): View
+    {
+        return view('admin.products.form', [
+            'product' => new Product(),
+            'categories' => Category::orderBy('name')->get(),
+            'meanings' => Meaning::orderBy('name')->get(),
+            'crystals' => Crystal::orderBy('name')->get(),
+            'giftingCategories' => GiftingCategory::orderBy('name')->get(),
+        ]);
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $validated = $this->validateProduct($request);
+        $validated['slug'] = $this->uniqueSlug(($validated['slug'] ?? null) ?: $validated['name']);
+        $validated['has_variants'] = $request->boolean('has_variants');
+        $validated['track_inventory'] = $request->boolean('track_inventory', true);
+        $validated['is_active'] = $request->boolean('is_active', true);
+        $validated['is_featured'] = $request->boolean('is_featured');
+        $validated['is_bestseller'] = $request->boolean('is_bestseller');
+        $validated['is_new_arrival'] = $request->boolean('is_new_arrival');
+        $validated['is_trending'] = $request->boolean('is_trending');
+
+        $product = Product::create($validated);
+
+        $product->meanings()->sync($request->input('meanings', []));
+        $product->crystals()->sync($request->input('crystals', []));
+        $product->giftingCategories()->sync($request->input('gifting_categories', []));
+
+        $this->handleImageUploads($request, $product);
+
+        InventoryTransaction::create([
+            'product_id' => $product->id,
+            'quantity_change' => $product->stock_quantity,
+            'stock_after' => $product->stock_quantity,
+            'reason' => 'initial',
+            'note' => 'Initial stock on product creation',
+            'acted_by' => Auth::id(),
+        ]);
+
+        return redirect()->route('admin.products.edit', $product)->with('success', 'Product created successfully. You can now add variants or more images.');
+    }
+
+    public function edit(Product $product): View
+    {
+        $product->load(['images', 'variants', 'meanings', 'crystals', 'giftingCategories']);
+
+        return view('admin.products.form', [
+            'product' => $product,
+            'categories' => Category::orderBy('name')->get(),
+            'meanings' => Meaning::orderBy('name')->get(),
+            'crystals' => Crystal::orderBy('name')->get(),
+            'giftingCategories' => GiftingCategory::orderBy('name')->get(),
+        ]);
+    }
+
+    public function update(Request $request, Product $product): RedirectResponse
+    {
+        $validated = $this->validateProduct($request, $product->id);
+        $validated['slug'] = $this->uniqueSlug(($validated['slug'] ?? null) ?: $validated['name'], $product->id);
+        $validated['has_variants'] = $request->boolean('has_variants');
+        $validated['track_inventory'] = $request->boolean('track_inventory');
+        $validated['is_active'] = $request->boolean('is_active');
+        $validated['is_featured'] = $request->boolean('is_featured');
+        $validated['is_bestseller'] = $request->boolean('is_bestseller');
+        $validated['is_new_arrival'] = $request->boolean('is_new_arrival');
+        $validated['is_trending'] = $request->boolean('is_trending');
+
+        $oldStock = $product->stock_quantity;
+        $product->update($validated);
+
+        if ($oldStock !== $product->stock_quantity) {
+            InventoryTransaction::create([
+                'product_id' => $product->id,
+                'quantity_change' => $product->stock_quantity - $oldStock,
+                'stock_after' => $product->stock_quantity,
+                'reason' => 'admin_adjustment',
+                'note' => 'Updated via product editor',
+                'acted_by' => Auth::id(),
+            ]);
+        }
+
+        $product->meanings()->sync($request->input('meanings', []));
+        $product->crystals()->sync($request->input('crystals', []));
+        $product->giftingCategories()->sync($request->input('gifting_categories', []));
+
+        $this->handleImageUploads($request, $product);
+
+        return back()->with('success', 'Product updated successfully.');
+    }
+
+    public function destroy(Product $product): RedirectResponse
+    {
+        $product->delete();
+
+        return redirect()->route('admin.products.index')->with('success', 'Product deleted.');
+    }
+
+    public function setPrimaryImage(Product $product, ProductImage $image): RedirectResponse
+    {
+        abort_if($image->product_id !== $product->id, 404);
+
+        $product->images()->update(['is_primary' => false]);
+        $image->update(['is_primary' => true]);
+
+        return back()->with('success', 'Primary product image updated.');
+    }
+
+    public function destroyImage(Product $product, ProductImage $image): RedirectResponse
+    {
+        abort_if($image->product_id !== $product->id, 404);
+        Storage::disk('public')->delete($image->image_path);
+        $wasPrimary = $image->is_primary;
+        $image->delete();
+
+        if ($wasPrimary) {
+            $next = $product->images()->first();
+            if ($next) {
+                $next->update(['is_primary' => true]);
+            }
+        }
+
+        return back()->with('success', 'Image removed.');
+    }
+
+    public function storeVariant(Request $request, Product $product): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:150'],
+            'sku' => ['required', 'string', 'max:80', 'unique:product_variants,sku'],
+            'price' => ['required', 'numeric', 'min:0'],
+            'compare_at_price' => ['nullable', 'numeric', 'min:0'],
+            'stock_quantity' => ['required', 'integer', 'min:0'],
+        ]);
+
+        ProductVariant::create($validated + [
+            'product_id' => $product->id,
+            'is_active' => true,
+        ]);
+
+        if (! $product->has_variants) {
+            $product->update(['has_variants' => true]);
+        }
+
+        return back()->with('success', 'Variant added.');
+    }
+
+    public function destroyVariant(Product $product, ProductVariant $variant): RedirectResponse
+    {
+        abort_if($variant->product_id !== $product->id, 404);
+        $variant->delete();
+
+        return back()->with('success', 'Variant removed.');
+    }
+
+    private function validateProduct(Request $request, ?int $ignoreId = null): array
+    {
+        return $request->validate([
+            'category_id' => ['nullable', 'exists:categories,id'],
+            'name' => ['required', 'string', 'max:180'],
+            'slug' => ['nullable', 'string', 'max:200'],
+            'sku' => ['required', 'string', 'max:80', 'unique:products,sku,' . ($ignoreId ?? 'NULL')],
+            'short_description' => ['nullable', 'string', 'max:500'],
+            'description' => ['nullable', 'string'],
+            'color' => ['nullable', 'string', 'max:60'],
+            'material' => ['nullable', 'string', 'max:100'],
+            'weight' => ['nullable', 'string', 'max:60'],
+            'price' => ['required', 'numeric', 'min:0'],
+            'compare_at_price' => ['nullable', 'numeric', 'min:0'],
+            'stock_quantity' => ['required', 'integer', 'min:0'],
+            'low_stock_threshold' => ['required', 'integer', 'min:0'],
+            'seo_title' => ['nullable', 'string', 'max:255'],
+            'seo_description' => ['nullable', 'string'],
+            'images.*' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+        ]);
+    }
+
+    private function handleImageUploads(Request $request, Product $product): void
+    {
+        if (! $request->hasFile('images')) {
+            return;
+        }
+
+        $hasPrimary = $product->images()->where('is_primary', true)->exists();
+        foreach ($request->file('images') as $index => $file) {
+            $path = $file->store('products', 'public');
+            ProductImage::create([
+                'product_id' => $product->id,
+                'image_path' => $path,
+                'alt_text' => $product->name,
+                'is_primary' => ! $hasPrimary && $index === 0,
+                'sort_order' => $product->images()->count() + $index,
+            ]);
+            $hasPrimary = true;
+        }
+    }
+
+    private function uniqueSlug(string $source, ?int $ignoreId = null): string
+    {
+        $base = Str::slug($source) ?: 'product';
+        $slug = $base;
+        $counter = 1;
+        while (Product::withTrashed()->where('slug', $slug)->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))->exists()) {
+            $slug = "{$base}-{$counter}";
+            $counter++;
+        }
+
+        return $slug;
+    }
+}

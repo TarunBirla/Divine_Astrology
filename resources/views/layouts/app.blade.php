@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>@yield('title', 'Divine Astrology — Authentic Crystals, Rudraksha & Spiritual Luxury')</title>
+    <meta name="description" content="@yield('meta_description', 'Discover ethically sourced healing crystals, Rudraksha, crystal bracelets, spiritual jewelry, and thoughtful gifting at Divine Astrology.')">
+    <link rel="canonical" href="@yield('canonical', url()->current())">
+    <meta property="og:site_name" content="Divine Astrology">
+    <meta property="og:title" content="@yield('title', 'Divine Astrology — Authentic Crystals, Rudraksha & Spiritual Luxury')">
+    <meta property="og:description" content="@yield('meta_description', 'Discover ethically sourced healing crystals, Rudraksha, crystal bracelets, spiritual jewelry, and thoughtful gifting at Divine Astrology.')">
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    @stack('meta')
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <script src="{{ asset('js/lucide.min.js') }}" defer></script>
+    <script src="{{ asset('js/app.js') }}" defer></script>
+    <script src="{{ asset('js/alpine.min.js') }}" defer></script>
+    @stack('styles')
+</head>
+<body class="min-h-screen flex flex-col bg-ivory text-ink" x-data="storefrontShell()">
+
+    {{-- Announcement Bar --}}
+    <div class="bg-celestial text-ivory text-xs tracking-wide">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-center">
+            <p class="truncate text-center font-medium">
+                {{ $announcement ?? 'Complimentary Pan-India Shipping on Orders Above ₹1,499 • Energized & Ethically Sourced Crystals' }}
+            </p>
+        </div>
+    </div>
+
+    {{-- Main Sticky Header --}}
+    <header class="sticky top-0 z-40 border-b border-ivory-deep/80 bg-ivory/95 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex h-20 items-center justify-between gap-4">
+                {{-- Mobile Menu Button --}}
+                <button
+                    type="button"
+                    @click="mobileMenuOpen = true"
+                    class="lg:hidden inline-flex items-center justify-center rounded-xl p-2 text-celestial hover:bg-ivory-soft"
+                    aria-label="Open menu"
+                >
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+
+                {{-- Brand Logo --}}
+                <a href="{{ route('home') }}" class="flex items-center gap-3 group shrink-0">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-full border border-champagne/40 bg-white shadow-sm group-hover:border-champagne transition">
+                        <svg class="w-5 h-5 text-celestial" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="12" cy="12" r="2.2" class="fill-champagne stroke-champagne"/>
+                        </svg>
+                    </span>
+                    <div class="leading-none">
+                        <span class="block font-serif text-xl sm:text-2xl font-semibold tracking-tight text-celestial">Divine Astrology</span>
+                        <span class="block text-[10px] uppercase tracking-[0.22em] text-champagne-dark mt-0.5">Sacred Crystals &amp; Jewels</span>
+                    </div>
+                </a>
+
+                {{-- Desktop Navigation --}}
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-ink">
+                    <a href="{{ route('home') }}" class="hover:text-celestial transition {{ request()->routeIs('home') ? 'text-celestial font-semibold' : '' }}">Home</a>
+                    <a href="{{ route('shop') }}" class="hover:text-celestial transition {{ request()->routeIs('shop') ? 'text-celestial font-semibold' : '' }}">Shop All</a>
+                    <a href="{{ route('categories.index') }}" class="hover:text-celestial transition {{ request()->routeIs('categories.*') ? 'text-celestial font-semibold' : '' }}">Categories</a>
+                    <a href="{{ route('meanings.index') }}" class="hover:text-celestial transition {{ request()->routeIs('meanings.*') ? 'text-celestial font-semibold' : '' }}">Shop by Meaning</a>
+                    <a href="{{ route('crystals.index') }}" class="hover:text-celestial transition {{ request()->routeIs('crystals.*') ? 'text-celestial font-semibold' : '' }}">Crystals</a>
+                    <a href="{{ route('gifting.index') }}" class="hover:text-celestial transition {{ request()->routeIs('gifting.*') ? 'text-celestial font-semibold' : '' }}">Gifting</a>
+                    <a href="{{ route('blog.index') }}" class="hover:text-celestial transition {{ request()->routeIs('blog.*') ? 'text-celestial font-semibold' : '' }}">Journal</a>
+                </nav>
+
+                {{-- Action Icons --}}
+                <div class="flex items-center gap-1.5 sm:gap-2.5">
+                    <button
+                        type="button"
+                        @click="openSearch()"
+                        class="inline-flex items-center justify-center rounded-full p-2.5 text-ink hover:bg-ivory-soft hover:text-celestial transition"
+                        aria-label="Search"
+                    >
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+                    <a href="{{ auth()->check() ? route('wishlist.index') : route('login') }}" class="hidden sm:inline-flex items-center justify-center rounded-full p-2.5 text-ink hover:bg-ivory-soft hover:text-celestial transition" aria-label="Wishlist">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                    </a>
+                    <a href="{{ auth()->check() ? route('account.dashboard') : route('login') }}" class="hidden sm:inline-flex items-center justify-center rounded-full p-2.5 text-ink hover:bg-ivory-soft hover:text-celestial transition" aria-label="Account">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </a>
+                    <button
+                        type="button"
+                        @click="$store.cartDrawer.toggle()"
+                        class="relative inline-flex items-center gap-2 rounded-full border border-ivory-deep bg-white px-3.5 py-2 text-sm font-medium text-celestial shadow-sm hover:border-champagne transition"
+                        aria-label="Open Cart"
+                    >
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Bag</span>
+                        <span class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-celestial px-1.5 text-[11px] font-semibold text-white" x-text="$store.cartDrawer.count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    {{-- Live AJAX Search Bar Overlay --}}
+    <div x-show="searchOpen" x-cloak class="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4">
+        <div class="fixed inset-0 bg-ink/40 backdrop-blur-sm" @click="searchOpen = false"></div>
+        <div class="relative w-full max-w-2xl rounded-2xl bg-ivory p-6 shadow-2xl border border-ivory-deep">
+            <form action="{{ route('shop') }}" method="GET" class="flex items-center gap-3">
+                <i data-lucide="search" class="w-5 h-5 text-champagne-dark shrink-0"></i>
+                <input
+                    x-ref="searchInput"
+                    x-model="searchQuery"
+                    @input.debounce.250ms="fetchSuggestions()"
+                    type="text"
+                    name="q"
+                    placeholder="Search crystals, pyrite bracelet, rose quartz, rudraksha..."
+                    class="w-full bg-transparent border-0 text-base text-ink placeholder-ink-subtle focus:ring-0"
+                >
+                <button type="button" @click="searchOpen = false" class="p-1.5 rounded-lg hover:bg-ivory-soft">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </form>
+
+            <div x-show="suggestions.length > 0" class="mt-4 pt-4 border-t border-ivory-deep space-y-2 max-h-80 overflow-y-auto">
+                <template x-for="item in suggestions" :key="item.url">
+                    <a :href="item.url" class="flex items-center justify-between gap-4 rounded-xl bg-white p-3 hover:bg-ivory-soft transition border border-ivory-deep/50">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="h-11 w-11 rounded-lg bg-ivory-soft overflow-hidden shrink-0 flex items-center justify-center text-champagne-dark">
+                                <template x-if="item.image">
+                                    <img :src="item.image" :alt="item.name" class="h-full w-full object-cover">
+                                </template>
+                                <template x-if="!item.image">
+                                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                </template>
+                            </div>
+                            <span class="text-sm font-medium text-celestial truncate" x-text="item.name"></span>
+                        </div>
+                        <span class="text-sm font-semibold text-champagne-dark shrink-0">₹<span x-text="item.price"></span></span>
+                    </a>
+                </template>
+            </div>
+        </div>
+    </div>
+
+    {{-- Quick View Modal --}}
+    <div x-show="quickView.open" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="fixed inset-0 bg-ink/40 backdrop-blur-sm" @click="quickView.open = false"></div>
+        <div class="relative w-full max-w-2xl rounded-2xl bg-ivory p-6 sm:p-8 shadow-2xl border border-ivory-deep">
+            <button type="button" @click="quickView.open = false" class="absolute top-4 right-4 p-2 rounded-lg hover:bg-ivory-soft">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <template x-if="quickView.loading">
+                <div class="py-16 text-center text-sm text-ink-muted">Loading crystal details...</div>
+            </template>
+
+            <template x-if="!quickView.loading && quickView.product">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+                    <div class="aspect-square rounded-2xl bg-ivory-soft overflow-hidden flex items-center justify-center border border-ivory-deep">
+                        <template x-if="quickView.product.image">
+                            <img :src="quickView.product.image" :alt="quickView.product.name" class="h-full w-full object-cover">
+                        </template>
+                        <template x-if="!quickView.product.image">
+                            <div class="text-center p-6 text-champagne-dark">
+                                <i data-lucide="gem" class="w-12 h-12 mx-auto"></i>
+                                <span class="block mt-2 text-xs uppercase tracking-widest" x-text="quickView.product.category || 'Sacred Crystal'"></span>
+                            </div>
+                        </template>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-champagne-dark" x-text="quickView.product.category || 'Divine Astrology'"></span>
+                        <h3 class="mt-1 font-serif text-2xl font-semibold text-celestial" x-text="quickView.product.name"></h3>
+                        <p class="mt-2 text-xs text-ink-subtle">SKU: <span x-text="quickView.product.sku"></span></p>
+                        <div class="mt-4 flex items-baseline gap-2">
+                            <span class="text-2xl font-semibold text-celestial">₹<span x-text="Number(quickView.product.price).toLocaleString('en-IN')"></span></span>
+                            <template x-if="quickView.product.compare_at_price && quickView.product.compare_at_price > quickView.product.price">
+                                <span class="text-sm text-ink-subtle line-through">₹<span x-text="Number(quickView.product.compare_at_price).toLocaleString('en-IN')"></span></span>
+                            </template>
+                        </div>
+                        <p class="mt-4 text-sm text-ink-muted leading-relaxed" x-text="quickView.product.short_description"></p>
+                        <template x-if="quickView.product.variants && quickView.product.variants.length > 0">
+                            <div class="mt-4">
+                                <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1.5">Option</label>
+                                <select x-model="quickView.variantId" class="input-luxury !py-2 text-xs">
+                                    <template x-for="v in quickView.product.variants" :key="v.id">
+                                        <option :value="v.id" x-text="v.name + ' — ₹' + Number(v.price).toLocaleString('en-IN')"></option>
+                                    </template>
+                                </select>
+                            </div>
+                        </template>
+                        <div class="mt-6 flex flex-wrap gap-3">
+                            <button
+                                type="button"
+                                @click="addFromQuickView()"
+                                class="btn-primary flex-1 justify-center"
+                            >
+                                Add to Bag
+                            </button>
+                            <a :href="quickView.product.url" class="btn-secondary justify-center">Full Details</a>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+
+    {{-- Mobile Slide-Over Navigation --}}
+    <div x-show="mobileMenuOpen" x-cloak class="fixed inset-0 z-50 lg:hidden">
+        <div class="fixed inset-0 bg-ink/30 backdrop-blur-sm" @click="mobileMenuOpen = false"></div>
+        <div class="fixed inset-y-0 left-0 w-80 max-w-[85vw] bg-ivory p-6 shadow-2xl flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between pb-5 border-b border-ivory-deep">
+                    <span class="font-serif text-xl font-semibold text-celestial">Divine Astrology</span>
+                    <button type="button" @click="mobileMenuOpen = false" class="p-2 rounded-lg hover:bg-ivory-soft">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="mt-6 flex flex-col gap-4 text-base font-medium text-ink">
+                    <a href="{{ route('home') }}" class="py-1 hover:text-celestial">Home</a>
+                    <a href="{{ route('shop') }}" class="py-1 hover:text-celestial">Shop All</a>
+                    <a href="{{ route('categories.index') }}" class="py-1 hover:text-celestial">Shop by Category</a>
+                    <a href="{{ route('meanings.index') }}" class="py-1 hover:text-celestial">Shop by Meaning</a>
+                    <a href="{{ route('crystals.index') }}" class="py-1 hover:text-celestial">Crystal Collection</a>
+                    <a href="{{ route('gifting.index') }}" class="py-1 hover:text-celestial">Gifting</a>
+                </div>
+            </div>
+            <div class="pt-6 border-t border-ivory-deep text-xs text-ink-muted">
+                Authentic Spiritual Jewelry &amp; Healing Crystals
+            </div>
+        </div>
+    </div>
+
+    {{-- Slide-Over Cart Drawer --}}
+    <div x-show="$store.cartDrawer.open" x-cloak class="fixed inset-0 z-50">
+        <div class="fixed inset-0 bg-ink/30 backdrop-blur-sm" @click="$store.cartDrawer.close()"></div>
+        <aside class="fixed inset-y-0 right-0 w-full max-w-md bg-ivory shadow-2xl flex flex-col">
+            <div class="flex items-center justify-between px-6 py-5 border-b border-ivory-deep bg-white">
+                <div>
+                    <h2 class="font-serif text-xl font-semibold text-celestial">Your Sacred Bag</h2>
+                    <p class="text-xs text-ink-muted"><span x-text="$store.cartDrawer.count">0</span> item(s)</p>
+                </div>
+                <button type="button" @click="$store.cartDrawer.close()" class="p-2 rounded-lg hover:bg-ivory-soft">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-6 space-y-4">
+                <template x-if="$store.cartDrawer.error">
+                    <div class="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700" x-text="$store.cartDrawer.error"></div>
+                </template>
+
+                <template x-if="$store.cartDrawer.items.length === 0">
+                    <x-empty-state
+                        icon="shopping-bag"
+                        title="Your bag is currently empty"
+                        message="Explore crystal bracelets, Rudraksha, and sacred gifts curated for positive intention."
+                        actionLabel="Browse Shop"
+                        :actionUrl="route('shop')"
+                    />
+                </template>
+
+                <template x-for="item in $store.cartDrawer.items" :key="item.id">
+                    <div class="rounded-2xl border border-ivory-deep bg-white p-4 flex gap-4 items-start">
+                        <div class="h-16 w-16 rounded-xl bg-ivory-soft overflow-hidden shrink-0 flex items-center justify-center text-champagne-dark">
+                            <template x-if="item.image">
+                                <img :src="item.image" :alt="item.name" class="h-full w-full object-cover">
+                            </template>
+                            <template x-if="!item.image">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </template>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <a :href="item.url" class="font-serif text-base font-semibold text-celestial hover:text-champagne-dark line-clamp-1" x-text="item.name"></a>
+                            <template x-if="item.variant_name">
+                                <p class="text-[11px] text-ink-muted" x-text="item.variant_name"></p>
+                            </template>
+                            <p class="mt-1 text-sm font-semibold text-celestial">₹<span x-text="Number(item.line_total).toLocaleString('en-IN')"></span></p>
+                            <div class="mt-2 flex items-center justify-between">
+                                <div class="inline-flex items-center rounded-full border border-ivory-deep bg-ivory/60 px-1.5 py-0.5 text-xs">
+                                    <button type="button" @click="$store.cartDrawer.updateQty(item.id, item.quantity - 1)" class="px-2 py-0.5 font-semibold text-celestial">-</button>
+                                    <span class="px-2 font-medium" x-text="item.quantity"></span>
+                                    <button type="button" @click="$store.cartDrawer.updateQty(item.id, item.quantity + 1)" class="px-2 py-0.5 font-semibold text-celestial">+</button>
+                                </div>
+                                <button type="button" @click="$store.cartDrawer.remove(item.id)" class="text-xs text-ink-subtle hover:text-red-600">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <template x-if="$store.cartDrawer.items.length > 0">
+                <div class="border-t border-ivory-deep bg-white p-6 space-y-4">
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-ink-muted">Subtotal</span>
+                        <span class="font-serif text-xl font-semibold text-celestial">₹<span x-text="Number($store.cartDrawer.subtotal).toLocaleString('en-IN')"></span></span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <a href="{{ route('cart.index') }}" class="btn-secondary justify-center !py-2.5">View Cart</a>
+                        <a href="{{ route('checkout.index') }}" class="btn-primary justify-center !py-2.5">Checkout</a>
+                    </div>
+                </div>
+            </template>
+        </aside>
+    </div>
+
+    {{-- Flash Alerts --}}
+    @if (session('success') || session('error'))
+        <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4">
+            @if (session('success'))
+                <div class="rounded-xl border border-sage-muted bg-sage/60 px-4 py-3 text-sm text-celestial">{{ session('success') }}</div>
+            @endif
+            @if (session('error'))
+                <div class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ session('error') }}</div>
+            @endif
+        </div>
+    @endif
+
+    {{-- Main Page Content --}}
+    <main class="flex-1">
+        @yield('content')
+    </main>
+
+    {{-- Footer --}}
+    <footer class="mt-20 border-t border-ivory-deep bg-ivory-soft">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <div>
+                    <h3 class="font-serif text-2xl font-semibold text-celestial">Divine Astrology</h3>
+                    <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+                        Thoughtfully curated crystals, Rudraksha beads, spiritual jewelry, and meaningful gift hampers designed to bring serenity and intention into everyday life.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-champagne-dark">Explore</h4>
+                    <ul class="mt-4 space-y-2.5 text-sm text-ink-muted">
+                        <li><a href="{{ route('shop') }}" class="hover:text-celestial transition">Shop All</a></li>
+                        <li><a href="{{ route('categories.index') }}" class="hover:text-celestial transition">Shop by Category</a></li>
+                        <li><a href="{{ route('meanings.index') }}" class="hover:text-celestial transition">Shop by Meaning</a></li>
+                        <li><a href="{{ route('crystals.index') }}" class="hover:text-celestial transition">Crystal Collection</a></li>
+                        <li><a href="{{ route('gifting.index') }}" class="hover:text-celestial transition">Gifting &amp; Corporate</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-champagne-dark">Customer Care</h4>
+                    <ul class="mt-4 space-y-2.5 text-sm text-ink-muted">
+                        <li><a href="{{ route('order.track') }}" class="hover:text-celestial transition">Track Your Order</a></li>
+                        <li><a href="{{ route('pages.about') }}" class="hover:text-celestial transition">About Us</a></li>
+                        <li><a href="{{ route('contact') }}" class="hover:text-celestial transition">Contact Us</a></li>
+                        <li><a href="{{ route('pages.faq') }}" class="hover:text-celestial transition">FAQ</a></li>
+                        <li><a href="{{ route('pages.shipping') }}" class="hover:text-celestial transition">Shipping Policy</a></li>
+                        <li><a href="{{ route('pages.returns') }}" class="hover:text-celestial transition">Returns &amp; Refunds</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-champagne-dark">Stay Connected</h4>
+                    <p class="mt-4 text-sm text-ink-muted">Receive crystal guides, new arrivals, and festive gifting inspirations.</p>
+                    <form method="POST" action="{{ route('newsletter.subscribe') }}" class="mt-4 flex gap-2">
+                        @csrf
+                        <input type="email" name="email" required placeholder="Your email address" class="input-luxury !py-2">
+                        <button type="submit" class="btn-primary !px-4 !py-2">Join</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-ivory-deep flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-muted">
+                <p>&copy; {{ date('Y') }} Divine Astrology. All rights reserved.</p>
+                <div class="flex flex-wrap items-center gap-5">
+                    <a href="{{ route('pages.privacy') }}" class="hover:text-celestial">Privacy Policy</a>
+                    <a href="{{ route('pages.terms') }}" class="hover:text-celestial">Terms &amp; Conditions</a>
+                    <span class="text-[11px] text-ink-subtle">Spiritual descriptions reflect traditional beliefs, not medical claims.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function storefrontShell() {
+            return {
+                mobileMenuOpen: false,
+                searchOpen: false,
+                searchQuery: '',
+                suggestions: [],
+                quickView: {
+                    open: false,
+                    loading: false,
+                    product: null,
+                    variantId: null,
+                },
+                openSearch() {
+                    this.searchOpen = true;
+                    this.$nextTick(() => this.$refs.searchInput?.focus());
+                },
+                async fetchSuggestions() {
+                    if (this.searchQuery.trim().length < 2) {
+                        this.suggestions = [];
+                        return;
+                    }
+                    try {
+                        const res = await fetch(`{{ route('search.suggestions') }}?q=${encodeURIComponent(this.searchQuery)}`);
+                        const data = await res.json();
+                        this.suggestions = data.items || [];
+                    } catch (e) {
+                        this.suggestions = [];
+                    }
+                },
+                async openQuickView(slug) {
+                    this.quickView.open = true;
+                    this.quickView.loading = true;
+                    this.quickView.product = null;
+                    this.quickView.variantId = null;
+                    try {
+                        const res = await fetch(`/products/${encodeURIComponent(slug)}/quick-view`);
+                        const data = await res.json();
+                        this.quickView.product = data;
+                        if (data.variants && data.variants.length > 0) {
+                            this.quickView.variantId = data.variants[0].id;
+                        }
+                    } catch (e) {
+                        this.quickView.open = false;
+                    } finally {
+                        this.quickView.loading = false;
+                    }
+                },
+                addFromQuickView() {
+                    if (!this.quickView.product) return;
+                    const id = this.quickView.product.id;
+                    const variantId = this.quickView.variantId || null;
+                    this.quickView.open = false;
+                    Alpine.store('cartDrawer').add(id, variantId, 1);
+                },
+            };
+        }
+    </script>
+    @stack('scripts')
+</body>
+</html>

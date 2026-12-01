@@ -1,0 +1,185 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Role;
+use App\Models\User;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
+use RuntimeException;
+use Throwable;
+
+class SetupService extends BaseService
+{
+    public const REQUIRED_TABLES = [
+        'users',
+        'roles',
+        'permissions',
+        'categories',
+        'meanings',
+        'crystals',
+        'gifting_categories',
+        'products',
+        'product_variants',
+        'carts',
+        'cart_items',
+        'orders',
+        'order_items',
+        'payments',
+        'payment_transactions',
+        'coupons',
+        'settings',
+    ];
+
+    public function isInstalled(): bool
+    {
+        return file_exists(config('divine.installation.lock_file'));
+    }
+
+    public function checkRequirements(): array
+    {
+        $dbConnected = false;
+        $dbMessage = 'Not checked';
+
+        try {
+            DB::connection()->getPdo();
+            $dbConnected = true;
+            $dbMessage = 'Connected (' . config('database.default') . ')';
+        } catch (Throwable $e) {
+            $dbMessage = 'Connection failed. Please verify DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD in .env.';
+        }
+
+        $extensions = ['pdo_mysql', 'mbstring', 'openssl', 'fileinfo', 'json'];
+        $extStatus = [];
+        foreach ($extensions as $ext) {
+            $extStatus[$ext] = extension_loaded($ext);
+        }
+
+        return [
+            'php_ok' => version_compare(PHP_VERSION, '8.1.0', '>='),
+            'php_version' => PHP_VERSION,
+            'extensions' => $extStatus,
+            'storage_writable' => is_writable(storage_path()),
+            'bootstrap_cache_writable' => is_writable(base_path('bootstrap/cache')),
+            'app_key_configured' => trim((string) config('app.key')) !== '',
+            'secret_configured' => trim((string) config('divine.installation.secret')) !== '',
+            'db_connected' => $dbConnected,
+            'db_message' => $dbMessage,
+        ];
+    }
+
+    public function validateToken(string $providedToken): bool
+    {
+        $expected = (string) config('divine.installation.secret');
+
+        if (trim($expected) === '' || trim($providedToken) === '') {
+            return false;
+        }
+
+        return hash_equals($expected, $providedToken);
+    }
+
+    public function runInstallation(?string $adminEmail = null, ?string $adminPassword = null): array
+    {
+        if ($this->isInstalled()) {
+            throw new RuntimeException('Application is already installed.');
+        }
+
+        $lock = Cache::lock('divine_astrology_setup_lock', 120);
+
+        if (! $lock->get()) {
+            throw new RuntimeException('Installation is already in progress. Please wait a moment.');
+        }
+
+        try {
+            if ($this->isInstalled()) {
+                throw new RuntimeException('Application is already installed.');
+            }
+
+            // 1. Verify database connectivity
+            DB::connection()->getPdo();
+
+            // 2. Run pending migrations safely (never migrate:fresh or db:wipe)
+            Artisan::call('migrate', ['--force' => true]);
+            $migrationOutput = trim(Artisan::output());
+
+            // 3. Run idempotent initial seeders
+            Artisan::call('db:seed', [
+                '--class' => 'Database\\Seeders\\DatabaseSeeder',
+                '--force' => true,
+            ]);
+
+            // 4. Create or update Super Admin account if custom email/password was supplied
+            $effectiveEmail = $adminEmail ?: config('divine.installation.default_admin_email');
+            $usedCustomPassword = $adminPassword !== null && trim($adminPassword) !== '';
+            $effectivePassword = $usedCustomPassword
+                ? $adminPassword
+                : config('divine.installation.default_admin_password');
+
+            if ($adminEmail || $usedCustomPassword) {
+                $superAdminRole = Role::where('slug', 'super-admin')->first();
+                $admin = User::updateOrCreate(
+                    ['email' => strtolower($effectiveEmail)],
+                    [
+                        'name' => config('divine.installation.default_admin_name', 'Divine Super Admin'),
+                        'password' => Hash::make($effectivePassword),
+                        'is_admin' => true,
+                        'is_active' => true,
+                        'email_verified_at' => now(),
+                    ]
+                );
+                if ($superAdminRole) {
+                    $admin->roles()->syncWithoutDetaching([$superAdminRole->id]);
+                }
+            }
+
+            // 5. Verify required tables exist
+            $missingTables = [];
+            foreach (self::REQUIRED_TABLES as $table) {
+                if (! Schema::hasTable($table)) {
+                    $missingTables[] = $table;
+                }
+            }
+
+            if ($missingTables !== []) {
+                throw new RuntimeException('Migration completed, but required tables are missing: ' . implode(', ', $missingTables));
+            }
+
+            // 6. Attempt storage symlink safely (shared hosting may disable symlink)
+            $storageLinked = false;
+            try {
+                if (! file_exists(public_path('storage'))) {
+                    Artisan::call('storage:link');
+                }
+                $storageLinked = file_exists(public_path('storage'));
+            } catch (Throwable $e) {
+                $storageLinked = false;
+            }
+
+            // 7. Write secure installation marker lock file
+            $lockPath = config('divine.installation.lock_file');
+            $dir = dirname($lockPath);
+            if (! is_dir($dir)) {
+                mkdir($dir, 0755, true);
+            }
+
+            file_put_contents($lockPath, json_encode([
+                'installed_at' => now()->toIso8601String(),
+                'tables_verified' => count(self::REQUIRED_TABLES),
+            ], JSON_PRETTY_PRINT));
+
+            return [
+                'migration_output' => $migrationOutput,
+                'tables_verified' => count(self::REQUIRED_TABLES),
+                'storage_linked' => $storageLinked,
+                'admin_email' => strtolower($effectiveEmail),
+                'used_default_password' => ! $usedCustomPassword,
+            ];
+        } finally {
+            optional($lock)->release();
+        }
+    }
+}

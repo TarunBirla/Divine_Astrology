@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Providers;
+
+use App\Models\Setting;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
+use Throwable;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        //
+    }
+
+    public function boot(): void
+    {
+        Paginator::useTailwind();
+
+        View::composer('layouts.app', function ($view) {
+            $announcement = 'Complimentary Pan-India Shipping on Orders Above ₹1,499 • Energized & Ethically Sourced Crystals';
+            $siteName = 'Divine Astrology';
+
+            try {
+                if (Schema::hasTable('settings')) {
+                    $announcement = Setting::getValue('announcement_bar', $announcement);
+                    $siteName = Setting::getValue('site_name', $siteName);
+                }
+            } catch (Throwable $e) {
+                // Database may not be initialized yet prior to /setup
+            }
+
+            $view->with([
+                'announcement' => $announcement,
+                'siteName' => $siteName,
+            ]);
+        });
+    }
+}

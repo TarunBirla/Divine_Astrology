@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Enquiry;
+use App\Models\Page;
+use App\Models\Setting;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class PageController extends Controller
+{
+    public function show(string $slug): View
+    {
+        $page = Page::where('slug', $slug)->where('is_active', true)->firstOrFail();
+
+        return view('pages.cms.show', compact('page'));
+    }
+
+    public function contact(): View
+    {
+        return view('pages.cms.contact', [
+            'supportEmail' => Setting::getValue('support_email', 'care@divineastrology.com'),
+            'supportPhone' => Setting::getValue('support_phone', '+91 98765 43210'),
+            'storeAddress' => Setting::getValue('store_address', 'Jaipur & Mumbai, India'),
+        ]);
+    }
+
+    public function submitContact(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email', 'max:150'],
+            'phone' => ['nullable', 'string', 'max:25'],
+            'subject' => ['required', 'string', 'max:180'],
+            'message' => ['required', 'string', 'max:2000'],
+        ]);
+
+        Enquiry::create([
+            'type' => 'contact',
+            'name' => $validated['name'],
+            'email' => strtolower($validated['email']),
+            'phone' => $validated['phone'] ?? null,
+            'subject' => $validated['subject'],
+            'message' => $validated['message'],
+            'status' => 'new',
+        ]);
+
+        return back()->with('success', 'Thank you for reaching out! Our team will respond shortly.');
+    }
+}

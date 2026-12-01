@@ -1,0 +1,70 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\GiftingCategory;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\View\View;
+
+class GiftingCategoryController extends Controller
+{
+    public function index(): View
+    {
+        $collections = GiftingCategory::withCount('products')->orderBy('sort_order')->paginate(20);
+
+        return view('admin.gifting.index', compact('collections'));
+    }
+
+    public function create(): View
+    {
+        return view('admin.gifting.form', ['collection' => new GiftingCategory()]);
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $data = $this->validateData($request);
+        $data['slug'] = Str::slug(($data['slug'] ?? null) ?: $data['name']);
+        $data['is_active'] = $request->boolean('is_active', true);
+
+        GiftingCategory::create($data);
+
+        return redirect()->route('admin.gifting.index')->with('success', 'Gifting collection created.');
+    }
+
+    public function edit(GiftingCategory $gifting): View
+    {
+        return view('admin.gifting.form', ['collection' => $gifting]);
+    }
+
+    public function update(Request $request, GiftingCategory $gifting): RedirectResponse
+    {
+        $data = $this->validateData($request, $gifting->id);
+        $data['slug'] = Str::slug(($data['slug'] ?? null) ?: $data['name']);
+        $data['is_active'] = $request->boolean('is_active');
+
+        $gifting->update($data);
+
+        return redirect()->route('admin.gifting.index')->with('success', 'Gifting collection updated.');
+    }
+
+    public function destroy(GiftingCategory $gifting): RedirectResponse
+    {
+        $gifting->delete();
+
+        return redirect()->route('admin.gifting.index')->with('success', 'Gifting collection deleted.');
+    }
+
+    private function validateData(Request $request, ?int $ignoreId = null): array
+    {
+        return $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'slug' => ['nullable', 'string', 'max:140', 'unique:gifting_categories,slug,' . ($ignoreId ?? 'NULL')],
+            'occasion' => ['nullable', 'string', 'max:100'],
+            'description' => ['nullable', 'string'],
+            'sort_order' => ['nullable', 'integer', 'min:0'],
+        ]);
+    }
+}

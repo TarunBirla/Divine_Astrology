@@ -1,0 +1,155 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Category;
+use App\Models\Crystal;
+use App\Models\Enquiry;
+use App\Models\GiftingCategory;
+use App\Models\Meaning;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class CatalogDiscoveryController extends Controller
+{
+    public function categories(): View
+    {
+        $categories = Category::with(['children' => fn ($q) => $q->active()])
+            ->withCount(['products' => fn ($q) => $q->active()])
+            ->active()
+            ->whereNull('parent_id')
+            ->orderBy('sort_order')
+            ->get();
+
+        return view('pages.categories.index', compact('categories'));
+    }
+
+    public function showCategory(string $slug): View
+    {
+        $category = Category::with(['children' => fn ($q) => $q->active()])
+            ->active()
+            ->where('slug', $slug)
+            ->firstOrFail();
+
+        $categoryIds = array_merge([$category->id], $category->children->pluck('id')->all());
+
+        $products = \App\Models\Product::with(['primaryImage', 'category', 'variants'])
+            ->active()
+            ->whereIn('category_id', $categoryIds)
+            ->latest()
+            ->paginate(12);
+
+        return view('pages.categories.show', compact('category', 'products'));
+    }
+
+    public function meanings(): View
+    {
+        $meanings = Meaning::withCount(['products' => fn ($q) => $q->active()])
+            ->active()
+            ->orderBy('sort_order')
+            ->get();
+
+        return view('pages.meanings.index', compact('meanings'));
+    }
+
+    public function showMeaning(string $slug): View
+    {
+        $meaning = Meaning::active()->where('slug', $slug)->firstOrFail();
+
+        $products = $meaning->products()
+            ->with(['primaryImage', 'category', 'variants'])
+            ->active()
+            ->latest()
+            ->paginate(12);
+
+        $otherMeanings = Meaning::active()->where('id', '!=', $meaning->id)->orderBy('sort_order')->take(6)->get();
+
+        return view('pages.meanings.show', compact('meaning', 'products', 'otherMeanings'));
+    }
+
+    public function crystals(): View
+    {
+        $crystals = Crystal::withCount(['products' => fn ($q) => $q->active()])
+            ->active()
+            ->orderBy('sort_order')
+            ->get();
+
+        return view('pages.crystals.index', compact('crystals'));
+    }
+
+    public function showCrystal(string $slug): View
+    {
+        $crystal = Crystal::active()->where('slug', $slug)->firstOrFail();
+
+        $products = $crystal->products()
+            ->with(['primaryImage', 'category', 'variants'])
+            ->active()
+            ->latest()
+            ->paginate(12);
+
+        $relatedCrystals = Crystal::active()->where('id', '!=', $crystal->id)->orderBy('sort_order')->take(3)->get();
+
+        return view('pages.crystals.show', compact('crystal', 'products', 'relatedCrystals'));
+    }
+
+    public function gifting(): View
+    {
+        $giftingCategories = GiftingCategory::withCount(['products' => fn ($q) => $q->active()])
+            ->active()
+            ->orderBy('sort_order')
+            ->get();
+
+        $featuredGifts = \App\Models\Product::with(['primaryImage', 'category', 'variants'])
+            ->active()
+            ->whereHas('giftingCategories')
+            ->latest()
+            ->take(8)
+            ->get();
+
+        return view('pages.gifting.index', compact('giftingCategories', 'featuredGifts'));
+    }
+
+    public function showGifting(string $slug): View
+    {
+        $giftingCategory = GiftingCategory::active()->where('slug', $slug)->firstOrFail();
+
+        $products = $giftingCategory->products()
+            ->with(['primaryImage', 'category', 'variants'])
+            ->active()
+            ->latest()
+            ->paginate(12);
+
+        $allCollections = GiftingCategory::active()->orderBy('sort_order')->get();
+
+        return view('pages.gifting.show', compact('giftingCategory', 'products', 'allCollections'));
+    }
+
+    public function submitBulkGiftingEnquiry(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'company_name' => ['nullable', 'string', 'max:150'],
+            'email' => ['required', 'email', 'max:150'],
+            'phone' => ['required', 'string', 'max:25'],
+            'quantity' => ['required', 'integer', 'min:5', 'max:50000'],
+            'budget' => ['nullable', 'string', 'max:100'],
+            'message' => ['required', 'string', 'max:2000'],
+        ]);
+
+        Enquiry::create([
+            'type' => 'bulk_gifting',
+            'name' => $validated['name'],
+            'company_name' => $validated['company_name'] ?? null,
+            'email' => $validated['email'],
+            'phone' => $validated['phone'],
+            'quantity' => $validated['quantity'],
+            'budget' => $validated['budget'] ?? null,
+            'subject' => 'Bulk / Corporate Gifting Enquiry',
+            'message' => $validated['message'],
+            'status' => 'new',
+        ]);
+
+        return back()->with('success', 'Thank you! Your bulk gifting enquiry has been received. Our concierge team will reach out shortly.');
+    }
+}
