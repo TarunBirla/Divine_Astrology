@@ -49,7 +49,7 @@ class SetupService extends BaseService
             $dbConnected = true;
             $dbMessage = 'Connected (' . config('database.default') . ')';
         } catch (Throwable $e) {
-            $dbMessage = 'Connection failed. Please verify DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD in .env.';
+            $dbMessage = 'Connection failed (' . $e->getMessage() . '). Check DB_HOST, DB_DATABASE, DB_USERNAME, and DB_PASSWORD in .env.';
         }
 
         $extensions = ['pdo_mysql', 'mbstring', 'openssl', 'fileinfo', 'json'];
@@ -99,7 +99,8 @@ class SetupService extends BaseService
                 throw new RuntimeException('Application is already installed.');
             }
 
-            // 1. Verify database connectivity
+            // 1. Verify database connectivity (and attempt CREATE DATABASE if missing & permitted)
+            $this->ensureDatabaseExists();
             DB::connection()->getPdo();
 
             // 2. Run pending migrations safely (never migrate:fresh or db:wipe)
@@ -180,6 +181,35 @@ class SetupService extends BaseService
             ];
         } finally {
             optional($lock)->release();
+        }
+    }
+
+    private function ensureDatabaseExists(): void
+    {
+        try {
+            DB::connection()->getPdo();
+
+            return;
+        } catch (Throwable $e) {
+            if (config('database.default') !== 'mysql') {
+                throw $e;
+            }
+
+            $host = config('database.connections.mysql.host', '127.0.0.1');
+            $port = config('database.connections.mysql.port', '3306');
+            $database = (string) config('database.connections.mysql.database');
+            $username = (string) config('database.connections.mysql.username');
+            $password = (string) config('database.connections.mysql.password');
+
+            if ($database === '' || ! preg_match('/^[A-Za-z0-9_]+$/', $database)) {
+                throw $e;
+            }
+
+            $pdo = new \PDO("mysql:host={$host};port={$port};charset=utf8mb4", $username, $password, [
+                \PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION,
+            ]);
+            $pdo->exec("CREATE DATABASE IF NOT EXISTS `{$database}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+            DB::purge('mysql');
         }
     }
 }

@@ -103,7 +103,7 @@
 
                 <div class="pt-3 flex items-center justify-between gap-4">
                     <a href="{{ route('home') }}" class="text-xs font-medium text-ink-muted hover:text-celestial">&larr; Back to Home</a>
-                    <button type="submit" class="btn-primary" {{ (!$checks['db_connected'] || !$checks['secret_configured']) ? 'disabled' : '' }}>
+                    <button type="submit" class="btn-primary" {{ (!$checks['secret_configured']) ? 'disabled' : '' }}>
                         Install Database &amp; Seed Store
                     </button>
                 </div>
