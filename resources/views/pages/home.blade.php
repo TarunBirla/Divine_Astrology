@@ -40,13 +40,10 @@
                     alt="{{ $slide->title }}"
                     class="absolute inset-0 h-full w-full object-cover object-right opacity-90"
                 >
-                <div
-                    class="absolute inset-0"
-                    style="background: linear-gradient(90deg, #2C1633 0%, rgba(44, 22, 51, 0.94) 38%, rgba(44, 22, 51, 0.55) 68%, rgba(44, 22, 51, 0.20) 100%);"
-                ></div>
+                <div class="hero-banner-overlay"></div>
 
                 <div class="hero-banner-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="max-w-xl">
+                    <div class="max-w-xl w-full">
                         @if (!empty($slide->badge_text))
                             <span class="eyebrow-label" style="color: #C8A46B;">
                                 <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
@@ -64,16 +61,16 @@
                         </h1>
 
                         @if (!empty($slide->subtitle))
-                            <p class="mt-6 text-sm sm:text-base leading-relaxed max-w-md hero-banner-subtitle">
+                            <p class="mt-5 text-sm sm:text-base leading-relaxed max-w-md hero-banner-subtitle">
                                 {{ $slide->subtitle }}
                             </p>
                         @endif
 
-                        <div class="mt-8 flex flex-wrap items-center gap-4">
-                            <a href="{{ $slide->button_url ?: route('shop') }}" class="btn-gold px-6 py-3 text-sm inline-flex items-center gap-2">
+                        <div class="mt-7 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4">
+                            <a href="{{ $slide->button_url ?: route('shop') }}" class="btn-gold px-6 py-3 text-sm inline-flex items-center justify-center gap-2 w-full sm:w-auto">
                                 {{ $slide->button_text ?: 'Explore Collection' }} &rarr;
                             </a>
-                            <a href="{{ route('pages.about') }}" class="hero-banner-outline-btn">
+                            <a href="{{ route('pages.about') }}" class="hero-banner-outline-btn w-full sm:w-auto">
                                 About Our Sanctuary
                             </a>
                         </div>
@@ -142,9 +139,9 @@
                 ];
             @endphp
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            <div class="mobile-snap-row cols-5">
                 @foreach ($paths as $path)
-                    <a href="{{ $path['url'] }}" class="group bg-cream-band border border-[#E6DCEB] flex flex-col justify-between overflow-hidden hover:shadow-luxury transition">
+                    <a href="{{ $path['url'] }}" class="mobile-snap-card group bg-cream-band border border-[#E6DCEB] flex flex-col justify-between overflow-hidden hover:shadow-luxury transition">
                         <div>
                             <div class="relative aspect-[4/3] overflow-hidden bg-[#2C1633]">
                                 <img src="{{ $path['img'] }}" alt="{{ $path['title'] }}" class="h-full w-full object-cover group-hover:scale-105 transition duration-500">
@@ -304,9 +301,9 @@
                 ]);
             @endphp
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="mobile-snap-row cols-3">
                 @foreach ($displayReviews as $rev)
-                    <div class="bg-white border border-[#E6DCEB] p-7 flex flex-col justify-between shadow-card">
+                    <div class="mobile-snap-card bg-white border border-[#E6DCEB] p-7 flex flex-col justify-between shadow-card">
                         <div>
                             <div class="flex items-center gap-1 text-[#C8A46B] text-xs font-semibold">
                                 @for ($s = 0; $s < (int) ($rev->rating ?? 5); $s++) ★ @endfor
@@ -393,9 +390,9 @@
                 ]))->take(3);
             @endphp
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="mobile-snap-row cols-3">
                 @foreach ($journalItems as $blog)
-                    <a href="{{ $blog->slug ? route('blog.show', $blog->slug) : route('blog.index') }}" class="group bg-white border border-[#E6DCEB] overflow-hidden flex flex-col justify-between shadow-card">
+                    <a href="{{ $blog->slug ? route('blog.show', $blog->slug) : route('blog.index') }}" class="mobile-snap-card group bg-white border border-[#E6DCEB] overflow-hidden flex flex-col justify-between shadow-card">
                         <div>
                             <div class="aspect-[16/10] bg-[#2C1633] overflow-hidden">
                                 <img

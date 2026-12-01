@@ -1,0 +1,15 @@
+{
+    "name": "Divine Astrology — Divine Blessing",
+    "short_name": "Divine Astrology",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#FFFFFF",
+    "theme_color": "#4A2852",
+    "icons": [
+        {
+            "src": "/images/logo.jpg",
+            "sizes": "512x512",
+            "type": "image/jpeg"
+        }
+    ]
+}

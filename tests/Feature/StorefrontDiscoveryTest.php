@@ -38,6 +38,7 @@ class StorefrontDiscoveryTest extends TestCase
             ->assertSee('Founder, Divine Blessing')
             ->assertSee('images/logo.jpg')
             ->assertSee('images/founder-ankita.jpg')
+            ->assertSee('mobile-app-nav')
             ->assertSee('Welcome to')
             ->assertSee('Client Reviews')
             ->assertSee('Certifications &amp; Standards', false)

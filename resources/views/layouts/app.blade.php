@@ -13,6 +13,10 @@
     <meta property="og:description" content="@yield('meta_description', 'Discover ethically sourced healing crystals, Rudraksha, crystal bracelets, spiritual jewelry, and thoughtful gifting at Divine Astrology.')">
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:url" content="{{ url()->current() }}">
+    <meta name="theme-color" content="#4A2852">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="{{ asset('manifest.json') }}">
     <link rel="icon" type="image/jpeg" href="{{ asset('images/logo.jpg') }}">
     @stack('meta')
 
@@ -21,7 +25,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=4">
     <script src="{{ asset('js/lucide.min.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
     <script src="{{ asset('js/alpine.min.js') }}" defer></script>
@@ -41,7 +45,7 @@
     {{-- Main Sticky Header --}}
     <header class="sticky top-0 z-40 border-b border-ivory-deep/80 bg-white/95 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex h-20 items-center justify-between gap-4">
+            <div class="flex h-16 lg:h-20 items-center justify-between gap-3">
                 {{-- Mobile Menu Button --}}
                 <button
                     type="button"
@@ -220,15 +224,37 @@
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
                 </div>
-                <div class="mt-6 flex flex-col gap-4 text-base font-medium text-ink">
-                    <a href="{{ route('home') }}" class="py-1 hover:text-celestial">Home</a>
-                    <a href="{{ route('pages.about') }}" class="py-1 hover:text-celestial">About Us</a>
-                    <a href="{{ route('shop') }}" class="py-1 hover:text-celestial">Shop All</a>
-                    <a href="{{ route('categories.index') }}" class="py-1 hover:text-celestial">Shop by Category</a>
-                    <a href="{{ route('meanings.index') }}" class="py-1 hover:text-celestial">Shop by Meaning</a>
-                    <a href="{{ route('crystals.index') }}" class="py-1 hover:text-celestial">Crystal Collection</a>
-                    <a href="{{ route('gifting.index') }}" class="py-1 hover:text-celestial">Gifting</a>
-                    <a href="{{ route('blog.index') }}" class="py-1 hover:text-celestial">Journal</a>
+                <div class="mt-6 flex flex-col gap-2 text-sm font-medium text-ink">
+                    <a href="{{ route('home') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-[#C8A46B]"></i> Home
+                    </a>
+                    <a href="{{ route('pages.about') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
+                        <i data-lucide="heart" class="w-4 h-4 text-[#C8A46B]"></i> About Us
+                    </a>
+                    <a href="{{ route('shop') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
+                        <i data-lucide="shopping-bag" class="w-4 h-4 text-[#C8A46B]"></i> Shop All
+                    </a>
+                    <a href="{{ route('categories.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
+                        <i data-lucide="gem" class="w-4 h-4 text-[#C8A46B]"></i> Categories
+                    </a>
+                    <a href="{{ route('meanings.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-[#C8A46B]"></i> Shop by Meaning
+                    </a>
+                    <a href="{{ route('crystals.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
+                        <i data-lucide="hexagon" class="w-4 h-4 text-[#C8A46B]"></i> Crystals
+                    </a>
+                    <a href="{{ route('gifting.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
+                        <i data-lucide="gift" class="w-4 h-4 text-[#C8A46B]"></i> Gifting
+                    </a>
+                    <a href="{{ route('blog.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
+                        <i data-lucide="file-text" class="w-4 h-4 text-[#C8A46B]"></i> Journal
+                    </a>
+                    <a href="{{ route('order.track') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-[#C8A46B]"></i> Track Order
+                    </a>
+                    <a href="{{ auth()->check() ? route('account.dashboard') : route('login') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
+                        <i data-lucide="user" class="w-4 h-4 text-[#C8A46B]"></i> {{ auth()->check() ? 'My Account' : 'Sign In' }}
+                    </a>
                 </div>
             </div>
             <div class="pt-6 border-t border-ivory-deep text-xs text-ink-muted">
@@ -385,6 +411,38 @@
             </div>
         </div>
     </footer>
+
+    {{-- Mobile App Fixed Bottom Tab Bar --}}
+    <nav class="mobile-app-nav" aria-label="Mobile app navigation">
+        <a href="{{ route('home') }}" class="mobile-app-tab {{ request()->routeIs('home') ? 'mobile-app-tab-active' : '' }}">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+            <span>Home</span>
+        </a>
+        <a href="{{ route('shop') }}" class="mobile-app-tab {{ request()->routeIs('shop') || request()->routeIs('categories.*') ? 'mobile-app-tab-active' : '' }}">
+            <i data-lucide="gem" class="w-5 h-5"></i>
+            <span>Shop</span>
+        </a>
+        <a href="{{ route('crystals.index') }}" class="mobile-app-tab {{ request()->routeIs('crystals.*') ? 'mobile-app-tab-active' : '' }}">
+            <i data-lucide="hexagon" class="w-5 h-5"></i>
+            <span>Crystals</span>
+        </a>
+        <button type="button" @click="$store.cartDrawer.toggle()" class="mobile-app-tab">
+            <span class="relative">
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                <span
+                    x-show="$store.cartDrawer.count > 0"
+                    x-text="$store.cartDrawer.count"
+                    x-cloak
+                    class="absolute -top-1.5 -right-2.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-celestial px-1 text-[9px] font-bold text-white"
+                ></span>
+            </span>
+            <span>Bag</span>
+        </button>
+        <a href="{{ auth()->check() ? route('account.dashboard') : route('login') }}" class="mobile-app-tab {{ request()->routeIs('account.*') || request()->routeIs('login') ? 'mobile-app-tab-active' : '' }}">
+            <i data-lucide="user" class="w-5 h-5"></i>
+            <span>Account</span>
+        </a>
+    </nav>
 
     <script>
         function storefrontShell() {

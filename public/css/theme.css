@@ -17,10 +17,25 @@
     --color-ink-muted: #655C69;
 }
 
+html,
+body {
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
 body {
     font-family: var(--font-sans) !important;
     background-color: var(--color-white) !important;
     color: var(--color-ink) !important;
+}
+
+/* Prevent iOS zoom on input focus while keeping desktop compact */
+@media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+        font-size: 16px !important;
+    }
 }
 
 h1, h2, h3, h4, .font-serif, .font-display {
@@ -115,22 +130,35 @@ code, pre, .font-mono {
     width: 100%;
     overflow: hidden;
     background-color: #2C1633;
-    min-height: 580px;
+    min-height: 490px;
 }
 
 .hero-banner-inner {
     position: relative;
-    min-height: 580px;
-    padding-top: 5rem;
+    min-height: 490px;
+    padding-top: 3.75rem;
     padding-bottom: 5rem;
     display: flex;
     align-items: center;
 }
 
+.hero-banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(44, 22, 51, 0.72) 0%, rgba(44, 22, 51, 0.88) 60%, rgba(44, 22, 51, 0.96) 100%);
+}
+
+@media (min-width: 768px) {
+    .hero-banner-overlay {
+        background: linear-gradient(90deg, #2C1633 0%, rgba(44, 22, 51, 0.94) 38%, rgba(44, 22, 51, 0.55) 68%, rgba(44, 22, 51, 0.20) 100%);
+    }
+}
+
 .hero-banner-title {
     color: #FFFFFF !important;
     font-family: var(--font-serif) !important;
-    line-height: 1.04 !important;
+    font-size: clamp(2.35rem, 8vw, 4rem) !important;
+    line-height: 1.05 !important;
 }
 
 .hero-banner-title-accent {
@@ -163,31 +191,132 @@ code, pre, .font-mono {
 
 /* Section Rhythm & Vertical Breathing Room */
 .section-band {
-    padding-top: 5rem;
-    padding-bottom: 5rem;
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
 }
 
 .section-band-compact {
-    padding-top: 4.25rem;
-    padding-bottom: 4.25rem;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
 }
 
 .section-heading-gap {
-    margin-bottom: 3rem;
+    margin-bottom: 2.25rem;
 }
 
 .section-heading-gap-lg {
-    margin-bottom: 3.5rem;
+    margin-bottom: 2.75rem;
 }
 
 @media (min-width: 640px) {
     .section-band {
-        padding-top: 5.75rem;
-        padding-bottom: 5.75rem;
+        padding-top: 5.5rem;
+        padding-bottom: 5.5rem;
+    }
+    .section-band-compact {
+        padding-top: 4.25rem;
+        padding-bottom: 4.25rem;
+    }
+    .section-heading-gap {
+        margin-bottom: 3rem;
+    }
+    .section-heading-gap-lg {
+        margin-bottom: 3.5rem;
     }
     .hero-banner,
     .hero-banner-inner {
-        min-height: 620px;
+        min-height: 600px;
+    }
+}
+
+/* Mobile App Horizontal Swipe Cards (Desktop switches cleanly to Grid) */
+.mobile-snap-row {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+}
+
+.mobile-snap-row::-webkit-scrollbar {
+    display: none;
+}
+
+.mobile-snap-card {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+    .mobile-snap-card {
+        flex: 0 0 46%;
+    }
+}
+
+@media (min-width: 1024px) {
+    .mobile-snap-row {
+        display: grid;
+        overflow-x: visible;
+        padding-bottom: 0;
+    }
+    .mobile-snap-row.cols-5 {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+    .mobile-snap-row.cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+    .mobile-snap-card {
+        flex: initial;
+    }
+}
+
+/* Mobile App Fixed Bottom Navigation Tab Bar */
+.mobile-app-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 45;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid #EAE0F0;
+    box-shadow: 0 -8px 25px -10px rgba(44, 22, 51, 0.14);
+    padding: 0.45rem 0.25rem calc(0.45rem + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.mobile-app-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    font-size: 10px;
+    font-weight: 500;
+    color: #655C69;
+    padding: 0.25rem 0;
+    position: relative;
+}
+
+.mobile-app-tab-active {
+    color: #5B3A62 !important;
+    font-weight: 700;
+}
+
+@media (min-width: 1024px) {
+    .mobile-app-nav {
+        display: none !important;
+    }
+}
+
+@media (max-width: 1023px) {
+    .site-footer {
+        padding-bottom: 5.25rem !important;
     }
 }
 
@@ -220,7 +349,7 @@ code, pre, .font-mono {
 
 .arch-frame-outline {
     position: absolute;
-    inset: -12px 14px 12px -12px;
+    inset: -8px 8px 8px -8px;
     border: 1px solid rgba(200, 164, 107, 0.55);
     border-top-left-radius: 230px;
     border-top-right-radius: 230px;
@@ -238,12 +367,23 @@ code, pre, .font-mono {
 
 .arch-caption-card {
     position: absolute;
-    right: -12px;
-    bottom: 18px;
+    right: 0.75rem;
+    bottom: 0.75rem;
     background: #FFFFFF;
-    padding: 1rem 1.5rem;
+    padding: 0.85rem 1.25rem;
     box-shadow: 0 12px 30px -10px rgba(44, 22, 51, 0.18);
     border: 1px solid rgba(200, 164, 107, 0.25);
+}
+
+@media (min-width: 640px) {
+    .arch-frame-outline {
+        inset: -12px 14px 12px -12px;
+    }
+    .arch-caption-card {
+        right: -12px;
+        bottom: 18px;
+        padding: 1rem 1.5rem;
+    }
 }
 
 /* Hairline Top Editorial Pillar Cards */
@@ -383,6 +523,7 @@ code, pre, .font-mono {
 .group:hover .group-hover\:text-\[\#5B3A62\] { color: #5B3A62; }
 
 @media (min-width: 640px) {
+    .sm\:w-auto { width: auto; }
     .sm\:py-20 { padding-top: 5rem; padding-bottom: 5rem; }
     .sm\:py-28 { padding-top: 7rem; padding-bottom: 7rem; }
     .sm\:gap-2\.5 { gap: 0.625rem; }
