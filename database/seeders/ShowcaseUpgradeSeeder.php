@@ -1,0 +1,181 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Certificate;
+use App\Models\GalleryItem;
+use Illuminate\Database\Seeder;
+
+class ShowcaseUpgradeSeeder extends Seeder
+{
+    /**
+     * Strictly additive seeder: only creates missing Certificate and GalleryItem records.
+     * Never modifies or deletes any existing live database records.
+     */
+    public function run(): void
+    {
+        $certificates = [
+            [
+                'slug' => 'lal-kitab-astrologer-diploma',
+                'title' => 'Professional Diploma in Lal Kitab Astrology',
+                'recipient_name' => 'Ankita Garg',
+                'conferred_title' => 'Lal Kitab Astrologer',
+                'issuing_institute' => 'Academy Of Vedic Vidya',
+                'accreditation_note' => 'Powered by SkillEnable Edutech Pvt. Ltd. • Registration No. 256406 • #startupindia Recognized',
+                'student_id' => 'AVV_LK_1047',
+                'certificate_number' => 'Reg. No. 256406',
+                'issued_date' => '17 Aug 2026',
+                'description' => 'Awarded by the Academy Of Vedic Vidya under the seal and authority of the institute, conferring the professional title of Lal Kitab Astrologer upon Ankita Garg for mastery in Lal Kitab principles and intuitive horoscope reflection.',
+                'image_path' => 'images/certificates/lal-kitab-diploma.png',
+                'pdf_path' => 'images/certificates/lal-kitab-diploma.pdf',
+                'sort_order' => 1,
+                'is_featured' => true,
+                'is_active' => true,
+            ],
+            [
+                'slug' => 'crystal-healer-diploma',
+                'title' => 'Professional Diploma in Crystal Healing',
+                'recipient_name' => 'Ankita Garg',
+                'conferred_title' => 'Crystal Healer',
+                'issuing_institute' => 'Academy Of Vedic Vidya',
+                'accreditation_note' => 'Powered by SkillEnable Edutech Pvt. Ltd. • ISO 9001:2015 Certified (Cert. No. 3050260811690) • DPIIT #startupindia Recognized Startup',
+                'student_id' => 'AVV_CH_1576',
+                'certificate_number' => 'ISO 3050260811690',
+                'issued_date' => '29 Oct 2026',
+                'description' => 'Awarded by the Academy Of Vedic Vidya (ISO 9001:2015 QMS Certified institution), conferring the professional title of Crystal Healer upon Ankita Garg in natural crystal selection, chakra alignment, and calm healing practices.',
+                'image_path' => 'images/certificates/crystal-healer-diploma.jpg',
+                'pdf_path' => null,
+                'sort_order' => 2,
+                'is_featured' => true,
+                'is_active' => true,
+            ],
+        ];
+
+        foreach ($certificates as $cert) {
+            Certificate::firstOrCreate(
+                ['slug' => $cert['slug']],
+                $cert
+            );
+        }
+
+        $galleryItems = [
+            [
+                'slug' => 'amethyst-candlelight-sanctuary',
+                'title' => 'Amethyst Geode & Evening Candlelight Sanctuary',
+                'category' => 'Sanctuary',
+                'caption' => 'Raw violet Amethyst crystal clusters paired with warm brass candlelight for peaceful evening reflection.',
+                'image_path' => 'images/gallery/01-amethyst-sanctuary.jpg',
+                'alt_text' => 'Amethyst crystal geode beside candle in brass bowl',
+                'sort_order' => 1,
+                'is_featured' => true,
+                'is_active' => true,
+            ],
+            [
+                'slug' => 'rose-quartz-heart-harmony-collection',
+                'title' => 'Natural Rose Quartz Harmony & Bracelet Pairing',
+                'category' => 'Crystals',
+                'caption' => 'Hand-selected blush Rose Quartz bracelet with champagne gold accents resting beside a carved heart stone.',
+                'image_path' => 'images/gallery/02-rose-quartz-harmony.jpg',
+                'alt_text' => 'Rose Quartz beaded bracelet and carved heart on travertine stone',
+                'sort_order' => 2,
+                'is_featured' => true,
+                'is_active' => true,
+            ],
+            [
+                'slug' => 'pyrite-abundance-workspace-edit',
+                'title' => 'Golden Pyrite Abundance Cluster & Bracelet',
+                'category' => 'Crystals',
+                'caption' => 'Natural metallic Pyrite specimen and bracelet styled for mindful workspace focus and prosperity intentions.',
+                'image_path' => 'images/gallery/03-pyrite-abundance.jpg',
+                'alt_text' => 'Raw golden Pyrite cluster and bracelet on sunlit marble desk',
+                'sort_order' => 3,
+                'is_featured' => true,
+                'is_active' => true,
+            ],
+            [
+                'slug' => 'sacred-5-mukhi-rudraksha-mala',
+                'title' => 'Authentic 5 Mukhi Nepalese Rudraksha Mala',
+                'category' => 'Crystals',
+                'caption' => 'Traditional prayer mala presented on plum velvet alongside warm diya illumination for daily meditation.',
+                'image_path' => 'images/gallery/04-sacred-rudraksha-mala.jpg',
+                'alt_text' => '5 Mukhi Rudraksha mala beside lit brass diya',
+                'sort_order' => 4,
+                'is_featured' => false,
+                'is_active' => true,
+            ],
+            [
+                'slug' => 'lal-kitab-vedic-consultation-table',
+                'title' => 'Lal Kitab & Vedic Natal Chart Study Table',
+                'category' => 'Consultations',
+                'caption' => 'Private consultation preparation featuring traditional chart geometry, clear quartz, and reflective cards.',
+                'image_path' => 'images/gallery/05-lal-kitab-astrology-desk.jpg',
+                'alt_text' => 'Lal Kitab Vedic consultation desk with natal chart and brass sphere',
+                'sort_order' => 5,
+                'is_featured' => true,
+                'is_active' => true,
+            ],
+            [
+                'slug' => 'tarot-and-crystal-clarity-ritual',
+                'title' => 'Tarot Reflection & Intuitive Clarity Layout',
+                'category' => 'Consultations',
+                'caption' => 'Deep plum gold-foil tarot decks surrounded by amethyst spheres and rose quartz during personal readings.',
+                'image_path' => 'images/gallery/06-tarot-intuitive-guidance.jpg',
+                'alt_text' => 'Tarot cards, amethyst spheres, and brass pendulum on linen',
+                'sort_order' => 6,
+                'is_featured' => false,
+                'is_active' => true,
+            ],
+            [
+                'slug' => 'candle-and-pendulum-healing-practice',
+                'title' => 'Pendulum & Beeswax Candlelight Healing Space',
+                'category' => 'Healing Rituals',
+                'caption' => 'Quiet intention-setting corner arranged with beeswax candles, dried lavender, and crystal healing points.',
+                'image_path' => 'images/gallery/07-candle-pendulum-healing.jpg',
+                'alt_text' => 'Brass pendulum and glowing beeswax candles with lavender amethyst',
+                'sort_order' => 7,
+                'is_featured' => false,
+                'is_active' => true,
+            ],
+            [
+                'slug' => 'bespoke-plum-gold-crystal-gifting',
+                'title' => 'Luxury Keepsake Crystal & Corporate Gift Box',
+                'category' => 'Gifting',
+                'caption' => 'Signature plum-and-gold presentation boxes curated with velvet inserts and wax-sealed blessings.',
+                'image_path' => 'images/gallery/08-luxury-crystal-gifting.jpg',
+                'alt_text' => 'Open plum luxury gift box with champagne ribbon and crystals',
+                'sort_order' => 8,
+                'is_featured' => true,
+                'is_active' => true,
+            ],
+            [
+                'slug' => 'founder-ankita-garg-divine-blessing',
+                'title' => 'Ankita Garg — Founder, Divine Blessing',
+                'category' => 'Sanctuary',
+                'caption' => 'Certified Lal Kitab Astrologer and Crystal Healer guiding thoughtful, transparent spiritual conversations.',
+                'image_path' => 'images/gallery/09-founder-ankita-garg.jpg',
+                'alt_text' => 'Ankita Garg Founder of Divine Blessing and Divine Astrology',
+                'sort_order' => 9,
+                'is_featured' => true,
+                'is_active' => true,
+            ],
+            [
+                'slug' => 'crystal-chakra-element-guide-chart',
+                'title' => 'Crystal, Chakra & Element Reference Chart',
+                'category' => 'Healing Rituals',
+                'caption' => '30 traditional crystals mapped across Chakra centers and Five Elements (Space, Air, Fire, Water, Earth).',
+                'image_path' => 'images/gallery/10-crystal-chakra-chart.jpg',
+                'alt_text' => 'Crystal Chakra Element reference chart covering 30 natural minerals',
+                'sort_order' => 10,
+                'is_featured' => false,
+                'is_active' => true,
+            ],
+        ];
+
+        foreach ($galleryItems as $item) {
+            GalleryItem::firstOrCreate(
+                ['slug' => $item['slug']],
+                $item
+            );
+        }
+    }
+}

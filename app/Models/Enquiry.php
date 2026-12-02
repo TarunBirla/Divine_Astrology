@@ -15,8 +15,67 @@ class Enquiry extends Model
         'quantity',
         'budget',
         'subject',
+        'practice',
+        'preferred_date',
+        'preferred_time',
         'message',
         'status',
         'admin_notes',
     ];
+
+    protected $casts = [
+        'preferred_date' => 'date',
+    ];
+
+    public function getResolvedPracticeAttribute(): ?string
+    {
+        if (! empty($this->practice)) {
+            return $this->practice;
+        }
+
+        if ($this->subject && str_starts_with($this->subject, 'Appointment Request:')) {
+            return trim(substr($this->subject, strlen('Appointment Request:')));
+        }
+
+        return null;
+    }
+
+    public function getResolvedDateAttribute(): ?string
+    {
+        if ($this->preferred_date) {
+            return $this->preferred_date->format('d M Y');
+        }
+
+        if ($this->message && preg_match('/Preferred Date:\s*([^\r\n]+)/i', $this->message, $m)) {
+            return trim($m[1]);
+        }
+
+        return null;
+    }
+
+    public function getResolvedTimeAttribute(): ?string
+    {
+        if (! empty($this->preferred_time)) {
+            return $this->preferred_time;
+        }
+
+        if ($this->message && preg_match('/Preferred Time.*?:\s*([^\r\n]+)/i', $this->message, $m)) {
+            return trim($m[1]);
+        }
+
+        return null;
+    }
+
+    public function getResolvedNotesAttribute(): ?string
+    {
+        if ($this->message && preg_match('/Client Notes:\s*\R+(.+)/is', $this->message, $m)) {
+            return trim($m[1]);
+        }
+
+        if ($this->type !== 'booking') {
+            return $this->message;
+        }
+
+        return null;
+    }
 }

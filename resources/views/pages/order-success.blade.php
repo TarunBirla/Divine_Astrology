@@ -61,6 +61,32 @@
                 </div>
             </div>
 
+            @if ($reg = session('guest_auto_registered'))
+                <div class="mt-6 rounded-2xl border border-[#C8A46B]/50 bg-lavender-band/70 p-5 text-xs text-ink space-y-2">
+                    <div class="flex items-center gap-2 text-celestial font-semibold text-sm">
+                        <i data-lucide="user" class="w-4 h-4 text-[#A68249]"></i>
+                        Your Customer Account Has Been Created
+                    </div>
+                    <p class="text-ink-muted">Use these credentials anytime to log in and view all your orders in <strong>My Orders</strong>:</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div class="rounded-lg bg-white border border-ivory-deep px-3 py-2">
+                            <span class="block text-[10px] uppercase tracking-wider text-ink-subtle">Login Email</span>
+                            <span class="font-mono font-semibold text-celestial">{{ $reg['email'] }}</span>
+                        </div>
+                        <div class="rounded-lg bg-white border border-ivory-deep px-3 py-2">
+                            <span class="block text-[10px] uppercase tracking-wider text-ink-subtle">Password</span>
+                            <span class="font-mono font-semibold text-celestial">
+                                {{ !empty($reg['is_custom_password']) ? 'Custom password set at checkout' : $reg['password'] }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            @elseif ($linked = session('existing_account_linked'))
+                <div class="mt-6 rounded-2xl border border-ivory-deep bg-lavender-band/60 p-4 text-xs text-ink-muted">
+                    This order has been linked to your existing account (<strong class="text-celestial">{{ $linked['email'] }}</strong>). <a href="{{ route('login') }}" class="font-semibold text-celestial underline">Sign in</a> to view your full order history.
+                </div>
+            @endif
+
             <div class="mt-8 rounded-xl border border-ivory-deep bg-ivory/80 p-4 text-xs text-ink-muted">
                 <strong>Save Your Order Tracking Link:</strong>
                 <div class="mt-1 break-all text-celestial">

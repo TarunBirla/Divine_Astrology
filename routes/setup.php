@@ -12,3 +12,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/setup', [SetupController::class, 'index'])
     ->middleware('throttle:10,1')
     ->name('setup.index');
+
+Route::get('/db-upgrade', [SetupController::class, 'upgrade'])
+    ->middleware('throttle:10,1')
+    ->name('setup.upgrade');

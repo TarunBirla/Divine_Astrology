@@ -38,4 +38,25 @@ class SetupController extends Controller
             ]);
         }
     }
+
+    /**
+     * Additive live upgrade route (/db-upgrade): safely runs pending migrations
+     * and inserts new showcase records without touching any existing data.
+     */
+    public function upgrade(): View
+    {
+        try {
+            $result = $this->setupService->runUpgrade();
+
+            return view('setup.upgrade', [
+                'result' => $result,
+                'errorMessage' => null,
+            ]);
+        } catch (Throwable $e) {
+            return view('setup.upgrade', [
+                'result' => null,
+                'errorMessage' => 'Upgrade failed: ' . $e->getMessage(),
+            ]);
+        }
+    }
 }

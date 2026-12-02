@@ -48,6 +48,8 @@ class FullPlatformAuditTest extends TestCase
             '/forgot-password',
             '/about-us',
             '/book',
+            '/certificates',
+            '/gallery',
             '/contact-us',
             '/faq',
             '/blog',
@@ -93,6 +95,9 @@ class FullPlatformAuditTest extends TestCase
         $page = Page::firstOrFail();
         $blog = Blog::firstOrFail();
 
+        $certificate = \App\Models\Certificate::firstOrFail();
+        $galleryItem = \App\Models\GalleryItem::firstOrFail();
+
         $adminRoutes = [
             '/admin',
             '/admin/products',
@@ -120,6 +125,13 @@ class FullPlatformAuditTest extends TestCase
             '/admin/banners',
             '/admin/banners/create',
             "/admin/banners/{$banner->id}/edit",
+            '/admin/certificates',
+            '/admin/certificates/create',
+            "/admin/certificates/{$certificate->id}/edit",
+            '/admin/gallery',
+            '/admin/gallery/create',
+            "/admin/gallery/{$galleryItem->id}/edit",
+            '/admin/bookings',
             '/admin/pages',
             "/admin/pages/{$page->id}/edit",
             '/admin/blogs',

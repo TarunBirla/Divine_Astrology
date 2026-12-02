@@ -550,3 +550,116 @@ code, pre, .font-mono {
     .lg\:py-32 { padding-top: 8rem; padding-bottom: 8rem; }
     .lg\:gap-16 { gap: 4rem; }
 }
+
+/* Floating Fixed WhatsApp & AI Assistant Buttons (Slightly Above Bottom Nav) */
+.floating-wa-btn {
+    position: fixed;
+    left: 14px;
+    bottom: 84px;
+    z-index: 44;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 9999px;
+    background: #1B874B;
+    color: #FFFFFF !important;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 12px 28px -8px rgba(27, 135, 75, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    transition: transform 0.25s ease-out, background-color 0.25s ease-out;
+}
+
+.floating-wa-btn:hover {
+    background: #146E3C;
+    transform: translateY(-2px);
+}
+
+.floating-ai-btn {
+    position: fixed;
+    right: 14px;
+    bottom: 84px;
+    z-index: 44;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #5B3A62 0%, #4A2852 100%);
+    color: #FFFFFF !important;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 12px 28px -8px rgba(74, 40, 82, 0.55), 0 0 0 1px rgba(200, 164, 107, 0.45);
+    transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+}
+
+.floating-ai-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px -8px rgba(74, 40, 82, 0.65), 0 0 0 1px rgba(200, 164, 107, 0.7);
+}
+
+.floating-btn-label {
+    display: none;
+}
+
+@media (min-width: 640px) {
+    .floating-wa-btn {
+        left: 22px;
+    }
+    .floating-ai-btn {
+        right: 22px;
+    }
+    .floating-btn-label {
+        display: inline;
+    }
+}
+
+@media (min-width: 1024px) {
+    .floating-wa-btn,
+    .floating-ai-btn {
+        bottom: 24px;
+    }
+}
+
+.ai-chat-panel {
+    position: fixed;
+    right: 12px;
+    left: 12px;
+    bottom: 84px;
+    z-index: 55;
+    max-width: 400px;
+    margin-left: auto;
+    border-radius: 1.25rem;
+    background: #FFFFFF;
+    border: 1px solid rgba(200, 164, 107, 0.5);
+    box-shadow: 0 26px 60px -16px rgba(44, 22, 51, 0.35);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: 75vh;
+}
+
+@media (min-width: 640px) {
+    .ai-chat-panel {
+        left: auto;
+        right: 22px;
+        width: 390px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .ai-chat-panel {
+        bottom: 24px;
+        max-height: 600px;
+    }
+}
+
+.bg-emerald-100 { background-color: #D1FAE5; }
+.text-emerald-800 { color: #065F46; }
+.bg-\[\#1F1024\]\/85 { background-color: rgba(31, 16, 36, 0.85); }
+.bg-\[\#1F1024\]\/90 { background-color: rgba(31, 16, 36, 0.9); }
+.bg-\[\#1F1024\]\/75 { background-color: rgba(31, 16, 36, 0.75); }
+.bg-\[\#F8F4FA\] { background-color: #F8F4FA; }
+.aspect-\[16\/11\] { aspect-ratio: 16 / 11; }
+.cursor-zoom-in { cursor: zoom-in; }

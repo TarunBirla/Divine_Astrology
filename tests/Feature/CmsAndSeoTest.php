@@ -30,7 +30,14 @@ class CmsAndSeoTest extends TestCase
         $this->get('/shipping-policy')->assertStatus(200)->assertSee('Shipping Policy');
         $this->get('/return-and-refund-policy')->assertStatus(200)->assertSee('Return and Refund Policy');
 
-        $this->get('/contact-us')->assertStatus(200)->assertSee('Contact Divine Astrology');
+        $this->get('/contact-us')
+            ->assertStatus(200)
+            ->assertSee('Contact Divine Astrology')
+            ->assertSee('Install App Guide (Android &amp; iOS)', false)
+            ->assertSee('Add to Home Screen')
+            ->assertSee('919575370343')
+            ->assertSee('AI Assistant')
+            ->assertSee('manifest.webmanifest');
 
         $this->post('/contact-us', [
             'name' => 'Kavita Joshi',
@@ -119,7 +126,88 @@ class CmsAndSeoTest extends TestCase
         $this->assertDatabaseHas('enquiries', [
             'type' => 'booking',
             'email' => 'aarti@example.com',
+            'practice' => 'Tarot Guidance',
+            'preferred_time' => 'Evening',
             'subject' => 'Appointment Request: Tarot Guidance',
+        ]);
+
+        $admin = \App\Models\User::where('email', config('divine.installation.default_admin_email'))->firstOrFail();
+
+        $this->actingAs($admin)->get('/admin/bookings')
+            ->assertStatus(200)
+            ->assertSee('Aarti Kulkarni')
+            ->assertSee('Tarot Guidance')
+            ->assertSee('Evening');
+
+        $this->actingAs($admin)->get('/admin')
+            ->assertStatus(200)
+            ->assertSee('Recent Consultation Bookings')
+            ->assertSee('Aarti Kulkarni');
+
+        $booking = \App\Models\Enquiry::where('email', 'aarti@example.com')->firstOrFail();
+        $this->actingAs($admin)->patch("/admin/bookings/{$booking->id}", [
+            'status' => 'resolved',
+            'admin_notes' => 'Confirmed for 6:00 PM IST.',
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('enquiries', [
+            'id' => $booking->id,
+            'status' => 'resolved',
+            'admin_notes' => 'Confirmed for 6:00 PM IST.',
+        ]);
+    }
+
+    public function test_certificates_and_gallery_pages_and_admin_management_work(): void
+    {
+        $this->get('/certificates')
+            ->assertStatus(200)
+            ->assertSee('Professional Diploma in Lal Kitab Astrology')
+            ->assertSee('AVV_LK_1047')
+            ->assertSee('Professional Diploma in Crystal Healing')
+            ->assertSee('AVV_CH_1576');
+
+        $this->get('/gallery')
+            ->assertStatus(200)
+            ->assertSee('10 Curated Frames')
+            ->assertSee('Amethyst Geode')
+            ->assertSee('Crystal, Chakra &amp; Element Reference Chart', false);
+
+        $admin = \App\Models\User::where('email', config('divine.installation.default_admin_email'))->firstOrFail();
+
+        $this->actingAs($admin)->post('/admin/certificates', [
+            'title' => 'Master Reiki Practitioner Diploma',
+            'conferred_title' => 'Reiki Healer',
+            'recipient_name' => 'Ankita Garg',
+            'issuing_institute' => 'Academy Of Vedic Vidya',
+            'student_id' => 'AVV_RK_2001',
+            'issued_date' => '01 Dec 2026',
+            'is_active' => 1,
+        ])->assertRedirect('/admin/certificates');
+
+        $this->assertDatabaseHas('certificates', ['student_id' => 'AVV_RK_2001']);
+    }
+
+    public function test_ai_assistant_chat_can_book_consultation_for_admin(): void
+    {
+        $response = $this->postJson('/ai-assistant/book', [
+            'practice' => 'Crystal Consultation',
+            'preferred_date' => now()->addDays(4)->format('Y-m-d'),
+            'preferred_time' => 'Morning',
+            'name' => 'Devika Malhotra',
+            'email' => 'devika@example.com',
+            'phone' => '9822334455',
+            'message' => 'Booked via AI assistant widget.',
+        ]);
+
+        $response->assertStatus(200)
+            ->assertJsonPath('ok', true)
+            ->assertJsonPath('booking.practice', 'Crystal Consultation');
+
+        $this->assertDatabaseHas('enquiries', [
+            'type' => 'booking',
+            'email' => 'devika@example.com',
+            'practice' => 'Crystal Consultation',
+            'preferred_time' => 'Morning',
         ]);
     }
 }

@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Enquiry;
 use App\Models\Order;
 use App\Models\Payment;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -31,6 +33,13 @@ class DashboardController extends Controller
         $recentOrders = Order::with('payment')->latest()->take(6)->get();
         $recentCustomers = User::where('is_admin', false)->latest()->take(5)->get();
         $topProducts = Product::orderByDesc('sales_count')->take(5)->get();
+
+        $pendingBookingsCount = Schema::hasTable('enquiries')
+            ? Enquiry::where('type', 'booking')->where('status', 'new')->count()
+            : 0;
+        $recentBookings = Schema::hasTable('enquiries')
+            ? Enquiry::where('type', 'booking')->latest()->take(5)->get()
+            : collect();
 
         // Last 7 days order revenue chart
         $salesSeries = collect();
@@ -57,7 +66,9 @@ class DashboardController extends Controller
             'recentOrders',
             'recentCustomers',
             'topProducts',
-            'salesSeries'
+            'salesSeries',
+            'pendingBookingsCount',
+            'recentBookings'
         ));
     }
 }

@@ -27,6 +27,7 @@ class DatabaseAndSetupTest extends TestCase
             'wishlists', 'orders', 'order_items', 'payments', 'payment_transactions',
             'reviews', 'banners', 'pages', 'blogs', 'enquiries',
             'newsletter_subscribers', 'inventory_transactions', 'settings',
+            'certificates', 'gallery_items',
         ];
 
         foreach ($tables as $table) {
@@ -71,5 +72,23 @@ class DatabaseAndSetupTest extends TestCase
 
         // Second hit to /setup must return 404 permanently
         $this->get('/setup')->assertStatus(404);
+    }
+
+    public function test_db_upgrade_route_preserves_existing_data_and_seeds_certificates_and_gallery(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $existingProductCount = Product::count();
+
+        $this->get('/db-upgrade')
+            ->assertStatus(200)
+            ->assertSee('Tables Updated &amp; Data Pushed Successfully', false)
+            ->assertSee('2 Records Active')
+            ->assertSee('10 Photos Active');
+
+        $this->assertSame($existingProductCount, Product::count());
+        $this->assertDatabaseHas('certificates', ['student_id' => 'AVV_LK_1047']);
+        $this->assertDatabaseHas('certificates', ['student_id' => 'AVV_CH_1576']);
+        $this->assertSame(10, \App\Models\GalleryItem::count());
     }
 }

@@ -22,6 +22,8 @@ class SeoController extends Controller
             ['loc' => route('meanings.index'), 'priority' => '0.8'],
             ['loc' => route('crystals.index'), 'priority' => '0.8'],
             ['loc' => route('gifting.index'), 'priority' => '0.8'],
+            ['loc' => route('certificates.index'), 'priority' => '0.7'],
+            ['loc' => route('gallery.index'), 'priority' => '0.7'],
             ['loc' => route('blog.index'), 'priority' => '0.7'],
             ['loc' => route('contact'), 'priority' => '0.6'],
         ]);
@@ -59,6 +61,7 @@ class SeoController extends Controller
             'User-agent: *',
             'Disallow: /admin',
             'Disallow: /setup',
+            'Disallow: /db-upgrade',
             'Disallow: /cart',
             'Disallow: /checkout',
             'Sitemap: ' . url('/sitemap.xml'),

@@ -26,7 +26,7 @@ class PageController extends Controller
     {
         return view('pages.cms.contact', [
             'supportEmail' => Setting::getValue('support_email', 'care@divineastrology.com'),
-            'supportPhone' => Setting::getValue('support_phone', '+91 98765 43210'),
+            'supportPhone' => Setting::getValue('support_phone', '+91 95753 70343'),
             'storeAddress' => Setting::getValue('store_address', 'Jaipur & Mumbai, India'),
         ]);
     }

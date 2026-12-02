@@ -121,13 +121,16 @@
                             Save this shipping address to my account
                         </label>
                     @else
-                        <div class="pt-3 border-t border-ivory-deep">
+                        <div class="pt-3 border-t border-ivory-deep space-y-3">
+                            <div class="rounded-xl bg-lavender-band/70 border border-[#E6DCEB] px-3.5 py-2.5 text-xs text-ink-muted leading-relaxed">
+                                Your Divine Astrology account will be created automatically using your email so you can view &amp; track all orders in <strong class="text-celestial">My Account</strong> (Default password: <code class="font-mono font-semibold text-celestial">{{ config('divine.default_customer_password', 'Divine@123') }}</code>).
+                            </div>
                             <label class="flex items-center gap-2 text-xs font-medium text-celestial">
                                 <input type="checkbox" name="create_account" value="1" x-model="createAccount" class="rounded border-ivory-deep text-celestial focus:ring-champagne">
-                                Optional: Create a Divine Astrology account with this email for faster future orders
+                                Or choose a custom password for your account
                             </label>
-                            <div x-show="createAccount" x-cloak class="mt-3">
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1">Choose Password (min 8 characters)</label>
+                            <div x-show="createAccount" x-cloak class="mt-2">
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1">Choose Custom Password (min 8 characters)</label>
                                 <input type="password" name="account_password" class="input-luxury">
                             </div>
                         </div>

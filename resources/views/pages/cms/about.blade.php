@@ -56,6 +56,14 @@
                         Every journey is personal. Every conversation begins with listening. Here, you are met with warmth, transparency, and an approach that keeps your own choices at the center.
                     </p>
                     <p class="mt-5 font-serif italic text-xl text-[#5B3A62]">With light &amp; intention</p>
+                    <div class="mt-6 flex flex-wrap gap-3">
+                        <a href="{{ route('certificates.index') }}" class="btn-secondary btn-shimmer px-5 py-2.5 text-xs font-semibold">
+                            View Verified Certificates &rarr;
+                        </a>
+                        <a href="{{ route('gallery.index') }}" class="btn-secondary btn-shimmer px-5 py-2.5 text-xs font-semibold">
+                            Sanctuary Gallery
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>

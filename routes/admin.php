@@ -4,12 +4,15 @@ use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\BlogController;
+use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CertificateController;
 use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\CrystalController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EnquiryController;
+use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\GiftingCategoryController;
 use App\Http\Controllers\Admin\InventoryController;
 use App\Http\Controllers\Admin\MeaningController;
@@ -72,12 +75,17 @@ Route::middleware('admin.auth')->group(function () {
     Route::post('reviews/{review}/reject', [ReviewController::class, 'reject'])->name('reviews.reject');
     Route::delete('reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
 
-    // CMS: Banners, Pages, Blogs & Enquiries
+    // CMS: Banners, Pages, Blogs, Certificates, Gallery, Bookings & Enquiries
     Route::resource('banners', BannerController::class)->except(['show']);
+    Route::resource('certificates', CertificateController::class)->except(['show']);
+    Route::resource('gallery', GalleryController::class)->except(['show']);
     Route::get('pages', [PageController::class, 'index'])->name('pages.index');
     Route::get('pages/{page}/edit', [PageController::class, 'edit'])->name('pages.edit');
     Route::put('pages/{page}', [PageController::class, 'update'])->name('pages.update');
     Route::resource('blogs', BlogController::class)->except(['show']);
+
+    Route::get('bookings', [BookingController::class, 'index'])->name('bookings.index');
+    Route::patch('bookings/{booking}', [BookingController::class, 'update'])->name('bookings.update');
 
     Route::get('enquiries', [EnquiryController::class, 'index'])->name('enquiries.index');
     Route::patch('enquiries/{enquiry}', [EnquiryController::class, 'update'])->name('enquiries.update');

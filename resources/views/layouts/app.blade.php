@@ -14,9 +14,12 @@
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta name="theme-color" content="#4A2852">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="manifest" href="{{ asset('manifest.json') }}">
+    <meta name="apple-mobile-web-app-title" content="Divine Astrology">
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/icons/icon-192.png') }}">
     <link rel="icon" type="image/jpeg" href="{{ asset('images/logo.jpg') }}">
     @stack('meta')
 
@@ -25,10 +28,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=5">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=6">
     <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=2">
     <script src="{{ asset('js/lucide.min.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
+    <script src="{{ asset('js/pwa.js') }}?v=1" defer></script>
+    <script src="{{ asset('js/assistant.js') }}?v=1" defer></script>
     <script src="{{ asset('js/animations.js') }}?v=2" defer></script>
     <script src="{{ asset('js/alpine.min.js') }}" defer></script>
     @stack('styles')
@@ -71,7 +76,7 @@
                 </a>
 
                 {{-- Desktop Navigation --}}
-                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-ink">
+                <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] font-medium text-ink">
                     <a href="{{ route('home') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('home') ? 'text-celestial font-semibold is-active' : '' }}">Home</a>
                     <a href="{{ route('pages.about') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('pages.about') ? 'text-celestial font-semibold is-active' : '' }}">About</a>
                     <a href="{{ route('shop') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('shop') ? 'text-celestial font-semibold is-active' : '' }}">Shop</a>
@@ -79,6 +84,8 @@
                     <a href="{{ route('meanings.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('meanings.*') ? 'text-celestial font-semibold is-active' : '' }}">Meanings</a>
                     <a href="{{ route('crystals.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('crystals.*') ? 'text-celestial font-semibold is-active' : '' }}">Crystals</a>
                     <a href="{{ route('gifting.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('gifting.*') ? 'text-celestial font-semibold is-active' : '' }}">Gifting</a>
+                    <a href="{{ route('gallery.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('gallery.*') ? 'text-celestial font-semibold is-active' : '' }}">Gallery</a>
+                    <a href="{{ route('certificates.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('certificates.*') ? 'text-celestial font-semibold is-active' : '' }}">Certificates</a>
                     <a href="{{ route('booking.create') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('booking.*') ? 'text-celestial font-semibold is-active' : '' }}">Book</a>
                     <a href="{{ route('blog.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('blog.*') ? 'text-celestial font-semibold is-active' : '' }}">Journal</a>
                 </nav>
@@ -250,6 +257,12 @@
                     <a href="{{ route('gifting.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
                         <i data-lucide="gift" class="w-4 h-4 text-[#C8A46B]"></i> Gifting
                     </a>
+                    <a href="{{ route('gallery.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
+                        <i data-lucide="image" class="w-4 h-4 text-[#C8A46B]"></i> Sanctuary Gallery
+                    </a>
+                    <a href="{{ route('certificates.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-[#C8A46B]"></i> Certificates
+                    </a>
                     <a href="{{ route('booking.create') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
                         <i data-lucide="sparkles" class="w-4 h-4 text-[#C8A46B]"></i> Book Consultation
                     </a>
@@ -384,12 +397,14 @@
                         <li><a href="{{ route('meanings.index') }}" class="transition">Shop by Meaning</a></li>
                         <li><a href="{{ route('crystals.index') }}" class="transition">Crystal Collection</a></li>
                         <li><a href="{{ route('gifting.index') }}" class="transition">Gifting &amp; Corporate</a></li>
+                        <li><a href="{{ route('gallery.index') }}" class="transition">Sanctuary Gallery</a></li>
                     </ul>
                 </div>
                 <div>
                     <h4 class="text-xs font-semibold uppercase tracking-[0.18em]" style="color: #C8A46B;">Customer Care</h4>
                     <ul class="mt-4 space-y-2.5 text-sm">
                         <li><a href="{{ route('booking.create') }}" class="transition">Book a Consultation</a></li>
+                        <li><a href="{{ route('certificates.index') }}" class="transition">Official Certificates</a></li>
                         <li><a href="{{ route('order.track') }}" class="transition">Track Your Order</a></li>
                         <li><a href="{{ route('pages.about') }}" class="transition">About Us</a></li>
                         <li><a href="{{ route('contact') }}" class="transition">Contact Us</a></li>
@@ -452,6 +467,166 @@
             <span>Account</span>
         </a>
     </nav>
+
+    @php
+        $waDigits = config('divine.whatsapp_number', '919575370343');
+        $waDisplay = config('divine.whatsapp_display', '+91 95753 70343');
+        $waHref = 'https://wa.me/' . $waDigits . '?text=' . urlencode('Namaste Divine Astrology, I would like to connect with you.');
+    @endphp
+
+    {{-- Fixed WhatsApp Quick Chat Button (Slightly Above Bottom / Mobile Nav) --}}
+    <a
+        href="{{ $waHref }}"
+        target="_blank"
+        rel="noopener"
+        class="floating-wa-btn"
+        aria-label="WhatsApp Chat {{ $waDisplay }}"
+        title="Chat on WhatsApp ({{ $waDisplay }})"
+    >
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.47 16.21C17.24 16.86 16.12 17.46 15.61 17.53C15.13 17.6 14.53 17.63 13.87 17.42C13.47 17.29 12.95 17.12 12.29 16.83C9.5 15.62 7.68 12.8 7.54 12.61C7.4 12.42 6.4 11.1 6.4 9.73C6.4 8.36 7.12 7.69 7.37 7.42C7.62 7.15 7.92 7.08 8.1 7.08C8.28 7.08 8.46 7.08 8.62 7.09C8.79 7.1 9.01 7.03 9.23 7.56C9.46 8.11 10.01 9.46 10.08 9.6C10.15 9.74 10.19 9.91 10.1 10.09C10.01 10.27 9.96 10.38 9.82 10.54C9.68 10.7 9.53 10.9 9.41 11.02C9.27 11.16 9.13 11.31 9.29 11.58C9.45 11.85 10 12.75 10.82 13.48C11.87 14.42 12.76 14.71 13.03 14.84C13.3 14.98 13.46 14.95 13.62 14.77C13.78 14.59 14.31 13.97 14.49 13.7C14.67 13.43 14.86 13.47 15.11 13.56C15.36 13.65 16.72 14.32 17 14.46C17.27 14.6 17.45 14.67 17.52 14.78C17.59 14.9 17.59 15.56 17.47 16.21Z"/>
+        </svg>
+        <span class="floating-btn-label">WhatsApp</span>
+    </a>
+
+    {{-- Fixed AI Assistant Button + Interactive Booking Chat Modal --}}
+    <div
+        x-data="divineAssistant({
+            minDate: @js(now()->format('Y-m-d')),
+            userName: @js(auth()->user()?->name ?? ''),
+            userEmail: @js(auth()->user()?->email ?? ''),
+            userPhone: @js(auth()->user()?->phone ?? ''),
+            whatsappDisplay: @js($waDisplay),
+            urls: {
+                bookEndpoint: @js(route('assistant.book')),
+                bookPage: @js(route('booking.create')),
+                crystals: @js(route('crystals.index')),
+                certificates: @js(route('certificates.index')),
+                gallery: @js(route('gallery.index')),
+                shop: @js(route('shop')),
+                contact: @js(route('contact')),
+                track: @js(route('order.track')),
+                whatsapp: @js($waHref),
+            }
+        })"
+        @keydown.escape.window="open = false"
+    >
+        <button
+            type="button"
+            @click="toggle()"
+            x-show="!open"
+            class="floating-ai-btn"
+            aria-label="Open AI Consultation Assistant"
+        >
+            <i data-lucide="sparkles" class="w-4 h-4 text-[#C8A46B]"></i>
+            <span>AI Assistant</span>
+        </button>
+
+        <div x-show="open" x-cloak class="ai-chat-panel" role="dialog" aria-label="Divine Astrology AI Assistant">
+            <div style="background: linear-gradient(135deg, #4A2852 0%, #5B3A62 100%);" class="px-4 py-3.5 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="h-8 w-8 rounded-full bg-white/15 border border-[#C8A46B]/60 flex items-center justify-center text-[#C8A46B]">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </span>
+                    <div>
+                        <p class="font-serif text-lg font-medium leading-none">Divine Assistant</p>
+                        <p class="text-[10px] uppercase tracking-[0.16em] text-[#C8A46B] mt-0.5">Instant Booking &amp; Guidance</p>
+                    </div>
+                </div>
+                <button type="button" @click="open = false" class="p-1.5 rounded-full hover:bg-white/10 text-white" aria-label="Close AI Assistant">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div x-ref="chatScroll" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#FAF7F2] text-xs">
+                <template x-for="msg in messages" :key="msg.id">
+                    <div :class="msg.sender === 'user' ? 'flex justify-end' : 'flex justify-start'">
+                        <div
+                            :class="msg.sender === 'user'
+                                ? 'bg-[#5B3A62] text-white rounded-2xl rounded-br-sm px-3.5 py-2.5 max-w-[82%]'
+                                : 'bg-white border border-[#E6DCEB] text-ink rounded-2xl rounded-bl-sm px-3.5 py-2.5 max-w-[90%] shadow-sm'"
+                        >
+                            <p class="leading-relaxed" x-text="msg.text"></p>
+
+                            <template x-if="msg.practiceOptions">
+                                <div class="mt-2.5 flex flex-wrap gap-1.5">
+                                    <template x-for="p in msg.practiceOptions" :key="p">
+                                        <button
+                                            type="button"
+                                            @click="selectPractice(p)"
+                                            class="rounded-full border border-[#C8A46B]/60 bg-lavender-band px-2.5 py-1 text-[11px] font-semibold text-[#5B3A62] hover:bg-[#5B3A62] hover:text-white transition"
+                                            x-text="p"
+                                        ></button>
+                                    </template>
+                                </div>
+                            </template>
+
+                            <template x-if="msg.showDatePicker && bookingStep === 'date'">
+                                <div class="mt-2.5 flex items-center gap-2">
+                                    <input
+                                        type="date"
+                                        x-model="dateInput"
+                                        min="{{ now()->format('Y-m-d') }}"
+                                        class="input-luxury !py-1.5 !text-xs flex-1"
+                                    >
+                                    <button
+                                        type="button"
+                                        @click="confirmDate()"
+                                        class="rounded-lg bg-[#5B3A62] text-white px-3 py-1.5 text-[11px] font-semibold"
+                                    >
+                                        Next
+                                    </button>
+                                </div>
+                            </template>
+
+                            <template x-if="msg.timeOptions">
+                                <div class="mt-2.5 flex flex-wrap gap-1.5">
+                                    <template x-for="slot in msg.timeOptions" :key="slot">
+                                        <button
+                                            type="button"
+                                            @click="selectTime(slot)"
+                                            class="rounded-full border border-[#C8A46B]/60 bg-lavender-band px-2.5 py-1 text-[11px] font-semibold text-[#5B3A62] hover:bg-[#5B3A62] hover:text-white transition"
+                                            x-text="slot"
+                                        ></button>
+                                    </template>
+                                </div>
+                            </template>
+
+                            <template x-if="msg.chips && msg.chips.length">
+                                <div class="mt-2.5 flex flex-wrap gap-1.5">
+                                    <template x-for="(chip, ci) in msg.chips" :key="ci">
+                                        <button
+                                            type="button"
+                                            @click="handleChip(chip)"
+                                            class="rounded-full bg-[#5B3A62] text-white px-2.5 py-1 text-[11px] font-medium hover:opacity-90 transition"
+                                            x-text="chip.label"
+                                        ></button>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <form @submit.prevent="sendUserMessage()" class="p-3 bg-white border-t border-[#E6DCEB] flex items-center gap-2">
+                <input
+                    type="text"
+                    x-model="inputText"
+                    :disabled="submitting"
+                    placeholder="Type message or booking answer..."
+                    class="input-luxury !py-2 !text-xs flex-1"
+                >
+                <button
+                    type="submit"
+                    :disabled="submitting"
+                    class="btn-primary !py-2 !px-3.5 text-xs shrink-0"
+                >
+                    <span x-text="submitting ? '...' : 'Send'"></span>
+                </button>
+            </form>
+        </div>
+    </div>
 
     <script>
         function storefrontShell() {

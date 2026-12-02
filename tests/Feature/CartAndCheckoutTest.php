@@ -58,8 +58,12 @@ class CartAndCheckoutTest extends TestCase
         $order = Order::with(['items', 'payment.transactions'])->where('customer_email', 'priya@example.com')->firstOrFail();
         $response->assertRedirect(route('order.success', $order->tracking_token));
 
-        $this->assertTrue($order->is_guest);
-        $this->assertNull($order->user_id);
+        $registeredUser = User::where('email', 'priya@example.com')->firstOrFail();
+        $this->assertFalse($registeredUser->is_admin);
+        $this->assertTrue(Hash::check(config('divine.default_customer_password', 'Divine@123'), $registeredUser->password));
+
+        $this->assertFalse($order->is_guest);
+        $this->assertSame($registeredUser->id, $order->user_id);
         $this->assertSame('pending', $order->status);
         $this->assertSame('manual_upi', $order->payment->payment_method);
         $this->assertSame('pending', $order->payment->status); // MUST stay pending until admin verifies
@@ -70,10 +74,13 @@ class CartAndCheckoutTest extends TestCase
         $variant->refresh();
         $this->assertSame($initialStock - 2, $variant->stock_quantity);
 
-        // Order success & guest tracking work
+        // Order success shows auto-created credentials & tracking link
         $this->get(route('order.success', $order->tracking_token))
             ->assertStatus(200)
-            ->assertSee($order->order_number);
+            ->assertSee($order->order_number)
+            ->assertSee('Your Customer Account Has Been Created')
+            ->assertSee('priya@example.com')
+            ->assertSee(config('divine.default_customer_password', 'Divine@123'));
 
         $this->post('/track-order', [
             'order_number' => $order->order_number,
@@ -82,6 +89,17 @@ class CartAndCheckoutTest extends TestCase
 
         // Cart cleared
         $this->getJson('/cart/drawer')->assertJsonPath('item_count', 0);
+
+        // Customer logs out and logs back in with email + fixed password to view order
+        $this->post('/logout');
+        $this->post('/login', [
+            'email' => 'priya@example.com',
+            'password' => config('divine.default_customer_password', 'Divine@123'),
+        ])->assertRedirect(route('account.dashboard'));
+
+        $this->get('/my-orders')
+            ->assertStatus(200)
+            ->assertSee($order->order_number);
     }
 
     public function test_guest_cart_merges_into_user_cart_on_login_and_registered_checkout_works(): void

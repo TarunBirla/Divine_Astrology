@@ -35,20 +35,45 @@ class CheckoutService extends BaseService
 
             $user = Auth::user();
             $isGuest = $user === null;
+            $newlyRegistered = false;
+            $normalizedEmail = strtolower(trim($data['customer_email']));
 
-            // Optional account creation after guest checkout (never forced)
-            if ($isGuest && ! empty($data['create_account']) && ! empty($data['account_password'])) {
-                if (! User::where('email', $data['customer_email'])->exists()) {
+            // Auto-register customer BEFORE creating the order when checking out as guest
+            if ($isGuest) {
+                $existingUser = User::where('email', $normalizedEmail)->first();
+
+                if ($existingUser) {
+                    if (! $existingUser->is_admin) {
+                        $user = $existingUser;
+                        $isGuest = false;
+                        session()->flash('existing_account_linked', [
+                            'email' => $normalizedEmail,
+                        ]);
+                    }
+                } else {
+                    $hasCustomPassword = ! empty($data['create_account']) && ! empty($data['account_password']);
+                    $plainPassword = $hasCustomPassword
+                        ? $data['account_password']
+                        : (string) config('divine.default_customer_password', 'Divine@123');
+
                     $user = User::create([
                         'name' => $data['customer_name'],
-                        'email' => $data['customer_email'],
+                        'email' => $normalizedEmail,
                         'phone' => $data['customer_phone'],
-                        'password' => Hash::make($data['account_password']),
+                        'password' => Hash::make($plainPassword),
                         'is_admin' => false,
                         'is_active' => true,
                     ]);
+
                     Auth::login($user);
                     $isGuest = false;
+                    $newlyRegistered = true;
+
+                    session()->flash('guest_auto_registered', [
+                        'email' => $normalizedEmail,
+                        'password' => $plainPassword,
+                        'is_custom_password' => $hasCustomPassword,
+                    ]);
                 }
             }
 
@@ -60,13 +85,13 @@ class CheckoutService extends BaseService
                     $coupon->code,
                     $summary['subtotal'],
                     $user?->id,
-                    $data['customer_email']
+                    $normalizedEmail
                 );
                 $discountTotal = $this->couponService->calculateDiscount($coupon, $summary['subtotal']);
             }
 
-            // Save address for logged-in user if requested
-            if ($user && ! empty($data['save_address'])) {
+            // Save address automatically for newly auto-registered customer, or when requested by logged-in user
+            if ($user && ($newlyRegistered || ! empty($data['save_address']))) {
                 Address::create([
                     'user_id' => $user->id,
                     'label' => 'Checkout Address',

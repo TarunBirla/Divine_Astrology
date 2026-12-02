@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             RoleAndPermissionSeeder::class,
             SettingsAndShippingSeeder::class,
             CatalogSeeder::class,
+            ShowcaseUpgradeSeeder::class,
         ]);
     }
 }

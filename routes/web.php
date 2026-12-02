@@ -13,6 +13,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\ShopController;
+use App\Http\Controllers\ShowcaseController;
 use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
 
@@ -103,9 +104,13 @@ Route::post('/product/{product}/reviews', [ReviewController::class, 'store'])->n
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
-// Contact, Consultation Booking & CMS Pages
+// Contact, Consultation Booking, Certificates, Gallery & CMS Pages
+Route::get('/certificates', [ShowcaseController::class, 'certificates'])->name('certificates.index');
+Route::get('/gallery', [ShowcaseController::class, 'gallery'])->name('gallery.index');
+
 Route::get('/book', [BookingController::class, 'create'])->name('booking.create');
 Route::post('/book', [BookingController::class, 'store'])->name('booking.store');
+Route::post('/ai-assistant/book', [BookingController::class, 'storeFromAssistant'])->name('assistant.book');
 
 Route::get('/contact-us', [PageController::class, 'contact'])->name('contact');
 Route::post('/contact-us', [PageController::class, 'submitContact'])->name('contact.submit');

@@ -184,6 +184,76 @@ class SetupService extends BaseService
         }
     }
 
+    /**
+     * Non-destructive additive live upgrade: creates any new tables/columns
+     * and pushes only missing Certificates & Gallery records without modifying
+     * or deleting any existing store data.
+     */
+    public function runUpgrade(): array
+    {
+        $lock = Cache::lock('divine_astrology_upgrade_lock', 120);
+
+        if (! $lock->get()) {
+            throw new RuntimeException('Database upgrade is already in progress. Please wait a moment.');
+        }
+
+        try {
+            DB::connection()->getPdo();
+
+            $existingProducts = Schema::hasTable('products') ? (int) DB::table('products')->count() : 0;
+            $existingOrders = Schema::hasTable('orders') ? (int) DB::table('orders')->count() : 0;
+            $existingUsers = Schema::hasTable('users') ? (int) DB::table('users')->count() : 0;
+            $existingEnquiries = Schema::hasTable('enquiries') ? (int) DB::table('enquiries')->count() : 0;
+
+            Artisan::call('migrate', ['--force' => true]);
+            $migrationOutput = trim(Artisan::output());
+
+            Artisan::call('db:seed', [
+                '--class' => 'Database\\Seeders\\ShowcaseUpgradeSeeder',
+                '--force' => true,
+            ]);
+
+            foreach (['certificates', 'gallery_items'] as $newTable) {
+                if (! Schema::hasTable($newTable)) {
+                    throw new RuntimeException("Expected upgraded table missing: {$newTable}");
+                }
+            }
+
+            if (Schema::hasTable('enquiries')) {
+                foreach (['practice', 'preferred_date', 'preferred_time'] as $col) {
+                    if (! Schema::hasColumn('enquiries', $col)) {
+                        throw new RuntimeException("Expected booking column missing on enquiries: {$col}");
+                    }
+                }
+            }
+
+            try {
+                if (! file_exists(public_path('storage'))) {
+                    Artisan::call('storage:link');
+                }
+            } catch (Throwable $e) {
+                // Ignore if symlink restricted on shared hosting
+            }
+
+            Artisan::call('view:clear');
+
+            return [
+                'migration_output' => $migrationOutput !== '' ? $migrationOutput : 'Schema checked and up to date.',
+                'certificates_count' => (int) DB::table('certificates')->count(),
+                'gallery_count' => (int) DB::table('gallery_items')->count(),
+                'bookings_count' => Schema::hasTable('enquiries')
+                    ? (int) DB::table('enquiries')->where('type', 'booking')->count()
+                    : 0,
+                'products_preserved' => $existingProducts,
+                'orders_preserved' => $existingOrders,
+                'users_preserved' => $existingUsers,
+                'enquiries_preserved' => $existingEnquiries,
+            ];
+        } finally {
+            optional($lock)->release();
+        }
+    }
+
     private function ensureDatabaseExists(): void
     {
         try {

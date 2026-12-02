@@ -370,6 +370,15 @@
                     <p class="mt-2 text-xs leading-relaxed text-ink-muted">Spiritual attributes shared respectfully as cultural traditions, never medical claims.</p>
                 </div>
             </div>
+
+            <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+                <a href="{{ route('certificates.index') }}" class="btn-secondary btn-shimmer px-6 py-2.5 text-xs font-semibold">
+                    View Official Certificates &rarr;
+                </a>
+                <a href="{{ route('gallery.index') }}" class="btn-secondary btn-shimmer px-6 py-2.5 text-xs font-semibold">
+                    Explore Sanctuary Gallery
+                </a>
+            </div>
         </div>
     </section>
 

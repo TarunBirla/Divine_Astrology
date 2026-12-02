@@ -126,4 +126,50 @@
             </div>
         </div>
     </div>
+
+    {{-- Recent Consultation Bookings (/book) --}}
+    <div class="mt-8 card-luxury p-6">
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <h2 class="font-serif text-2xl font-semibold text-celestial">Recent Consultation Bookings (/book)</h2>
+                <p class="text-xs text-ink-muted">{{ $pendingBookingsCount ?? 0 }} new appointment request(s) awaiting confirmation</p>
+            </div>
+            <a href="{{ route('admin.bookings.index') }}" class="text-xs font-semibold text-champagne-dark hover:text-celestial">Manage All Bookings &rarr;</a>
+        </div>
+        @if (($recentBookings ?? collect())->isNotEmpty())
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="text-xs uppercase text-ink-muted border-b border-ivory-deep">
+                        <tr>
+                            <th class="py-2.5">Client</th>
+                            <th class="py-2.5">Practice</th>
+                            <th class="py-2.5">Preferred Schedule</th>
+                            <th class="py-2.5">Contact</th>
+                            <th class="py-2.5 text-right">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-ivory-deep/60">
+                        @foreach ($recentBookings as $booking)
+                            <tr>
+                                <td class="py-3 font-medium text-celestial">{{ $booking->name }}</td>
+                                <td class="py-3 text-ink">{{ $booking->resolved_practice ?? 'Consultation' }}</td>
+                                <td class="py-3 text-xs text-ink-muted">
+                                    {{ $booking->resolved_date ?? 'TBD' }}
+                                    @if ($booking->resolved_time) &bull; {{ $booking->resolved_time }} @endif
+                                </td>
+                                <td class="py-3 text-xs text-ink-muted">{{ $booking->phone }} &bull; {{ $booking->email }}</td>
+                                <td class="py-3 text-right">
+                                    <x-badge variant="{{ $booking->status === 'resolved' ? 'sage' : ($booking->status === 'in_review' ? 'gold' : 'celestial') }}">
+                                        {{ $booking->status === 'resolved' ? 'Confirmed' : ucfirst(str_replace('_', ' ', $booking->status)) }}
+                                    </x-badge>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @else
+            <p class="text-sm text-ink-muted">No consultation bookings submitted from /book yet.</p>
+        @endif
+    </div>
 @endsection
