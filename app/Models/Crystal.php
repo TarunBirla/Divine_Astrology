@@ -16,6 +16,7 @@ class Crystal extends Model
         'slug',
         'color',
         'chakra',
+        'element',
         'planet_association',
         'origin',
         'short_description',

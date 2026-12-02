@@ -66,6 +66,7 @@ class CrystalController extends Controller
             'slug' => ['nullable', 'string', 'max:140', 'unique:crystals,slug,' . ($ignoreId ?? 'NULL')],
             'color' => ['nullable', 'string', 'max:100'],
             'chakra' => ['nullable', 'string', 'max:100'],
+            'element' => ['nullable', 'string', 'max:100'],
             'planet_association' => ['nullable', 'string', 'max:100'],
             'origin' => ['nullable', 'string', 'max:120'],
             'short_description' => ['nullable', 'string'],
