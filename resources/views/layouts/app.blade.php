@@ -28,12 +28,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=7">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=8">
     <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=2">
     <script src="{{ asset('js/lucide.min.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
     <script src="{{ asset('js/pwa.js') }}?v=1" defer></script>
-    <script src="{{ asset('js/assistant.js') }}?v=1" defer></script>
+    <script src="{{ asset('js/assistant.js') }}?v=2" defer></script>
     <script src="{{ asset('js/animations.js') }}?v=2" defer></script>
     <script src="{{ asset('js/alpine.min.js') }}" defer></script>
     @stack('styles')
@@ -554,7 +554,7 @@
         <span class="floating-btn-label">WhatsApp</span>
     </a>
 
-    {{-- Fixed AI Assistant Button + Interactive Booking Chat Modal --}}
+    {{-- Fixed AI Assistant Button + Interactive Guided Menu & Booking Modal --}}
     <div
         x-data="divineAssistant({
             minDate: @js(now()->format('Y-m-d')),
@@ -569,8 +569,11 @@
                 certificates: @js(route('certificates.index')),
                 gallery: @js(route('gallery.index')),
                 shop: @js(route('shop')),
+                gifting: @js(route('gifting.index')),
+                about: @js(route('pages.about')),
                 contact: @js(route('contact')),
                 track: @js(route('order.track')),
+                login: @js(auth()->check() ? route('account.orders') : route('login')),
                 whatsapp: @js($waHref),
             }
         })"
@@ -588,83 +591,225 @@
         </button>
 
         <div x-show="open" x-cloak class="ai-chat-panel" role="dialog" aria-label="Divine Astrology AI Assistant">
-            <div style="background: linear-gradient(135deg, #4A2852 0%, #5B3A62 100%);" class="px-4 py-3.5 text-white flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <span class="h-8 w-8 rounded-full bg-white/15 border border-[#C8A46B]/60 flex items-center justify-center text-[#C8A46B]">
+            {{-- Header --}}
+            <div style="background: linear-gradient(135deg, #4A2852 0%, #5B3A62 100%);" class="px-4 py-3 text-white flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="h-8 w-8 rounded-full bg-white/15 border border-[#C8A46B]/60 flex items-center justify-center text-[#C8A46B] shrink-0">
                         <i data-lucide="sparkles" class="w-4 h-4"></i>
                     </span>
-                    <div>
-                        <p class="font-serif text-lg font-medium leading-none">Divine Assistant</p>
-                        <p class="text-[10px] uppercase tracking-[0.16em] text-[#C8A46B] mt-0.5">Instant Booking &amp; Guidance</p>
+                    <div class="min-w-0">
+                        <p class="font-serif text-lg font-medium leading-none truncate">Divine Assistant</p>
+                        <p class="text-[10px] uppercase tracking-[0.16em] text-[#C8A46B] mt-0.5 truncate">Tap Options &bull; Book &amp; Explore</p>
                     </div>
                 </div>
-                <button type="button" @click="open = false" class="p-1.5 rounded-full hover:bg-white/10 text-white" aria-label="Close AI Assistant">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button
+                        type="button"
+                        @click="resetMenu(true)"
+                        class="rounded-full bg-white/15 hover:bg-white/25 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white transition"
+                        title="Back to Main Menu"
+                    >
+                        Menu
+                    </button>
+                    <button type="button" @click="open = false" class="p-1.5 rounded-full hover:bg-white/10 text-white" aria-label="Close AI Assistant">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
             </div>
 
-            <div x-ref="chatScroll" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#FAF7F2] text-xs">
+            {{-- Conversation Body --}}
+            <div x-ref="chatScroll" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-[#FAF7F2] text-xs">
                 <template x-for="msg in messages" :key="msg.id">
                     <div :class="msg.sender === 'user' ? 'flex justify-end' : 'flex justify-start'">
                         <div
                             :class="msg.sender === 'user'
-                                ? 'bg-[#5B3A62] text-white rounded-2xl rounded-br-sm px-3.5 py-2.5 max-w-[82%]'
-                                : 'bg-white border border-[#E6DCEB] text-ink rounded-2xl rounded-bl-sm px-3.5 py-2.5 max-w-[90%] shadow-sm'"
+                                ? 'bg-[#5B3A62] text-white rounded-2xl rounded-br-sm px-3.5 py-2 max-w-[82%] font-medium'
+                                : 'bg-white border border-[#E6DCEB] text-ink rounded-2xl rounded-bl-sm p-3.5 w-full shadow-sm'"
                         >
                             <p class="leading-relaxed" x-text="msg.text"></p>
 
-                            <template x-if="msg.practiceOptions">
-                                <div class="mt-2.5 flex flex-wrap gap-1.5">
-                                    <template x-for="p in msg.practiceOptions" :key="p">
-                                        <button
-                                            type="button"
-                                            @click="selectPractice(p)"
-                                            class="rounded-full border border-[#C8A46B]/60 bg-lavender-band px-2.5 py-1 text-[11px] font-semibold text-[#5B3A62] hover:bg-[#5B3A62] hover:text-white transition"
-                                            x-text="p"
-                                        ></button>
-                                    </template>
-                                </div>
-                            </template>
-
-                            <template x-if="msg.showDatePicker && bookingStep === 'date'">
-                                <div class="mt-2.5 flex items-center gap-2">
-                                    <input
-                                        type="date"
-                                        x-model="dateInput"
-                                        min="{{ now()->format('Y-m-d') }}"
-                                        class="input-luxury !py-1.5 !text-xs flex-1"
-                                    >
-                                    <button
-                                        type="button"
-                                        @click="confirmDate()"
-                                        class="rounded-lg bg-[#5B3A62] text-white px-3 py-1.5 text-[11px] font-semibold"
-                                    >
-                                        Next
+                            {{-- 1. Main Quick Menu Cards --}}
+                            <template x-if="msg.isWelcomeMenu">
+                                <div class="mt-3 space-y-2">
+                                    <button type="button" @click="openBookingFlow()" class="assistant-option-card">
+                                        <div>
+                                            <span class="block text-xs font-semibold text-[#5B3A62]">Book Consultation</span>
+                                            <span class="block text-[11px] text-ink-muted">Book with Ankita Garg in 3 easy steps</span>
+                                        </div>
+                                        <span class="text-xs font-bold text-[#A68249]">&rarr;</span>
                                     </button>
+
+                                    <button type="button" @click="openCrystalFinder()" class="assistant-option-card">
+                                        <div>
+                                            <span class="block text-xs font-semibold text-[#5B3A62]">Find Right Crystal</span>
+                                            <span class="block text-[11px] text-ink-muted">Choose by Wealth, Love, Peace or Protection</span>
+                                        </div>
+                                        <span class="text-xs font-bold text-[#A68249]">&rarr;</span>
+                                    </button>
+
+                                    <button type="button" @click="openShopMenu()" class="assistant-option-card">
+                                        <div>
+                                            <span class="block text-xs font-semibold text-[#5B3A62]">Browse Shop &amp; Gift Boxes</span>
+                                            <span class="block text-[11px] text-ink-muted">Crystals, bracelets, Rudraksha &amp; gallery</span>
+                                        </div>
+                                        <span class="text-xs font-bold text-[#A68249]">&rarr;</span>
+                                    </button>
+
+                                    <button type="button" @click="openOrderHelp()" class="assistant-option-card">
+                                        <div>
+                                            <span class="block text-xs font-semibold text-[#5B3A62]">Track Order / My Account</span>
+                                            <span class="block text-[11px] text-ink-muted">Check order status or sign in</span>
+                                        </div>
+                                        <span class="text-xs font-bold text-[#A68249]">&rarr;</span>
+                                    </button>
+
+                                    <a href="{{ $waHref }}" target="_blank" rel="noopener" class="assistant-option-card">
+                                        <div>
+                                            <span class="block text-xs font-semibold text-emerald-800">Chat on WhatsApp</span>
+                                            <span class="block text-[11px] text-ink-muted">{{ $waDisplay }}</span>
+                                        </div>
+                                        <span class="text-xs font-bold text-emerald-800">&rarr;</span>
+                                    </a>
                                 </div>
                             </template>
 
-                            <template x-if="msg.timeOptions">
-                                <div class="mt-2.5 flex flex-wrap gap-1.5">
-                                    <template x-for="slot in msg.timeOptions" :key="slot">
-                                        <button
-                                            type="button"
-                                            @click="selectTime(slot)"
-                                            class="rounded-full border border-[#C8A46B]/60 bg-lavender-band px-2.5 py-1 text-[11px] font-semibold text-[#5B3A62] hover:bg-[#5B3A62] hover:text-white transition"
-                                            x-text="slot"
-                                        ></button>
+                            {{-- 2. Crystal Goal Picker Cards --}}
+                            <template x-if="msg.showCrystalGoals">
+                                <div class="mt-3 space-y-1.5">
+                                    <template x-for="goal in crystalGoals" :key="goal.key">
+                                        <button type="button" @click="pickCrystalGoal(goal)" class="assistant-option-card">
+                                            <div>
+                                                <span class="block text-xs font-semibold text-[#5B3A62]" x-text="goal.label"></span>
+                                                <span class="block text-[11px] text-[#A68249]" x-text="goal.crystal"></span>
+                                            </div>
+                                            <span class="text-xs font-bold text-[#5B3A62]">&rarr;</span>
+                                        </button>
                                     </template>
                                 </div>
                             </template>
 
-                            <template x-if="msg.chips && msg.chips.length">
-                                <div class="mt-2.5 flex flex-wrap gap-1.5">
-                                    <template x-for="(chip, ci) in msg.chips" :key="ci">
+                            {{-- 3. Visual 3-Step Booking Widget Inside Chat --}}
+                            <template x-if="msg.showBookingWidget">
+                                <div class="mt-3 pt-3 border-t border-[#EFE8F5]">
+                                    {{-- Step 1: Choose Practice --}}
+                                    <div x-show="bookingCardStep === 'practice'" class="space-y-2">
+                                        <p class="text-[11px] font-semibold uppercase tracking-wider text-[#A68249]">Step 1 of 3 &bull; Choose Service</p>
+                                        <template x-for="p in practiceList" :key="p.key">
+                                            <button type="button" @click="selectBookingPractice(p.key)" class="assistant-option-card">
+                                                <div>
+                                                    <span class="block text-xs font-semibold text-[#5B3A62]" x-text="p.key"></span>
+                                                    <span class="block text-[11px] text-ink-muted" x-text="p.desc"></span>
+                                                </div>
+                                                <span class="text-xs font-bold text-[#A68249]">&rarr;</span>
+                                            </button>
+                                        </template>
+                                    </div>
+
+                                    {{-- Step 2: Date & Time --}}
+                                    <div x-show="bookingCardStep === 'schedule'" class="space-y-3">
+                                        <div class="flex items-center justify-between">
+                                            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#A68249]">Step 2 of 3 &bull; Date &amp; Time</p>
+                                            <span class="text-[11px] font-semibold text-[#5B3A62]" x-text="form.practice"></span>
+                                        </div>
+
+                                        <div>
+                                            <label class="block text-[11px] font-semibold text-ink-muted mb-1">Preferred Date *</label>
+                                            <input type="date" x-model="form.preferred_date" min="{{ now()->format('Y-m-d') }}" class="input-luxury !py-2 !text-xs w-full">
+                                        </div>
+
+                                        <div>
+                                            <label class="block text-[11px] font-semibold text-ink-muted mb-1.5">Preferred Time (IST)</label>
+                                            <div class="grid grid-cols-2 gap-1.5">
+                                                <template x-for="slot in timeSlots" :key="slot">
+                                                    <button
+                                                        type="button"
+                                                        @click="form.preferred_time = slot"
+                                                        :class="form.preferred_time === slot ? 'bg-[#5B3A62] text-white border-[#5B3A62]' : 'bg-white text-ink border-[#E6DCEB] hover:border-[#C8A46B]'"
+                                                        class="rounded-lg border py-1.5 px-2 text-xs font-semibold transition"
+                                                        x-text="slot"
+                                                    ></button>
+                                                </template>
+                                            </div>
+                                        </div>
+
+                                        <template x-if="bookingError">
+                                            <p class="text-[11px] text-red-600 font-medium" x-text="bookingError"></p>
+                                        </template>
+
+                                        <div class="flex items-center justify-between gap-2 pt-1">
+                                            <button type="button" @click="bookingCardStep = 'practice'" class="btn-secondary !py-1.5 !px-3 text-xs">&larr; Back</button>
+                                            <button type="button" @click="goToDetailsStep()" class="btn-primary !py-1.5 !px-4 text-xs">Next: Your Details &rarr;</button>
+                                        </div>
+                                    </div>
+
+                                    {{-- Step 3: Contact Details --}}
+                                    <div x-show="bookingCardStep === 'details'" class="space-y-2.5">
+                                        <div class="flex items-center justify-between">
+                                            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#A68249]">Step 3 of 3 &bull; Contact Info</p>
+                                            <button type="button" @click="bookingCardStep = 'schedule'" class="text-[11px] text-[#5B3A62] underline">&larr; Change Date</button>
+                                        </div>
+
+                                        <div class="rounded-lg bg-lavender-band/70 px-3 py-2 text-[11px] text-[#5B3A62] font-medium">
+                                            <span x-text="form.practice"></span> &bull; <span x-text="form.preferred_date"></span> (<span x-text="form.preferred_time"></span>)
+                                        </div>
+
+                                        <div>
+                                            <label class="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted mb-0.5">Full Name *</label>
+                                            <input type="text" x-model="form.name" placeholder="Enter your full name" class="input-luxury !py-1.5 !text-xs w-full">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted mb-0.5">Mobile / WhatsApp Number *</label>
+                                            <input type="text" x-model="form.phone" placeholder="10-digit mobile number" class="input-luxury !py-1.5 !text-xs w-full">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted mb-0.5">Email Address *</label>
+                                            <input type="email" x-model="form.email" placeholder="you@example.com" class="input-luxury !py-1.5 !text-xs w-full">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted mb-0.5">Question / Note (Optional)</label>
+                                            <textarea x-model="form.message" rows="2" placeholder="Birth details or question..." class="input-luxury !py-1.5 !text-xs w-full"></textarea>
+                                        </div>
+
+                                        <template x-if="bookingError">
+                                            <p class="text-[11px] text-red-600 font-medium" x-text="bookingError"></p>
+                                        </template>
+
                                         <button
                                             type="button"
-                                            @click="handleChip(chip)"
-                                            class="rounded-full bg-[#5B3A62] text-white px-2.5 py-1 text-[11px] font-medium hover:opacity-90 transition"
-                                            x-text="chip.label"
+                                            @click="submitBookingForm()"
+                                            :disabled="submitting"
+                                            class="btn-primary w-full justify-center !py-2 text-xs"
+                                        >
+                                            <span x-text="submitting ? 'Saving Booking...' : 'Confirm & Book Consultation ✓'"></span>
+                                        </button>
+                                    </div>
+
+                                    {{-- Step 4: Confirmed Summary --}}
+                                    <div x-show="bookingCardStep === 'done' && lastBooking" class="space-y-3 rounded-xl bg-emerald-100/70 border border-emerald-200 p-3.5 text-xs">
+                                        <p class="font-semibold text-emerald-800 text-sm">Consultation Request Confirmed!</p>
+                                        <p class="text-ink">Thank you, <strong x-text="lastBooking?.name"></strong>. Ankita Garg &amp; our team will connect with you shortly.</p>
+                                        <div class="rounded-lg bg-white p-2.5 text-[11px] space-y-1 text-ink-muted border border-emerald-200">
+                                            <div><strong>Practice:</strong> <span class="text-celestial" x-text="lastBooking?.practice"></span></div>
+                                            <div><strong>Date:</strong> <span x-text="lastBooking?.preferred_date"></span> (<span x-text="lastBooking?.preferred_time"></span>)</div>
+                                        </div>
+                                        <div class="flex flex-wrap gap-2">
+                                            <a href="{{ $waHref }}" target="_blank" rel="noopener" class="btn-primary !py-1.5 !px-3 text-[11px]">Chat on WhatsApp</a>
+                                            <button type="button" @click="resetMenu(true)" class="btn-secondary !py-1.5 !px-3 text-[11px]">Main Menu</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+
+                            {{-- Action Link Buttons --}}
+                            <template x-if="msg.actionButtons && msg.actionButtons.length">
+                                <div class="mt-3 flex flex-wrap gap-1.5">
+                                    <template x-for="(btn, bi) in msg.actionButtons" :key="bi">
+                                        <button
+                                            type="button"
+                                            @click="handleActionButton(btn)"
+                                            :class="btn.primary ? 'bg-[#5B3A62] text-white' : 'bg-lavender-band text-[#5B3A62] border border-[#C8A46B]/50'"
+                                            class="rounded-full px-3 py-1.5 text-[11px] font-semibold hover:opacity-90 transition"
+                                            x-text="btn.label"
                                         ></button>
                                     </template>
                                 </div>
@@ -674,12 +819,13 @@
                 </template>
             </div>
 
+            {{-- Footer Input --}}
             <form @submit.prevent="sendUserMessage()" class="p-3 bg-white border-t border-[#E6DCEB] flex items-center gap-2">
                 <input
                     type="text"
                     x-model="inputText"
                     :disabled="submitting"
-                    placeholder="Type message or booking answer..."
+                    placeholder="Ask anything (e.g. Book, Pyrite, Order)..."
                     class="input-luxury !py-2 !text-xs flex-1"
                 >
                 <button
@@ -687,7 +833,7 @@
                     :disabled="submitting"
                     class="btn-primary !py-2 !px-3.5 text-xs shrink-0"
                 >
-                    <span x-text="submitting ? '...' : 'Send'"></span>
+                    Ask
                 </button>
             </form>
         </div>

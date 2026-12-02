@@ -2,19 +2,70 @@ function divineAssistant(config) {
     return {
         open: false,
         inputText: '',
-        bookingStep: null,
-        dateInput: config.minDate || '',
         submitting: false,
-        practices: config.practices || [
-            'Numerology Reading',
-            'Tarot Guidance',
-            'Candle Healing',
-            'Pendulum Reading',
-            'Crystal Consultation',
+        bookingError: '',
+        bookingCardStep: null, // null | 'practice' | 'schedule' | 'details' | 'done'
+        lastBooking: null,
+        practiceList: [
+            { key: 'Numerology Reading', desc: 'Discover patterns in your birth numbers & path.' },
+            { key: 'Tarot Guidance', desc: 'Gain compassionate perspective on decisions.' },
+            { key: 'Candle Healing', desc: 'Calm intention ritual for clarity & stillness.' },
+            { key: 'Pendulum Reading', desc: 'Focused intuitive reflection on key questions.' },
+            { key: 'Crystal Consultation', desc: 'Personalized crystal pairing for your goals.' },
         ],
         timeSlots: ['Flexible', 'Morning', 'Afternoon', 'Evening'],
+        crystalGoals: [
+            {
+                key: 'wealth',
+                label: 'Wealth, Career & Growth',
+                crystal: 'Pyrite & Citrine',
+                chakraElement: 'Root / Solar Plexus • Earth & Fire Elements',
+                advice: 'Pyrite and Citrine are traditionally loved for workspaces, confidence, and abundance intentions.',
+                url: config.urls.shop + '?meaning=wealth-abundance',
+            },
+            {
+                key: 'love',
+                label: 'Love, Warmth & Relationships',
+                crystal: 'Rose Quartz',
+                chakraElement: 'Heart Chakra • Air Element',
+                advice: 'Rose Quartz gently nurtures compassion, emotional balance, and harmonious relationships.',
+                url: config.urls.shop + '?meaning=love-harmony',
+            },
+            {
+                key: 'calm',
+                label: 'Peace, Stress Relief & Sleep',
+                crystal: 'Amethyst & Howlite',
+                chakraElement: 'Third Eye / Crown • Space Element',
+                advice: 'Amethyst is cherished for evening relaxation, calm stillness, and restful meditation corners.',
+                url: config.urls.shop + '?meaning=calm-peace',
+            },
+            {
+                key: 'protection',
+                label: 'Aura Protection & Grounding',
+                crystal: 'Black Tourmaline & Black Obsidian',
+                chakraElement: 'Root Chakra • Earth Element',
+                advice: 'Black Tourmaline helps create grounded boundaries near home entryways or office desks.',
+                url: config.urls.shop + '?meaning=protection',
+            },
+            {
+                key: 'focus',
+                label: 'Confidence & Mental Focus',
+                crystal: 'Tiger Eye & Lapis',
+                chakraElement: 'Solar Plexus / Throat • Fire, Earth & Water',
+                advice: 'Tiger Eye encourages steadiness and decisive focus during busy workdays.',
+                url: config.urls.shop + '?meaning=confidence-focus',
+            },
+            {
+                key: 'meditation',
+                label: 'Spiritual Healing & Clarity',
+                crystal: 'Clear Quartz & Labradorite',
+                chakraElement: 'All Chakras • Universal Balance',
+                advice: 'Clear Quartz amplifies quiet daily intention and pairs effortlessly with every crystal.',
+                url: config.urls.crystals,
+            },
+        ],
         form: {
-            practice: '',
+            practice: 'Numerology Reading',
             preferred_date: config.minDate || '',
             preferred_time: 'Flexible',
             name: config.userName || '',
@@ -22,26 +73,34 @@ function divineAssistant(config) {
             phone: config.userPhone || '',
             message: '',
         },
-        messages: [
-            {
-                id: 1,
-                sender: 'bot',
-                text: 'Namaste! Welcome to Divine Astrology by Ankita Garg. I can help you book a consultation right here in chat, or answer questions about crystals, certificates & orders.',
-                chips: [
-                    { label: 'Book a Consultation', action: 'start_booking' },
-                    { label: 'Explore Crystals', url: config.urls.crystals },
-                    { label: 'Official Certificates', url: config.urls.certificates },
-                    { label: 'WhatsApp Us', url: config.urls.whatsapp, external: true },
-                ],
-            },
-        ],
-        nextMsgId: 2,
+        messages: [],
+        nextMsgId: 1,
+
+        init() {
+            this.resetMenu(false);
+        },
 
         toggle() {
             this.open = !this.open;
             if (this.open) {
                 this.scrollToBottom();
             }
+        },
+
+        resetMenu(pushNotice) {
+            this.bookingCardStep = null;
+            this.bookingError = '';
+            if (pushNotice !== false) {
+                this.messages = [];
+                this.nextMsgId = 1;
+            }
+            this.messages.push({
+                id: this.nextMsgId++,
+                sender: 'bot',
+                isWelcomeMenu: true,
+                text: 'Namaste! Choose what you would like to do below—simply tap any option:',
+            });
+            this.scrollToBottom();
         },
 
         pushBot(text, extra) {
@@ -71,67 +130,95 @@ function divineAssistant(config) {
             });
         },
 
-        handleChip(chip) {
-            if (chip.url) {
-                if (chip.external) {
-                    window.open(chip.url, '_blank', 'noopener');
+        openBookingFlow() {
+            this.bookingError = '';
+            this.bookingCardStep = 'practice';
+            if (!this.form.preferred_date) {
+                this.form.preferred_date = config.minDate || '';
+            }
+            this.pushUser('Book a Consultation');
+            this.pushBot('Let us book your session with Ankita Garg in 3 quick taps:', {
+                showBookingWidget: true,
+            });
+        },
+
+        selectBookingPractice(practiceKey) {
+            this.form.practice = practiceKey;
+            this.bookingError = '';
+            this.bookingCardStep = 'schedule';
+            this.scrollToBottom();
+        },
+
+        goToDetailsStep() {
+            this.bookingError = '';
+            if (!this.form.preferred_date) {
+                this.bookingError = 'Please choose your preferred date.';
+                return;
+            }
+            this.bookingCardStep = 'details';
+            this.scrollToBottom();
+        },
+
+        openCrystalFinder() {
+            this.bookingCardStep = null;
+            this.pushUser('Help me choose a Crystal');
+            this.pushBot('Select your main goal or intention to get an instant recommendation:', {
+                showCrystalGoals: true,
+            });
+        },
+
+        pickCrystalGoal(goal) {
+            this.pushUser(goal.label);
+            this.pushBot(
+                'Recommended: ' + goal.crystal + ' (' + goal.chakraElement + '). ' + goal.advice,
+                {
+                    actionButtons: [
+                        { label: 'Explore Matching Collection', url: goal.url, primary: true },
+                        { label: 'View All 30 Crystals', url: config.urls.crystals },
+                        { label: 'Book Personal Guidance', action: 'book' },
+                    ],
+                }
+            );
+        },
+
+        openShopMenu() {
+            this.pushUser('Explore Shop & Gifting');
+            this.pushBot('Browse our ethically sourced collections curated for everyday mindfulness:', {
+                actionButtons: [
+                    { label: 'Shop All Products', url: config.urls.shop, primary: true },
+                    { label: 'Crystal Collection (30 Guide)', url: config.urls.crystals },
+                    { label: 'Gifting & Corporate Boxes', url: config.urls.gifting },
+                    { label: 'View Gallery (10 Photos)', url: config.urls.gallery },
+                ],
+            });
+        },
+
+        openOrderHelp() {
+            this.pushUser('Track Order / Account');
+            this.pushBot('You can check live order status using your Order Number or log in to My Orders:', {
+                actionButtons: [
+                    { label: 'Track Order Status', url: config.urls.track, primary: true },
+                    { label: 'Customer Login / My Orders', url: config.urls.login },
+                    { label: 'Install Mobile App Guide', url: config.urls.contact },
+                ],
+            });
+        },
+
+        handleActionButton(btn) {
+            if (btn.url) {
+                if (btn.external) {
+                    window.open(btn.url, '_blank', 'noopener');
                 } else {
-                    window.location.href = chip.url;
+                    window.location.href = btn.url;
                 }
                 return;
             }
-            if (chip.action === 'start_booking') {
-                this.startBookingFlow();
-            } else if (chip.action === 'skip_notes') {
-                this.form.message = '';
-                this.pushUser('Skip notes & submit booking');
-                this.submitBooking();
-            }
-        },
-
-        startBookingFlow() {
-            this.bookingStep = 'practice';
-            this.form.practice = '';
-            this.pushUser('I want to book a consultation');
-            this.pushBot('Let us book your personal consultation right here! First, choose a practice:', {
-                practiceOptions: this.practices,
-            });
-        },
-
-        selectPractice(practice) {
-            if (this.bookingStep !== 'practice') return;
-            this.form.practice = practice;
-            this.bookingStep = 'date';
-            this.pushUser(practice);
-            this.pushBot('Great choice. Select your preferred consultation date below:', {
-                showDatePicker: true,
-            });
-        },
-
-        confirmDate() {
-            const val = (this.dateInput || '').trim();
-            if (!val) {
-                this.pushBot('Please select a valid date (today or upcoming).');
-                return;
-            }
-            this.form.preferred_date = val;
-            this.bookingStep = 'time';
-            this.pushUser(val);
-            this.pushBot('Preferred time slot (IST)? Choose one below:', {
-                timeOptions: this.timeSlots,
-            });
-        },
-
-        selectTime(slot) {
-            if (this.bookingStep !== 'time') return;
-            this.form.preferred_time = slot;
-            this.bookingStep = 'name';
-            this.pushUser(slot);
-            if (this.form.name) {
-                this.pushBot('Your Full Name? (Type below or press Enter to confirm "' + this.form.name + '")');
-                this.inputText = this.form.name;
-            } else {
-                this.pushBot('May I have your Full Name?');
+            if (btn.action === 'book') {
+                this.openBookingFlow();
+            } else if (btn.action === 'crystals') {
+                this.openCrystalFinder();
+            } else if (btn.action === 'menu') {
+                this.resetMenu(true);
             }
         },
 
@@ -139,113 +226,89 @@ function divineAssistant(config) {
             const text = (this.inputText || '').trim();
             if (!text || this.submitting) return;
             this.inputText = '';
-
-            if (this.bookingStep === 'name') {
-                if (text.length < 2) {
-                    this.pushBot('Please enter your full name (at least 2 characters).');
-                    return;
-                }
-                this.form.name = text;
-                this.bookingStep = 'email';
-                this.pushUser(text);
-                if (this.form.email) {
-                    this.pushBot('What is your Email address for confirmation? (Or confirm below)');
-                    this.inputText = this.form.email;
-                } else {
-                    this.pushBot('Please enter your Email Address:');
-                }
-                return;
-            }
-
-            if (this.bookingStep === 'email') {
-                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) {
-                    this.pushBot('Please enter a valid email address (for example: name@example.com).');
-                    return;
-                }
-                this.form.email = text;
-                this.bookingStep = 'phone';
-                this.pushUser(text);
-                if (this.form.phone) {
-                    this.pushBot('Please share your Mobile / WhatsApp number:');
-                    this.inputText = this.form.phone;
-                } else {
-                    this.pushBot('Please enter your 10-digit Mobile / WhatsApp number:');
-                }
-                return;
-            }
-
-            if (this.bookingStep === 'phone') {
-                if (text.length < 7) {
-                    this.pushBot('Please enter a valid phone number (at least 7 digits).');
-                    return;
-                }
-                this.form.phone = text;
-                this.bookingStep = 'notes';
-                this.pushUser(text);
-                this.pushBot('Finally, type any specific questions or intentions (or click Skip & Submit):', {
-                    chips: [{ label: 'Skip Notes & Submit Booking', action: 'skip_notes' }],
-                });
-                return;
-            }
-
-            if (this.bookingStep === 'notes') {
-                this.form.message = text;
-                this.pushUser(text);
-                this.submitBooking();
-                return;
-            }
-
             this.pushUser(text);
-            this.answerGeneralQuery(text);
-        },
 
-        answerGeneralQuery(text) {
             const q = text.toLowerCase();
-            if (q.includes('book') || q.includes('consult') || q.includes('appoint') || q.includes('tarot') || q.includes('numerology') || q.includes('healing')) {
-                this.bookingStep = 'practice';
-                this.pushBot('I can book your appointment right here! Select a practice to begin:', {
-                    practiceOptions: this.practices,
-                });
+
+            // Check matching crystal goals by keyword
+            if (q.includes('wealth') || q.includes('money') || q.includes('job') || q.includes('business') || q.includes('pyrite') || q.includes('citrine')) {
+                this.pickCrystalGoal(this.crystalGoals[0]);
                 return;
             }
-            if (q.includes('whatsapp') || q.includes('phone') || q.includes('call') || q.includes('contact')) {
-                this.pushBot('You can message us directly on WhatsApp at ' + config.whatsappDisplay + '.', {
-                    chips: [
-                        { label: 'Open WhatsApp Chat', url: config.urls.whatsapp, external: true },
-                        { label: 'Contact & App Page', url: config.urls.contact },
+            if (q.includes('love') || q.includes('relation') || q.includes('marriage') || q.includes('rose')) {
+                this.pickCrystalGoal(this.crystalGoals[1]);
+                return;
+            }
+            if (q.includes('peace') || q.includes('stress') || q.includes('sleep') || q.includes('calm') || q.includes('amethyst')) {
+                this.pickCrystalGoal(this.crystalGoals[2]);
+                return;
+            }
+            if (q.includes('protect') || q.includes('negativ') || q.includes('evil') || q.includes('tourmaline')) {
+                this.pickCrystalGoal(this.crystalGoals[3]);
+                return;
+            }
+            if (q.includes('book') || q.includes('consult') || q.includes('appoint') || q.includes('tarot') || q.includes('numerology') || q.includes('healing') || q.includes('session')) {
+                this.openBookingFlow();
+                return;
+            }
+            if (q.includes('crystal') || q.includes('stone') || q.includes('chakra') || q.includes('recommend')) {
+                this.openCrystalFinder();
+                return;
+            }
+            if (q.includes('order') || q.includes('track') || q.includes('login') || q.includes('account')) {
+                this.openOrderHelp();
+                return;
+            }
+            if (q.includes('certif') || q.includes('diploma') || q.includes('ankita')) {
+                this.pushBot('Ankita Garg is a certified Lal Kitab Astrologer & Crystal Healer from Academy Of Vedic Vidya.', {
+                    actionButtons: [
+                        { label: 'View Official Certificates', url: config.urls.certificates, primary: true },
+                        { label: 'About Ankita Garg', url: config.urls.about },
                     ],
                 });
                 return;
             }
-            if (q.includes('certif') || q.includes('diploma') || q.includes('ankita')) {
-                this.pushBot('Ankita Garg holds official diplomas in Lal Kitab Astrology and Crystal Healing from Academy Of Vedic Vidya.', {
-                    chips: [{ label: 'View Certificates', url: config.urls.certificates }],
-                });
-                return;
-            }
-            if (q.includes('gallery') || q.includes('photo') || q.includes('img') || q.includes('image')) {
-                this.pushBot('Explore our Sanctuary Gallery showcasing our crystals, healing space, and reference chart.', {
-                    chips: [{ label: 'Open Gallery', url: config.urls.gallery }],
-                });
-                return;
-            }
-            if (q.includes('order') || q.includes('track')) {
-                this.pushBot('You can track any order with your Order Number or log into My Account.', {
-                    chips: [{ label: 'Track Order', url: config.urls.track }],
+            if (q.includes('whatsapp') || q.includes('call') || q.includes('phone') || q.includes('contact')) {
+                this.pushBot('Connect directly on WhatsApp at ' + config.whatsappDisplay + '.', {
+                    actionButtons: [
+                        { label: 'Open WhatsApp Now', url: config.urls.whatsapp, external: true, primary: true },
+                        { label: 'Contact & Install App Page', url: config.urls.contact },
+                    ],
                 });
                 return;
             }
 
-            this.pushBot('Thank you for reaching out! Choose an option below to continue:', {
-                chips: [
-                    { label: 'Book a Consultation', action: 'start_booking' },
-                    { label: 'Shop Sanctuary', url: config.urls.shop },
-                    { label: 'WhatsApp ' + config.whatsappDisplay, url: config.urls.whatsapp, external: true },
-                ],
+            this.pushBot('Here are quick options to help you right away:', {
+                isWelcomeMenu: true,
             });
         },
 
-        async submitBooking() {
+        async submitBookingForm() {
+            this.bookingError = '';
+
+            if (!this.form.practice) {
+                this.bookingError = 'Please select a practice.';
+                this.bookingCardStep = 'practice';
+                return;
+            }
+            if (!this.form.preferred_date) {
+                this.bookingError = 'Please select your preferred date.';
+                this.bookingCardStep = 'schedule';
+                return;
+            }
+            if (!this.form.name || this.form.name.trim().length < 2) {
+                this.bookingError = 'Please enter your Full Name.';
+                return;
+            }
+            if (!this.form.phone || this.form.phone.trim().length < 7) {
+                this.bookingError = 'Please enter a valid Phone / WhatsApp number.';
+                return;
+            }
+            if (!this.form.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.form.email.trim())) {
+                this.bookingError = 'Please enter a valid Email address.';
+                return;
+            }
+
             this.submitting = true;
             try {
                 const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
@@ -260,22 +323,16 @@ function divineAssistant(config) {
                 });
                 const data = await res.json();
                 if (!res.ok) {
-                    const firstErr = data?.errors ? Object.values(data.errors)[0]?.[0] : (data?.message || 'Unable to submit booking.');
-                    this.pushBot('Oops: ' + firstErr);
+                    const firstErr = data?.errors ? Object.values(data.errors)[0]?.[0] : (data?.message || 'Could not save booking. Please check details.');
+                    this.bookingError = firstErr;
                     return;
                 }
-                this.bookingStep = null;
-                this.pushBot(
-                    'Booking Confirmed for ' + data.booking.name + '! Practice: ' + data.booking.practice + ' • Date: ' + (data.booking.preferred_date || this.form.preferred_date) + ' (' + data.booking.preferred_time + '). Our team will connect shortly.',
-                    {
-                        chips: [
-                            { label: 'Open Full /book Page', url: config.urls.bookPage },
-                            { label: 'Chat on WhatsApp', url: config.urls.whatsapp, external: true },
-                        ],
-                    }
-                );
+
+                this.lastBooking = data.booking;
+                this.bookingCardStep = 'done';
+                this.scrollToBottom();
             } catch (e) {
-                this.pushBot('Network error while saving your booking. Please try again or use WhatsApp.');
+                this.bookingError = 'Network issue while submitting. Please try again or tap WhatsApp below.';
             } finally {
                 this.submitting = false;
             }

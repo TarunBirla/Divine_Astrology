@@ -38,6 +38,7 @@ class CmsAndSeoTest extends TestCase
             ->assertSee('Add to Home Screen')
             ->assertSee('919575370343')
             ->assertSee('AI Assistant')
+            ->assertSee('Find Right Crystal')
             ->assertSee('manifest.webmanifest');
 
         $this->post('/contact-us', [
