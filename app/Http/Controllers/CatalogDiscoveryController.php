@@ -68,14 +68,32 @@ class CatalogDiscoveryController extends Controller
         return view('pages.meanings.show', compact('meaning', 'products', 'otherMeanings'));
     }
 
-    public function crystals(): View
+    public function crystals(Request $request): View
     {
-        $crystals = Crystal::withCount(['products' => fn ($q) => $q->active()])
+        $query = Crystal::withCount(['products' => fn ($q) => $q->active()])
             ->active()
             ->orderBy('sort_order')
-            ->get();
+            ->orderBy('name');
 
-        return view('pages.crystals.index', compact('crystals'));
+        if ($element = trim((string) $request->query('element', ''))) {
+            $query->where('element', 'like', "%{$element}%");
+        }
+
+        if ($search = trim((string) $request->query('q', ''))) {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('chakra', 'like', "%{$search}%")
+                    ->orWhere('element', 'like', "%{$search}%");
+            });
+        }
+
+        $crystals = $query->get();
+
+        return view('pages.crystals.index', [
+            'crystals' => $crystals,
+            'activeElement' => trim((string) $request->query('element', '')),
+            'searchQuery' => trim((string) $request->query('q', '')),
+        ]);
     }
 
     public function showCrystal(string $slug): View

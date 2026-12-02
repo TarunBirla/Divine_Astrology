@@ -227,6 +227,10 @@ class SetupService extends BaseService
                 }
             }
 
+            if (Schema::hasTable('crystals') && ! Schema::hasColumn('crystals', 'element')) {
+                throw new RuntimeException('Expected column missing on crystals: element');
+            }
+
             try {
                 if (! file_exists(public_path('storage'))) {
                     Artisan::call('storage:link');
@@ -241,6 +245,9 @@ class SetupService extends BaseService
                 'migration_output' => $migrationOutput !== '' ? $migrationOutput : 'Schema checked and up to date.',
                 'certificates_count' => (int) DB::table('certificates')->count(),
                 'gallery_count' => (int) DB::table('gallery_items')->count(),
+                'crystals_count' => Schema::hasTable('crystals')
+                    ? (int) DB::table('crystals')->whereNull('deleted_at')->count()
+                    : 0,
                 'bookings_count' => Schema::hasTable('enquiries')
                     ? (int) DB::table('enquiries')->where('type', 'booking')->count()
                     : 0,

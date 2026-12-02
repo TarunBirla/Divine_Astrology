@@ -3,8 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\Certificate;
+use App\Models\Crystal;
 use App\Models\GalleryItem;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class ShowcaseUpgradeSeeder extends Seeder
 {
@@ -176,6 +178,84 @@ class ShowcaseUpgradeSeeder extends Seeder
                 ['slug' => $item['slug']],
                 $item
             );
+        }
+
+        $this->syncCrystalsReferenceChart();
+    }
+
+    /**
+     * Add or update Chakra & Element alignments for all 30 reference crystals
+     * without deleting or overwriting existing catalog products or crystal descriptions.
+     */
+    private function syncCrystalsReferenceChart(): void
+    {
+        $chartCrystals = [
+            ['name' => 'Amazonite', 'chakra' => 'Sacral / Throat', 'element' => 'Water', 'color' => 'Seafoam Turquoise'],
+            ['name' => 'Amethyst', 'chakra' => 'Third Eye / Crown', 'element' => 'Space', 'color' => 'Violet'],
+            ['name' => 'Black Obsidian', 'chakra' => 'Solar Plexus / Root', 'element' => 'Fire / Earth', 'color' => 'Volcanic Jet Black'],
+            ['name' => 'Black Tourmaline', 'chakra' => 'Root', 'element' => 'Earth', 'color' => 'Deep Obsidian Black'],
+            ['name' => 'Bloodstone', 'chakra' => 'Sacral / Heart', 'element' => 'Water / Air', 'color' => 'Forest Green with Red Flecks'],
+            ['name' => 'Blue Apatite', 'chakra' => 'Third Eye / Crown', 'element' => 'Space', 'color' => 'Deep Ocean Blue'],
+            ['name' => 'Carnelian', 'chakra' => 'Sacral', 'element' => 'Water', 'color' => 'Warm Sunset Orange'],
+            ['name' => 'Citrine', 'chakra' => 'Solar Plexus', 'element' => 'Fire', 'color' => 'Golden Honey Yellow'],
+            ['name' => 'Clear Quartz', 'chakra' => 'All', 'element' => 'All', 'color' => 'Translucent Crystal Clear'],
+            ['name' => 'Green Aventurine', 'chakra' => 'Heart', 'element' => 'Air', 'color' => 'Meadow Green'],
+            ['name' => 'Howlite', 'chakra' => 'Third Eye', 'element' => 'Space', 'color' => 'Marble White with Grey Veins'],
+            ['name' => 'Kunzite', 'chakra' => 'Heart', 'element' => 'Air', 'color' => 'Lilac Blush Pink'],
+            ['name' => 'Labradorite', 'chakra' => 'Heart', 'element' => 'All', 'color' => 'Iridescent Peacock Grey'],
+            ['name' => 'Lapidolite', 'chakra' => 'Third Eye / Crown', 'element' => 'Space', 'color' => 'Soft Lavender Lilac'],
+            ['name' => 'Lapis', 'chakra' => 'Throat', 'element' => 'Water / Air', 'color' => 'Royal Ultramarine Blue'],
+            ['name' => 'Moss Agate', 'chakra' => 'Heart', 'element' => 'Air', 'color' => 'Botanical Forest Green'],
+            ['name' => 'Multi Fluorite', 'chakra' => 'Sacral / Throat', 'element' => 'Water', 'color' => 'Banded Violet & Mint Green'],
+            ['name' => 'Petrified Wood', 'chakra' => 'All', 'element' => 'All', 'color' => 'Earthy Warm Umber'],
+            ['name' => 'Prehnite', 'chakra' => 'Solar Plexus / Heart', 'element' => 'Fire / Air', 'color' => 'Celadon Pistachio Green'],
+            ['name' => 'Pyrite', 'chakra' => 'Root', 'element' => 'Earth', 'color' => 'Metallic Gold'],
+            ['name' => 'Rainbow Moonstone', 'chakra' => 'Sacral / Throat', 'element' => 'Water', 'color' => 'Pearlescent White Blue Sheen'],
+            ['name' => 'Red Jasper', 'chakra' => 'Root', 'element' => 'Earth', 'color' => 'Terracotta Brick Red'],
+            ['name' => 'Rose Quartz', 'chakra' => 'Heart', 'element' => 'Air', 'color' => 'Soft Blush Pink'],
+            ['name' => 'Serpentine', 'chakra' => 'Heart', 'element' => 'Air', 'color' => 'Olive Moss Green'],
+            ['name' => 'Smoky Quartz', 'chakra' => 'Root', 'element' => 'Earth / Air', 'color' => 'Smoky Umber Brown'],
+            ['name' => 'Sodalite', 'chakra' => 'Third Eye', 'element' => 'Space', 'color' => 'Indigo Blue with White Calcite'],
+            ['name' => 'Tiger Eye', 'chakra' => 'Solar Plexus / Root', 'element' => 'Fire / Earth', 'color' => 'Chatoyant Golden Brown'],
+            ['name' => 'Tree Agate', 'chakra' => 'Root / Heart', 'element' => 'Earth / Air', 'color' => 'Ivory White & Pine Green'],
+            ['name' => 'Unakite', 'chakra' => 'Root / Heart', 'element' => 'Earth / Air', 'color' => 'Pistachio Green & Peach Jasper'],
+            ['name' => 'Vasonite', 'chakra' => 'Root / Heart', 'element' => 'Earth / Air', 'color' => 'Earthy Olive Green'],
+        ];
+
+        $featuredSlugs = ['pyrite', 'amethyst', 'rose-quartz', 'black-tourmaline', 'citrine', 'clear-quartz', 'tiger-eye', 'green-aventurine'];
+
+        foreach ($chartCrystals as $idx => $entry) {
+            $slug = Str::slug($entry['name']);
+            $existing = Crystal::withTrashed()
+                ->where('slug', $slug)
+                ->orWhereRaw('LOWER(name) = ?', [strtolower($entry['name'])])
+                ->first();
+
+            if ($existing) {
+                // Only add/update Chakra & Element alignment without altering existing descriptions, products, or IDs
+                if ($existing->trashed()) {
+                    $existing->restore();
+                }
+                $existing->update([
+                    'chakra' => $entry['chakra'],
+                    'element' => $entry['element'],
+                ]);
+                continue;
+            }
+
+            Crystal::create([
+                'name' => $entry['name'],
+                'slug' => $slug,
+                'color' => $entry['color'],
+                'chakra' => $entry['chakra'],
+                'element' => $entry['element'],
+                'short_description' => "{$entry['name']} is traditionally paired with the {$entry['chakra']} Chakra and {$entry['element']} Element.",
+                'traditional_associations' => "In crystal and contemplative traditions, {$entry['name']} is aligned with {$entry['chakra']} Chakra focus and {$entry['element']} Elemental balance.",
+                'properties' => "Chakra: {$entry['chakra']} • Element: {$entry['element']}",
+                'sort_order' => $idx + 1,
+                'is_active' => true,
+                'is_featured' => in_array($slug, $featuredSlugs, true),
+            ]);
         }
     }
 }

@@ -23,6 +23,9 @@
                     @if ($crystal->chakra)
                         <div class="flex justify-between gap-4"><span class="text-ink-muted">Traditional Chakra</span><span class="font-medium text-celestial">{{ $crystal->chakra }}</span></div>
                     @endif
+                    @if ($crystal->element)
+                        <div class="flex justify-between gap-4"><span class="text-ink-muted">Element</span><span class="font-medium text-celestial">{{ $crystal->element }}</span></div>
+                    @endif
                     @if ($crystal->planet_association)
                         <div class="flex justify-between gap-4"><span class="text-ink-muted">Astrological Link</span><span class="font-medium text-celestial">{{ $crystal->planet_association }}</span></div>
                     @endif

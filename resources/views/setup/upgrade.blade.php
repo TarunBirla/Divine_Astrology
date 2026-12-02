@@ -34,20 +34,25 @@
                         <span class="mt-1 block text-lg font-semibold text-celestial">{{ $result['gallery_count'] }} Photos Active</span>
                     </div>
                     <div class="rounded-xl border border-ivory-deep bg-white p-3.5">
+                        <span class="block text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">Crystals (Chakra &amp; Element)</span>
+                        <span class="mt-1 block text-lg font-semibold text-celestial">{{ $result['crystals_count'] ?? 0 }} Crystals Synced</span>
+                    </div>
+                    <div class="rounded-xl border border-ivory-deep bg-white p-3.5">
                         <span class="block text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">Enquiries Booking Columns</span>
                         <span class="mt-1 block text-sm font-semibold text-ink">Verified ({{ $result['bookings_count'] }} bookings)</span>
                     </div>
-                    <div class="rounded-xl border border-ivory-deep bg-white p-3.5">
+                    <div class="sm:col-span-2 rounded-xl border border-ivory-deep bg-white p-3.5">
                         <span class="block text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">Existing Data Preserved</span>
                         <span class="mt-1 block text-xs font-medium text-ink">
-                            {{ $result['products_preserved'] }} Products &bull; {{ $result['orders_preserved'] }} Orders &bull; {{ $result['users_preserved'] }} Users
+                            {{ $result['products_preserved'] }} Products &bull; {{ $result['orders_preserved'] }} Orders &bull; {{ $result['users_preserved'] }} Users &bull; {{ $result['enquiries_preserved'] }} Enquiries
                         </span>
                     </div>
                 </div>
 
                 <div class="mt-6 flex flex-wrap gap-3">
-                    <a href="{{ route('certificates.index') }}" class="btn-primary text-xs">View Certificates Page</a>
-                    <a href="{{ route('gallery.index') }}" class="btn-secondary text-xs">View Gallery Page</a>
+                    <a href="{{ route('crystals.index') }}" class="btn-primary text-xs">View 30 Crystals Guide</a>
+                    <a href="{{ route('certificates.index') }}" class="btn-secondary text-xs">View Certificates</a>
+                    <a href="{{ route('gallery.index') }}" class="btn-secondary text-xs">View Gallery</a>
                     <a href="{{ route('admin.bookings.index') }}" class="btn-secondary text-xs">Admin Bookings</a>
                 </div>
             </div>

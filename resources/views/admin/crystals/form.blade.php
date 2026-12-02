@@ -12,7 +12,8 @@
                 <div><label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Crystal Name *</label><input type="text" name="name" value="{{ old('name', $crystal->name) }}" required class="input-luxury"></div>
                 <div><label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Slug</label><input type="text" name="slug" value="{{ old('slug', $crystal->slug) }}" class="input-luxury"></div>
                 <div><label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Color</label><input type="text" name="color" value="{{ old('color', $crystal->color) }}" class="input-luxury"></div>
-                <div><label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Chakra</label><input type="text" name="chakra" value="{{ old('chakra', $crystal->chakra) }}" class="input-luxury"></div>
+                <div><label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Chakra</label><input type="text" name="chakra" value="{{ old('chakra', $crystal->chakra) }}" class="input-luxury" placeholder="e.g., Heart, Third Eye / Crown"></div>
+                <div><label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Element</label><input type="text" name="element" value="{{ old('element', $crystal->element) }}" class="input-luxury" placeholder="e.g., Space, Air, Fire, Water, Earth"></div>
                 <div><label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Planet Association</label><input type="text" name="planet_association" value="{{ old('planet_association', $crystal->planet_association) }}" class="input-luxury"></div>
                 <div><label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Origin</label><input type="text" name="origin" value="{{ old('origin', $crystal->origin) }}" class="input-luxury"></div>
             </div>

@@ -68,7 +68,15 @@ class StorefrontDiscoveryTest extends TestCase
         $this->get('/shop-by-meaning')->assertStatus(200)->assertSee('Wealth &amp; Abundance', false);
         $this->get('/meaning/wealth-abundance')->assertStatus(200)->assertSee('Natural Pyrite Abundance Bracelet');
 
-        $this->get('/crystals')->assertStatus(200)->assertSee('Pyrite');
+        $this->get('/crystals')
+            ->assertStatus(200)
+            ->assertSee('Pyrite')
+            ->assertSee('Amazonite')
+            ->assertSee('Vasonite')
+            ->assertSee('Earth / Air');
+        $this->get('/crystals?element=Water')
+            ->assertStatus(200)
+            ->assertSee('Amazonite');
         $this->get('/crystal/pyrite')->assertStatus(200)->assertSee('Natural Pyrite Abundance Bracelet');
 
         $this->get('/gifting')->assertStatus(200)->assertSee('Corporate &amp; Festive Hampers', false);

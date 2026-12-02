@@ -84,11 +84,15 @@ class DatabaseAndSetupTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Tables Updated &amp; Data Pushed Successfully', false)
             ->assertSee('2 Records Active')
-            ->assertSee('10 Photos Active');
+            ->assertSee('10 Photos Active')
+            ->assertSee('30 Crystals Synced');
 
         $this->assertSame($existingProductCount, Product::count());
         $this->assertDatabaseHas('certificates', ['student_id' => 'AVV_LK_1047']);
         $this->assertDatabaseHas('certificates', ['student_id' => 'AVV_CH_1576']);
         $this->assertSame(10, \App\Models\GalleryItem::count());
+        $this->assertSame(30, Crystal::count());
+        $this->assertDatabaseHas('crystals', ['name' => 'Pyrite', 'chakra' => 'Root', 'element' => 'Earth']);
+        $this->assertDatabaseHas('crystals', ['name' => 'Vasonite', 'chakra' => 'Root / Heart', 'element' => 'Earth / Air']);
     }
 }
