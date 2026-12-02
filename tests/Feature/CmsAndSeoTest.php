@@ -37,6 +37,10 @@ class CmsAndSeoTest extends TestCase
             ->assertSee('Install App Guide (Android &amp; iOS)', false)
             ->assertSee('Add to Home Screen')
             ->assertSee('919575370343')
+            ->assertSee('da-page-loader')
+            ->assertSee('da-scroll-top-btn')
+            ->assertSee('floating-right-dock')
+            ->assertSee('floating-pwa-btn')
             ->assertSee('AI Assistant')
             ->assertSee('Find Right Crystal')
             ->assertSee('manifest.webmanifest');

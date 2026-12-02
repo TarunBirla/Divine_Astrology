@@ -3,6 +3,90 @@
    Animates transform and opacity; respects prefers-reduced-motion.
    ========================================================================== */
 
+/* Branded Page Preloader */
+.site-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #FFFFFF 0%, #FAF7F2 60%, #F1E8F6 100%);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.45s ease-out, visibility 0.45s ease-out;
+}
+
+.site-preloader.is-loaded {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.preloader-orbit {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes daLoaderSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.preloader-ring-outer {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 2px solid rgba(200, 164, 107, 0.2);
+    border-top-color: #C8A46B;
+    border-right-color: #5B3A62;
+    animation: daLoaderSpin 1.15s linear infinite;
+}
+
+.preloader-ring-inner {
+    position: absolute;
+    inset: 8px;
+    border-radius: 9999px;
+    border: 1px dashed rgba(91, 58, 98, 0.35);
+    animation: daLoaderSpin 2.4s linear infinite reverse;
+}
+
+.preloader-logo-wrap {
+    width: 66px;
+    height: 66px;
+    border-radius: 9999px;
+    overflow: hidden;
+    border: 1.5px solid rgba(200, 164, 107, 0.65);
+    background: #FFFFFF;
+    box-shadow: 0 10px 25px -8px rgba(74, 40, 82, 0.25);
+}
+
+.preloader-bar-track {
+    width: 140px;
+    height: 2px;
+    margin: 14px auto 0;
+    border-radius: 9999px;
+    background: rgba(91, 58, 98, 0.12);
+    overflow: hidden;
+}
+
+@keyframes daLoaderSweep {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(220%); }
+}
+
+.preloader-bar-fill {
+    width: 48%;
+    height: 100%;
+    background: linear-gradient(90deg, #5B3A62 0%, #C8A46B 100%);
+    animation: daLoaderSweep 1.2s ease-in-out infinite;
+}
+
 /* 0. Top Reading / Scroll Progress Gold Bar */
 .scroll-progress-bar {
     position: fixed;
@@ -339,11 +423,18 @@
     .icon-hover-pop,
     .nav-link-underline::after,
     .btn-shimmer::after,
-    .hero-sparkle {
+    .hero-sparkle,
+    .preloader-ring-outer,
+    .preloader-ring-inner,
+    .preloader-bar-fill {
         animation: none !important;
         transition: none !important;
         transform: none !important;
         opacity: 1 !important;
+    }
+
+    .site-preloader {
+        display: none !important;
     }
 
     .hero-sparkles,

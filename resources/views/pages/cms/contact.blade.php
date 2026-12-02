@@ -9,6 +9,7 @@
     @endphp
 
     <div
+        data-contact-pwa
         x-data="{
             pwaModalOpen: false,
             platformTab: (/iPad|iPhone|iPod/.test(navigator.userAgent)) ? 'ios' : 'android',
@@ -16,6 +17,7 @@
             installStatus: '',
             init() {
                 window.addEventListener('da-pwa-ready', () => { this.canInstallPrompt = true; });
+                window.addEventListener('da-open-pwa-modal', () => { this.pwaModalOpen = true; });
                 window.addEventListener('da-pwa-installed', () => {
                     this.canInstallPrompt = false;
                     this.installStatus = 'App installed successfully! You can launch Divine Astrology from your home screen.';
@@ -73,7 +75,7 @@
                         <div class="flex items-start gap-4">
                             <img src="{{ asset('images/icons/icon-192.png') }}" alt="Divine Astrology App Icon" class="h-14 w-14 rounded-2xl border border-[#C8A46B]/60 shadow-sm shrink-0 object-cover">
                             <div>
-                                <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A68249]">Mobile Web App (PWA)</span>
+                                <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A68249]">App</span>
                                 <h2 class="mt-1 font-serif text-2xl font-semibold text-[#5B3A62]">Install Divine Astrology App</h2>
                                 <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">
                                     Use Divine Astrology like a native mobile app on Android &amp; iPhone with fast one-tap home screen launch.
@@ -84,10 +86,14 @@
                             <button
                                 type="button"
                                 @click="pwaModalOpen = true"
-                                class="btn-primary btn-shimmer w-full sm:w-auto justify-center text-xs px-5 py-2.5"
+                                class="btn-primary btn-shimmer w-full sm:w-auto justify-center inline-flex items-center gap-2 text-xs px-5 py-2.5"
                             >
-                                <i data-lucide="sparkles" class="w-4 h-4"></i>
-                                Install App Guide (Android &amp; iOS)
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                <span>Install App Guide (Android &amp; iOS)</span>
                             </button>
                         </div>
                     </div>
@@ -188,9 +194,14 @@
                         <button
                             type="button"
                             @click="triggerInstall()"
-                            class="btn-primary btn-shimmer text-xs px-4 py-2"
+                            class="btn-primary btn-shimmer inline-flex items-center gap-2 text-xs px-4 py-2"
                         >
-                            Install App Now
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            <span>Install App Now</span>
                         </button>
                     </div>
 

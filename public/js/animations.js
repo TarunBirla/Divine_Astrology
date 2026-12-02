@@ -6,6 +6,7 @@
     function initScrollProgressAndNavbar() {
         var navbar = document.querySelector('.site-navbar');
         var bar = document.querySelector('.scroll-progress-bar');
+        var topBtn = document.getElementById('da-scroll-top-btn');
 
         function onScroll() {
             var y = window.scrollY || window.pageYOffset || 0;
@@ -18,6 +19,14 @@
                 }
             }
 
+            if (topBtn) {
+                if (y > 260) {
+                    topBtn.classList.add('is-visible');
+                } else {
+                    topBtn.classList.remove('is-visible');
+                }
+            }
+
             if (bar && !prefersReduced) {
                 var docHeight = document.documentElement.scrollHeight - window.innerHeight;
                 var progress = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
@@ -25,8 +34,41 @@
             }
         }
 
+        if (topBtn) {
+            topBtn.addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+            });
+        }
+
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    function initPageLoader() {
+        var loader = document.getElementById('da-page-loader');
+        if (!loader) return;
+
+        function hideLoader() {
+            loader.classList.add('is-loaded');
+        }
+
+        if (prefersReduced) {
+            hideLoader();
+            return;
+        }
+
+        if (document.readyState === 'complete') {
+            setTimeout(hideLoader, 240);
+        } else {
+            window.addEventListener('load', function () {
+                setTimeout(hideLoader, 240);
+            });
+            setTimeout(hideLoader, 900);
+        }
+
+        window.addEventListener('pageshow', function () {
+            hideLoader();
+        });
     }
 
     function initScrollReveal() {
@@ -113,6 +155,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
+        initPageLoader();
         initScrollProgressAndNavbar();
         initScrollReveal();
         initHeroSparkles();

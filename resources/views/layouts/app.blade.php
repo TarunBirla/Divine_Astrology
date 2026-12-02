@@ -28,17 +28,35 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=8">
-    <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=9">
+    <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=3">
     <script src="{{ asset('js/lucide.min.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
     <script src="{{ asset('js/pwa.js') }}?v=1" defer></script>
     <script src="{{ asset('js/assistant.js') }}?v=2" defer></script>
-    <script src="{{ asset('js/animations.js') }}?v=2" defer></script>
+    <script src="{{ asset('js/animations.js') }}?v=3" defer></script>
     <script src="{{ asset('js/alpine.min.js') }}" defer></script>
     @stack('styles')
 </head>
 <body class="min-h-screen flex flex-col bg-white text-ink" x-data="storefrontShell()">
+    {{-- Branded Website Page Loader --}}
+    <div id="da-page-loader" class="site-preloader" aria-hidden="true">
+        <div class="text-center px-6">
+            <div class="preloader-orbit">
+                <div class="preloader-ring-outer"></div>
+                <div class="preloader-ring-inner"></div>
+                <div class="preloader-logo-wrap">
+                    <img src="{{ asset('images/logo.jpg') }}" alt="Divine Astrology Logo" class="h-full w-full object-cover">
+                </div>
+            </div>
+            <p class="mt-4 font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#4A2852]">Divine Astrology</p>
+            <p class="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A68249]">Divine Blessing by Ankita Garg</p>
+            <div class="preloader-bar-track">
+                <div class="preloader-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+
     <div class="scroll-progress-bar" aria-hidden="true"></div>
 
     {{-- Announcement Bar --}}
@@ -539,24 +557,9 @@
         $waHref = 'https://wa.me/' . $waDigits . '?text=' . urlencode('Namaste Divine Astrology, I would like to connect with you.');
     @endphp
 
-    {{-- Fixed WhatsApp Quick Chat Button (Slightly Above Bottom / Mobile Nav) --}}
-    <a
-        href="{{ $waHref }}"
-        target="_blank"
-        rel="noopener"
-        class="floating-wa-btn"
-        aria-label="WhatsApp Chat {{ $waDisplay }}"
-        title="Chat on WhatsApp ({{ $waDisplay }})"
-    >
-        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.47 16.21C17.24 16.86 16.12 17.46 15.61 17.53C15.13 17.6 14.53 17.63 13.87 17.42C13.47 17.29 12.95 17.12 12.29 16.83C9.5 15.62 7.68 12.8 7.54 12.61C7.4 12.42 6.4 11.1 6.4 9.73C6.4 8.36 7.12 7.69 7.37 7.42C7.62 7.15 7.92 7.08 8.1 7.08C8.28 7.08 8.46 7.08 8.62 7.09C8.79 7.1 9.01 7.03 9.23 7.56C9.46 8.11 10.01 9.46 10.08 9.6C10.15 9.74 10.19 9.91 10.1 10.09C10.01 10.27 9.96 10.38 9.82 10.54C9.68 10.7 9.53 10.9 9.41 11.02C9.27 11.16 9.13 11.31 9.29 11.58C9.45 11.85 10 12.75 10.82 13.48C11.87 14.42 12.76 14.71 13.03 14.84C13.3 14.98 13.46 14.95 13.62 14.77C13.78 14.59 14.31 13.97 14.49 13.7C14.67 13.43 14.86 13.47 15.11 13.56C15.36 13.65 16.72 14.32 17 14.46C17.27 14.6 17.45 14.67 17.52 14.78C17.59 14.9 17.59 15.56 17.47 16.21Z"/>
-        </svg>
-        <span class="floating-btn-label">WhatsApp</span>
-    </a>
-
-    {{-- Fixed AI Assistant Button + Interactive Guided Menu & Booking Modal --}}
+    {{-- Right-Side Icon-Only Dock (Back to Top, Download PWA, WhatsApp, AI Assistant) --}}
     <div
-        x-data="divineAssistant({
+        x-data="Object.assign(divineAssistant({
             minDate: @js(now()->format('Y-m-d')),
             userName: @js(auth()->user()?->name ?? ''),
             userEmail: @js(auth()->user()?->email ?? ''),
@@ -576,19 +579,128 @@
                 login: @js(auth()->check() ? route('account.orders') : route('login')),
                 whatsapp: @js($waHref),
             }
+        }), {
+            globalPwaOpen: false,
+            globalPwaTab: (/iPad|iPhone|iPod/.test(navigator.userAgent)) ? 'ios' : 'android',
+            async handleDockPwaClick() {
+                if (typeof window.daTriggerPwaInstall === 'function') {
+                    const res = await window.daTriggerPwaInstall();
+                    if (res === 'accepted') return;
+                }
+                const contactModalHost = document.querySelector('[data-contact-pwa]');
+                if (contactModalHost) {
+                    window.dispatchEvent(new CustomEvent('da-open-pwa-modal'));
+                } else {
+                    this.globalPwaOpen = true;
+                }
+            }
         })"
-        @keydown.escape.window="open = false"
+        @keydown.escape.window="open = false; globalPwaOpen = false"
     >
-        <button
-            type="button"
-            @click="toggle()"
-            x-show="!open"
-            class="floating-ai-btn"
-            aria-label="Open AI Consultation Assistant"
+        <div class="floating-right-dock" x-show="!open">
+            {{-- 1. Back to Top Icon (Appears after scroll) --}}
+            <button
+                id="da-scroll-top-btn"
+                type="button"
+                class="floating-dock-btn floating-top-btn"
+                aria-label="Back to Top"
+                title="Back to Top"
+            >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="18 15 12 9 6 15"/>
+                </svg>
+            </button>
+
+            {{-- 2. PWA App Download Icon Only --}}
+            <button
+                type="button"
+                @click="handleDockPwaClick()"
+                class="floating-dock-btn floating-pwa-btn"
+                aria-label="Download Divine Astrology App"
+                title="Download Mobile App (Android & iOS)"
+            >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+            </button>
+
+            {{-- 3. WhatsApp Icon Only --}}
+            <a
+                href="{{ $waHref }}"
+                target="_blank"
+                rel="noopener"
+                class="floating-dock-btn floating-wa-btn"
+                aria-label="WhatsApp Chat {{ $waDisplay }}"
+                title="WhatsApp ({{ $waDisplay }})"
+            >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2ZM17.47 16.21C17.24 16.86 16.12 17.46 15.61 17.53C15.13 17.6 14.53 17.63 13.87 17.42C13.47 17.29 12.95 17.12 12.29 16.83C9.5 15.62 7.68 12.8 7.54 12.61C7.4 12.42 6.4 11.1 6.4 9.73C6.4 8.36 7.12 7.69 7.37 7.42C7.62 7.15 7.92 7.08 8.1 7.08C8.28 7.08 8.46 7.08 8.62 7.09C8.79 7.1 9.01 7.03 9.23 7.56C9.46 8.11 10.01 9.46 10.08 9.6C10.15 9.74 10.19 9.91 10.1 10.09C10.01 10.27 9.96 10.38 9.82 10.54C9.68 10.7 9.53 10.9 9.41 11.02C9.27 11.16 9.13 11.31 9.29 11.58C9.45 11.85 10 12.75 10.82 13.48C11.87 14.42 12.76 14.71 13.03 14.84C13.3 14.98 13.46 14.95 13.62 14.77C13.78 14.59 14.31 13.97 14.49 13.7C14.67 13.43 14.86 13.47 15.11 13.56C15.36 13.65 16.72 14.32 17 14.46C17.27 14.6 17.45 14.67 17.52 14.78C17.59 14.9 17.59 15.56 17.47 16.21Z"/>
+                </svg>
+            </a>
+
+            {{-- 4. AI Assistant Icon Only --}}
+            <button
+                type="button"
+                @click="toggle()"
+                class="floating-dock-btn floating-ai-btn"
+                aria-label="Open AI Assistant"
+                title="AI Assistant"
+            >
+                <svg class="w-5 h-5 text-[#C8A46B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2L12 3z"/>
+                    <path d="M5 19l.8 2.2L8 22l-2.2.8L5 25l-.8-2.2L2 22l2.2-.8L5 19z" transform="translate(0 -3)"/>
+                </svg>
+            </button>
+        </div>
+
+        {{-- Global PWA Install Guide Modal (accessible from Download icon on every page) --}}
+        <div
+            x-show="globalPwaOpen"
+            x-cloak
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1F1024]/75 backdrop-blur-sm"
+            @click.self="globalPwaOpen = false"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Download Divine Astrology App"
         >
-            <i data-lucide="sparkles" class="w-4 h-4 text-[#C8A46B]"></i>
-            <span>AI Assistant</span>
-        </button>
+            <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-[#C8A46B]/50">
+                <div class="flex items-start justify-between gap-3 pb-3 border-b border-ivory-deep">
+                    <div class="flex items-center gap-3">
+                        <img src="{{ asset('images/icons/icon-192.png') }}" alt="Divine Astrology App" class="h-10 w-10 rounded-xl border border-[#C8A46B]/50 object-cover">
+                        <div>
+                            <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A68249]">Install Mobile App</span>
+                            <h3 class="font-serif text-xl font-semibold text-[#5B3A62]">Divine Astrology App</h3>
+                        </div>
+                    </div>
+                    <button type="button" @click="globalPwaOpen = false" class="p-1.5 rounded-full hover:bg-lavender-band text-[#5B3A62]" aria-label="Close">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-ivory-soft p-1 border border-ivory-deep text-xs font-semibold">
+                    <button type="button" @click="globalPwaTab = 'android'" :class="globalPwaTab === 'android' ? 'bg-[#5B3A62] text-white' : 'text-ink-muted'" class="rounded-lg py-1.5">Android</button>
+                    <button type="button" @click="globalPwaTab = 'ios'" :class="globalPwaTab === 'ios' ? 'bg-[#5B3A62] text-white' : 'text-ink-muted'" class="rounded-lg py-1.5">iOS (iPhone)</button>
+                </div>
+
+                <div x-show="globalPwaTab === 'android'" class="mt-4 space-y-2 text-xs text-ink">
+                    <p>1. Open in <strong>Chrome</strong> browser on Android.</p>
+                    <p>2. Tap menu <strong>(&#8942;)</strong> &rarr; <strong>"Add to Home screen"</strong> / <strong>"Install app"</strong>.</p>
+                    <p>3. Tap <strong>Install</strong> for full-screen mobile app icon.</p>
+                </div>
+                <div x-show="globalPwaTab === 'ios'" x-cloak class="mt-4 space-y-2 text-xs text-ink">
+                    <p>1. Open in <strong>Safari</strong> browser on iPhone / iPad.</p>
+                    <p>2. Tap <strong>Share (&#9112;)</strong> &rarr; <strong>"Add to Home Screen"</strong>.</p>
+                    <p>3. Tap <strong>Add</strong> in the top-right corner.</p>
+                </div>
+
+                <div class="mt-5 flex justify-end gap-2">
+                    <a href="{{ route('contact') }}" class="btn-secondary !py-2 !px-4 text-xs">Full App Guide</a>
+                    <button type="button" @click="globalPwaOpen = false" class="btn-primary !py-2 !px-4 text-xs">Done</button>
+                </div>
+            </div>
+        </div>
 
         <div x-show="open" x-cloak class="ai-chat-panel" role="dialog" aria-label="Divine Astrology AI Assistant">
             {{-- Header --}}
