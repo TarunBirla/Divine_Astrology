@@ -28,7 +28,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=6">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=7">
     <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=2">
     <script src="{{ asset('js/lucide.min.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
@@ -76,16 +76,76 @@
                 </a>
 
                 {{-- Desktop Navigation --}}
-                <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] font-medium text-ink">
+                @php
+                    $aboutDropdownActive = request()->routeIs('pages.about')
+                        || request()->routeIs('gallery.*')
+                        || request()->routeIs('certificates.*')
+                        || request()->routeIs('contact*')
+                        || request()->routeIs('pages.faq');
+                @endphp
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-ink">
                     <a href="{{ route('home') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('home') ? 'text-celestial font-semibold is-active' : '' }}">Home</a>
-                    <a href="{{ route('pages.about') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('pages.about') ? 'text-celestial font-semibold is-active' : '' }}">About</a>
+
+                    <div
+                        class="nav-dropdown-wrap"
+                        x-data="{ open: false }"
+                        @mouseenter="open = true"
+                        @mouseleave="open = false"
+                    >
+                        <a
+                            href="{{ route('pages.about') }}"
+                            @focus="open = true"
+                            class="nav-link-underline inline-flex items-center gap-1 hover:text-celestial transition {{ $aboutDropdownActive ? 'text-celestial font-semibold is-active' : '' }}"
+                            aria-haspopup="true"
+                            :aria-expanded="open.toString()"
+                        >
+                            <span>About Us</span>
+                            <svg class="w-3.5 h-3.5 opacity-70 transition-transform duration-200" :class="open ? 'rotate-180' : ''" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+
+                        <div
+                            x-show="open"
+                            x-cloak
+                            x-transition:enter="transition ease-out duration-150"
+                            x-transition:enter-start="opacity-0 translate-y-1"
+                            x-transition:enter-end="opacity-100 translate-y-0"
+                            x-transition:leave="transition ease-in duration-100"
+                            x-transition:leave-start="opacity-100 translate-y-0"
+                            x-transition:leave-end="opacity-0 translate-y-1"
+                            class="nav-dropdown-panel"
+                        >
+                            <div class="nav-dropdown-card">
+                                <a href="{{ route('pages.about') }}" class="nav-dropdown-item {{ request()->routeIs('pages.about') ? 'is-active' : '' }}">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-[#C8A46B]"></i>
+                                    <span>About Ankita &amp; Sanctuary</span>
+                                </a>
+                                <a href="{{ route('gallery.index') }}" class="nav-dropdown-item {{ request()->routeIs('gallery.*') ? 'is-active' : '' }}">
+                                    <i data-lucide="image" class="w-4 h-4 text-[#C8A46B]"></i>
+                                    <span>Gallery</span>
+                                </a>
+                                <a href="{{ route('certificates.index') }}" class="nav-dropdown-item {{ request()->routeIs('certificates.*') ? 'is-active' : '' }}">
+                                    <i data-lucide="shield-check" class="w-4 h-4 text-[#C8A46B]"></i>
+                                    <span>Certificates</span>
+                                </a>
+                                <a href="{{ route('contact') }}" class="nav-dropdown-item {{ request()->routeIs('contact*') ? 'is-active' : '' }}">
+                                    <i data-lucide="mail" class="w-4 h-4 text-[#C8A46B]"></i>
+                                    <span>Contact Us</span>
+                                </a>
+                                <a href="{{ route('pages.faq') }}" class="nav-dropdown-item {{ request()->routeIs('pages.faq') ? 'is-active' : '' }}">
+                                    <i data-lucide="check" class="w-4 h-4 text-[#C8A46B]"></i>
+                                    <span>FAQ</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
                     <a href="{{ route('shop') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('shop') ? 'text-celestial font-semibold is-active' : '' }}">Shop</a>
                     <a href="{{ route('categories.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('categories.*') ? 'text-celestial font-semibold is-active' : '' }}">Categories</a>
                     <a href="{{ route('meanings.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('meanings.*') ? 'text-celestial font-semibold is-active' : '' }}">Meanings</a>
                     <a href="{{ route('crystals.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('crystals.*') ? 'text-celestial font-semibold is-active' : '' }}">Crystals</a>
                     <a href="{{ route('gifting.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('gifting.*') ? 'text-celestial font-semibold is-active' : '' }}">Gifting</a>
-                    <a href="{{ route('gallery.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('gallery.*') ? 'text-celestial font-semibold is-active' : '' }}">Gallery</a>
-                    <a href="{{ route('certificates.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('certificates.*') ? 'text-celestial font-semibold is-active' : '' }}">Certificates</a>
                     <a href="{{ route('booking.create') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('booking.*') ? 'text-celestial font-semibold is-active' : '' }}">Book</a>
                     <a href="{{ route('blog.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('blog.*') ? 'text-celestial font-semibold is-active' : '' }}">Journal</a>
                 </nav>
@@ -257,15 +317,22 @@
                     <a href="{{ route('gifting.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
                         <i data-lucide="gift" class="w-4 h-4 text-[#C8A46B]"></i> Gifting
                     </a>
-                    <a href="{{ route('gallery.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
-                        <i data-lucide="image" class="w-4 h-4 text-[#C8A46B]"></i> Sanctuary Gallery
-                    </a>
-                    <a href="{{ route('certificates.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
-                        <i data-lucide="shield-check" class="w-4 h-4 text-[#C8A46B]"></i> Certificates
-                    </a>
                     <a href="{{ route('booking.create') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
                         <i data-lucide="sparkles" class="w-4 h-4 text-[#C8A46B]"></i> Book Consultation
                     </a>
+                    <div x-data="{ aboutMobileOpen: false }" class="rounded-xl">
+                        <button type="button" @click="aboutMobileOpen = !aboutMobileOpen" class="w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band text-left">
+                            <span class="flex items-center gap-3"><i data-lucide="sparkles" class="w-4 h-4 text-[#C8A46B]"></i> About Us</span>
+                            <span class="text-xs text-[#5B3A62]" x-text="aboutMobileOpen ? '−' : '+'"></span>
+                        </button>
+                        <div x-show="aboutMobileOpen" x-cloak class="pl-8 pr-2 pb-1 space-y-1 text-xs">
+                            <a href="{{ route('pages.about') }}" class="block rounded-lg px-3 py-2 hover:bg-lavender-band">About Ankita &amp; Sanctuary</a>
+                            <a href="{{ route('gallery.index') }}" class="block rounded-lg px-3 py-2 hover:bg-lavender-band">Gallery</a>
+                            <a href="{{ route('certificates.index') }}" class="block rounded-lg px-3 py-2 hover:bg-lavender-band">Certificates</a>
+                            <a href="{{ route('contact') }}" class="block rounded-lg px-3 py-2 hover:bg-lavender-band">Contact Us</a>
+                            <a href="{{ route('pages.faq') }}" class="block rounded-lg px-3 py-2 hover:bg-lavender-band">FAQ</a>
+                        </div>
+                    </div>
                     <a href="{{ route('blog.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
                         <i data-lucide="file-text" class="w-4 h-4 text-[#C8A46B]"></i> Journal
                     </a>

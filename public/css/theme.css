@@ -663,3 +663,46 @@ code, pre, .font-mono {
 .bg-\[\#F8F4FA\] { background-color: #F8F4FA; }
 .aspect-\[16\/11\] { aspect-ratio: 16 / 11; }
 .cursor-zoom-in { cursor: zoom-in; }
+
+/* Desktop Navbar Hover Dropdown (About Us) */
+.nav-dropdown-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.nav-dropdown-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding-top: 0.65rem;
+    min-width: 220px;
+    z-index: 50;
+}
+
+.nav-dropdown-card {
+    background: #FFFFFF;
+    border: 1px solid #EAE0F0;
+    border-radius: 1rem;
+    box-shadow: 0 20px 45px -15px rgba(74, 40, 82, 0.22);
+    padding: 0.5rem;
+}
+
+.nav-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.85rem;
+    border-radius: 0.65rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #2A1E2E;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-dropdown-item:hover,
+.nav-dropdown-item.is-active {
+    background-color: #F4EFF7;
+    color: #5B3A62;
+    font-weight: 600;
+}

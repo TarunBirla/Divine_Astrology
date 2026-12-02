@@ -21,6 +21,7 @@ class CmsAndSeoTest extends TestCase
     {
         $this->get('/about-us')
             ->assertStatus(200)
+            ->assertSee('nav-dropdown-wrap')
             ->assertSee('A space to reconnect')
             ->assertSee('Our Mission')
             ->assertSee('Our Vision');
