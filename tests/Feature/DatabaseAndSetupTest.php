@@ -78,16 +78,22 @@ class DatabaseAndSetupTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        $existingProductCount = Product::count();
+        $existingProduct = Product::where('sku', 'DA-BRC-PYR-001')->firstOrFail();
+        $originalPrice = (float) $existingProduct->price;
 
         $this->get('/db-upgrade')
             ->assertStatus(200)
             ->assertSee('Tables Updated &amp; Data Pushed Successfully', false)
             ->assertSee('2 Records Active')
             ->assertSee('10 Photos Active')
-            ->assertSee('7 Menus &bull;', false);
+            ->assertSee('7 Menus &bull;', false)
+            ->assertSee('Products &amp; Photos Synced', false);
 
-        $this->assertSame($existingProductCount, Product::count());
+        // Existing product was preserved without overwriting its price or SKU
+        $this->assertSame($originalPrice, (float) $existingProduct->fresh()->price);
+        $this->assertGreaterThanOrEqual(80, Product::count());
+        $this->assertSame(0, Product::whereDoesntHave('images')->count());
+
         $this->assertDatabaseHas('certificates', ['student_id' => 'AVV_LK_1047']);
         $this->assertDatabaseHas('certificates', ['student_id' => 'AVV_CH_1576']);
         $this->assertSame(10, \App\Models\GalleryItem::count());
@@ -96,5 +102,19 @@ class DatabaseAndSetupTest extends TestCase
         $this->assertGreaterThanOrEqual(200, \App\Models\NavigationItem::count());
         $this->assertDatabaseHas('crystals', ['name' => 'Pyrite', 'chakra' => 'Root', 'element' => 'Earth']);
         $this->assertDatabaseHas('crystals', ['name' => 'Vasonite', 'chakra' => 'Root / Heart', 'element' => 'Earth / Air']);
+
+        // Every seeded Category, Meaning, Crystal, and GiftingCategory has at least one active product
+        $this->assertSame(0, Category::active()->whereDoesntHave('products', fn ($q) => $q->active())->count());
+        $this->assertSame(0, Meaning::active()->whereDoesntHave('products', fn ($q) => $q->active())->count());
+        $this->assertSame(0, Crystal::active()->whereDoesntHave('products', fn ($q) => $q->active())->count());
+        $this->assertSame(0, \App\Models\GiftingCategory::active()->whereDoesntHave('products', fn ($q) => $q->active())->count());
+
+        // Representative category, meaning, crystal, color, decor, jewellery, and gifting pages render real products + images
+        $this->get('/category/buddha')->assertStatus(200)->assertSee('prod-buddha-decor.jpg');
+        $this->get('/category/customized-bracelet')->assertStatus(200)->assertSee('prod-gemstone-jewellery.jpg');
+        $this->get('/meaning/abundance')->assertStatus(200)->assertSee('Natural Pyrite Abundance Bracelet');
+        $this->get('/crystal/selenite')->assertStatus(200)->assertSee('images/products/');
+        $this->get('/shop?color=purple')->assertStatus(200)->assertSee('images/products/');
+        $this->get('/gifting/corporate-gifts')->assertStatus(200)->assertSee('images/products/');
     }
 }

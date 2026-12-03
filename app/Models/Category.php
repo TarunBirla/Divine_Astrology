@@ -49,4 +49,9 @@ class Category extends Model
     {
         return $query->where('is_active', true);
     }
+
+    public function getImageUrlAttribute(): ?string
+    {
+        return ProductImage::resolveUrl($this->image);
+    }
 }

@@ -35,8 +35,8 @@
                         <div class="card-luxury p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div class="flex items-center gap-4">
                                 <div class="h-20 w-20 rounded-xl bg-ivory-soft overflow-hidden shrink-0 flex items-center justify-center text-champagne-dark">
-                                    @if ($item->product->primaryImage?->image_path)
-                                        <img src="{{ asset('storage/' . $item->product->primaryImage->image_path) }}" alt="{{ $item->product->name }}" class="h-full w-full object-cover">
+                                    @if ($item->product->primaryImage?->url)
+                                        <img src="{{ $item->product->primaryImage->url }}" alt="{{ $item->product->name }}" class="h-full w-full object-cover">
                                     @else
                                         <i data-lucide="sparkles" class="w-6 h-6"></i>
                                     @endif

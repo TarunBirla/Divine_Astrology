@@ -13,7 +13,7 @@
     if ($product) {
         $title = $product->name;
         $url = route('product.show', $product->slug);
-        $image = $product->primaryImage?->image_path ? asset('storage/' . $product->primaryImage->image_path) : null;
+        $image = $product->primaryImage?->url;
         $price = (float) $product->price;
         $comparePrice = $product->compare_at_price ? (float) $product->compare_at_price : null;
         $rating = $product->rating_average > 0 ? $product->rating_average : null;

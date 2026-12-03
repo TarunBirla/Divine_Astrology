@@ -42,6 +42,10 @@
                         <span class="mt-1 block text-lg font-semibold text-celestial">{{ $result['navigation_roots_count'] ?? 0 }} Menus &bull; {{ $result['navigation_items_count'] ?? 0 }} Links</span>
                     </div>
                     <div class="rounded-xl border border-ivory-deep bg-white p-3.5">
+                        <span class="block text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">Products &amp; Photos Synced</span>
+                        <span class="mt-1 block text-lg font-semibold text-celestial">{{ $result['products_count'] ?? 0 }} Products &bull; {{ $result['product_images_count'] ?? 0 }} Images</span>
+                    </div>
+                    <div class="rounded-xl border border-ivory-deep bg-white p-3.5">
                         <span class="block text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">Enquiries Booking Columns</span>
                         <span class="mt-1 block text-sm font-semibold text-ink">Verified ({{ $result['bookings_count'] }} bookings)</span>
                     </div>

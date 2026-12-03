@@ -132,7 +132,7 @@ class CartController extends Controller
                 'name' => $item->product->name,
                 'variant_name' => $item->variant?->name,
                 'url' => route('product.show', $item->product->slug),
-                'image' => $item->product->primaryImage?->image_path ? asset('storage/' . $item->product->primaryImage->image_path) : null,
+                'image' => $item->product->primaryImage?->url,
                 'quantity' => $item->quantity,
                 'unit_price' => $item->live_unit_price,
                 'line_total' => $item->live_line_total,

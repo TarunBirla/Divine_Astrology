@@ -135,7 +135,7 @@
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
                     @foreach ($product->images as $img)
                         <div class="rounded-xl border {{ $img->is_primary ? 'border-celestial ring-1 ring-champagne' : 'border-ivory-deep' }} p-2 text-center space-y-2">
-                            <img src="{{ asset('storage/' . $img->image_path) }}" class="aspect-square w-full object-cover rounded-lg">
+                            <img src="{{ $img->url }}" class="aspect-square w-full object-cover rounded-lg">
                             <div class="flex items-center justify-center gap-2 text-xs">
                                 @if ($img->is_primary)
                                     <span class="font-semibold text-celestial">Primary</span>

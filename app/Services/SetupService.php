@@ -107,9 +107,13 @@ class SetupService extends BaseService
             Artisan::call('migrate', ['--force' => true]);
             $migrationOutput = trim(Artisan::output());
 
-            // 3. Run idempotent initial seeders
+            // 3. Run idempotent initial seeders + full catalog products with photos
             Artisan::call('db:seed', [
                 '--class' => 'Database\\Seeders\\DatabaseSeeder',
+                '--force' => true,
+            ]);
+            Artisan::call('db:seed', [
+                '--class' => 'Database\\Seeders\\FullCatalogProductsSeeder',
                 '--force' => true,
             ]);
 
@@ -213,6 +217,11 @@ class SetupService extends BaseService
                 '--force' => true,
             ]);
 
+            Artisan::call('db:seed', [
+                '--class' => 'Database\\Seeders\\FullCatalogProductsSeeder',
+                '--force' => true,
+            ]);
+
             foreach (['certificates', 'gallery_items', 'navigation_items'] as $newTable) {
                 if (! Schema::hasTable($newTable)) {
                     throw new RuntimeException("Expected upgraded table missing: {$newTable}");
@@ -253,6 +262,12 @@ class SetupService extends BaseService
                     : 0,
                 'navigation_items_count' => Schema::hasTable('navigation_items')
                     ? (int) DB::table('navigation_items')->count()
+                    : 0,
+                'products_count' => Schema::hasTable('products')
+                    ? (int) DB::table('products')->whereNull('deleted_at')->count()
+                    : 0,
+                'product_images_count' => Schema::hasTable('product_images')
+                    ? (int) DB::table('product_images')->count()
                     : 0,
                 'bookings_count' => Schema::hasTable('enquiries')
                     ? (int) DB::table('enquiries')->where('type', 'booking')->count()

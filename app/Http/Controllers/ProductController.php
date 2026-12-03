@@ -82,7 +82,7 @@ class ProductController extends Controller
             'price' => (float) $product->price,
             'compare_at_price' => $product->compare_at_price ? (float) $product->compare_at_price : null,
             'stock_quantity' => $product->stock_quantity,
-            'image' => $product->primaryImage?->image_path ? asset('storage/' . $product->primaryImage->image_path) : null,
+            'image' => $product->primaryImage?->url,
             'url' => route('product.show', $product->slug),
             'meanings' => $product->meanings->pluck('name')->values(),
             'variants' => $product->variants->map(fn ($v) => [

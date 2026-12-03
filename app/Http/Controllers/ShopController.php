@@ -125,7 +125,7 @@ class ShopController extends Controller
                 'name' => $p->name,
                 'price' => number_format((float) $p->price, 0),
                 'url' => route('product.show', $p->slug),
-                'image' => $p->primaryImage?->image_path ? asset('storage/' . $p->primaryImage->image_path) : null,
+                'image' => $p->primaryImage?->url,
             ]);
 
         return response()->json(['items' => $items]);

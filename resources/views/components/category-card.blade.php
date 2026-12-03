@@ -10,7 +10,7 @@
     if ($category) {
         $name = $category->name;
         $url = route('categories.show', $category->slug);
-        $image = $category->image ? asset('storage/' . $category->image) : null;
+        $image = $category->image_url;
         $subtitle = $category->description ?? ($category->products_count ? $category->products_count . ' curated pieces' : null);
     }
 @endphp

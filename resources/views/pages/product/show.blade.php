@@ -37,7 +37,7 @@
         ])->values();
 
         $imagesPayload = $product->images->map(fn ($img) => [
-            'url' => asset('storage/' . $img->image_path),
+            'url' => $img->url,
             'alt' => $img->alt_text ?: $product->name,
         ])->values();
     @endphp
