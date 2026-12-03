@@ -28,7 +28,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=9">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=10">
     <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=3">
     <script src="{{ asset('js/lucide.min.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
@@ -70,8 +70,8 @@
 
     {{-- Main Sticky Header --}}
     <header class="site-navbar sticky top-0 z-40 border-b border-ivory-deep/80 bg-white/95 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex h-16 lg:h-20 items-center justify-between gap-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="flex h-16 lg:h-20 items-center justify-between gap-2 xl:gap-3">
                 {{-- Mobile Menu Button --}}
                 <button
                     type="button"
@@ -83,25 +83,26 @@
                 </button>
 
                 {{-- Brand Logo --}}
-                <a href="{{ route('home') }}" class="flex items-center gap-3 group shrink-0">
-                    <span class="h-12 w-12 rounded-full overflow-hidden border border-[#C8A46B]/60 bg-white shadow-sm shrink-0">
+                <a href="{{ route('home') }}" class="flex items-center gap-2.5 group shrink-0">
+                    <span class="h-11 w-11 rounded-full overflow-hidden border border-[#C8A46B]/60 bg-white shadow-sm shrink-0">
                         <img src="{{ asset('images/logo.jpg') }}" alt="Divine Blessing by Ankita Garg" class="h-full w-full object-cover">
                     </span>
                     <div class="leading-none">
-                        <span class="block font-serif text-xl sm:text-2xl font-semibold tracking-tight text-celestial">Divine Astrology</span>
-                        <span class="block text-[10px] uppercase tracking-[0.2em] text-champagne-dark mt-0.5">By Ankita Garg</span>
+                        <span class="block font-serif text-lg xl:text-2xl font-semibold tracking-tight text-celestial">Divine Astrology</span>
+                        <span class="block text-[9px] xl:text-[10px] uppercase tracking-[0.18em] text-champagne-dark mt-0.5">By Ankita Garg</span>
                     </div>
                 </a>
 
-                {{-- Desktop Navigation --}}
+                {{-- Desktop Navigation (Dynamic Database Mega-Menus + Static Sanctuary Links) --}}
                 @php
                     $aboutDropdownActive = request()->routeIs('pages.about')
                         || request()->routeIs('gallery.*')
                         || request()->routeIs('certificates.*')
                         || request()->routeIs('contact*')
                         || request()->routeIs('pages.faq');
+                    $dynamicMenus = $headerMenus ?? collect();
                 @endphp
-                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-ink">
+                <nav class="site-desktop-nav" aria-label="Primary navigation">
                     <a href="{{ route('home') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('home') ? 'text-celestial font-semibold is-active' : '' }}">Home</a>
 
                     <div
@@ -109,16 +110,19 @@
                         x-data="{ open: false }"
                         @mouseenter="open = true"
                         @mouseleave="open = false"
+                        @keydown.escape.window="open = false"
                     >
                         <a
                             href="{{ route('pages.about') }}"
                             @focus="open = true"
-                            class="nav-link-underline inline-flex items-center gap-1 hover:text-celestial transition {{ $aboutDropdownActive ? 'text-celestial font-semibold is-active' : '' }}"
+                            class="nav-link-underline inline-flex items-center gap-0.5 hover:text-celestial transition {{ $aboutDropdownActive ? 'text-celestial font-semibold is-active' : '' }}"
                             aria-haspopup="true"
                             :aria-expanded="open.toString()"
                         >
                             <span>About Us</span>
-                            
+                            <button type="button" @click.prevent.stop="open = !open" class="nav-trigger-btn opacity-70" aria-label="Toggle About Us menu">
+                                <svg class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
+                            </button>
                         </a>
 
                         <div
@@ -158,10 +162,93 @@
                     </div>
 
                     <a href="{{ route('shop') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('shop') ? 'text-celestial font-semibold is-active' : '' }}">Shop</a>
-                    <a href="{{ route('categories.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('categories.*') ? 'text-celestial font-semibold is-active' : '' }}">Categories</a>
-                    <a href="{{ route('meanings.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('meanings.*') ? 'text-celestial font-semibold is-active' : '' }}">Meanings</a>
-                    <a href="{{ route('crystals.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('crystals.*') ? 'text-celestial font-semibold is-active' : '' }}">Crystals</a>
-                    <a href="{{ route('gifting.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('gifting.*') ? 'text-celestial font-semibold is-active' : '' }}">Gifting</a>
+
+                    @if ($dynamicMenus->isNotEmpty())
+                        @foreach ($dynamicMenus as $menu)
+                            @php
+                                $hasChildren = $menu->children->isNotEmpty();
+                                $isMega = $hasChildren && ($menu->columns >= 3 || $menu->group_key === 'gifting');
+                            @endphp
+                            <div
+                                class="{{ $isMega ? 'nav-mega-wrap' : 'nav-dropdown-wrap' }}"
+                                x-data="{ open: false }"
+                                @mouseenter="open = true"
+                                @mouseleave="open = false"
+                                @keydown.escape.window="open = false"
+                            >
+                                <a
+                                    href="{{ $menu->url ?: '#' }}"
+                                    @if ($menu->url === '#') @click.prevent="open = !open" @endif
+                                    @focus="open = true"
+                                    class="nav-link-underline inline-flex items-center gap-0.5 hover:text-celestial transition"
+                                    @if ($hasChildren) aria-haspopup="true" :aria-expanded="open.toString()" @endif
+                                >
+                                    <span>{{ $menu->title }}</span>
+                                    @if ($hasChildren)
+                                        <button type="button" @click.prevent.stop="open = !open" class="nav-trigger-btn opacity-70" aria-label="Toggle {{ $menu->title }} menu">
+                                            <svg class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
+                                        </button>
+                                    @endif
+                                </a>
+
+                                @if ($hasChildren)
+                                    <div
+                                        x-show="open"
+                                        x-cloak
+                                        x-transition:enter="transition ease-out duration-150"
+                                        x-transition:enter-start="opacity-0 translate-y-1"
+                                        x-transition:enter-end="opacity-100 translate-y-0"
+                                        x-transition:leave="transition ease-in duration-100"
+                                        x-transition:leave-start="opacity-100 translate-y-0"
+                                        x-transition:leave-end="opacity-0 translate-y-1"
+                                        class="{{ $isMega ? 'nav-mega-panel' : 'nav-dropdown-panel' }}"
+                                    >
+                                        @if ($menu->group_key === 'gifting')
+                                            <div class="nav-mega-card">
+                                                <div class="mega-gifting-grid">
+                                                    @foreach ($menu->children as $child)
+                                                        <a href="{{ $child->url }}" class="mega-gifting-card">
+                                                            <span class="h-10 w-10 rounded-full bg-white border border-[#C8A46B]/50 flex items-center justify-center text-[#5B3A62] shadow-sm">
+                                                                <i data-lucide="gift" class="w-4 h-4"></i>
+                                                            </span>
+                                                            <span class="font-serif text-base font-semibold text-celestial">{{ $child->title }}</span>
+                                                        </a>
+                                                    @endforeach
+                                                </div>
+                                            </div>
+                                        @elseif ($menu->columns >= 3)
+                                            <div class="nav-mega-card">
+                                                <div class="{{ $menu->columns >= 5 ? 'mega-grid-5' : 'mega-grid-3' }}">
+                                                    @foreach ($menu->children as $child)
+                                                        <a href="{{ $child->url }}" class="mega-link">
+                                                            <span>{{ $child->title }}</span>
+                                                        </a>
+                                                    @endforeach
+                                                </div>
+                                            </div>
+                                        @else
+                                            <div class="nav-dropdown-card nav-dropdown-scroll">
+                                                @foreach ($menu->children as $child)
+                                                    <a href="{{ $child->url }}" class="nav-dropdown-item">
+                                                        @if ($child->swatch_color)
+                                                            <span class="color-swatch-dot" style="background: {{ $child->swatch_color }};"></span>
+                                                        @endif
+                                                        <span>{{ $child->title }}</span>
+                                                    </a>
+                                                @endforeach
+                                            </div>
+                                        @endif
+                                    </div>
+                                @endif
+                            </div>
+                        @endforeach
+                    @else
+                        <a href="{{ route('categories.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('categories.*') ? 'text-celestial font-semibold is-active' : '' }}">Categories</a>
+                        <a href="{{ route('meanings.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('meanings.*') ? 'text-celestial font-semibold is-active' : '' }}">Meanings</a>
+                        <a href="{{ route('crystals.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('crystals.*') ? 'text-celestial font-semibold is-active' : '' }}">Crystals</a>
+                        <a href="{{ route('gifting.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('gifting.*') ? 'text-celestial font-semibold is-active' : '' }}">Gifting</a>
+                    @endif
+
                     <a href="{{ route('booking.create') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('booking.*') ? 'text-celestial font-semibold is-active' : '' }}">Book</a>
                     <a href="{{ route('blog.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('blog.*') ? 'text-celestial font-semibold is-active' : '' }}">Journal</a>
                 </nav>
@@ -303,7 +390,7 @@
     {{-- Mobile Slide-Over Navigation --}}
     <div x-show="mobileMenuOpen" x-cloak class="fixed inset-0 z-50 lg:hidden">
         <div class="fixed inset-0 bg-ink/30 backdrop-blur-sm" @click="mobileMenuOpen = false"></div>
-        <div class="fixed inset-y-0 left-0 w-80 max-w-[85vw] bg-ivory p-6 shadow-2xl flex flex-col justify-between">
+        <div class="fixed inset-y-0 left-0 w-80 max-w-[85vw] bg-ivory p-6 shadow-2xl flex flex-col justify-between overflow-y-auto">
             <div>
                 <div class="flex items-center justify-between pb-5 border-b border-ivory-deep">
                     <span class="font-serif text-xl font-semibold text-celestial">Divine Astrology</span>
@@ -311,28 +398,50 @@
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
                 </div>
-                <div class="mt-6 flex flex-col gap-2 text-sm font-medium text-ink">
+                <div class="mt-6 flex flex-col gap-1.5 text-sm font-medium text-ink">
                     <a href="{{ route('home') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
                         <i data-lucide="sparkles" class="w-4 h-4 text-[#C8A46B]"></i> Home
-                    </a>
-                    <a href="{{ route('pages.about') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
-                        <i data-lucide="heart" class="w-4 h-4 text-[#C8A46B]"></i> About Us
                     </a>
                     <a href="{{ route('shop') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
                         <i data-lucide="shopping-bag" class="w-4 h-4 text-[#C8A46B]"></i> Shop All
                     </a>
-                    <a href="{{ route('categories.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
-                        <i data-lucide="gem" class="w-4 h-4 text-[#C8A46B]"></i> Categories
-                    </a>
-                    <a href="{{ route('meanings.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
-                        <i data-lucide="sparkles" class="w-4 h-4 text-[#C8A46B]"></i> Shop by Meaning
-                    </a>
-                    <a href="{{ route('crystals.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
-                        <i data-lucide="hexagon" class="w-4 h-4 text-[#C8A46B]"></i> Crystals
-                    </a>
-                    <a href="{{ route('gifting.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
-                        <i data-lucide="gift" class="w-4 h-4 text-[#C8A46B]"></i> Gifting
-                    </a>
+
+                    @if ($dynamicMenus->isNotEmpty())
+                        @foreach ($dynamicMenus as $menu)
+                            <div x-data="{ subOpen: false }" class="rounded-xl">
+                                <button type="button" @click="subOpen = !subOpen" class="w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band text-left">
+                                    <span class="flex items-center gap-3"><i data-lucide="gem" class="w-4 h-4 text-[#C8A46B]"></i> {{ $menu->title }}</span>
+                                    <span class="text-xs text-[#5B3A62]" x-text="subOpen ? '−' : '+'"></span>
+                                </button>
+                                <div x-show="subOpen" x-cloak class="pl-8 pr-2 pb-2 space-y-1 text-xs max-h-60 overflow-y-auto">
+                                    @if ($menu->url && $menu->url !== '#')
+                                        <a href="{{ $menu->url }}" class="block rounded-lg px-3 py-1.5 font-semibold text-[#5B3A62] hover:bg-lavender-band">View All {{ $menu->title }}</a>
+                                    @endif
+                                    @foreach ($menu->children as $child)
+                                        <a href="{{ $child->url }}" class="flex items-center gap-2 rounded-lg px-3 py-1.5 hover:bg-lavender-band">
+                                            @if ($child->swatch_color)
+                                                <span class="color-swatch-dot" style="background: {{ $child->swatch_color }};"></span>
+                                            @endif
+                                            <span>{{ $child->title }}</span>
+                                        </a>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endforeach
+                    @else
+                        <a href="{{ route('categories.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
+                            <i data-lucide="gem" class="w-4 h-4 text-[#C8A46B]"></i> Categories
+                        </a>
+                        <a href="{{ route('meanings.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-[#C8A46B]"></i> Shop by Meaning
+                        </a>
+                        <a href="{{ route('crystals.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
+                            <i data-lucide="hexagon" class="w-4 h-4 text-[#C8A46B]"></i> Crystals
+                        </a>
+                        <a href="{{ route('gifting.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
+                            <i data-lucide="gift" class="w-4 h-4 text-[#C8A46B]"></i> Gifting
+                        </a>
+                    @endif
                     <a href="{{ route('booking.create') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
                         <i data-lucide="sparkles" class="w-4 h-4 text-[#C8A46B]"></i> Book Consultation
                     </a>

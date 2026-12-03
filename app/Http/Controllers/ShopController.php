@@ -46,8 +46,23 @@ class ShopController extends Controller
             $query->whereHas('giftingCategories', fn ($q) => $q->where('slug', $giftingSlug));
         }
 
-        if ($color = $request->input('color')) {
-            $query->where('color', $color);
+        if ($color = trim((string) $request->input('color'))) {
+            $normalizedColor = str_replace('-', ' ', strtolower($color));
+            $colorAliases = match ($normalizedColor) {
+                'purple' => ['purple', 'violet', 'amethyst', 'lavender'],
+                'off white' => ['off white', 'white', 'ivory', 'cream'],
+                'pink' => ['pink', 'rose', 'blush'],
+                'yellow' => ['yellow', 'gold', 'golden', 'citrine'],
+                'brown' => ['brown', 'umber', 'wood', 'natural brown'],
+                default => [$normalizedColor],
+            };
+
+            $query->where(function ($q) use ($colorAliases) {
+                foreach ($colorAliases as $term) {
+                    $q->orWhere('color', 'like', "%{$term}%")
+                        ->orWhere('name', 'like', "%{$term}%");
+                }
+            });
         }
 
         if ($request->filled('min_price')) {

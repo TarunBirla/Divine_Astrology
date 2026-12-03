@@ -181,6 +181,7 @@ class ShowcaseUpgradeSeeder extends Seeder
         }
 
         $this->syncCrystalsReferenceChart();
+        $this->call(HeaderMenuUpgradeSeeder::class);
     }
 
     /**

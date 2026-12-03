@@ -34,8 +34,12 @@
                         <span class="mt-1 block text-lg font-semibold text-celestial">{{ $result['gallery_count'] }} Photos Active</span>
                     </div>
                     <div class="rounded-xl border border-ivory-deep bg-white p-3.5">
-                        <span class="block text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">Crystals (Chakra &amp; Element)</span>
-                        <span class="mt-1 block text-lg font-semibold text-celestial">{{ $result['crystals_count'] ?? 0 }} Crystals Synced</span>
+                        <span class="block text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">Crystals Guide Synced</span>
+                        <span class="mt-1 block text-lg font-semibold text-celestial">{{ $result['crystals_count'] ?? 0 }} Crystals Active</span>
+                    </div>
+                    <div class="rounded-xl border border-ivory-deep bg-white p-3.5">
+                        <span class="block text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">Header Menus &amp; Dropdowns</span>
+                        <span class="mt-1 block text-lg font-semibold text-celestial">{{ $result['navigation_roots_count'] ?? 0 }} Menus &bull; {{ $result['navigation_items_count'] ?? 0 }} Links</span>
                     </div>
                     <div class="rounded-xl border border-ivory-deep bg-white p-3.5">
                         <span class="block text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">Enquiries Booking Columns</span>

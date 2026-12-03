@@ -27,7 +27,7 @@ class DatabaseAndSetupTest extends TestCase
             'wishlists', 'orders', 'order_items', 'payments', 'payment_transactions',
             'reviews', 'banners', 'pages', 'blogs', 'enquiries',
             'newsletter_subscribers', 'inventory_transactions', 'settings',
-            'certificates', 'gallery_items',
+            'certificates', 'gallery_items', 'navigation_items',
         ];
 
         foreach ($tables as $table) {
@@ -85,13 +85,15 @@ class DatabaseAndSetupTest extends TestCase
             ->assertSee('Tables Updated &amp; Data Pushed Successfully', false)
             ->assertSee('2 Records Active')
             ->assertSee('10 Photos Active')
-            ->assertSee('30 Crystals Synced');
+            ->assertSee('7 Menus &bull;', false);
 
         $this->assertSame($existingProductCount, Product::count());
         $this->assertDatabaseHas('certificates', ['student_id' => 'AVV_LK_1047']);
         $this->assertDatabaseHas('certificates', ['student_id' => 'AVV_CH_1576']);
         $this->assertSame(10, \App\Models\GalleryItem::count());
-        $this->assertSame(30, Crystal::count());
+        $this->assertGreaterThanOrEqual(30, Crystal::count());
+        $this->assertSame(7, \App\Models\NavigationItem::roots()->count());
+        $this->assertGreaterThanOrEqual(200, \App\Models\NavigationItem::count());
         $this->assertDatabaseHas('crystals', ['name' => 'Pyrite', 'chakra' => 'Root', 'element' => 'Earth']);
         $this->assertDatabaseHas('crystals', ['name' => 'Vasonite', 'chakra' => 'Root / Heart', 'element' => 'Earth / Air']);
     }

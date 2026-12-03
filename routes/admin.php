@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\GiftingCategoryController;
 use App\Http\Controllers\Admin\InventoryController;
 use App\Http\Controllers\Admin\MeaningController;
+use App\Http\Controllers\Admin\NavigationMenuController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PaymentController;
@@ -75,8 +76,9 @@ Route::middleware('admin.auth')->group(function () {
     Route::post('reviews/{review}/reject', [ReviewController::class, 'reject'])->name('reviews.reject');
     Route::delete('reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
 
-    // CMS: Banners, Pages, Blogs, Certificates, Gallery, Bookings & Enquiries
+    // CMS: Banners, Pages, Blogs, Certificates, Gallery, Header Menus, Bookings & Enquiries
     Route::resource('banners', BannerController::class)->except(['show']);
+    Route::resource('menus', NavigationMenuController::class)->except(['show']);
     Route::resource('certificates', CertificateController::class)->except(['show']);
     Route::resource('gallery', GalleryController::class)->except(['show']);
     Route::get('pages', [PageController::class, 'index'])->name('pages.index');

@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\NavigationItem;
 use App\Models\Setting;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Schema;
@@ -23,11 +24,20 @@ class AppServiceProvider extends ServiceProvider
         View::composer('layouts.app', function ($view) {
             $announcement = 'Complimentary Pan-India Shipping on Orders Above ₹1,499 • Energized & Ethically Sourced Crystals';
             $siteName = 'Divine Astrology';
+            $headerMenus = collect();
 
             try {
                 if (Schema::hasTable('settings')) {
                     $announcement = Setting::getValue('announcement_bar', $announcement);
                     $siteName = Setting::getValue('site_name', $siteName);
+                }
+                if (Schema::hasTable('navigation_items')) {
+                    $headerMenus = NavigationItem::active()
+                        ->roots()
+                        ->with(['children' => fn ($q) => $q->active()->orderBy('sort_order')->orderBy('id')])
+                        ->orderBy('sort_order')
+                        ->orderBy('id')
+                        ->get();
                 }
             } catch (Throwable $e) {
                 // Database may not be initialized yet prior to /setup
@@ -36,6 +46,7 @@ class AppServiceProvider extends ServiceProvider
             $view->with([
                 'announcement' => $announcement,
                 'siteName' => $siteName,
+                'headerMenus' => $headerMenus,
             ]);
         });
     }

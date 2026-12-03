@@ -33,6 +33,13 @@ class StorefrontDiscoveryTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Sacred Crystals &amp; Intentional Luxury', false)
             ->assertSee('Festive Sacred Crystals')
+            ->assertSee('By Category')
+            ->assertSee('By Meaning')
+            ->assertSee('By Crystals')
+            ->assertSee('By Color')
+            ->assertSee('Decor')
+            ->assertSee('Jewellery')
+            ->assertSee('Gifting')
             ->assertSee('hero-dots')
             ->assertSee('Ankita Garg')
             ->assertSee('Founder, Divine Blessing')
@@ -52,6 +59,10 @@ class StorefrontDiscoveryTest extends TestCase
             ->assertSee('Natural Pyrite Abundance Bracelet');
 
         $this->get('/shop?q=Amethyst')
+            ->assertStatus(200)
+            ->assertSee('Amethyst Serenity Geode Cluster');
+
+        $this->get('/shop?color=purple')
             ->assertStatus(200)
             ->assertSee('Amethyst Serenity Geode Cluster');
 

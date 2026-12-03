@@ -97,6 +97,7 @@ class FullPlatformAuditTest extends TestCase
 
         $certificate = \App\Models\Certificate::firstOrFail();
         $galleryItem = \App\Models\GalleryItem::firstOrFail();
+        $menuItem = \App\Models\NavigationItem::firstOrFail();
 
         $adminRoutes = [
             '/admin',
@@ -125,6 +126,9 @@ class FullPlatformAuditTest extends TestCase
             '/admin/banners',
             '/admin/banners/create',
             "/admin/banners/{$banner->id}/edit",
+            '/admin/menus',
+            '/admin/menus/create',
+            "/admin/menus/{$menuItem->id}/edit",
             '/admin/certificates',
             '/admin/certificates/create',
             "/admin/certificates/{$certificate->id}/edit",

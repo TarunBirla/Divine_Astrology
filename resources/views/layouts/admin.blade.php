@@ -56,6 +56,7 @@
                         ['label' => 'Coupons', 'icon' => 'ticket', 'route' => route('admin.coupons.index'), 'active' => request()->routeIs('admin.coupons.*')],
                         ['label' => 'Reviews', 'icon' => 'star', 'route' => route('admin.reviews.index'), 'active' => request()->routeIs('admin.reviews.*')],
                         ['label' => 'Banners', 'icon' => 'image', 'route' => route('admin.banners.index'), 'active' => request()->routeIs('admin.banners.*')],
+                        ['label' => 'Header Menus', 'icon' => 'folder-tree', 'route' => route('admin.menus.index'), 'active' => request()->routeIs('admin.menus.*')],
                         ['label' => 'Certificates', 'icon' => 'shield-check', 'route' => route('admin.certificates.index'), 'active' => request()->routeIs('admin.certificates.*')],
                         ['label' => 'Gallery', 'icon' => 'image', 'route' => route('admin.gallery.index'), 'active' => request()->routeIs('admin.gallery.*')],
                         ['label' => 'Pages', 'icon' => 'file-text', 'route' => route('admin.pages.index'), 'active' => request()->routeIs('admin.pages.*')],

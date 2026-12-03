@@ -735,3 +735,135 @@ code, pre, .font-mono {
     color: #5B3A62;
     font-weight: 600;
 }
+
+/* Mega-Menu Hover & Click Navigation (By Category, Meaning, Crystals, Color, Decor, Jewellery, Gifting) */
+.site-desktop-nav {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .site-desktop-nav {
+        display: flex;
+        align-items: center;
+        gap: 0.72rem;
+        font-size: 12px;
+        font-weight: 500;
+        color: #2A1E2E;
+        white-space: nowrap;
+    }
+}
+
+@media (min-width: 1280px) {
+    .site-desktop-nav {
+        gap: 1.05rem;
+        font-size: 13px;
+    }
+}
+
+.nav-trigger-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+}
+
+.nav-mega-wrap {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+}
+
+.nav-mega-panel {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    top: 100%;
+    padding-top: 0.5rem;
+    z-index: 50;
+}
+
+.nav-mega-card {
+    background: #FFFFFF;
+    border: 1px solid #EAE0F0;
+    border-radius: 1rem;
+    box-shadow: 0 24px 55px -16px rgba(44, 22, 51, 0.25);
+    padding: 1.25rem 1.5rem;
+    max-height: 74vh;
+    overflow-y: auto;
+}
+
+.mega-grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.25rem 1.25rem;
+}
+
+.mega-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25rem 1.5rem;
+}
+
+.mega-gifting-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.mega-gifting-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.5rem;
+    padding: 1rem 0.75rem;
+    border-radius: 0.85rem;
+    border: 1px solid #EAE0F0;
+    background: #FAF7F2;
+    color: #2A1E2E;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.mega-gifting-card:hover {
+    border-color: #C8A46B;
+    background: #F4EFF7;
+    color: #5B3A62;
+    transform: translateY(-2px);
+}
+
+.mega-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.32rem 0.5rem;
+    border-radius: 0.45rem;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: #36283B;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.mega-link:hover {
+    background-color: #F4EFF7;
+    color: #5B3A62;
+    font-weight: 600;
+}
+
+.color-swatch-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 9999px;
+    border: 1px solid rgba(42, 30, 46, 0.22);
+    flex-shrink: 0;
+}
+
+.nav-dropdown-scroll {
+    max-height: 68vh;
+    overflow-y: auto;
+}

@@ -213,7 +213,7 @@ class SetupService extends BaseService
                 '--force' => true,
             ]);
 
-            foreach (['certificates', 'gallery_items'] as $newTable) {
+            foreach (['certificates', 'gallery_items', 'navigation_items'] as $newTable) {
                 if (! Schema::hasTable($newTable)) {
                     throw new RuntimeException("Expected upgraded table missing: {$newTable}");
                 }
@@ -247,6 +247,12 @@ class SetupService extends BaseService
                 'gallery_count' => (int) DB::table('gallery_items')->count(),
                 'crystals_count' => Schema::hasTable('crystals')
                     ? (int) DB::table('crystals')->whereNull('deleted_at')->count()
+                    : 0,
+                'navigation_roots_count' => Schema::hasTable('navigation_items')
+                    ? (int) DB::table('navigation_items')->whereNull('parent_id')->count()
+                    : 0,
+                'navigation_items_count' => Schema::hasTable('navigation_items')
+                    ? (int) DB::table('navigation_items')->count()
                     : 0,
                 'bookings_count' => Schema::hasTable('enquiries')
                     ? (int) DB::table('enquiries')->where('type', 'booking')->count()
