@@ -867,3 +867,74 @@ code, pre, .font-mono {
     max-height: 68vh;
     overflow-y: auto;
 }
+
+/* Fix selected #5B3A62 / Time Slot / Pill States across static CSS */
+.bg-\[\#5B3A62\] {
+    background-color: #5B3A62 !important;
+}
+.border-\[\#5B3A62\] {
+    border-color: #5B3A62 !important;
+}
+.ai-slot-pill {
+    border-radius: 0.55rem;
+    border: 1px solid #E6DCEB;
+    background-color: #FFFFFF;
+    color: #2A1E2E;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.ai-slot-pill:hover {
+    border-color: #C8A46B;
+    background-color: #FAF7F2;
+}
+.ai-slot-pill.is-selected {
+    background-color: #5B3A62 !important;
+    color: #FFFFFF !important;
+    border-color: #5B3A62 !important;
+    box-shadow: 0 0 0 2px rgba(200, 164, 107, 0.45);
+}
+
+/* Reusable Admin Icon Action Buttons (View, Edit, Delete) */
+.admin-actions-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.4rem;
+}
+.admin-icon-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 0.55rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #EAE0F0;
+    background: #FFFFFF;
+    color: #5B3A62;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+.admin-icon-btn:hover {
+    background: #F4EFF7;
+    border-color: #C8A46B;
+    transform: translateY(-1px);
+}
+.admin-icon-btn-view {
+    color: #5B3A62;
+}
+.admin-icon-btn-edit {
+    color: #9A7130;
+}
+.admin-icon-btn-delete {
+    color: #B91C1C;
+    border-color: #FECACA;
+    background: #FEF2F2;
+}
+.admin-icon-btn-delete:hover {
+    background: #FEE2E2;
+    border-color: #EF4444;
+    color: #991B1B;
+}

@@ -29,65 +29,85 @@
         </form>
     </div>
 
-    <div class="space-y-4">
-        @forelse ($bookings as $booking)
-            <div class="card-luxury p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div class="lg:col-span-7 space-y-2.5 text-sm">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <x-badge variant="gold">{{ $booking->resolved_practice ?? 'Consultation' }}</x-badge>
-                        <x-badge variant="{{ $booking->status === 'resolved' ? 'sage' : ($booking->status === 'in_review' ? 'gold' : 'celestial') }}">
-                            {{ $booking->status === 'resolved' ? 'Confirmed / Resolved' : ucfirst(str_replace('_', ' ', $booking->status)) }}
-                        </x-badge>
-                        <span class="text-xs text-ink-subtle">Requested {{ $booking->created_at->format('d M Y, h:i A') }}</span>
-                    </div>
-
-                    <h3 class="font-serif text-2xl font-semibold text-celestial">{{ $booking->name }}</h3>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-xl bg-ivory-soft/70 border border-ivory-deep p-3 text-xs">
-                        <div>
-                            <span class="block text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">Contact</span>
-                            <span class="font-medium text-ink">{{ $booking->phone ?: 'N/A' }}</span>
-                            <span class="block text-ink-muted truncate">{{ $booking->email }}</span>
-                        </div>
-                        <div>
-                            <span class="block text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">Preferred Date</span>
-                            <span class="font-semibold text-celestial">{{ $booking->resolved_date ?? 'Flexible' }}</span>
-                        </div>
-                        <div>
-                            <span class="block text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">Time Preference (IST)</span>
-                            <span class="font-semibold text-ink">{{ $booking->resolved_time ?? 'Flexible' }}</span>
-                        </div>
-                    </div>
-
-                    @if ($booking->resolved_notes)
-                        <div class="text-sm text-ink leading-relaxed bg-white border border-ivory-deep/70 rounded-xl p-3">
-                            <span class="block text-[10px] uppercase tracking-wider text-ink-subtle font-semibold mb-1">Client Notes</span>
-                            {{ $booking->resolved_notes }}
-                        </div>
-                    @endif
-                </div>
-
-                <form method="POST" action="{{ route('admin.bookings.update', $booking) }}" class="lg:col-span-5 space-y-3 bg-ivory-soft/40 p-4 rounded-xl border border-ivory-deep/70">
-                    @csrf
-                    @method('PATCH')
-                    <div>
-                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Appointment Status</label>
-                        <select name="status" class="input-luxury !py-2">
-                            <option value="new" @selected($booking->status === 'new')>New Request</option>
-                            <option value="in_review" @selected($booking->status === 'in_review')>In Review / Contacted</option>
-                            <option value="resolved" @selected($booking->status === 'resolved')>Confirmed / Completed</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Admin Notes / Session Link</label>
-                        <textarea name="admin_notes" rows="3" placeholder="Confirmed time slot, video link, or follow-up notes..." class="input-luxury !py-2">{{ $booking->admin_notes }}</textarea>
-                    </div>
-                    <button type="submit" class="btn-primary !py-2 text-xs">Save Booking Update</button>
-                </form>
-            </div>
-        @empty
-            <x-empty-state icon="sparkles" title="No consultation bookings yet" message="Appointment requests submitted from /book will appear here automatically." />
-        @endforelse
+    <div class="card-luxury overflow-x-auto">
+        <table class="w-full text-sm text-left">
+            <thead class="bg-ivory-soft text-xs uppercase text-ink-muted border-b border-ivory-deep">
+                <tr>
+                    <th class="px-5 py-3">Client</th>
+                    <th class="px-5 py-3">Practice</th>
+                    <th class="px-5 py-3">Preferred Schedule</th>
+                    <th class="px-5 py-3">Update Status &amp; Notes</th>
+                    <th class="px-5 py-3 text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-ivory-deep/60">
+                @forelse ($bookings as $booking)
+                    @php
+                        $bookingPreview = json_encode([
+                            'title' => $booking->name,
+                            'subtitle' => ($booking->resolved_practice ?? 'Consultation') . ' • Requested ' . $booking->created_at->format('d M Y, h:i A'),
+                            'badge' => $booking->status === 'resolved' ? 'Confirmed / Resolved' : ucfirst(str_replace('_', ' ', $booking->status)),
+                            'fields' => [
+                                ['label' => 'Phone', 'value' => $booking->phone ?: 'N/A'],
+                                ['label' => 'Email', 'value' => $booking->email],
+                                ['label' => 'Preferred Date', 'value' => $booking->resolved_date ?? 'Flexible'],
+                                ['label' => 'Time Preference (IST)', 'value' => $booking->resolved_time ?? 'Flexible'],
+                            ],
+                            'body' => collect([
+                                $booking->resolved_notes ? "Client Notes:\n" . $booking->resolved_notes : null,
+                                $booking->admin_notes ? "Admin Notes / Session Link:\n" . $booking->admin_notes : null,
+                            ])->filter()->implode("\n\n"),
+                        ]);
+                    @endphp
+                    <tr class="align-top">
+                        <td class="px-5 py-3.5">
+                            <p class="font-semibold text-celestial">{{ $booking->name }}</p>
+                            <p class="text-xs text-ink-muted">{{ $booking->phone ?: 'N/A' }} &bull; {{ $booking->email }}</p>
+                            @if ($booking->resolved_notes)
+                                <p class="text-[11px] text-ink-subtle mt-1 line-clamp-1">{{ $booking->resolved_notes }}</p>
+                            @endif
+                        </td>
+                        <td class="px-5 py-3.5 whitespace-nowrap">
+                            <x-badge variant="gold">{{ $booking->resolved_practice ?? 'Consultation' }}</x-badge>
+                            <div class="mt-1.5">
+                                <x-badge variant="{{ $booking->status === 'resolved' ? 'sage' : ($booking->status === 'in_review' ? 'gold' : 'celestial') }}">
+                                    {{ $booking->status === 'resolved' ? 'Confirmed / Resolved' : ucfirst(str_replace('_', ' ', $booking->status)) }}
+                                </x-badge>
+                            </div>
+                        </td>
+                        <td class="px-5 py-3.5 text-xs whitespace-nowrap">
+                            <span class="font-semibold text-celestial block">{{ $booking->resolved_date ?? 'Flexible' }}</span>
+                            <span class="text-ink-muted">{{ $booking->resolved_time ?? 'Flexible' }} IST</span>
+                        </td>
+                        <td class="px-5 py-3.5 min-w-[260px]">
+                            <form method="POST" action="{{ route('admin.bookings.update', $booking) }}" class="space-y-1.5">
+                                @csrf
+                                @method('PATCH')
+                                <div class="flex items-center gap-2">
+                                    <select name="status" class="input-luxury !py-1.5 text-xs flex-1">
+                                        <option value="new" @selected($booking->status === 'new')>New Request</option>
+                                        <option value="in_review" @selected($booking->status === 'in_review')>In Review / Contacted</option>
+                                        <option value="resolved" @selected($booking->status === 'resolved')>Confirmed / Completed</option>
+                                    </select>
+                                    <button type="submit" class="btn-secondary !py-1.5 !px-3 text-xs shrink-0">Save</button>
+                                </div>
+                                <input type="text" name="admin_notes" value="{{ $booking->admin_notes }}" placeholder="Admin note / session link..." class="input-luxury !py-1.5 text-xs">
+                            </form>
+                        </td>
+                        <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                            <x-admin-actions
+                                viewOnclick="window.openAdminQuickView({{ $bookingPreview }})"
+                                viewTitle="View Full Booking"
+                            />
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="px-5 py-10 text-center text-sm text-ink-muted">No consultation bookings yet. Appointment requests submitted from /book will appear here automatically.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
     </div>
 
     <x-pagination :paginator="$bookings" />

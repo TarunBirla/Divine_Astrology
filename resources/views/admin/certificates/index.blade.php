@@ -23,6 +23,22 @@
             </thead>
             <tbody class="divide-y divide-ivory-deep/60">
                 @forelse ($certificates as $cert)
+                    @php
+                        $certPreview = json_encode([
+                            'title' => $cert->title,
+                            'subtitle' => $cert->conferred_title ?: $cert->recipient_name,
+                            'badge' => $cert->is_active ? 'Active Certificate' : 'Hidden',
+                            'image' => $cert->image_url,
+                            'fields' => [
+                                ['label' => 'Recipient', 'value' => $cert->recipient_name ?: '—'],
+                                ['label' => 'Issuing Institute', 'value' => $cert->issuing_institute ?: '—'],
+                                ['label' => 'Student ID', 'value' => $cert->student_id ?: '—'],
+                                ['label' => 'Issued Date', 'value' => $cert->issued_date ?: '—'],
+                            ],
+                            'linkUrl' => route('certificates.index'),
+                            'linkLabel' => 'Open /certificates',
+                        ]);
+                    @endphp
                     <tr>
                         <td class="px-5 py-3">
                             @if ($cert->image_url)
@@ -50,13 +66,14 @@
                         <td class="px-5 py-3">
                             <x-badge variant="{{ $cert->is_active ? 'sage' : 'neutral' }}">{{ $cert->is_active ? 'Active' : 'Hidden' }}</x-badge>
                         </td>
-                        <td class="px-5 py-3 text-right space-x-2 whitespace-nowrap">
-                            <a href="{{ route('admin.certificates.edit', $cert) }}" class="text-xs font-semibold text-celestial hover:underline">Edit</a>
-                            <form method="POST" action="{{ route('admin.certificates.destroy', $cert) }}" class="inline" onsubmit="return confirm('Delete this certificate?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="text-xs text-red-600 hover:underline">Delete</button>
-                            </form>
+                        <td class="px-5 py-3 text-right whitespace-nowrap">
+                            <x-admin-actions
+                                viewOnclick="window.openAdminQuickView({{ $certPreview }})"
+                                viewTitle="Preview Certificate"
+                                :editUrl="route('admin.certificates.edit', $cert)"
+                                :deleteUrl="route('admin.certificates.destroy', $cert)"
+                                confirmText="Delete this certificate?"
+                            />
                         </td>
                     </tr>
                 @empty

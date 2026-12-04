@@ -91,6 +91,7 @@
                                 <th class="py-2.5">Status</th>
                                 <th class="py-2.5">Payment</th>
                                 <th class="py-2.5 text-right">Total</th>
+                                <th class="py-2.5 text-right">Actions</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-ivory-deep/60">
@@ -103,6 +104,9 @@
                                     <td class="py-3"><x-badge variant="sage">{{ ucfirst($order->status) }}</x-badge></td>
                                     <td class="py-3"><x-badge variant="{{ $order->payment?->status === 'paid' ? 'celestial' : 'gold' }}">{{ ucfirst($order->payment?->status ?? 'pending') }}</x-badge></td>
                                     <td class="py-3 text-right font-semibold">{{ $symbol }}{{ number_format((float) $order->grand_total, 2) }}</td>
+                                    <td class="py-3 text-right whitespace-nowrap">
+                                        <x-admin-actions :viewUrl="route('admin.orders.show', $order)" viewTitle="View Order" />
+                                    </td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -145,7 +149,8 @@
                             <th class="py-2.5">Practice</th>
                             <th class="py-2.5">Preferred Schedule</th>
                             <th class="py-2.5">Contact</th>
-                            <th class="py-2.5 text-right">Status</th>
+                            <th class="py-2.5">Status</th>
+                            <th class="py-2.5 text-right">Actions</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-ivory-deep/60">
@@ -158,10 +163,13 @@
                                     @if ($booking->resolved_time) &bull; {{ $booking->resolved_time }} @endif
                                 </td>
                                 <td class="py-3 text-xs text-ink-muted">{{ $booking->phone }} &bull; {{ $booking->email }}</td>
-                                <td class="py-3 text-right">
+                                <td class="py-3">
                                     <x-badge variant="{{ $booking->status === 'resolved' ? 'sage' : ($booking->status === 'in_review' ? 'gold' : 'celestial') }}">
                                         {{ $booking->status === 'resolved' ? 'Confirmed' : ucfirst(str_replace('_', ' ', $booking->status)) }}
                                     </x-badge>
+                                </td>
+                                <td class="py-3 text-right whitespace-nowrap">
+                                    <x-admin-actions :viewUrl="route('admin.bookings.index')" viewTitle="Manage Booking" />
                                 </td>
                             </tr>
                         @endforeach

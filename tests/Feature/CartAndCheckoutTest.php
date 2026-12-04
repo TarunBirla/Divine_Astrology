@@ -135,7 +135,7 @@ class CartAndCheckoutTest extends TestCase
         $this->post('/wishlist/toggle', ['product_id' => $product->id])->assertRedirect();
         $this->get('/wishlist')->assertStatus(200)->assertSee($product->name);
 
-        // Place COD order as logged-in customer and save address
+        // Place UPI order as logged-in customer and save address
         $this->post('/checkout', [
             'customer_name' => 'Rohan Verma',
             'customer_email' => 'rohan@example.com',
@@ -145,7 +145,8 @@ class CartAndCheckoutTest extends TestCase
             'shipping_state' => 'Maharashtra',
             'shipping_postal_code' => '411001',
             'shipping_country' => 'India',
-            'payment_method' => 'cod',
+            'payment_method' => 'manual_upi',
+            'transaction_reference' => 'UTR9988776655',
             'save_address' => '1',
         ])->assertRedirect();
 

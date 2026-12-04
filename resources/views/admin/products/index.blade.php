@@ -44,13 +44,15 @@
                             <td class="px-5 py-3.5">
                                 <x-badge variant="{{ $product->is_active ? 'sage' : 'neutral' }}">{{ $product->is_active ? 'Active' : 'Draft' }}</x-badge>
                             </td>
-                            <td class="px-5 py-3.5 text-right space-x-2">
-                                <a href="{{ route('admin.products.edit', $product) }}" class="text-xs font-semibold text-celestial hover:underline">Edit</a>
-                                <form method="POST" action="{{ route('admin.products.destroy', $product) }}" class="inline" onsubmit="return confirm('Delete this product?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="text-xs text-red-600 hover:underline">Delete</button>
-                                </form>
+                            <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                                <x-admin-actions
+                                    :viewUrl="route('product.show', $product->slug)"
+                                    viewTarget="_blank"
+                                    viewTitle="View on Storefront"
+                                    :editUrl="route('admin.products.edit', $product)"
+                                    :deleteUrl="route('admin.products.destroy', $product)"
+                                    confirmText="Delete this product?"
+                                />
                             </td>
                         </tr>
                     @empty

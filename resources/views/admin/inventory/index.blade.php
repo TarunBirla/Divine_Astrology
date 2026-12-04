@@ -42,22 +42,40 @@
         </div>
     </div>
 
-    <div class="card-luxury overflow-hidden">
+    <div class="card-luxury overflow-x-auto">
         <div class="px-6 py-4 border-b border-ivory-deep bg-ivory-soft">
             <h2 class="font-serif text-xl font-semibold text-celestial">Inventory Audit Log</h2>
         </div>
         <table class="w-full text-sm text-left">
             <thead class="text-xs uppercase text-ink-muted border-b border-ivory-deep">
-                <tr><th class="px-5 py-3">Product</th><th class="px-5 py-3">Change</th><th class="px-5 py-3">Stock After</th><th class="px-5 py-3">Reason</th><th class="px-5 py-3">Date</th></tr>
+                <tr><th class="px-5 py-3">Product</th><th class="px-5 py-3">Change</th><th class="px-5 py-3">Stock After</th><th class="px-5 py-3">Reason</th><th class="px-5 py-3">Date</th><th class="px-5 py-3 text-right">Actions</th></tr>
             </thead>
             <tbody class="divide-y divide-ivory-deep/60">
                 @foreach ($transactions as $tx)
+                    @php
+                        $txPreview = json_encode([
+                            'title' => ($tx->product?->name ?? 'Product') . ($tx->variant ? ' (' . $tx->variant->name . ')' : ''),
+                            'badge' => ($tx->quantity_change > 0 ? '+' : '') . $tx->quantity_change . ' Units',
+                            'fields' => [
+                                ['label' => 'Stock After', 'value' => (string) $tx->stock_after],
+                                ['label' => 'Reason', 'value' => $tx->reason ?: 'Adjustment'],
+                                ['label' => 'Note', 'value' => $tx->note ?: '—'],
+                                ['label' => 'Logged At', 'value' => $tx->created_at->format('d M Y, h:i A')],
+                            ],
+                        ]);
+                    @endphp
                     <tr>
                         <td class="px-5 py-3 font-medium text-celestial">{{ $tx->product?->name }} @if($tx->variant) ({{ $tx->variant->name }}) @endif</td>
                         <td class="px-5 py-3 font-semibold {{ $tx->quantity_change >= 0 ? 'text-celestial' : 'text-red-600' }}">{{ $tx->quantity_change > 0 ? '+' . $tx->quantity_change : $tx->quantity_change }}</td>
                         <td class="px-5 py-3">{{ $tx->stock_after }}</td>
                         <td class="px-5 py-3 text-xs text-ink-muted">{{ $tx->reason }} &bull; {{ $tx->note }}</td>
                         <td class="px-5 py-3 text-xs text-ink-subtle">{{ $tx->created_at->format('d M Y, h:i A') }}</td>
+                        <td class="px-5 py-3 text-right whitespace-nowrap">
+                            <x-admin-actions
+                                viewOnclick="window.openAdminQuickView({{ $txPreview }})"
+                                viewTitle="View Audit Details"
+                            />
+                        </td>
                     </tr>
                 @endforeach
             </tbody>

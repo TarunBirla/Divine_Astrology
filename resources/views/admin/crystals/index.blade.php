@@ -7,7 +7,7 @@
     <div class="flex justify-end mb-6">
         <a href="{{ route('admin.crystals.create') }}" class="btn-primary !py-2.5">+ Add Crystal</a>
     </div>
-    <div class="card-luxury overflow-hidden">
+    <div class="card-luxury overflow-x-auto">
         <table class="w-full text-sm text-left">
             <thead class="bg-ivory-soft text-xs uppercase text-ink-muted border-b border-ivory-deep">
                 <tr><th class="px-5 py-3">Crystal</th><th class="px-5 py-3">Chakra</th><th class="px-5 py-3">Element</th><th class="px-5 py-3">Color</th><th class="px-5 py-3">Products</th><th class="px-5 py-3 text-right">Actions</th></tr>
@@ -20,9 +20,15 @@
                         <td class="px-5 py-3 text-ink font-medium">{{ $c->element ?: '—' }}</td>
                         <td class="px-5 py-3 text-ink-muted">{{ $c->color }}</td>
                         <td class="px-5 py-3">{{ $c->products_count }}</td>
-                        <td class="px-5 py-3 text-right space-x-2">
-                            <a href="{{ route('admin.crystals.edit', $c) }}" class="text-xs font-semibold text-celestial hover:underline">Edit</a>
-                            <form method="POST" action="{{ route('admin.crystals.destroy', $c) }}" class="inline">@csrf @method('DELETE')<button type="submit" class="text-xs text-red-600 hover:underline">Delete</button></form>
+                        <td class="px-5 py-3 text-right whitespace-nowrap">
+                            <x-admin-actions
+                                :viewUrl="route('crystals.show', $c->slug)"
+                                viewTarget="_blank"
+                                viewTitle="View Crystal Collection"
+                                :editUrl="route('admin.crystals.edit', $c)"
+                                :deleteUrl="route('admin.crystals.destroy', $c)"
+                                confirmText="Delete this crystal?"
+                            />
                         </td>
                     </tr>
                 @endforeach

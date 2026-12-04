@@ -1,14 +1,13 @@
 @extends('layouts.admin')
 
 @section('title', 'Payments — Admin')
-@section('page_title', 'Manual & COD Payments')
+@section('page_title', 'Order Payments')
 
 @section('content')
     <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
         <form method="GET" class="flex flex-wrap items-center gap-2">
             <select name="payment_method" class="input-luxury !w-44 !py-2">
                 <option value="">All Methods</option>
-                <option value="cod" @selected(request('payment_method') === 'cod')>Cash on Delivery</option>
                 <option value="manual_upi" @selected(request('payment_method') === 'manual_upi')>Manual UPI</option>
                 <option value="bank_transfer" @selected(request('payment_method') === 'bank_transfer')>Bank Transfer</option>
             </select>
@@ -22,10 +21,10 @@
         </form>
     </div>
 
-    <div class="card-luxury overflow-hidden">
+    <div class="card-luxury overflow-x-auto">
         <table class="w-full text-sm text-left">
             <thead class="bg-ivory-soft text-xs uppercase text-ink-muted border-b border-ivory-deep">
-                <tr><th class="px-5 py-3">Order</th><th class="px-5 py-3">Method</th><th class="px-5 py-3">Reference</th><th class="px-5 py-3">Amount</th><th class="px-5 py-3">Status</th><th class="px-5 py-3 text-right">Action</th></tr>
+                <tr><th class="px-5 py-3">Order</th><th class="px-5 py-3">Method</th><th class="px-5 py-3">Reference</th><th class="px-5 py-3">Amount</th><th class="px-5 py-3">Status</th><th class="px-5 py-3 text-right">Actions</th></tr>
             </thead>
             <tbody class="divide-y divide-ivory-deep/60">
                 @forelse ($payments as $p)
@@ -35,7 +34,12 @@
                         <td class="px-5 py-3 text-xs text-ink-muted">{{ $p->transaction_reference ?: '—' }}</td>
                         <td class="px-5 py-3 font-semibold">₹{{ number_format((float) $p->amount, 2) }}</td>
                         <td class="px-5 py-3"><x-badge variant="{{ $p->status === 'paid' ? 'celestial' : ($p->status === 'pending' ? 'gold' : 'danger') }}">{{ ucfirst($p->status) }}</x-badge></td>
-                        <td class="px-5 py-3 text-right"><a href="{{ route('admin.payments.show', $p) }}" class="text-xs font-semibold text-celestial hover:underline">Verify / Details</a></td>
+                        <td class="px-5 py-3 text-right whitespace-nowrap">
+                            <x-admin-actions
+                                :viewUrl="route('admin.payments.show', $p)"
+                                viewTitle="Verify & View Payment"
+                            />
+                        </td>
                     </tr>
                 @empty
                     <tr><td colspan="6" class="px-5 py-8 text-center text-ink-muted">No payment records found.</td></tr>

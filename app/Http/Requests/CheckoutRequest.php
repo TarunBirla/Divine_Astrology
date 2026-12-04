@@ -24,7 +24,7 @@ class CheckoutRequest extends FormRequest
             'shipping_postal_code' => ['required', 'string', 'max:20'],
             'shipping_country' => ['required', 'string', 'max:100'],
             'shipping_method_id' => ['nullable', 'integer', 'exists:shipping_methods,id'],
-            'payment_method' => ['required', 'in:cod,manual_upi,bank_transfer'],
+            'payment_method' => ['required', 'in:manual_upi,bank_transfer'],
             'transaction_reference' => ['nullable', 'string', 'max:150'],
             'customer_notes' => ['nullable', 'string', 'max:1000'],
             'save_address' => ['nullable', 'boolean'],

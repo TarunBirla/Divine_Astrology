@@ -24,13 +24,24 @@
             </form>
         </div>
 
-        <div class="lg:col-span-8 card-luxury overflow-hidden">
+        <div class="lg:col-span-8 card-luxury overflow-x-auto">
             <table class="w-full text-sm text-left">
                 <thead class="bg-ivory-soft text-xs uppercase text-ink-muted border-b border-ivory-deep">
                     <tr><th class="px-5 py-3">User</th><th class="px-5 py-3">Role</th><th class="px-5 py-3 text-right">Actions</th></tr>
                 </thead>
                 <tbody class="divide-y divide-ivory-deep/60">
                     @foreach ($admins as $admin)
+                        @php
+                            $adminPreview = json_encode([
+                                'title' => $admin->name,
+                                'subtitle' => $admin->email,
+                                'badge' => $admin->roles->pluck('name')->implode(', ') ?: 'Staff',
+                                'fields' => [
+                                    ['label' => 'Role', 'value' => $admin->roles->pluck('name')->implode(', ') ?: '—'],
+                                    ['label' => 'Account Type', 'value' => $admin->id === auth()->id() ? 'Current Session' : 'Admin Staff'],
+                                ],
+                            ]);
+                        @endphp
                         <tr>
                             <td class="px-5 py-3">
                                 <p class="font-semibold text-celestial">{{ $admin->name }}</p>
@@ -47,12 +58,13 @@
                                     <button type="submit" class="btn-secondary !py-1.5 !px-3 text-xs">Save</button>
                                 </form>
                             </td>
-                            <td class="px-5 py-3 text-right">
-                                @if ($admin->id !== auth()->id())
-                                    <form method="POST" action="{{ route('admin.users.destroy', $admin) }}" class="inline">@csrf @method('DELETE')<button type="submit" class="text-xs text-red-600 hover:underline">Remove</button></form>
-                                @else
-                                    <span class="text-xs text-ink-subtle">You</span>
-                                @endif
+                            <td class="px-5 py-3 text-right whitespace-nowrap">
+                                <x-admin-actions
+                                    viewOnclick="window.openAdminQuickView({{ $adminPreview }})"
+                                    viewTitle="View Admin Details"
+                                    :deleteUrl="$admin->id !== auth()->id() ? route('admin.users.destroy', $admin) : null"
+                                    confirmText="Remove this admin user?"
+                                />
                             </td>
                         </tr>
                     @endforeach

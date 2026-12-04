@@ -20,46 +20,72 @@
         <a href="{{ route('admin.gallery.create') }}" class="btn-primary !py-2.5">+ Add Gallery Image</a>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-        @forelse ($items as $item)
-            <div class="card-luxury overflow-hidden flex flex-col justify-between">
-                <div>
-                    <div class="aspect-[4/3] bg-ivory-soft relative overflow-hidden">
-                        <img src="{{ $item->image_url }}" alt="{{ $item->alt_text ?: $item->title }}" class="h-full w-full object-cover">
-                        <span class="absolute top-2.5 left-2.5 rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-celestial">
-                            {{ $item->category }}
-                        </span>
-                        <span class="absolute top-2.5 right-2.5 rounded-full px-2 py-0.5 text-[10px] font-semibold {{ $item->is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-200 text-gray-700' }}">
-                            {{ $item->is_active ? 'Active' : 'Hidden' }}
-                        </span>
-                    </div>
-                    <div class="p-4">
-                        <div class="flex items-center justify-between gap-2 text-[11px] text-ink-subtle mb-1">
-                            <span>Order #{{ $item->sort_order }}</span>
-                            @if ($item->is_featured)
-                                <span class="text-champagne-dark font-semibold">Featured</span>
+    <div class="card-luxury overflow-x-auto">
+        <table class="w-full text-sm text-left">
+            <thead class="bg-ivory-soft text-xs uppercase text-ink-muted border-b border-ivory-deep">
+                <tr>
+                    <th class="px-5 py-3">Preview</th>
+                    <th class="px-5 py-3">Title &amp; Caption</th>
+                    <th class="px-5 py-3">Category</th>
+                    <th class="px-5 py-3">Order</th>
+                    <th class="px-5 py-3">Status</th>
+                    <th class="px-5 py-3 text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-ivory-deep/60">
+                @forelse ($items as $item)
+                    @php
+                        $galleryPreview = json_encode([
+                            'title' => $item->title,
+                            'subtitle' => $item->category . ($item->is_featured ? ' • Featured' : ''),
+                            'badge' => $item->is_active ? 'Active Photo' : 'Hidden',
+                            'image' => $item->image_url,
+                            'fields' => [
+                                ['label' => 'Category', 'value' => $item->category],
+                                ['label' => 'Display Order', 'value' => '#' . $item->sort_order],
+                            ],
+                            'body' => $item->caption,
+                            'linkUrl' => route('gallery.index'),
+                            'linkLabel' => 'Open /gallery',
+                        ]);
+                    @endphp
+                    <tr>
+                        <td class="px-5 py-3">
+                            <img src="{{ $item->image_url }}" alt="{{ $item->alt_text ?: $item->title }}" class="h-12 w-16 object-cover rounded border border-ivory-deep">
+                        </td>
+                        <td class="px-5 py-3 max-w-sm">
+                            <div class="flex items-center gap-2">
+                                <span class="font-semibold text-celestial">{{ $item->title }}</span>
+                                @if ($item->is_featured)
+                                    <x-badge variant="gold">Featured</x-badge>
+                                @endif
+                            </div>
+                            @if ($item->caption)
+                                <p class="text-xs text-ink-muted line-clamp-1 mt-0.5">{{ $item->caption }}</p>
                             @endif
-                        </div>
-                        <h3 class="font-serif text-lg font-semibold text-celestial line-clamp-1">{{ $item->title }}</h3>
-                        @if ($item->caption)
-                            <p class="mt-1 text-xs text-ink-muted line-clamp-2">{{ $item->caption }}</p>
-                        @endif
-                    </div>
-                </div>
-                <div class="px-4 pb-4 pt-2 border-t border-ivory-deep/60 flex items-center justify-between">
-                    <a href="{{ route('admin.gallery.edit', $item) }}" class="text-xs font-semibold text-celestial hover:underline">Edit</a>
-                    <form method="POST" action="{{ route('admin.gallery.destroy', $item) }}" onsubmit="return confirm('Delete this gallery image?')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="text-xs text-red-600 hover:underline">Delete</button>
-                    </form>
-                </div>
-            </div>
-        @empty
-            <div class="col-span-full">
-                <x-empty-state icon="image" title="No gallery images yet" message="Upload project photos here to display them dynamically on the storefront gallery." />
-            </div>
-        @endforelse
+                        </td>
+                        <td class="px-5 py-3 text-xs text-ink-muted">{{ $item->category }}</td>
+                        <td class="px-5 py-3 font-mono text-xs">#{{ $item->sort_order }}</td>
+                        <td class="px-5 py-3">
+                            <x-badge variant="{{ $item->is_active ? 'sage' : 'neutral' }}">{{ $item->is_active ? 'Active' : 'Hidden' }}</x-badge>
+                        </td>
+                        <td class="px-5 py-3 text-right whitespace-nowrap">
+                            <x-admin-actions
+                                viewOnclick="window.openAdminQuickView({{ $galleryPreview }})"
+                                viewTitle="Preview Photo"
+                                :editUrl="route('admin.gallery.edit', $item)"
+                                :deleteUrl="route('admin.gallery.destroy', $item)"
+                                confirmText="Delete this gallery image?"
+                            />
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="6" class="px-5 py-10 text-center text-sm text-ink-muted">No gallery images yet. Upload project photos here to display them dynamically on the storefront gallery.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
     </div>
 
     <x-pagination :paginator="$items" />

@@ -28,7 +28,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=10">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=11">
     <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=3">
     <script src="{{ asset('js/lucide.min.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
@@ -945,8 +945,7 @@
                                                     <button
                                                         type="button"
                                                         @click="form.preferred_time = slot"
-                                                        :class="form.preferred_time === slot ? 'bg-[#5B3A62] text-white border-[#5B3A62]' : 'bg-white text-ink border-[#E6DCEB] hover:border-[#C8A46B]'"
-                                                        class="rounded-lg border py-1.5 px-2 text-xs font-semibold transition"
+                                                        :class="form.preferred_time === slot ? 'ai-slot-pill is-selected' : 'ai-slot-pill'"
                                                         x-text="slot"
                                                     ></button>
                                                 </template>

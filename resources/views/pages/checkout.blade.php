@@ -28,7 +28,7 @@
         tax: {{ $summary['tax_total'] }},
         methods: @js($summary['shipping_methods']->map(fn($m) => ['id' => $m->id, 'cost' => (float) $m->cost, 'free_above' => $m->free_above_amount ? (float) $m->free_above_amount : null])->values()),
         selectedMethod: {{ $summary['selected_shipping']?->id ?? 'null' }},
-        paymentMethod: '{{ old('payment_method', 'cod') }}',
+        paymentMethod: '{{ old('payment_method', 'manual_upi') }}',
         createAccount: {{ old('create_account') ? 'true' : 'false' }},
         addresses: @js($addresses),
     })">
@@ -169,14 +169,6 @@
 
                     <div class="space-y-3">
                         <label class="flex items-start gap-3 rounded-xl border border-ivory-deep p-4 cursor-pointer hover:border-champagne">
-                            <input type="radio" name="payment_method" value="cod" x-model="paymentMethod" class="mt-1 text-celestial focus:ring-champagne">
-                            <div>
-                                <span class="font-semibold text-sm text-celestial">Cash on Delivery (COD)</span>
-                                <p class="text-xs text-ink-muted">Pay in cash or UPI upon delivery.</p>
-                            </div>
-                        </label>
-
-                        <label class="flex items-start gap-3 rounded-xl border border-ivory-deep p-4 cursor-pointer hover:border-champagne">
                             <input type="radio" name="payment_method" value="manual_upi" x-model="paymentMethod" class="mt-1 text-celestial focus:ring-champagne">
                             <div class="w-full">
                                 <span class="font-semibold text-sm text-celestial">Manual UPI Transfer</span>
@@ -193,7 +185,7 @@
                         </label>
                     </div>
 
-                    <div x-show="paymentMethod !== 'cod'" x-cloak class="pt-2">
+                    <div class="pt-2">
                         <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1">UTR / Transaction Reference (Optional)</label>
                         <input type="text" name="transaction_reference" value="{{ old('transaction_reference') }}" class="input-luxury" placeholder="Enter UPI/Bank reference if transferred">
                     </div>

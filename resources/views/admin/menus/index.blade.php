@@ -55,16 +55,24 @@
                         <td class="px-5 py-3 font-mono text-xs text-ink-muted">{{ $menuItem->url }}</td>
                         <td class="px-5 py-3 text-xs">{{ $menuItem->columns }}</td>
                         <td class="px-5 py-3"><x-badge variant="{{ $menuItem->is_active ? 'sage' : 'neutral' }}">{{ $menuItem->is_active ? 'Active' : 'Hidden' }}</x-badge></td>
-                        <td class="px-5 py-3 text-right space-x-2 whitespace-nowrap">
-                            @if (! $menuItem->parent_id)
-                                <a href="{{ route('admin.menus.create', ['parent_id' => $menuItem->id]) }}" class="text-xs font-semibold text-champagne-dark hover:underline">+ Sub-Item</a>
-                            @endif
-                            <a href="{{ route('admin.menus.edit', $menuItem) }}" class="text-xs font-semibold text-celestial hover:underline">Edit</a>
-                            <form method="POST" action="{{ route('admin.menus.destroy', $menuItem) }}" class="inline" onsubmit="return confirm('Delete this menu item?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="text-xs text-red-600 hover:underline">Delete</button>
-                            </form>
+                        <td class="px-5 py-3 text-right whitespace-nowrap">
+                            <x-admin-actions
+                                :viewUrl="url($menuItem->url)"
+                                viewTarget="_blank"
+                                viewTitle="Open Menu Target"
+                                :editUrl="route('admin.menus.edit', $menuItem)"
+                                :deleteUrl="route('admin.menus.destroy', $menuItem)"
+                                confirmText="Delete this menu item?"
+                            >
+                                @if (! $menuItem->parent_id)
+                                    <a href="{{ route('admin.menus.create', ['parent_id' => $menuItem->id]) }}"
+                                       title="Add Sub-Item"
+                                       aria-label="Add Sub-Item"
+                                       class="admin-icon-btn">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                                    </a>
+                                @endif
+                            </x-admin-actions>
                         </td>
                     </tr>
                 @empty

@@ -48,7 +48,8 @@ class PhaseNineEnhancementsTest extends TestCase
             'shipping_state' => 'Rajasthan',
             'shipping_postal_code' => '302001',
             'shipping_country' => 'India',
-            'payment_method' => 'cod',
+            'payment_method' => 'manual_upi',
+            'transaction_reference' => 'UTR4455667788',
         ])->assertRedirect();
 
         $order = Order::where('user_id', $customer->id)->firstOrFail();
@@ -87,5 +88,68 @@ class PhaseNineEnhancementsTest extends TestCase
         ])->assertRedirect('/admin/shipping');
 
         $this->assertDatabaseHas('shipping_methods', ['code' => 'same_day_jaipur']);
+    }
+
+    public function test_cod_hidden_ai_slot_contrast_enquiries_hidden_and_admin_tables_use_icons(): void
+    {
+        $product = Product::where('sku', 'DA-PND-RSQ-002')->firstOrFail();
+
+        // COD removed from /checkout & validation
+        $this->postJson('/cart/add', [
+            'product_id' => $product->id,
+            'quantity' => 1,
+        ])->assertStatus(200);
+
+        $this->get('/checkout')
+            ->assertStatus(200)
+            ->assertDontSee('Cash on Delivery')
+            ->assertSee('Manual UPI Transfer')
+            ->assertSee('Manual Bank Transfer');
+
+        $this->post('/checkout', [
+            'customer_name' => 'Test User',
+            'customer_email' => 'test-cod@example.com',
+            'customer_phone' => '9876543210',
+            'shipping_address_line_1' => '12 Main Rd',
+            'shipping_city' => 'Mumbai',
+            'shipping_state' => 'Maharashtra',
+            'shipping_postal_code' => '400001',
+            'shipping_country' => 'India',
+            'payment_method' => 'cod',
+        ])->assertSessionHasErrors('payment_method');
+
+        // AI Assistant slot pill contrast class present
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertSee('ai-slot-pill is-selected', false);
+
+        // Enquiries removed from Admin sidebar + Gallery & Bookings & Products render proper tables + icon actions
+        $admin = User::where('email', config('divine.installation.default_admin_email'))->firstOrFail();
+        $this->actingAs($admin)->get('/admin')
+            ->assertStatus(200)
+            ->assertDontSee('/admin/enquiries', false);
+
+        // Submit a consultation booking so /admin/bookings has at least one row
+        $this->post('/book', [
+            'name' => 'Meera Joshi',
+            'email' => 'meera@example.com',
+            'phone' => '9876543219',
+            'practice' => 'Tarot Guidance',
+            'preferred_date' => now()->addDays(2)->format('Y-m-d'),
+            'preferred_time' => 'Morning',
+            'consent' => '1',
+        ])->assertRedirect('/book');
+
+        foreach (['/admin/gallery', '/admin/bookings', '/admin/products', '/admin/orders'] as $adminUrl) {
+            $this->actingAs($admin)->get($adminUrl)
+                ->assertStatus(200)
+                ->assertSee('<table', false);
+        }
+
+        foreach (['/admin/bookings', '/admin/products', '/admin/categories', '/admin/crystals'] as $adminUrlWithRows) {
+            $this->actingAs($admin)->get($adminUrlWithRows)
+                ->assertStatus(200)
+                ->assertSee('admin-icon-btn', false);
+        }
     }
 }

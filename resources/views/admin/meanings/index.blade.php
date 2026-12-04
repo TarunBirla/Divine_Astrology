@@ -7,7 +7,7 @@
     <div class="flex justify-end mb-6">
         <a href="{{ route('admin.meanings.create') }}" class="btn-primary !py-2.5">+ Add Meaning</a>
     </div>
-    <div class="card-luxury overflow-hidden">
+    <div class="card-luxury overflow-x-auto">
         <table class="w-full text-sm text-left">
             <thead class="bg-ivory-soft text-xs uppercase text-ink-muted border-b border-ivory-deep">
                 <tr><th class="px-5 py-3">Name</th><th class="px-5 py-3">Tagline</th><th class="px-5 py-3">Products</th><th class="px-5 py-3 text-right">Actions</th></tr>
@@ -18,9 +18,15 @@
                         <td class="px-5 py-3 font-semibold text-celestial">{{ $m->name }}</td>
                         <td class="px-5 py-3 text-ink-muted">{{ $m->tagline }}</td>
                         <td class="px-5 py-3">{{ $m->products_count }}</td>
-                        <td class="px-5 py-3 text-right space-x-2">
-                            <a href="{{ route('admin.meanings.edit', $m) }}" class="text-xs font-semibold text-celestial hover:underline">Edit</a>
-                            <form method="POST" action="{{ route('admin.meanings.destroy', $m) }}" class="inline">@csrf @method('DELETE')<button type="submit" class="text-xs text-red-600 hover:underline">Delete</button></form>
+                        <td class="px-5 py-3 text-right whitespace-nowrap">
+                            <x-admin-actions
+                                :viewUrl="route('meanings.show', $m->slug)"
+                                viewTarget="_blank"
+                                viewTitle="View Meaning Collection"
+                                :editUrl="route('admin.meanings.edit', $m)"
+                                :deleteUrl="route('admin.meanings.destroy', $m)"
+                                confirmText="Delete this meaning?"
+                            />
                         </td>
                     </tr>
                 @endforeach

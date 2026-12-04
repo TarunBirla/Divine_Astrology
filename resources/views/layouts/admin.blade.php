@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=11">
     <script src="{{ asset('js/lucide.min.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
     <script src="{{ asset('js/alpine.min.js') }}" defer></script>
@@ -62,7 +62,6 @@
                         ['label' => 'Pages', 'icon' => 'file-text', 'route' => route('admin.pages.index'), 'active' => request()->routeIs('admin.pages.*')],
                         ['label' => 'Blogs', 'icon' => 'file-text', 'route' => route('admin.blogs.index'), 'active' => request()->routeIs('admin.blogs.*')],
                         ['label' => 'Consultations', 'icon' => 'sparkles', 'route' => route('admin.bookings.index'), 'active' => request()->routeIs('admin.bookings.*')],
-                        ['label' => 'Enquiries', 'icon' => 'mail', 'route' => route('admin.enquiries.index'), 'active' => request()->routeIs('admin.enquiries.*')],
                         ['label' => 'Inventory', 'icon' => 'boxes', 'route' => route('admin.inventory.index'), 'active' => request()->routeIs('admin.inventory.*')],
                         ['label' => 'Reports', 'icon' => 'bar-chart-3', 'route' => route('admin.reports.index'), 'active' => request()->routeIs('admin.reports.*')],
                         ['label' => 'Admin Users', 'icon' => 'shield-check', 'route' => route('admin.users.index'), 'active' => request()->routeIs('admin.users.*')],
@@ -126,6 +125,112 @@
             </main>
         </div>
     </div>
+
+    {{-- Global Quick-View Detail Modal for Admin Tables --}}
+    <div id="adminQuickViewModal"
+         class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/55 backdrop-blur-xs p-4"
+         onclick="if (event.target === this) window.closeAdminQuickView()">
+        <div class="w-full max-w-lg rounded-2xl bg-white border border-ivory-deep shadow-2xl overflow-hidden">
+            <div class="flex items-start justify-between gap-4 border-b border-ivory-deep bg-ivory-soft px-6 py-4">
+                <div class="min-w-0">
+                    <span id="aqvBadge" class="hidden inline-block rounded-full bg-[#F4EFF7] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-celestial mb-1"></span>
+                    <h3 id="aqvTitle" class="font-serif text-xl font-semibold text-celestial truncate">Details</h3>
+                    <p id="aqvSubtitle" class="hidden text-xs text-ink-muted mt-0.5"></p>
+                </div>
+                <button type="button" onclick="window.closeAdminQuickView()" class="rounded-lg p-1.5 text-ink-muted hover:bg-white hover:text-celestial transition" aria-label="Close modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 max-h-[75vh] overflow-y-auto text-sm">
+                <div id="aqvImageWrap" class="hidden overflow-hidden rounded-xl border border-ivory-deep bg-ivory-soft">
+                    <img id="aqvImage" src="" alt="" class="w-full max-h-64 object-contain mx-auto">
+                </div>
+                <dl id="aqvFields" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></dl>
+                <div id="aqvBodyWrap" class="hidden rounded-xl border border-ivory-deep bg-ivory-soft/60 p-3.5 text-xs leading-relaxed text-ink whitespace-pre-line"></div>
+            </div>
+            <div class="flex items-center justify-end gap-2 border-t border-ivory-deep bg-ivory-soft/60 px-6 py-3">
+                <a id="aqvLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden btn-primary !py-2 !px-4 text-xs">Open</a>
+                <button type="button" onclick="window.closeAdminQuickView()" class="btn-secondary !py-2 !px-4 text-xs">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.openAdminQuickView = function (data) {
+            const modal = document.getElementById('adminQuickViewModal');
+            document.getElementById('aqvTitle').textContent = data.title || 'Record Details';
+
+            const sub = document.getElementById('aqvSubtitle');
+            if (data.subtitle) {
+                sub.textContent = data.subtitle;
+                sub.classList.remove('hidden');
+            } else {
+                sub.classList.add('hidden');
+            }
+
+            const badge = document.getElementById('aqvBadge');
+            if (data.badge) {
+                badge.textContent = data.badge;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            const imgWrap = document.getElementById('aqvImageWrap');
+            const img = document.getElementById('aqvImage');
+            if (data.image) {
+                img.src = data.image;
+                img.alt = data.title || 'Preview';
+                imgWrap.classList.remove('hidden');
+            } else {
+                img.src = '';
+                imgWrap.classList.add('hidden');
+            }
+
+            const fieldsEl = document.getElementById('aqvFields');
+            fieldsEl.innerHTML = '';
+            (data.fields || []).forEach(function (f) {
+                const box = document.createElement('div');
+                box.className = 'rounded-xl border border-ivory-deep bg-ivory-soft/45 px-3 py-2';
+                const dt = document.createElement('dt');
+                dt.className = 'text-[10px] font-semibold uppercase tracking-wider text-ink-subtle';
+                dt.textContent = f.label || '';
+                const dd = document.createElement('dd');
+                dd.className = 'mt-0.5 text-xs font-medium text-ink break-words';
+                dd.textContent = f.value ?? '—';
+                box.appendChild(dt);
+                box.appendChild(dd);
+                fieldsEl.appendChild(box);
+            });
+
+            const bodyWrap = document.getElementById('aqvBodyWrap');
+            if (data.body) {
+                bodyWrap.textContent = data.body;
+                bodyWrap.classList.remove('hidden');
+            } else {
+                bodyWrap.textContent = '';
+                bodyWrap.classList.add('hidden');
+            }
+
+            const linkEl = document.getElementById('aqvLink');
+            if (data.linkUrl) {
+                linkEl.href = data.linkUrl;
+                linkEl.textContent = data.linkLabel || 'Open Page';
+                linkEl.classList.remove('hidden');
+            } else {
+                linkEl.classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeAdminQuickView = function () {
+            const modal = document.getElementById('adminQuickViewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+    </script>
 
     @stack('scripts')
 </body>
