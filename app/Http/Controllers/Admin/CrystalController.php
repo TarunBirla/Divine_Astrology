@@ -13,7 +13,9 @@ class CrystalController extends Controller
 {
     public function index(): View
     {
-        $crystals = Crystal::withCount('products')->orderBy('sort_order')->paginate(20);
+        $crystals = Crystal::with([
+            'products' => fn ($q) => $q->select('products.id', 'products.name', 'products.slug')->orderBy('products.name'),
+        ])->withCount('products')->orderBy('sort_order')->paginate(20);
 
         return view('admin.crystals.index', compact('crystals'));
     }

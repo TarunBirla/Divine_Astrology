@@ -13,7 +13,9 @@ class MeaningController extends Controller
 {
     public function index(): View
     {
-        $meanings = Meaning::withCount('products')->orderBy('sort_order')->paginate(20);
+        $meanings = Meaning::with([
+            'products' => fn ($q) => $q->select('products.id', 'products.name', 'products.slug')->orderBy('products.name'),
+        ])->withCount('products')->orderBy('sort_order')->paginate(20);
 
         return view('admin.meanings.index', compact('meanings'));
     }

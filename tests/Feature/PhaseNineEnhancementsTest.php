@@ -151,5 +151,14 @@ class PhaseNineEnhancementsTest extends TestCase
                 ->assertStatus(200)
                 ->assertSee('admin-icon-btn', false);
         }
+
+        // Categories, meanings, crystals & gifting render linked product names instead of numeric IDs/counts only
+        $pyrite = Product::where('sku', 'DA-BRC-PYR-001')->firstOrFail();
+        $limitedPyriteName = \Illuminate\Support\Str::limit($pyrite->name, 28);
+        foreach (['/admin/categories', '/admin/meanings', '/admin/crystals', '/admin/gifting'] as $catalogAdminUrl) {
+            $this->actingAs($admin)->get($catalogAdminUrl)
+                ->assertStatus(200)
+                ->assertSee($limitedPyriteName);
+        }
     }
 }

@@ -17,7 +17,7 @@
                     <tr>
                         <td class="px-5 py-3 font-semibold text-celestial">{{ $cat->name }}</td>
                         <td class="px-5 py-3 text-ink-muted">{{ $cat->parent?->name ?? 'Top-level' }}</td>
-                        <td class="px-5 py-3">{{ $cat->products_count }}</td>
+                        <td class="px-5 py-3"><x-admin-product-names :products="$cat->products" :title="$cat->name" /></td>
                         <td class="px-5 py-3">{{ $cat->sort_order }}</td>
                         <td class="px-5 py-3 text-right whitespace-nowrap">
                             <x-admin-actions

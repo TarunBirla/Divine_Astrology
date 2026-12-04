@@ -17,7 +17,7 @@
                     <tr>
                         <td class="px-5 py-3 font-semibold text-celestial">{{ $g->name }}</td>
                         <td class="px-5 py-3 text-ink-muted">{{ $g->occasion }}</td>
-                        <td class="px-5 py-3">{{ $g->products_count }}</td>
+                        <td class="px-5 py-3"><x-admin-product-names :products="$g->products" :title="$g->name" /></td>
                         <td class="px-5 py-3 text-right whitespace-nowrap">
                             <x-admin-actions
                                 :viewUrl="route('gifting.show', $g->slug)"

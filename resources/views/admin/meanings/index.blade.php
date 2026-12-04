@@ -17,7 +17,7 @@
                     <tr>
                         <td class="px-5 py-3 font-semibold text-celestial">{{ $m->name }}</td>
                         <td class="px-5 py-3 text-ink-muted">{{ $m->tagline }}</td>
-                        <td class="px-5 py-3">{{ $m->products_count }}</td>
+                        <td class="px-5 py-3"><x-admin-product-names :products="$m->products" :title="$m->name" /></td>
                         <td class="px-5 py-3 text-right whitespace-nowrap">
                             <x-admin-actions
                                 :viewUrl="route('meanings.show', $m->slug)"

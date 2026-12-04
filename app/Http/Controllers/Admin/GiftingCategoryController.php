@@ -13,7 +13,9 @@ class GiftingCategoryController extends Controller
 {
     public function index(): View
     {
-        $collections = GiftingCategory::withCount('products')->orderBy('sort_order')->paginate(20);
+        $collections = GiftingCategory::with([
+            'products' => fn ($q) => $q->select('products.id', 'products.name', 'products.slug')->orderBy('products.name'),
+        ])->withCount('products')->orderBy('sort_order')->paginate(20);
 
         return view('admin.gifting.index', compact('collections'));
     }

@@ -19,7 +19,7 @@
                         <td class="px-5 py-3 text-ink-muted">{{ $c->chakra }}</td>
                         <td class="px-5 py-3 text-ink font-medium">{{ $c->element ?: '—' }}</td>
                         <td class="px-5 py-3 text-ink-muted">{{ $c->color }}</td>
-                        <td class="px-5 py-3">{{ $c->products_count }}</td>
+                        <td class="px-5 py-3"><x-admin-product-names :products="$c->products" :title="$c->name" /></td>
                         <td class="px-5 py-3 text-right whitespace-nowrap">
                             <x-admin-actions
                                 :viewUrl="route('crystals.show', $c->slug)"
