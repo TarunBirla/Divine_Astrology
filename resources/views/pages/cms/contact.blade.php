@@ -73,7 +73,7 @@
                     {{-- PWA Mobile App Install Card --}}
                     <div class="rounded-2xl border border-[#C8A46B]/50 bg-lavender-band p-6 shadow-card">
                         <div class="flex items-start gap-4">
-                            <img src="{{ asset('images/icons/icon-192.png') }}" alt="Divine Aura App Icon" class="h-14 w-14 rounded-2xl border border-[#C8A46B]/60 shadow-sm shrink-0 object-cover">
+                            <img src="{{ asset('images/icons/icon-192.png') }}?v=2" width="56" height="56" alt="Divine Aura App Icon" class="h-14 w-14 rounded-2xl border border-[#C8A46B]/60 shadow-sm shrink-0 object-cover">
                             <div>
                                 <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A68249]">App</span>
                                 <h2 class="mt-1 font-serif text-2xl font-semibold text-[#5B3A62]">Install Divine Aura App</h2>
@@ -149,7 +149,7 @@
             <div class="relative w-full max-w-xl rounded-2xl bg-white p-6 sm:p-8 shadow-2xl border border-[#C8A46B]/50">
                 <div class="flex items-start justify-between gap-4 pb-4 border-b border-ivory-deep">
                     <div class="flex items-center gap-3">
-                        <img src="{{ asset('images/icons/icon-192.png') }}" alt="Divine Aura" class="h-11 w-11 rounded-xl border border-[#C8A46B]/50 object-cover">
+                        <img src="{{ asset('images/icons/icon-192.png') }}?v=2" width="44" height="44" alt="Divine Aura" class="h-11 w-11 rounded-xl border border-[#C8A46B]/50 object-cover">
                         <div>
                             <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A68249]">Install Mobile App</span>
                             <h3 id="pwa-modal-title" class="font-serif text-2xl font-semibold text-[#5B3A62]">Add Divine Aura to Home Screen</h3>

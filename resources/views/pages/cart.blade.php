@@ -37,7 +37,8 @@
                             <div class="flex items-center gap-4">
                                 <div class="h-20 w-20 rounded-xl bg-ivory-soft overflow-hidden shrink-0 flex items-center justify-center text-champagne-dark">
                                     @if ($item->product->primaryImage?->url)
-                                        <img src="{{ $item->product->primaryImage->url }}" alt="{{ $item->product->name }}" class="h-full w-full object-cover">
+                                        @php $cartThumb = $item->product->primaryImage->thumb_url ?: $item->product->primaryImage->url; @endphp
+                                        <img src="{{ $cartThumb }}" width="80" height="80" alt="{{ $item->product->name }}" class="h-full w-full object-cover">
                                     @else
                                         <i data-lucide="sparkles" class="w-6 h-6"></i>
                                     @endif

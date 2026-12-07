@@ -14,6 +14,7 @@
         $title = $product->name;
         $url = route('product.show', $product->slug);
         $image = $product->primaryImage?->url;
+        $thumbImage = $product->primaryImage?->thumb_url ?: $image;
         $price = (float) $product->price;
         $comparePrice = $product->compare_at_price ? (float) $product->compare_at_price : null;
         $rating = $product->rating_average > 0 ? $product->rating_average : null;
@@ -21,6 +22,7 @@
         $slug = $product->slug;
         $categoryName = $product->category?->name;
     } else {
+        $thumbImage = \App\Models\ProductImage::resolveThumbUrl($image) ?: $image;
         $slug = null;
         $categoryName = null;
     }
@@ -35,7 +37,18 @@
     <div class="relative aspect-[4/5] bg-gradient-to-br from-ivory-soft via-ivory to-sage/40 overflow-hidden">
         <a href="{{ $url }}" class="block h-full w-full">
             @if ($image)
-                <img src="{{ $image }}" alt="{{ $title }}" loading="lazy" class="h-full w-full object-cover da-card-img">
+                <img
+                    src="{{ $thumbImage }}"
+                    @if ($thumbImage && $thumbImage !== $image)
+                        srcset="{{ $thumbImage }} 480w, {{ $image }} 1000w"
+                        sizes="(max-width: 640px) 46vw, 280px"
+                    @endif
+                    width="480"
+                    height="600"
+                    alt="{{ $title }}"
+                    loading="lazy"
+                    class="h-full w-full object-cover da-card-img"
+                >
             @else
                 <div class="h-full w-full flex flex-col items-center justify-center p-6 text-center">
                     <div class="h-16 w-16 rounded-full bg-white/80 border border-champagne/30 flex items-center justify-center text-champagne-dark shadow-sm group-hover:scale-110 transition">

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Divine Aura — Authentic Healing Crystals, Rudraksha & Astrology Consultations')
-@section('meta_description', 'Shop 100% natural, ethically sourced healing crystals, Pyrite, Rose Quartz, Amethyst, Nepalese Rudraksha & crystal gifting or book a 50-minute consultation at Divine Aura.')
+@section('title', 'Divine Aura — Healing Crystals, Rudraksha & Astrology')
+@section('meta_description', 'Shop ethically sourced healing crystals, crystal bracelets, Rudraksha & gifting or book Lal Kitab consultations at Divine Aura.')
 @section('meta_keywords', 'Divine Aura, healing crystals India, crystal bracelets, Pyrite bracelet, Rose Quartz, Amethyst geode, Rudraksha mala, Lal Kitab astrology, crystal wellness consultation, Ankita, Vippul Vasudeva')
 
 @push('meta')
@@ -59,7 +59,8 @@
 
         @foreach ($heroSlides as $idx => $slide)
             @php
-                $slideBg = !empty($slide->image_path) ? asset('storage/' . $slide->image_path) : asset('images/hero-crystals.jpg');
+                $isCustomBanner = !empty($slide->image_path);
+                $slideBg = $isCustomBanner ? asset('storage/' . $slide->image_path) : asset('images/hero-crystals.jpg');
             @endphp
             <div
                 x-show="active === {{ $idx }}"
@@ -71,6 +72,13 @@
             >
                 <img
                     src="{{ $slideBg }}"
+                    @if (! $isCustomBanner)
+                        srcset="{{ asset('images/thumbs/hero-crystals-768.jpg') }} 768w, {{ asset('images/hero-crystals.jpg') }} 1376w"
+                        sizes="100vw"
+                    @endif
+                    width="1376"
+                    height="768"
+                    @if ($idx > 0) loading="lazy" @else fetchpriority="high" @endif
                     alt="{{ $slide->title }}"
                     class="hero-slide-img absolute inset-0 h-full w-full object-cover object-right opacity-90"
                 >
@@ -85,14 +93,25 @@
                             </span>
                         @endif
 
-                        <h1 class="mt-4 text-5xl sm:text-6xl lg:text-[64px] font-medium hero-banner-title">
-                            @if (trim($slide->title) === 'Guidance Beyond the Ordinary')
-                                Guidance Beyond<br>
-                                <span class="hero-banner-title-accent">the Ordinary</span>
-                            @else
-                                {{ $slide->title }}
-                            @endif
-                        </h1>
+                        @if ($idx === 0)
+                            <h1 class="mt-4 text-5xl sm:text-6xl lg:text-[64px] font-medium hero-banner-title">
+                                @if (trim($slide->title) === 'Guidance Beyond the Ordinary')
+                                    Guidance Beyond<br>
+                                    <span class="hero-banner-title-accent">the Ordinary</span>
+                                @else
+                                    {{ $slide->title }}
+                                @endif
+                            </h1>
+                        @else
+                            <h2 class="mt-4 text-5xl sm:text-6xl lg:text-[64px] font-medium hero-banner-title">
+                                @if (trim($slide->title) === 'Guidance Beyond the Ordinary')
+                                    Guidance Beyond<br>
+                                    <span class="hero-banner-title-accent">the Ordinary</span>
+                                @else
+                                    {{ $slide->title }}
+                                @endif
+                            </h2>
+                        @endif
 
                         @if (!empty($slide->subtitle))
                             <p class="mt-5 text-sm sm:text-base leading-relaxed max-w-md hero-banner-subtitle">
@@ -165,11 +184,11 @@
 
             @php
                 $paths = [
-                    ['title' => 'Crystal Wisdom', 'desc' => 'Explore raw stones, amethyst clusters, rose quartz, and pyrite profiles.', 'url' => route('crystals.index'), 'icon' => 'hexagon', 'img' => asset('images/hero-crystals.jpg')],
-                    ['title' => 'Shop by Meaning', 'desc' => 'Choose intentions centered on calm, confidence, love, wealth, or protection.', 'url' => route('meanings.index'), 'icon' => 'sparkles', 'img' => asset('images/sanctuary-ritual.jpg')],
-                    ['title' => 'Sacred Forms', 'desc' => 'Discover hand-strung bracelets, authentic Rudraksha, pendants, and altar art.', 'url' => route('categories.index'), 'icon' => 'gem', 'img' => asset('images/hero-crystals.jpg')],
-                    ['title' => 'Mindful Gifting', 'desc' => 'Curated keepsakes and bespoke hampers for celebrations and corporate teams.', 'url' => route('gifting.index'), 'icon' => 'gift', 'img' => asset('images/sanctuary-ritual.jpg')],
-                    ['title' => 'Full Sanctuary Shop', 'desc' => 'Filter our entire ethically sourced catalog by crystal, color, or intention.', 'url' => route('shop'), 'icon' => 'shopping-bag', 'img' => asset('images/sanctuary-ritual.jpg')],
+                    ['title' => 'Crystal Wisdom', 'desc' => 'Explore raw stones, amethyst clusters, rose quartz, and pyrite profiles.', 'url' => route('crystals.index'), 'icon' => 'hexagon', 'thumb' => asset('images/thumbs/hero-crystals-480.jpg'), 'img' => asset('images/hero-crystals.jpg'), 'w' => 480, 'h' => 268],
+                    ['title' => 'Shop by Meaning', 'desc' => 'Choose intentions centered on calm, confidence, love, wealth, or protection.', 'url' => route('meanings.index'), 'icon' => 'sparkles', 'thumb' => asset('images/thumbs/sanctuary-ritual-480.jpg'), 'img' => asset('images/sanctuary-ritual.jpg'), 'w' => 480, 'h' => 358],
+                    ['title' => 'Sacred Forms', 'desc' => 'Discover hand-strung bracelets, authentic Rudraksha, pendants, and altar art.', 'url' => route('categories.index'), 'icon' => 'gem', 'thumb' => asset('images/thumbs/hero-crystals-480.jpg'), 'img' => asset('images/hero-crystals.jpg'), 'w' => 480, 'h' => 268],
+                    ['title' => 'Mindful Gifting', 'desc' => 'Curated keepsakes and bespoke hampers for celebrations and corporate teams.', 'url' => route('gifting.index'), 'icon' => 'gift', 'thumb' => asset('images/thumbs/sanctuary-ritual-480.jpg'), 'img' => asset('images/sanctuary-ritual.jpg'), 'w' => 480, 'h' => 358],
+                    ['title' => 'Full Sanctuary Shop', 'desc' => 'Filter our entire ethically sourced catalog by crystal, color, or intention.', 'url' => route('shop'), 'icon' => 'shopping-bag', 'thumb' => asset('images/thumbs/sanctuary-ritual-480.jpg'), 'img' => asset('images/sanctuary-ritual.jpg'), 'w' => 480, 'h' => 358],
                 ];
             @endphp
 
@@ -178,7 +197,16 @@
                     <a href="{{ $path['url'] }}" class="mobile-snap-card da-card-hover reveal group bg-cream-band border border-[#E6DCEB] flex flex-col justify-between overflow-hidden transition">
                         <div>
                             <div class="relative aspect-[4/3] overflow-hidden bg-[#2C1633]">
-                                <img src="{{ $path['img'] }}" alt="{{ $path['title'] }}" class="h-full w-full object-cover da-card-img">
+                                <img
+                                    src="{{ $path['thumb'] }}"
+                                    srcset="{{ $path['thumb'] }} 480w, {{ $path['img'] }} 1200w"
+                                    sizes="(max-width: 640px) 80vw, (max-width: 1024px) 42vw, 240px"
+                                    width="{{ $path['w'] }}"
+                                    height="{{ $path['h'] }}"
+                                    loading="lazy"
+                                    alt="{{ $path['title'] }}"
+                                    class="h-full w-full object-cover da-card-img"
+                                >
                                 <span class="absolute bottom-3 left-3 h-8 w-8 rounded-full bg-white text-[#5B3A62] flex items-center justify-center shadow-sm">
                                     <i data-lucide="{{ $path['icon'] }}" class="w-4 h-4"></i>
                                 </span>
@@ -397,8 +425,19 @@
                     <a href="{{ $blog->slug ? route('blog.show', $blog->slug) : route('blog.index') }}" class="mobile-snap-card da-card-hover reveal group bg-white border border-[#E6DCEB] overflow-hidden flex flex-col justify-between shadow-card">
                         <div>
                             <div class="aspect-[16/10] bg-[#2C1633] overflow-hidden">
+                                @php
+                                    $hasCustomBlogImg = !empty($blog->featured_image);
+                                    $blogSrc = $hasCustomBlogImg ? asset('storage/' . $blog->featured_image) : asset('images/thumbs/sanctuary-ritual-480.jpg');
+                                @endphp
                                 <img
-                                    src="{{ !empty($blog->featured_image) ? asset('storage/' . $blog->featured_image) : asset('images/sanctuary-ritual.jpg') }}"
+                                    src="{{ $blogSrc }}"
+                                    @if (! $hasCustomBlogImg)
+                                        srcset="{{ asset('images/thumbs/sanctuary-ritual-480.jpg') }} 480w, {{ asset('images/sanctuary-ritual.jpg') }} 1200w"
+                                        sizes="(max-width: 640px) 84vw, (max-width: 1024px) 46vw, 380px"
+                                    @endif
+                                    width="480"
+                                    height="358"
+                                    loading="lazy"
                                     alt="{{ $blog->title }}"
                                     class="h-full w-full object-cover da-card-img"
                                 >

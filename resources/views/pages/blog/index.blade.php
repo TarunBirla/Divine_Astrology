@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Spiritual Journal & Crystal Guides — Divine Aura')
+@section('meta_description', 'Read Divine Aura guides on healing crystal care, Vedic Rudraksha traditions, and mindful daily rituals for harmony and balance.')
 
 @section('content')
     <div class="bg-ivory-soft border-b border-ivory-deep py-12">
@@ -29,7 +30,7 @@
                         <div>
                             <div class="aspect-[16/10] bg-ivory-soft overflow-hidden">
                                 @if ($blog->featured_image)
-                                    <img src="{{ asset('storage/' . $blog->featured_image) }}" alt="{{ $blog->title }}" class="h-full w-full object-cover da-card-img">
+                                    <img src="{{ asset('storage/' . $blog->featured_image) }}" width="480" height="300" loading="lazy" alt="{{ $blog->title }}" class="h-full w-full object-cover da-card-img">
                                 @else
                                     <div class="icon-hover-pop h-full w-full flex items-center justify-center text-champagne-dark">
                                         <i data-lucide="file-text" class="w-8 h-8"></i>

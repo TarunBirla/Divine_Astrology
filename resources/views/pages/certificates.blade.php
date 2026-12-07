@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Certificate of Authenticity — High-Quality Natural Crystals | Divine Aura')
-@section('meta_description', 'Every Divine Aura crystal is 100% natural, ethically sourced, inspected, and spiritually energized. View our Certificate of Authenticity standards and verified practitioner diplomas.')
+@section('title', 'Certificate of Authenticity | Divine Aura')
+@section('meta_description', 'Every Divine Aura crystal is natural, ethically sourced & energized. View our Certificate of Authenticity and verified practitioner diplomas.')
 
 @section('content')
     <div x-data="{ lightboxOpen: false, activeImg: '', activeTitle: '', activeSubtitle: '', certSearch: '' }"
@@ -65,7 +65,15 @@
                     {{-- Card Header --}}
                     <div class="px-5 sm:px-8 py-4 border-b border-[#E4E2DC] flex flex-wrap items-center justify-between gap-4 bg-[#FAF7F2]">
                         <div class="flex items-center gap-3">
-                            <img src="{{ asset('images/newlogo.png') }}?v=2" alt="Divine Aura" class="h-10 w-auto rounded-lg object-contain">
+                            <img
+                                src="{{ asset('images/newlogo-sm.png') }}?v=2"
+                                srcset="{{ asset('images/newlogo-sm.png') }}?v=2 360w, {{ asset('images/newlogo.png') }}?v=2 1024w"
+                                sizes="122px"
+                                width="122"
+                                height="40"
+                                alt="Divine Aura"
+                                class="h-10 w-auto rounded-lg object-contain"
+                            >
                             <div>
                                 <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#4A2852]">Divine Aura Quality &amp; Gemological Desk</p>
                                 <p class="text-[11px] text-ink-muted">Jaipur &amp; Mumbai, India &bull; www.divineaura.in</p>
@@ -116,7 +124,16 @@
 
                         <div class="md:col-span-4 flex flex-col items-center text-center gap-3 border-t md:border-t-0 md:border-l border-[#E4E2DC] pt-5 md:pt-0 md:pl-6">
                             <div class="h-24 w-24 rounded-lg border border-[#E4E2DC] bg-[#FAF7F2] p-1.5 overflow-hidden">
-                                <img src="{{ asset('images/products/prod-amethyst-cluster.jpg') }}" alt="Sample Certified Natural Crystal" class="h-full w-full object-cover rounded">
+                                <img
+                                    src="{{ asset('images/thumbs/products/prod-amethyst-cluster.jpg') }}"
+                                    srcset="{{ asset('images/thumbs/products/prod-amethyst-cluster.jpg') }} 480w, {{ asset('images/products/prod-amethyst-cluster.jpg') }} 1376w"
+                                    sizes="(max-width: 640px) 80vw, 240px"
+                                    width="480"
+                                    height="268"
+                                    loading="lazy"
+                                    alt="Sample Certified Natural Crystal"
+                                    class="h-full w-full object-cover rounded"
+                                >
                             </div>
                             <span class="text-xs font-bold uppercase tracking-wider text-[#8A3B2E]">
                                 Natural Crystal Verified
@@ -182,8 +199,16 @@
                                                 aria-label="Zoom {{ $cert->title }}"
                                             >
                                                 <div class="aspect-[16/11] w-full overflow-hidden bg-white flex items-center justify-center p-2">
+                                                    @php $certThumb = \App\Models\ProductImage::resolveThumbUrl($cert->image_path) ?: $cert->image_url; @endphp
                                                     <img
-                                                        src="{{ $cert->image_url }}"
+                                                        src="{{ $certThumb }}"
+                                                        @if ($certThumb !== $cert->image_url)
+                                                            srcset="{{ $certThumb }} 640w, {{ $cert->image_url }} 1200w"
+                                                            sizes="(max-width: 1024px) 90vw, 520px"
+                                                        @endif
+                                                        width="640"
+                                                        height="440"
+                                                        loading="lazy"
                                                         alt="{{ $cert->title }} — {{ $cert->recipient_name }}"
                                                         class="max-h-full w-full object-contain da-card-img"
                                                     >
@@ -344,7 +369,7 @@
                     </button>
                 </div>
                 <div class="mt-4 max-h-[75vh] overflow-auto flex items-center justify-center bg-[#FAF7F2] rounded-xl p-3">
-                    <img :src="activeImg" :alt="activeTitle" class="max-h-[70vh] w-auto object-contain rounded">
+                    <img :src="activeImg" :alt="activeTitle" width="800" height="560" class="max-h-[70vh] w-auto object-contain rounded">
                 </div>
             </div>
         </div>

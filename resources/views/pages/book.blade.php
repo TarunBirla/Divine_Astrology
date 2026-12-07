@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Book Astrology & Crystal Consultation (50 Min • ₹1,100) — Divine Aura')
+@section('title', 'Book Astrology & Crystal Session — Divine Aura')
 @section('meta_description', 'Schedule your 50-minute 1-on-1 astrology, numerology, tarot, and crystal wellness consultation slot online with Divine Aura.')
 @section('meta_keywords', 'book astrology consultation India, crystal healing session, Lal Kitab astrologer consultation, numerology reading, Divine Aura booking')
 

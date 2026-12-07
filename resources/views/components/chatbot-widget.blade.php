@@ -12,7 +12,15 @@
     {{-- Branded Purple & Gold Header --}}
     <div style="background: linear-gradient(135deg, #4A2852 0%, #5B3A62 100%);" class="px-4 py-3 text-white flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-            <img src="{{ asset('images/logo-icon.png') }}?v=2" alt="Divine Aura" class="h-9 w-9 rounded-full border border-[#C8A46B]/80 object-cover shrink-0 bg-[#121318]">
+            <img
+                src="{{ asset('images/logo-icon-96.png') }}?v=2"
+                srcset="{{ asset('images/logo-icon-96.png') }}?v=2 96w, {{ asset('images/logo-icon.png') }}?v=2 256w"
+                sizes="36px"
+                width="36"
+                height="36"
+                alt="Divine Aura"
+                class="h-9 w-9 rounded-full border border-[#C8A46B]/80 object-cover shrink-0 bg-[#121318]"
+            >
             <div class="min-w-0">
                 <p class="font-serif text-lg font-semibold leading-none truncate">Divine Aura Assistant</p>
                 <p class="text-[10px] tracking-wide text-[#E5C98B] mt-0.5 truncate">Your Personal Spiritual Shopping Assistant</p>
@@ -71,7 +79,7 @@
                             <div class="mt-3 space-y-2">
                                 <template x-for="card in msg.cards" :key="card.id">
                                     <div class="da-chat-product-card">
-                                        <img :src="card.image" :alt="card.name" class="da-chat-product-thumb">
+                                        <img :src="card.image" :alt="card.name" width="56" height="56" class="da-chat-product-thumb">
                                         <div class="min-w-0 flex-1">
                                             <p class="text-xs font-semibold text-celestial truncate" x-text="card.name"></p>
                                             <div class="mt-0.5 flex items-center gap-2 text-[11px]">

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Sanctuary Gallery — Divine Aura by Ankita Garg')
-@section('meta_description', 'Explore curated photography from Divine Aura — natural healing crystals, Rudraksha malas, Lal Kitab study, candle rituals, and luxury gift boxes.')
+@section('title', 'Sanctuary Gallery — Divine Aura')
+@section('meta_description', 'Explore curated Divine Aura photography: natural healing crystals, Rudraksha malas, Lal Kitab study, candle rituals & crystal gift boxes.')
 
 @section('content')
     @php
@@ -93,8 +93,15 @@
                                     aria-label="Preview {{ $item->title }}"
                                 >
                                     <div class="{{ $idx === 0 && $items->count() >= 7 ? 'aspect-[16/9] sm:aspect-[2/1]' : 'aspect-[4/3]' }} w-full overflow-hidden">
+                                        @php $galleryThumb = \App\Models\ProductImage::resolveThumbUrl($item->image_path) ?: $item->image_url; @endphp
                                         <img
-                                            src="{{ $item->image_url }}"
+                                            src="{{ $galleryThumb }}"
+                                            @if ($galleryThumb !== $item->image_url)
+                                                srcset="{{ $galleryThumb }} 640w, {{ $item->image_url }} 1200w"
+                                                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 420px"
+                                            @endif
+                                            width="640"
+                                            height="480"
                                             alt="{{ $item->alt_text ?: $item->title }}"
                                             loading="lazy"
                                             class="h-full w-full object-cover da-card-img"
@@ -183,7 +190,7 @@
                     </div>
 
                     <div class="relative mt-4 bg-[#FAF7F2] rounded-xl overflow-hidden flex items-center justify-center max-h-[68vh]">
-                        <img :src="current.image" :alt="current.alt" class="max-h-[66vh] w-auto object-contain">
+                        <img :src="current.image" :alt="current.alt" width="800" height="600" class="max-h-[66vh] w-auto object-contain">
 
                         <button
                             type="button"

@@ -37,7 +37,7 @@
 
         @if ($blog->featured_image)
             <div class="mt-8 aspect-[16/9] rounded-3xl overflow-hidden border border-ivory-deep">
-                <img src="{{ asset('storage/' . $blog->featured_image) }}" alt="{{ $blog->title }}" class="h-full w-full object-cover">
+                <img src="{{ asset('storage/' . $blog->featured_image) }}" width="960" height="540" alt="{{ $blog->title }}" class="h-full w-full object-cover">
             </div>
         @endif
 

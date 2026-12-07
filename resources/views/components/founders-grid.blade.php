@@ -22,7 +22,12 @@
                     <div class="founder-card-head">
                         <div class="founder-avatar-wrap">
                             <img
-                                src="{{ asset('images/founders/ankita.jpg') }}"
+                                src="{{ asset('images/thumbs/founders/ankita-192.jpg') }}"
+                                srcset="{{ asset('images/thumbs/founders/ankita-192.jpg') }} 192w, {{ asset('images/founders/ankita.jpg') }} 967w"
+                                sizes="(max-width: 640px) 84px, 96px"
+                                width="96"
+                                height="96"
+                                loading="lazy"
                                 alt="Ankita — Founder & Crystal Wellness Specialist, Divine Aura"
                                 class="founder-avatar-img"
                             >
@@ -54,7 +59,12 @@
                     <div class="founder-card-head">
                         <div class="founder-avatar-wrap">
                             <img
-                                src="{{ asset('images/founders/vippul.jpg') }}"
+                                src="{{ asset('images/thumbs/founders/vippul-192.jpg') }}"
+                                srcset="{{ asset('images/thumbs/founders/vippul-192.jpg') }} 192w, {{ asset('images/founders/vippul.jpg') }} 892w"
+                                sizes="(max-width: 640px) 84px, 96px"
+                                width="96"
+                                height="96"
+                                loading="lazy"
                                 alt="Vippul Vasudeva — Co-Founder & CEO, Divine Aura"
                                 class="founder-avatar-img"
                             >

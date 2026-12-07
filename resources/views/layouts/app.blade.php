@@ -5,20 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Divine Aura — Authentic Crystals, Rudraksha & Astrology Consultations')</title>
-    <meta name="description" content="@yield('meta_description', 'Shop ethically sourced healing crystals, natural crystal bracelets, Nepalese Rudraksha, and book Lal Kitab astrology & crystal wellness consultations at Divine Aura.')">
+    @php
+        $rawSeoTitle = trim(html_entity_decode(strip_tags($__env->yieldContent('title', 'Divine Aura — Healing Crystals, Rudraksha & Astrology')), ENT_QUOTES, 'UTF-8'));
+        $seoTitle = mb_strlen($rawSeoTitle, 'UTF-8') > 58
+            ? rtrim(mb_substr($rawSeoTitle, 0, 57, 'UTF-8'))
+            : $rawSeoTitle;
+
+        $rawSeoDesc = trim(html_entity_decode(strip_tags($__env->yieldContent('meta_description', 'Shop ethically sourced healing crystals, natural crystal bracelets, Rudraksha & gifting or book astrology consultations at Divine Aura.')), ENT_QUOTES, 'UTF-8'));
+        $seoDesc = mb_strlen($rawSeoDesc, 'UTF-8') > 150
+            ? rtrim(mb_substr($rawSeoDesc, 0, 147, 'UTF-8')) . '...'
+            : $rawSeoDesc;
+    @endphp
+    <title>{{ $seoTitle }}</title>
+    <meta name="description" content="{{ $seoDesc }}">
     <meta name="keywords" content="@yield('meta_keywords', 'Divine Aura, healing crystals India, crystal bracelets, Pyrite bracelet, Rose Quartz, Amethyst cluster, Rudraksha mala, Lal Kitab astrology, crystal healing consultation')">
     <meta name="robots" content="@yield('robots', 'index, follow')">
     <link rel="canonical" href="@yield('canonical', url()->current())">
     <meta property="og:site_name" content="Divine Aura">
-    <meta property="og:title" content="@yield('title', 'Divine Aura — Authentic Crystals, Rudraksha & Astrology Consultations')">
-    <meta property="og:description" content="@yield('meta_description', 'Shop ethically sourced healing crystals, natural crystal bracelets, Nepalese Rudraksha, and book Lal Kitab astrology & crystal wellness consultations at Divine Aura.')">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDesc }}">
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:image" content="@yield('og_image', asset('images/newlogo.png'))">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('title', 'Divine Aura — Authentic Crystals, Rudraksha & Astrology Consultations')">
-    <meta name="twitter:description" content="@yield('meta_description', 'Ethically sourced healing crystals, crystal bracelets, Rudraksha, and consultations by Ankita at Divine Aura.')">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDesc }}">
     <meta name="twitter:image" content="@yield('og_image', asset('images/newlogo.png'))">
     <meta name="theme-color" content="#4A2852">
     <meta name="mobile-web-app-capable" content="yes">
@@ -53,7 +64,15 @@
                 <div class="preloader-ring-outer"></div>
                 <div class="preloader-ring-inner"></div>
                 <div class="preloader-logo-wrap bg-[#121318]">
-                    <img src="{{ asset('images/logo-icon.png') }}?v=2" alt="Divine Aura Emblem" class="h-full w-full object-cover rounded-full">
+                    <img
+                        src="{{ asset('images/logo-icon-96.png') }}?v=2"
+                        srcset="{{ asset('images/logo-icon-96.png') }}?v=2 96w, {{ asset('images/logo-icon.png') }}?v=2 256w"
+                        sizes="72px"
+                        width="72"
+                        height="72"
+                        alt="Divine Aura Emblem"
+                        class="h-full w-full object-cover rounded-full"
+                    >
                 </div>
             </div>
             <p class="mt-4 font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#4A2852]">Divine Aura</p>
@@ -91,7 +110,15 @@
 
                 {{-- Brand Logo --}}
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 group shrink-0">
-                    <img src="{{ asset('images/newlogo.png') }}?v=2" alt="Divine Aura — Wear Your Energy" class="h-11 sm:h-12 w-auto max-w-[180px] rounded-xl object-contain">
+                    <img
+                        src="{{ asset('images/newlogo-sm.png') }}?v=2"
+                        srcset="{{ asset('images/newlogo-sm.png') }}?v=2 360w, {{ asset('images/newlogo.png') }}?v=2 1024w"
+                        sizes="(max-width: 640px) 134px, 146px"
+                        width="146"
+                        height="48"
+                        alt="Divine Aura — Wear Your Energy"
+                        class="h-11 sm:h-12 w-auto max-w-[180px] rounded-xl object-contain"
+                    >
                 </a>
 
                 {{-- Desktop Navigation (Dynamic Database Mega-Menus + Static Sanctuary Links) --}}
@@ -311,7 +338,7 @@
                         <div class="flex items-center gap-3 min-w-0">
                             <div class="h-11 w-11 rounded-lg bg-ivory-soft overflow-hidden shrink-0 flex items-center justify-center text-champagne-dark">
                                 <template x-if="item.image">
-                                    <img :src="item.image" :alt="item.name" class="h-full w-full object-cover">
+                                    <img :src="item.image" :alt="item.name" width="44" height="44" class="h-full w-full object-cover">
                                 </template>
                                 <template x-if="!item.image">
                                     <i data-lucide="sparkles" class="w-4 h-4"></i>
@@ -342,7 +369,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
                     <div class="aspect-square rounded-2xl bg-ivory-soft overflow-hidden flex items-center justify-center border border-ivory-deep">
                         <template x-if="quickView.product.image">
-                            <img :src="quickView.product.image" :alt="quickView.product.name" class="h-full w-full object-cover">
+                            <img :src="quickView.product.image" :alt="quickView.product.name" width="320" height="320" class="h-full w-full object-cover">
                         </template>
                         <template x-if="!quickView.product.image">
                             <div class="text-center p-6 text-champagne-dark">
@@ -509,7 +536,7 @@
                     <div class="rounded-2xl border border-ivory-deep bg-white p-4 flex gap-4 items-start">
                         <div class="h-16 w-16 rounded-xl bg-ivory-soft overflow-hidden shrink-0 flex items-center justify-center text-champagne-dark">
                             <template x-if="item.image">
-                                <img :src="item.image" :alt="item.name" class="h-full w-full object-cover">
+                                <img :src="item.image" :alt="item.name" width="64" height="64" class="h-full w-full object-cover">
                             </template>
                             <template x-if="!item.image">
                                 <i data-lucide="sparkles" class="w-5 h-5"></i>
@@ -572,14 +599,23 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
                 <div>
                     <div class="flex items-center gap-3">
-                        <img src="{{ asset('images/newlogo.png') }}?v=2" alt="Divine Aura — Wear Your Energy" class="h-12 w-auto max-w-[200px] rounded-xl object-contain shrink-0">
+                        <img
+                            src="{{ asset('images/newlogo-sm.png') }}?v=2"
+                            srcset="{{ asset('images/newlogo-sm.png') }}?v=2 360w, {{ asset('images/newlogo.png') }}?v=2 1024w"
+                            sizes="146px"
+                            width="146"
+                            height="48"
+                            loading="lazy"
+                            alt="Divine Aura — Wear Your Energy"
+                            class="h-12 w-auto max-w-[200px] rounded-xl object-contain shrink-0"
+                        >
                     </div>
                     <p class="mt-4 text-sm leading-relaxed text-white/80">
                         Thoughtfully curated crystals, Rudraksha beads, spiritual jewelry, and meaningful gift hampers designed to bring serenity and intention into everyday life.
                     </p>
                 </div>
                 <div>
-                    <h4 class="text-xs font-semibold uppercase tracking-[0.18em]" style="color: #C8A46B;">Explore</h4>
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em]" style="color: #C8A46B;">Explore</p>
                     <ul class="mt-4 space-y-2.5 text-sm">
                         <li><a href="{{ route('shop') }}" class="transition">Shop All</a></li>
                         <li><a href="{{ route('categories.index') }}" class="transition">Shop by Category</a></li>
@@ -590,7 +626,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h4 class="text-xs font-semibold uppercase tracking-[0.18em]" style="color: #C8A46B;">Customer Care</h4>
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em]" style="color: #C8A46B;">Customer Care</p>
                     <ul class="mt-4 space-y-2.5 text-sm">
                         <li><a href="{{ route('booking.create') }}" class="transition">Book a Consultation</a></li>
                         <li><a href="{{ route('certificates.index') }}" class="transition">Official Certificates</a></li>
@@ -603,7 +639,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h4 class="text-xs font-semibold uppercase tracking-[0.18em]" style="color: #C8A46B;">Stay Connected</h4>
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em]" style="color: #C8A46B;">Stay Connected</p>
                     <p class="mt-4 text-sm text-white/80">Receive crystal guides, new arrivals, and festive gifting inspirations.</p>
                     <form method="POST" action="{{ route('newsletter.subscribe') }}" class="mt-4 flex gap-2">
                         @csrf
@@ -770,7 +806,16 @@
             <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-[#C8A46B]/50">
                 <div class="flex items-start justify-between gap-3 pb-3 border-b border-ivory-deep">
                     <div class="flex items-center gap-3">
-                        <img src="{{ asset('images/newlogo.png') }}?v=2" alt="Divine Aura App" class="h-10 w-auto max-w-[140px] rounded-xl border border-[#C8A46B]/50 object-contain">
+                        <img
+                            src="{{ asset('images/newlogo-sm.png') }}?v=2"
+                            srcset="{{ asset('images/newlogo-sm.png') }}?v=2 360w, {{ asset('images/newlogo.png') }}?v=2 1024w"
+                            sizes="122px"
+                            width="122"
+                            height="40"
+                            loading="lazy"
+                            alt="Divine Aura App"
+                            class="h-10 w-auto max-w-[140px] rounded-xl border border-[#C8A46B]/50 object-contain"
+                        >
                         <div>
                             <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A68249]">Install Mobile App</span>
                             <h3 class="font-serif text-xl font-semibold text-[#5B3A62]">Divine Aura App</h3>

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', ($crystal->seo_title ?: "{$crystal->name} Crystal Meaning, Chakra & Astrological Guide") . ' — Divine Aura')
-@section('meta_description', $crystal->seo_description ?: ($crystal->short_description ?: "Explore {$crystal->name} natural crystal properties, Chakra ({$crystal->chakra}), Element ({$crystal->element}), Astrological link ({$crystal->planet_association}), and authentic {$crystal->name} bracelets & stones at Divine Aura."))
+@section('title', ($crystal->seo_title ?: "{$crystal->name} Crystal Meaning & Guide") . ' — Divine Aura')
+@section('meta_description', $crystal->seo_description ?: ($crystal->short_description ?: "Explore {$crystal->name} crystal properties, {$crystal->chakra} chakra, astrological guide, and natural stones at Divine Aura."))
 @section('meta_keywords', implode(', ', array_filter([
     $crystal->name . ' crystal',
     $crystal->name . ' benefits',

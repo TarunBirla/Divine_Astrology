@@ -363,4 +363,44 @@ class PhaseNineEnhancementsTest extends TestCase
             ->assertDontSee('<script>alert(1)</script>', false)
             ->assertSee('data-aqv=', false);
     }
+
+    public function test_all_storefront_pages_meet_100_percent_seo_meta_heading_and_image_standards(): void
+    {
+        $routes = ['/', '/about-us', '/shop', '/book', '/certificates', '/gallery', '/crystals', '/crystal/pyrite'];
+
+        foreach ($routes as $url) {
+            $html = $this->get($url)->assertStatus(200)->getContent();
+
+            // Exactly one <h1> heading per page
+            $h1Count = preg_match_all('/<h1\b/i', $html);
+            $this->assertSame(1, $h1Count, "Expected exactly 1 <h1> on {$url}, found {$h1Count}");
+
+            // Title length <= 58 chars
+            $this->assertTrue((bool) preg_match('/<title>(.*?)<\/title>/si', $html, $tm), "Missing <title> on {$url}");
+            $titleText = html_entity_decode(trim($tm[1]), ENT_QUOTES, 'UTF-8');
+            $this->assertLessThanOrEqual(58, mb_strlen($titleText, 'UTF-8'), "Title too long on {$url}: {$titleText}");
+
+            // Meta description length <= 150 chars
+            $this->assertTrue((bool) preg_match('/<meta\s+name="description"\s+content="([^"]*)"/i', $html, $dm), "Missing meta description on {$url}");
+            $descText = html_entity_decode(trim($dm[1]), ENT_QUOTES, 'UTF-8');
+            $this->assertLessThanOrEqual(150, mb_strlen($descText, 'UTF-8'), "Meta description too long on {$url}: {$descText}");
+
+            // Every rendered <img> tag has explicit width & height attributes
+            preg_match_all('/<img\b[^>]*>/i', $html, $imgMatches);
+            foreach ($imgMatches[0] as $imgTag) {
+                $this->assertMatchesRegularExpression('/\bwidth="/i', $imgTag, "Missing width on {$url}: {$imgTag}");
+                $this->assertMatchesRegularExpression('/\bheight="/i', $imgTag, "Missing height on {$url}: {$imgTag}");
+            }
+        }
+
+        // Homepage uses responsive thumbnails & zero skipped <h4> footer jumps
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertDontSee('<h4', false)
+            ->assertSee('newlogo-sm.png')
+            ->assertSee('thumbs/hero-crystals-480.jpg')
+            ->assertSee('thumbs/sanctuary-ritual-480.jpg')
+            ->assertSee('thumbs/founders/ankita-192.jpg')
+            ->assertSee('thumbs/founders/vippul-192.jpg');
+    }
 }

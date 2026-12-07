@@ -93,7 +93,7 @@
             <div class="lg:col-span-6 space-y-4">
                 <div class="aspect-square rounded-3xl border border-ivory-deep bg-gradient-to-br from-ivory-soft via-ivory to-sage/40 overflow-hidden flex items-center justify-center shadow-card">
                     <template x-if="activeImage">
-                        <img :src="activeImage" alt="{{ $product->name }}" class="h-full w-full object-cover">
+                        <img :src="activeImage" width="600" height="600" alt="{{ $product->name }}" class="h-full w-full object-cover">
                     </template>
                     <template x-if="!activeImage">
                         <div class="text-center p-10 text-champagne-dark">
@@ -114,7 +114,7 @@
                                 :class="activeImage === img.url ? 'border-celestial ring-2 ring-champagne/50' : 'border-ivory-deep'"
                                 class="aspect-square rounded-xl border overflow-hidden bg-ivory-soft"
                             >
-                                <img :src="img.url" :alt="img.alt" class="h-full w-full object-cover">
+                                <img :src="img.url" :alt="img.alt" width="120" height="120" class="h-full w-full object-cover">
                             </button>
                         </template>
                     </div>
