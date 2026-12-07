@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
             SettingsAndShippingSeeder::class,
             CatalogSeeder::class,
             ShowcaseUpgradeSeeder::class,
+            ChatbotSeeder::class,
         ]);
     }
 }

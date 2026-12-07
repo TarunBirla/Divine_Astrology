@@ -26,8 +26,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Divine Aura">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
-    <link rel="apple-touch-icon" href="{{ asset('images/icons/icon-192.png') }}">
-    <link rel="icon" type="image/png" href="{{ asset('images/logo-icon.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/icons/icon-192.png') }}?v=2">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-icon.png') }}?v=2">
     @stack('meta')
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,8 +52,8 @@
             <div class="preloader-orbit">
                 <div class="preloader-ring-outer"></div>
                 <div class="preloader-ring-inner"></div>
-                <div class="preloader-logo-wrap bg-[#2C1633]">
-                    <img src="{{ asset('images/logo-icon.png') }}" alt="Divine Aura Emblem" class="h-full w-full object-cover rounded-full">
+                <div class="preloader-logo-wrap bg-[#121318]">
+                    <img src="{{ asset('images/logo-icon.png') }}?v=2" alt="Divine Aura Emblem" class="h-full w-full object-cover rounded-full">
                 </div>
             </div>
             <p class="mt-4 font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#4A2852]">Divine Aura</p>
@@ -91,7 +91,7 @@
 
                 {{-- Brand Logo --}}
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 group shrink-0">
-                    <img src="{{ asset('images/newlogo.png') }}" alt="Divine Aura — Wear Your Energy" class="h-11 sm:h-12 w-auto max-w-[180px] object-contain">
+                    <img src="{{ asset('images/newlogo.png') }}?v=2" alt="Divine Aura — Wear Your Energy" class="h-11 sm:h-12 w-auto max-w-[180px] rounded-xl object-contain">
                 </a>
 
                 {{-- Desktop Navigation (Dynamic Database Mega-Menus + Static Sanctuary Links) --}}
@@ -572,7 +572,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
                 <div>
                     <div class="flex items-center gap-3">
-                        <img src="{{ asset('images/newlogo.png') }}" alt="Divine Aura — Wear Your Energy" class="h-12 w-auto max-w-[200px] rounded-xl  px-2.5 py-1 object-contain   shrink-0">
+                        <img src="{{ asset('images/newlogo.png') }}?v=2" alt="Divine Aura — Wear Your Energy" class="h-12 w-auto max-w-[200px] rounded-xl object-contain shrink-0">
                     </div>
                     <p class="mt-4 text-sm leading-relaxed text-white/80">
                         Thoughtfully curated crystals, Rudraksha beads, spiritual jewelry, and meaningful gift hampers designed to bring serenity and intention into everyday life.
@@ -775,7 +775,7 @@
             <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-[#C8A46B]/50">
                 <div class="flex items-start justify-between gap-3 pb-3 border-b border-ivory-deep">
                     <div class="flex items-center gap-3">
-                        <img src="{{ asset('images/newlogo.png') }}" alt="Divine Aura App" class="h-10 w-auto max-w-[140px] rounded-xl border border-[#C8A46B]/50 object-contain px-1.5 bg-white">
+                        <img src="{{ asset('images/newlogo.png') }}?v=2" alt="Divine Aura App" class="h-10 w-auto max-w-[140px] rounded-xl border border-[#C8A46B]/50 object-contain">
                         <div>
                             <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A68249]">Install Mobile App</span>
                             <h3 class="font-serif text-xl font-semibold text-[#5B3A62]">Divine Aura App</h3>

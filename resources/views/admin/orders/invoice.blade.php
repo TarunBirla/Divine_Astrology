@@ -8,7 +8,7 @@
 <body class="bg-white text-ink p-8 max-w-3xl mx-auto">
     <div class="flex justify-between items-start pb-6 border-b border-ivory-deep">
         <div class="flex items-center gap-3">
-            <img src="{{ asset('images/newlogo.png') }}" alt="Divine Aura" class="h-12 w-auto object-contain">
+            <img src="{{ asset('images/newlogo.png') }}?v=2" alt="Divine Aura" class="h-12 w-auto rounded-lg object-contain">
             <div>
                 <h1 class="font-serif text-2xl font-bold text-celestial">Divine Aura</h1>
                 <p class="text-xs text-ink-muted mt-0.5">Tax / Order Invoice</p>

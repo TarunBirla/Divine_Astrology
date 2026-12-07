@@ -65,7 +65,7 @@
                     {{-- Card Header --}}
                     <div class="px-5 sm:px-8 py-4 border-b border-[#E4E2DC] flex flex-wrap items-center justify-between gap-4 bg-[#FAF7F2]">
                         <div class="flex items-center gap-3">
-                            <img src="{{ asset('images/newlogo.png') }}" alt="Divine Aura" class="h-10 w-auto object-contain">
+                            <img src="{{ asset('images/newlogo.png') }}?v=2" alt="Divine Aura" class="h-10 w-auto rounded-lg object-contain">
                             <div>
                                 <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#4A2852]">Divine Aura Quality &amp; Gemological Desk</p>
                                 <p class="text-[11px] text-ink-muted">Jaipur &amp; Mumbai, India &bull; www.divineaura.in</p>

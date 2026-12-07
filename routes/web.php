@@ -6,6 +6,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CatalogDiscoveryController;
+use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController;
@@ -127,3 +128,12 @@ Route::get('/return-and-refund-policy', [PageController::class, 'show'])->defaul
 // SEO
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('seo.sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('seo.robots');
+
+// Hybrid Rule-Based Chatbot Backend API
+Route::prefix('chatbot')->name('chatbot.')->group(function () {
+    Route::post('/start', [ChatbotController::class, 'start'])->middleware('throttle:30,1')->name('start');
+    Route::post('/message', [ChatbotController::class, 'message'])->middleware('throttle:40,1')->name('message');
+    Route::post('/action', [ChatbotController::class, 'action'])->middleware('throttle:40,1')->name('action');
+    Route::get('/history', [ChatbotController::class, 'history'])->middleware('throttle:60,1')->name('history');
+    Route::post('/clear', [ChatbotController::class, 'clear'])->middleware('throttle:20,1')->name('clear');
+});
