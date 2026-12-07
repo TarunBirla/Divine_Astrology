@@ -1010,3 +1010,175 @@ code, pre, .font-mono {
     color: #524857 !important;
     margin-top: 1.25rem;
 }
+
+/* =========================================================
+   Divine Aura Hybrid Chatbot Widget (Phase 3)
+   ========================================================= */
+.ai-chat-panel.is-minimized {
+    max-height: none;
+    height: auto;
+}
+
+.da-chat-body {
+    flex: 1 1 auto;
+    min-height: 280px;
+    max-height: 440px;
+    overflow-y: auto;
+    padding: 0.875rem;
+    background: #FAF7F2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.da-chat-header-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+}
+
+.da-chat-header-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.da-chat-msg-bot {
+    background: #FFFFFF;
+    border: 1px solid #E6DCEB;
+    color: #2A222D;
+    border-radius: 1rem 1rem 1rem 0.25rem;
+    padding: 0.85rem;
+    width: 100%;
+    box-shadow: 0 4px 16px -8px rgba(74, 40, 82, 0.16);
+}
+
+.da-chat-msg-user {
+    background: linear-gradient(135deg, #5B3A62 0%, #4A2852 100%);
+    color: #FFFFFF;
+    border-radius: 1rem 1rem 0.25rem 1rem;
+    padding: 0.55rem 0.85rem;
+    max-width: 84%;
+    font-weight: 500;
+    box-shadow: 0 4px 14px -8px rgba(74, 40, 82, 0.4);
+}
+
+.da-quick-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 9999px;
+    padding: 0.4rem 0.78rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    border: 1px solid rgba(200, 164, 107, 0.65);
+    background: #F4EFF7;
+    color: #4A2852;
+    transition: all 0.18s ease;
+    cursor: pointer;
+}
+
+.da-quick-chip:hover {
+    background: #EFE3F4;
+    border-color: #A68249;
+}
+
+.da-quick-chip.is-primary {
+    background: #5B3A62;
+    color: #FFFFFF;
+    border-color: #5B3A62;
+}
+
+.da-quick-chip.is-primary:hover {
+    background: #4A2852;
+}
+
+.da-chat-product-card {
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+    border-radius: 0.85rem;
+    border: 1px solid #E6DCEB;
+    background: #FAF7F2;
+    padding: 0.55rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.da-chat-product-card:hover {
+    border-color: #C8A46B;
+    box-shadow: 0 6px 18px -10px rgba(74, 40, 82, 0.25);
+}
+
+.da-chat-product-thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: 0.65rem;
+    object-fit: cover;
+    border: 1px solid #E6DCEB;
+    background: #FFFFFF;
+    flex-shrink: 0;
+}
+
+.da-chat-order-card {
+    margin-top: 0.65rem;
+    border-radius: 0.85rem;
+    border: 1px solid #C8A46B;
+    background: #FAF7F2;
+    padding: 0.75rem;
+}
+
+.da-typing-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    padding: 0.25rem 0.15rem;
+}
+
+.da-typing-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #A68249;
+    animation: daTypingBounce 1.15s infinite ease-in-out;
+}
+
+.da-typing-dots span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.da-typing-dots span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes daTypingBounce {
+    0%, 80%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+    40% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+.da-chat-error-bar {
+    background: #FEF2F2;
+    border-top: 1px solid #FECACA;
+    color: #991B1B;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}

@@ -35,12 +35,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=12">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=13">
     <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=3">
     <script src="{{ asset('js/lucide.min.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
     <script src="{{ asset('js/pwa.js') }}?v=1" defer></script>
-    <script src="{{ asset('js/assistant.js') }}?v=4" defer></script>
+    <script src="{{ asset('js/chatbot.js') }}?v=1" defer></script>
     <script src="{{ asset('js/animations.js') }}?v=3" defer></script>
     <script src="{{ asset('js/alpine.min.js') }}" defer></script>
     @stack('styles')
@@ -665,25 +665,20 @@
 
     {{-- Right-Side Icon-Only Dock (Back to Top, Download PWA, WhatsApp, AI Assistant) --}}
     <div
-        x-data="Object.assign(divineAssistant({
+        x-data="Object.assign(divineChatbot({
             minDate: @js(now()->format('Y-m-d')),
             userName: @js(auth()->user()?->name ?? ''),
             userEmail: @js(auth()->user()?->email ?? ''),
             userPhone: @js(auth()->user()?->phone ?? ''),
             whatsappDisplay: @js($waDisplay),
             urls: {
+                start: @js(route('chatbot.start')),
+                message: @js(route('chatbot.message')),
+                action: @js(route('chatbot.action')),
+                history: @js(route('chatbot.history')),
+                clear: @js(route('chatbot.clear')),
                 bookEndpoint: @js(route('assistant.book')),
                 slotsEndpoint: @js(route('booking.slots')),
-                bookPage: @js(route('booking.create')),
-                crystals: @js(route('crystals.index')),
-                certificates: @js(route('certificates.index')),
-                gallery: @js(route('gallery.index')),
-                shop: @js(route('shop')),
-                gifting: @js(route('gifting.index')),
-                about: @js(route('pages.about')),
-                contact: @js(route('contact')),
-                track: @js(route('order.track')),
-                login: @js(auth()->check() ? route('account.orders') : route('login')),
                 whatsapp: @js($waHref),
             }
         }), {
@@ -809,207 +804,7 @@
             </div>
         </div>
 
-        <div x-show="open" x-cloak class="ai-chat-panel" role="dialog" aria-label="Divine Aura AI Assistant">
-            {{-- Header --}}
-            <div style="background: linear-gradient(135deg, #4A2852 0%, #5B3A62 100%);" class="px-4 py-3 text-white flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="h-8 w-8 rounded-full bg-white/15 border border-[#C8A46B]/60 flex items-center justify-center text-[#C8A46B] shrink-0">
-                        <i data-lucide="sparkles" class="w-4 h-4"></i>
-                    </span>
-                    <div class="min-w-0">
-                        <p class="font-serif text-lg font-medium leading-none truncate">Book Consultation (50 Min)</p>
-                        <p class="text-[10px] uppercase tracking-[0.16em] text-[#C8A46B] mt-0.5 truncate">Select Date &amp; Slot &bull; ₹1,100</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                    <button
-                        type="button"
-                        @click="resetMenu(true)"
-                        class="rounded-full bg-white/15 hover:bg-white/25 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white transition"
-                        title="Reset Slot Selection"
-                    >
-                        Reset
-                    </button>
-                    <button type="button" @click="open = false" class="p-1.5 rounded-full hover:bg-white/10 text-white" aria-label="Close AI Assistant">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
-                </div>
-            </div>
-
-            {{-- Conversation Body --}}
-            <div x-ref="chatScroll" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-[#FAF7F2] text-xs">
-                <template x-for="msg in messages" :key="msg.id">
-                    <div :class="msg.sender === 'user' ? 'flex justify-end' : 'flex justify-start'">
-                        <div
-                            :class="msg.sender === 'user'
-                                ? 'bg-[#5B3A62] text-white rounded-2xl rounded-br-sm px-3.5 py-2 max-w-[82%] font-medium'
-                                : 'bg-white border border-[#E6DCEB] text-ink rounded-2xl rounded-bl-sm p-3.5 w-full shadow-sm'"
-                        >
-                            <p class="leading-relaxed" x-text="msg.text"></p>
-
-                            {{-- 1. Direct Date & Slot Consultation Booking Widget --}}
-                            <template x-if="msg.showBookingWidget">
-                                <div class="mt-3 pt-3 border-t border-[#EFE8F5]">
-                                    {{-- Step 1: Date & Time Slot --}}
-                                    <div x-show="bookingCardStep === 'schedule'" class="space-y-3">
-                                        <div class="flex items-center justify-between">
-                                            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#A68249]">Step 1 of 2 &bull; Date &amp; Slot</p>
-                                            <span class="text-[11px] font-semibold text-[#5B3A62]">50 Min &bull; ₹1,100</span>
-                                        </div>
-
-                                        <div>
-                                            <label class="block text-[11px] font-semibold text-ink-muted mb-1">Preferred Date *</label>
-                                            <input type="date" x-model="form.preferred_date" @change="fetchDateSlots()" min="{{ now()->format('Y-m-d') }}" class="input-luxury !py-2 !text-xs w-full">
-                                        </div>
-
-                                        <div>
-                                            <div class="flex items-center justify-between mb-1.5">
-                                                <label class="block text-[11px] font-semibold text-ink-muted">Available Slots (50 Min &bull; ₹1,100)</label>
-                                                <span x-show="loadingDateSlots" class="text-[10px] text-[#A68249]">Loading...</span>
-                                            </div>
-
-                                            <template x-if="dateSlots.length > 0">
-                                                <div class="grid grid-cols-2 gap-1.5">
-                                                    <template x-for="slot in dateSlots" :key="slot.id">
-                                                        <button
-                                                            type="button"
-                                                            :disabled="slot.is_booked"
-                                                            @click="selectDateSlot(slot)"
-                                                            :class="slot.is_booked
-                                                                ? 'ai-slot-pill !bg-red-50 !text-red-400 !border-red-200 cursor-not-allowed opacity-75'
-                                                                : (form.slot_id === slot.id ? 'ai-slot-pill is-selected' : 'ai-slot-pill')"
-                                                            class="flex items-center justify-between gap-1 text-left"
-                                                        >
-                                                            <span x-text="slot.start_time"></span>
-                                                            <span class="text-[10px]" x-text="slot.is_booked ? 'Booked' : ('₹' + Number(slot.price).toLocaleString('en-IN'))"></span>
-                                                        </button>
-                                                    </template>
-                                                </div>
-                                            </template>
-
-                                            <template x-if="!loadingDateSlots && dateSlots.length === 0">
-                                                <div class="grid grid-cols-2 gap-1.5">
-                                                    <template x-for="slot in timeSlots" :key="slot">
-                                                        <button
-                                                            type="button"
-                                                            @click="form.slot_id = null; form.preferred_time = slot"
-                                                            :class="form.preferred_time === slot ? 'ai-slot-pill is-selected' : 'ai-slot-pill'"
-                                                            x-text="slot"
-                                                        ></button>
-                                                    </template>
-                                                </div>
-                                            </template>
-                                        </div>
-
-                                        <template x-if="bookingError">
-                                            <p class="text-[11px] text-red-600 font-medium" x-text="bookingError"></p>
-                                        </template>
-
-                                        <div class="flex items-center justify-end gap-2 pt-1">
-                                            <button type="button" @click="goToDetailsStep()" class="btn-primary w-full justify-center !py-2 text-xs">Next: Your Details &rarr;</button>
-                                        </div>
-                                    </div>
-
-                                    {{-- Step 2: Contact Details & Confirm --}}
-                                    <div x-show="bookingCardStep === 'details'" class="space-y-2.5">
-                                        <div class="flex items-center justify-between">
-                                            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#A68249]">Step 2 of 2 &bull; Contact Info</p>
-                                            <button type="button" @click="bookingCardStep = 'schedule'" class="text-[11px] text-[#5B3A62] underline">&larr; Change Date/Slot</button>
-                                        </div>
-
-                                        <div class="rounded-lg bg-lavender-band/70 px-3 py-2 text-[11px] text-[#5B3A62] font-medium">
-                                            <span x-text="form.preferred_date"></span> &bull; <span x-text="form.preferred_time"></span> &bull; ₹1,100
-                                        </div>
-
-                                        <div>
-                                            <label class="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted mb-0.5">Full Name *</label>
-                                            <input type="text" x-model="form.name" placeholder="Enter your full name" class="input-luxury !py-1.5 !text-xs w-full">
-                                        </div>
-                                        <div>
-                                            <label class="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted mb-0.5">Mobile / WhatsApp Number *</label>
-                                            <input type="text" x-model="form.phone" placeholder="10-digit mobile number" class="input-luxury !py-1.5 !text-xs w-full">
-                                        </div>
-                                        <div>
-                                            <label class="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted mb-0.5">Email Address *</label>
-                                            <input type="email" x-model="form.email" placeholder="you@example.com" class="input-luxury !py-1.5 !text-xs w-full">
-                                        </div>
-                                        <div>
-                                            <label class="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted mb-0.5">UPI / Transaction Ref (Optional)</label>
-                                            <input type="text" x-model="form.payment_reference" placeholder="UTR / Ref if paid ₹1,100" class="input-luxury !py-1.5 !text-xs w-full">
-                                        </div>
-                                        <div>
-                                            <label class="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted mb-0.5">Question / Note (Optional)</label>
-                                            <textarea x-model="form.message" rows="2" placeholder="Birth details or question..." class="input-luxury !py-1.5 !text-xs w-full"></textarea>
-                                        </div>
-
-                                        <template x-if="bookingError">
-                                            <p class="text-[11px] text-red-600 font-medium" x-text="bookingError"></p>
-                                        </template>
-
-                                        <button
-                                            type="button"
-                                            @click="submitBookingForm()"
-                                            :disabled="submitting"
-                                            class="btn-primary w-full justify-center !py-2 text-xs"
-                                        >
-                                            <span x-text="submitting ? 'Booking Slot...' : 'Confirm & Book Consultation (₹1,100) ✓'"></span>
-                                        </button>
-                                    </div>
-
-                                    {{-- Step 3: Confirmed Summary --}}
-                                    <div x-show="bookingCardStep === 'done' && lastBooking" class="space-y-3 rounded-xl bg-emerald-100/70 border border-emerald-200 p-3.5 text-xs">
-                                        <p class="font-semibold text-emerald-800 text-sm">Consultation Slot Confirmed!</p>
-                                        <p class="text-ink">Thank you, <strong x-text="lastBooking?.name"></strong>. Confirmation emails have been sent.</p>
-                                        <div class="rounded-lg bg-white p-2.5 text-[11px] space-y-1 text-ink-muted border border-emerald-200">
-                                            <div><strong>Date:</strong> <span x-text="lastBooking?.preferred_date"></span></div>
-                                            <div><strong>Slot:</strong> <span x-text="lastBooking?.preferred_time"></span></div>
-                                            <div><strong>Fee:</strong> ₹<span x-text="Number(lastBooking?.price || 1100).toLocaleString('en-IN')"></span></div>
-                                        </div>
-                                        <div class="flex flex-wrap gap-2">
-                                            <a href="{{ $waHref }}" target="_blank" rel="noopener" class="btn-primary !py-1.5 !px-3 text-[11px]">Chat on WhatsApp</a>
-                                            <button type="button" @click="resetMenu(true)" class="btn-secondary !py-1.5 !px-3 text-[11px]">Book Another Slot</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </template>
-
-                            {{-- Action Link Buttons --}}
-                            <template x-if="msg.actionButtons && msg.actionButtons.length">
-                                <div class="mt-3 flex flex-wrap gap-1.5">
-                                    <template x-for="(btn, bi) in msg.actionButtons" :key="bi">
-                                        <button
-                                            type="button"
-                                            @click="handleActionButton(btn)"
-                                            :class="btn.primary ? 'bg-[#5B3A62] text-white' : 'bg-lavender-band text-[#5B3A62] border border-[#C8A46B]/50'"
-                                            class="rounded-full px-3 py-1.5 text-[11px] font-semibold hover:opacity-90 transition"
-                                            x-text="btn.label"
-                                        ></button>
-                                    </template>
-                                </div>
-                            </template>
-                        </div>
-                    </div>
-                </template>
-            </div>
-
-            {{-- Footer Input --}}
-            <form @submit.prevent="sendUserMessage()" class="p-3 bg-white border-t border-[#E6DCEB] flex items-center gap-2">
-                <input
-                    type="text"
-                    x-model="inputText"
-                    :disabled="submitting"
-                    placeholder="Ask anything (e.g. Book, Pyrite, Order)..."
-                    class="input-luxury !py-2 !text-xs flex-1"
-                >
-                <button
-                    type="submit"
-                    :disabled="submitting"
-                    class="btn-primary !py-2 !px-3.5 text-xs shrink-0"
-                >
-                    Ask
-                </button>
-            </form>
-        </div>
+        <x-chatbot-widget :wa-href="$waHref" />
     </div>
 
     <script>
