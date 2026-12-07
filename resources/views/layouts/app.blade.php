@@ -20,7 +20,7 @@
     <meta name="apple-mobile-web-app-title" content="Divine Aura">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/icons/icon-192.png') }}">
-    <link rel="icon" type="image/png" href="{{ asset('images/newlogo.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-icon.png') }}">
     @stack('meta')
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +33,7 @@
     <script src="{{ asset('js/lucide.min.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
     <script src="{{ asset('js/pwa.js') }}?v=1" defer></script>
-    <script src="{{ asset('js/assistant.js') }}?v=3" defer></script>
+    <script src="{{ asset('js/assistant.js') }}?v=4" defer></script>
     <script src="{{ asset('js/animations.js') }}?v=3" defer></script>
     <script src="{{ asset('js/alpine.min.js') }}" defer></script>
     @stack('styles')
@@ -45,8 +45,8 @@
             <div class="preloader-orbit">
                 <div class="preloader-ring-outer"></div>
                 <div class="preloader-ring-inner"></div>
-                <div class="preloader-logo-wrap !rounded-2xl !w-24 !h-16 !p-1.5 bg-white/95">
-                    <img src="{{ asset('images/newlogo.png') }}" alt="Divine Aura Logo" class="h-full w-full object-contain">
+                <div class="preloader-logo-wrap bg-[#2C1633]">
+                    <img src="{{ asset('images/logo-icon.png') }}" alt="Divine Aura Emblem" class="h-full w-full object-cover rounded-full">
                 </div>
             </div>
             <p class="mt-4 font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#4A2852]">Divine Aura</p>
@@ -810,8 +810,8 @@
                         <i data-lucide="sparkles" class="w-4 h-4"></i>
                     </span>
                     <div class="min-w-0">
-                        <p class="font-serif text-lg font-medium leading-none truncate">Divine Assistant</p>
-                        <p class="text-[10px] uppercase tracking-[0.16em] text-[#C8A46B] mt-0.5 truncate">Tap Options &bull; Book &amp; Explore</p>
+                        <p class="font-serif text-lg font-medium leading-none truncate">Book Consultation (50 Min)</p>
+                        <p class="text-[10px] uppercase tracking-[0.16em] text-[#C8A46B] mt-0.5 truncate">Select Date &amp; Slot &bull; ₹1,100</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
@@ -819,9 +819,9 @@
                         type="button"
                         @click="resetMenu(true)"
                         class="rounded-full bg-white/15 hover:bg-white/25 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white transition"
-                        title="Back to Main Menu"
+                        title="Reset Slot Selection"
                     >
-                        Menu
+                        Reset
                     </button>
                     <button type="button" @click="open = false" class="p-1.5 rounded-full hover:bg-white/10 text-white" aria-label="Close AI Assistant">
                         <i data-lucide="x" class="w-4 h-4"></i>
@@ -840,88 +840,14 @@
                         >
                             <p class="leading-relaxed" x-text="msg.text"></p>
 
-                            {{-- 1. Main Quick Menu Cards --}}
-                            <template x-if="msg.isWelcomeMenu">
-                                <div class="mt-3 space-y-2">
-                                    <button type="button" @click="openBookingFlow()" class="assistant-option-card">
-                                        <div>
-                                            <span class="block text-xs font-semibold text-[#5B3A62]">Book Consultation</span>
-                                            <span class="block text-[11px] text-ink-muted">Book with Ankita Garg in 3 easy steps</span>
-                                        </div>
-                                        <span class="text-xs font-bold text-[#A68249]">&rarr;</span>
-                                    </button>
-
-                                    <button type="button" @click="openCrystalFinder()" class="assistant-option-card">
-                                        <div>
-                                            <span class="block text-xs font-semibold text-[#5B3A62]">Find Right Crystal</span>
-                                            <span class="block text-[11px] text-ink-muted">Choose by Wealth, Love, Peace or Protection</span>
-                                        </div>
-                                        <span class="text-xs font-bold text-[#A68249]">&rarr;</span>
-                                    </button>
-
-                                    <button type="button" @click="openShopMenu()" class="assistant-option-card">
-                                        <div>
-                                            <span class="block text-xs font-semibold text-[#5B3A62]">Browse Shop &amp; Gift Boxes</span>
-                                            <span class="block text-[11px] text-ink-muted">Crystals, bracelets, Rudraksha &amp; gallery</span>
-                                        </div>
-                                        <span class="text-xs font-bold text-[#A68249]">&rarr;</span>
-                                    </button>
-
-                                    <button type="button" @click="openOrderHelp()" class="assistant-option-card">
-                                        <div>
-                                            <span class="block text-xs font-semibold text-[#5B3A62]">Track Order / My Account</span>
-                                            <span class="block text-[11px] text-ink-muted">Check order status or sign in</span>
-                                        </div>
-                                        <span class="text-xs font-bold text-[#A68249]">&rarr;</span>
-                                    </button>
-
-                                    <a href="{{ $waHref }}" target="_blank" rel="noopener" class="assistant-option-card">
-                                        <div>
-                                            <span class="block text-xs font-semibold text-emerald-800">Chat on WhatsApp</span>
-                                            <span class="block text-[11px] text-ink-muted">{{ $waDisplay }}</span>
-                                        </div>
-                                        <span class="text-xs font-bold text-emerald-800">&rarr;</span>
-                                    </a>
-                                </div>
-                            </template>
-
-                            {{-- 2. Crystal Goal Picker Cards --}}
-                            <template x-if="msg.showCrystalGoals">
-                                <div class="mt-3 space-y-1.5">
-                                    <template x-for="goal in crystalGoals" :key="goal.key">
-                                        <button type="button" @click="pickCrystalGoal(goal)" class="assistant-option-card">
-                                            <div>
-                                                <span class="block text-xs font-semibold text-[#5B3A62]" x-text="goal.label"></span>
-                                                <span class="block text-[11px] text-[#A68249]" x-text="goal.crystal"></span>
-                                            </div>
-                                            <span class="text-xs font-bold text-[#5B3A62]">&rarr;</span>
-                                        </button>
-                                    </template>
-                                </div>
-                            </template>
-
-                            {{-- 3. Visual 3-Step Booking Widget Inside Chat --}}
+                            {{-- 1. Direct Date & Slot Consultation Booking Widget --}}
                             <template x-if="msg.showBookingWidget">
                                 <div class="mt-3 pt-3 border-t border-[#EFE8F5]">
-                                    {{-- Step 1: Choose Practice --}}
-                                    <div x-show="bookingCardStep === 'practice'" class="space-y-2">
-                                        <p class="text-[11px] font-semibold uppercase tracking-wider text-[#A68249]">Step 1 of 3 &bull; Choose Service</p>
-                                        <template x-for="p in practiceList" :key="p.key">
-                                            <button type="button" @click="selectBookingPractice(p.key)" class="assistant-option-card">
-                                                <div>
-                                                    <span class="block text-xs font-semibold text-[#5B3A62]" x-text="p.key"></span>
-                                                    <span class="block text-[11px] text-ink-muted" x-text="p.desc"></span>
-                                                </div>
-                                                <span class="text-xs font-bold text-[#A68249]">&rarr;</span>
-                                            </button>
-                                        </template>
-                                    </div>
-
-                                    {{-- Step 2: Date & Time --}}
+                                    {{-- Step 1: Date & Time Slot --}}
                                     <div x-show="bookingCardStep === 'schedule'" class="space-y-3">
                                         <div class="flex items-center justify-between">
-                                            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#A68249]">Step 2 of 3 &bull; Date &amp; Time</p>
-                                            <span class="text-[11px] font-semibold text-[#5B3A62]" x-text="form.practice"></span>
+                                            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#A68249]">Step 1 of 2 &bull; Date &amp; Slot</p>
+                                            <span class="text-[11px] font-semibold text-[#5B3A62]">50 Min &bull; ₹1,100</span>
                                         </div>
 
                                         <div>
@@ -972,21 +898,20 @@
                                             <p class="text-[11px] text-red-600 font-medium" x-text="bookingError"></p>
                                         </template>
 
-                                        <div class="flex items-center justify-between gap-2 pt-1">
-                                            <button type="button" @click="bookingCardStep = 'practice'" class="btn-secondary !py-1.5 !px-3 text-xs">&larr; Back</button>
-                                            <button type="button" @click="goToDetailsStep()" class="btn-primary !py-1.5 !px-4 text-xs">Next: Your Details &rarr;</button>
+                                        <div class="flex items-center justify-end gap-2 pt-1">
+                                            <button type="button" @click="goToDetailsStep()" class="btn-primary w-full justify-center !py-2 text-xs">Next: Your Details &rarr;</button>
                                         </div>
                                     </div>
 
-                                    {{-- Step 3: Contact Details --}}
+                                    {{-- Step 2: Contact Details & Confirm --}}
                                     <div x-show="bookingCardStep === 'details'" class="space-y-2.5">
                                         <div class="flex items-center justify-between">
-                                            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#A68249]">Step 3 of 3 &bull; Contact Info</p>
-                                            <button type="button" @click="bookingCardStep = 'schedule'" class="text-[11px] text-[#5B3A62] underline">&larr; Change Date</button>
+                                            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#A68249]">Step 2 of 2 &bull; Contact Info</p>
+                                            <button type="button" @click="bookingCardStep = 'schedule'" class="text-[11px] text-[#5B3A62] underline">&larr; Change Date/Slot</button>
                                         </div>
 
                                         <div class="rounded-lg bg-lavender-band/70 px-3 py-2 text-[11px] text-[#5B3A62] font-medium">
-                                            <span x-text="form.practice"></span> &bull; <span x-text="form.preferred_date"></span> (<span x-text="form.preferred_time"></span>)
+                                            <span x-text="form.preferred_date"></span> &bull; <span x-text="form.preferred_time"></span> &bull; ₹1,100
                                         </div>
 
                                         <div>
@@ -1000,6 +925,10 @@
                                         <div>
                                             <label class="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted mb-0.5">Email Address *</label>
                                             <input type="email" x-model="form.email" placeholder="you@example.com" class="input-luxury !py-1.5 !text-xs w-full">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted mb-0.5">UPI / Transaction Ref (Optional)</label>
+                                            <input type="text" x-model="form.payment_reference" placeholder="UTR / Ref if paid ₹1,100" class="input-luxury !py-1.5 !text-xs w-full">
                                         </div>
                                         <div>
                                             <label class="block text-[10px] font-semibold uppercase tracking-wider text-ink-muted mb-0.5">Question / Note (Optional)</label>
@@ -1016,21 +945,22 @@
                                             :disabled="submitting"
                                             class="btn-primary w-full justify-center !py-2 text-xs"
                                         >
-                                            <span x-text="submitting ? 'Saving Booking...' : 'Confirm & Book Consultation ✓'"></span>
+                                            <span x-text="submitting ? 'Booking Slot...' : 'Confirm & Book Consultation (₹1,100) ✓'"></span>
                                         </button>
                                     </div>
 
-                                    {{-- Step 4: Confirmed Summary --}}
+                                    {{-- Step 3: Confirmed Summary --}}
                                     <div x-show="bookingCardStep === 'done' && lastBooking" class="space-y-3 rounded-xl bg-emerald-100/70 border border-emerald-200 p-3.5 text-xs">
-                                        <p class="font-semibold text-emerald-800 text-sm">Consultation Request Confirmed!</p>
-                                        <p class="text-ink">Thank you, <strong x-text="lastBooking?.name"></strong>. Ankita Garg &amp; our team will connect with you shortly.</p>
+                                        <p class="font-semibold text-emerald-800 text-sm">Consultation Slot Confirmed!</p>
+                                        <p class="text-ink">Thank you, <strong x-text="lastBooking?.name"></strong>. Confirmation emails have been sent.</p>
                                         <div class="rounded-lg bg-white p-2.5 text-[11px] space-y-1 text-ink-muted border border-emerald-200">
-                                            <div><strong>Practice:</strong> <span class="text-celestial" x-text="lastBooking?.practice"></span></div>
-                                            <div><strong>Date:</strong> <span x-text="lastBooking?.preferred_date"></span> (<span x-text="lastBooking?.preferred_time"></span>)</div>
+                                            <div><strong>Date:</strong> <span x-text="lastBooking?.preferred_date"></span></div>
+                                            <div><strong>Slot:</strong> <span x-text="lastBooking?.preferred_time"></span></div>
+                                            <div><strong>Fee:</strong> ₹<span x-text="Number(lastBooking?.price || 1100).toLocaleString('en-IN')"></span></div>
                                         </div>
                                         <div class="flex flex-wrap gap-2">
                                             <a href="{{ $waHref }}" target="_blank" rel="noopener" class="btn-primary !py-1.5 !px-3 text-[11px]">Chat on WhatsApp</a>
-                                            <button type="button" @click="resetMenu(true)" class="btn-secondary !py-1.5 !px-3 text-[11px]">Main Menu</button>
+                                            <button type="button" @click="resetMenu(true)" class="btn-secondary !py-1.5 !px-3 text-[11px]">Book Another Slot</button>
                                         </div>
                                     </div>
                                 </div>

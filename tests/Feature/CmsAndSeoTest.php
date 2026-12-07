@@ -42,7 +42,9 @@ class CmsAndSeoTest extends TestCase
             ->assertSee('floating-right-dock')
             ->assertSee('floating-pwa-btn')
             ->assertSee('AI Assistant')
-            ->assertSee('Find Right Crystal')
+            ->assertSee('Book Consultation (50 Min)')
+            ->assertSee('Step 1 of 2 &bull; Date &amp; Slot', false)
+            ->assertDontSee('Find Right Crystal')
             ->assertSee('manifest.webmanifest');
 
         $this->post('/contact-us', [

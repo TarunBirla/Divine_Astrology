@@ -67,7 +67,7 @@ function divineAssistant(config) {
             },
         ],
         form: {
-            practice: 'Numerology Reading',
+            practice: 'Personal Consultation',
             preferred_date: config.minDate || '',
             preferred_time: 'Flexible',
             slot_id: null,
@@ -87,23 +87,32 @@ function divineAssistant(config) {
         toggle() {
             this.open = !this.open;
             if (this.open) {
+                if (!this.form.preferred_date) {
+                    this.form.preferred_date = config.minDate || '';
+                }
+                if (this.bookingCardStep === 'schedule' && this.dateSlots.length === 0) {
+                    this.fetchDateSlots();
+                }
                 this.scrollToBottom();
             }
         },
 
         resetMenu(pushNotice) {
-            this.bookingCardStep = null;
             this.bookingError = '';
-            if (pushNotice !== false) {
-                this.messages = [];
-                this.nextMsgId = 1;
+            this.form.practice = 'Personal Consultation';
+            if (!this.form.preferred_date) {
+                this.form.preferred_date = config.minDate || '';
             }
+            this.bookingCardStep = 'schedule';
+            this.messages = [];
+            this.nextMsgId = 1;
             this.messages.push({
                 id: this.nextMsgId++,
                 sender: 'bot',
-                isWelcomeMenu: true,
-                text: 'Namaste! Choose what you would like to do below—simply tap any option:',
+                showBookingWidget: true,
+                text: 'Namaste! Choose your date and available 50-min consultation slot (₹1,100) below:',
             });
+            this.fetchDateSlots();
             this.scrollToBottom();
         },
 
@@ -136,12 +145,14 @@ function divineAssistant(config) {
 
         openBookingFlow() {
             this.bookingError = '';
-            this.bookingCardStep = 'practice';
+            this.form.practice = 'Personal Consultation';
+            this.bookingCardStep = 'schedule';
             if (!this.form.preferred_date) {
                 this.form.preferred_date = config.minDate || '';
             }
-            this.pushUser('Book a Consultation');
-            this.pushBot('Let us book your session with Ankita Garg in 3 quick taps:', {
+            this.fetchDateSlots();
+            this.pushUser('Book Consultation');
+            this.pushBot('Select your preferred date and available 50-min slot (₹1,100):', {
                 showBookingWidget: true,
             });
         },
@@ -316,18 +327,18 @@ function divineAssistant(config) {
                 return;
             }
 
-            this.pushBot('Here are quick options to help you right away:', {
-                isWelcomeMenu: true,
+            this.pushBot('Select your preferred date and available 50-min consultation slot below:', {
+                showBookingWidget: true,
             });
+            this.bookingCardStep = 'schedule';
+            this.fetchDateSlots();
         },
 
         async submitBookingForm() {
             this.bookingError = '';
 
             if (!this.form.practice) {
-                this.bookingError = 'Please select a practice.';
-                this.bookingCardStep = 'practice';
-                return;
+                this.form.practice = 'Personal Consultation';
             }
             if (!this.form.preferred_date) {
                 this.bookingError = 'Please select your preferred date.';
