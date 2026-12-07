@@ -87,7 +87,8 @@ class DatabaseAndSetupTest extends TestCase
             ->assertSee('2 Records Active')
             ->assertSee('10 Photos Active')
             ->assertSee('7 Menus &bull;', false)
-            ->assertSee('Products &amp; Photos Synced', false);
+            ->assertSee('Products &amp; Photos Synced', false)
+            ->assertSee('Chatbot Tables Synced (7 Tables)', false);
 
         // Existing product was preserved without overwriting its price or SKU
         $this->assertSame($originalPrice, (float) $existingProduct->fresh()->price);
@@ -131,5 +132,21 @@ class DatabaseAndSetupTest extends TestCase
         $this->assertDatabaseHas('navigation_items', ['group_key' => 'color', 'is_active' => 0]);
         $this->assertDatabaseHas('navigation_items', ['group_key' => 'decor', 'is_active' => 0]);
         $this->assertDatabaseHas('navigation_items', ['group_key' => 'jewellery', 'is_active' => 0]);
+
+        // All 7 Phase 2 chatbot tables & initial rules are synced non-destructively via /db-upgrade
+        foreach ([
+            'chatbot_intents',
+            'chatbot_intent_keywords',
+            'chatbot_conversations',
+            'chatbot_messages',
+            'chatbot_faqs',
+            'chatbot_product_intentions',
+            'chatbot_product_mappings',
+        ] as $chatbotTable) {
+            $this->assertTrue(Schema::hasTable($chatbotTable));
+        }
+        $this->assertSame(19, \App\Models\ChatbotIntent::count());
+        $this->assertSame(8, \App\Models\ChatbotProductIntention::count());
+        $this->assertGreaterThanOrEqual(5, \App\Models\ChatbotFaq::count());
     }
 }

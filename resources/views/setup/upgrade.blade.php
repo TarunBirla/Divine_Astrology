@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
     <title>Database Upgrade — Divine Aura</title>
-    <link rel="icon" type="image/png" href="{{ asset('images/logo-icon.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-icon.png') }}?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -49,6 +49,10 @@
                     <div class="rounded-xl border border-ivory-deep bg-white p-3.5">
                         <span class="block text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">Consultation Slots (50m • ₹1,100)</span>
                         <span class="mt-1 block text-sm font-semibold text-ink">{{ $result['slots_count'] ?? 0 }} Slots Active &bull; {{ $result['bookings_count'] }} Bookings</span>
+                    </div>
+                    <div class="sm:col-span-2 rounded-xl border border-ivory-deep bg-white p-3.5">
+                        <span class="block text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">Chatbot Tables Synced (7 Tables)</span>
+                        <span class="mt-1 block text-sm font-semibold text-celestial">{{ $result['chatbot_intents_count'] ?? 0 }} Intents &bull; {{ $result['chatbot_intentions_count'] ?? 0 }} Intentions &bull; {{ $result['chatbot_faqs_count'] ?? 0 }} FAQs</span>
                     </div>
                     <div class="sm:col-span-2 rounded-xl border border-ivory-deep bg-white p-3.5">
                         <span class="block text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">Existing Data Preserved</span>

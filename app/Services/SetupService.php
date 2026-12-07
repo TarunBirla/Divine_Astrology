@@ -232,7 +232,25 @@ class SetupService extends BaseService
                 '--force' => true,
             ]);
 
-            foreach (['certificates', 'gallery_items', 'navigation_items', 'consultation_slots', 'newsletter_subscribers'] as $newTable) {
+            Artisan::call('db:seed', [
+                '--class' => 'Database\\Seeders\\ChatbotSeeder',
+                '--force' => true,
+            ]);
+
+            foreach ([
+                'certificates',
+                'gallery_items',
+                'navigation_items',
+                'consultation_slots',
+                'newsletter_subscribers',
+                'chatbot_intents',
+                'chatbot_intent_keywords',
+                'chatbot_conversations',
+                'chatbot_messages',
+                'chatbot_faqs',
+                'chatbot_product_intentions',
+                'chatbot_product_mappings',
+            ] as $newTable) {
                 if (! Schema::hasTable($newTable)) {
                     throw new RuntimeException("Expected upgraded table missing: {$newTable}");
                 }
@@ -287,6 +305,15 @@ class SetupService extends BaseService
                     : 0,
                 'variants_count' => Schema::hasTable('product_variants')
                     ? (int) DB::table('product_variants')->count()
+                    : 0,
+                'chatbot_intents_count' => Schema::hasTable('chatbot_intents')
+                    ? (int) DB::table('chatbot_intents')->count()
+                    : 0,
+                'chatbot_intentions_count' => Schema::hasTable('chatbot_product_intentions')
+                    ? (int) DB::table('chatbot_product_intentions')->count()
+                    : 0,
+                'chatbot_faqs_count' => Schema::hasTable('chatbot_faqs')
+                    ? (int) DB::table('chatbot_faqs')->count()
                     : 0,
                 'products_preserved' => $existingProducts,
                 'orders_preserved' => $existingOrders,
