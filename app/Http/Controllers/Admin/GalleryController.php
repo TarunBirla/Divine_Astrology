@@ -15,6 +15,14 @@ class GalleryController extends Controller
     {
         $query = GalleryItem::orderBy('sort_order')->orderBy('id');
 
+        if ($search = trim((string) $request->input('q'))) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('caption', 'like', "%{$search}%")
+                    ->orWhere('category', 'like', "%{$search}%");
+            });
+        }
+
         if ($category = trim((string) $request->input('category'))) {
             $query->where('category', $category);
         }

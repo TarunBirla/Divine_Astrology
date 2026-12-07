@@ -43,8 +43,21 @@
     </div>
 
     <div class="card-luxury overflow-x-auto">
-        <div class="px-6 py-4 border-b border-ivory-deep bg-ivory-soft">
+        <div class="px-6 py-4 border-b border-ivory-deep bg-ivory-soft flex flex-wrap items-center justify-between gap-3">
             <h2 class="font-serif text-xl font-semibold text-celestial">Inventory Audit Log</h2>
+            <form method="GET" class="flex flex-wrap items-center gap-2">
+                <input type="text" name="q" value="{{ request('q') }}" placeholder="Search product, SKU, note..." class="input-luxury !w-52 !py-1.5 text-xs">
+                <select name="reason" class="input-luxury !w-40 !py-1.5 text-xs">
+                    <option value="">All Reasons</option>
+                    <option value="order_placed" @selected(request('reason') === 'order_placed')>Order Placed</option>
+                    <option value="order_cancelled" @selected(request('reason') === 'order_cancelled')>Order Cancelled</option>
+                    <option value="admin_adjustment" @selected(request('reason') === 'admin_adjustment')>Admin Adjustment</option>
+                </select>
+                <button type="submit" class="btn-secondary !py-1.5 !px-3 text-xs">Filter</button>
+                @if (request()->except('page'))
+                    <a href="{{ route('admin.inventory.index') }}" class="text-xs text-ink-muted underline">Reset</a>
+                @endif
+            </form>
         </div>
         <table class="w-full text-sm text-left">
             <thead class="text-xs uppercase text-ink-muted border-b border-ivory-deep">

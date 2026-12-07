@@ -4,9 +4,11 @@
 @section('page_title', 'Categories')
 
 @section('content')
-    <div class="flex justify-end mb-6">
-        <a href="{{ route('admin.categories.create') }}" class="btn-primary !py-2.5">+ Add Category</a>
-    </div>
+    <x-admin-filter-bar
+        placeholder="Search category or product..."
+        :addUrl="route('admin.categories.create')"
+        addLabel="+ Add Category"
+    />
     <div class="card-luxury overflow-x-auto">
         <table class="w-full text-sm text-left">
             <thead class="bg-ivory-soft text-xs uppercase text-ink-muted border-b border-ivory-deep">

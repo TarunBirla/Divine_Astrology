@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', ($category->seo_title ?: $category->name) . ' — Divine Astrology')
+@section('title', ($category->seo_title ?: $category->name) . ' — Divine Aura')
 
 @section('content')
     <div class="bg-ivory-soft border-b border-ivory-deep py-12">

@@ -6,13 +6,28 @@ use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\Review;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class ReviewController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $reviews = Review::with(['product', 'user'])->latest()->paginate(20);
+        $query = Review::with(['product', 'user'])->latest();
+
+        if ($search = trim((string) $request->input('q'))) {
+            $query->where(function ($q) use ($search) {
+                $q->where('reviewer_name', 'like', "%{$search}%")
+                    ->orWhere('comment', 'like', "%{$search}%")
+                    ->orWhereHas('product', fn ($pq) => $pq->where('name', 'like', "%{$search}%"));
+            });
+        }
+
+        if ($request->filled('status')) {
+            $query->where('is_approved', $request->input('status') === 'approved');
+        }
+
+        $reviews = $query->paginate(20)->withQueryString();
 
         return view('admin.reviews.index', compact('reviews'));
     }

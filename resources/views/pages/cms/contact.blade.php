@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Contact Us & Mobile App — Divine Astrology')
+@section('title', 'Contact Us & Mobile App — Divine Aura')
 
 @section('content')
     @php
@@ -20,7 +20,7 @@
                 window.addEventListener('da-open-pwa-modal', () => { this.pwaModalOpen = true; });
                 window.addEventListener('da-pwa-installed', () => {
                     this.canInstallPrompt = false;
-                    this.installStatus = 'App installed successfully! You can launch Divine Astrology from your home screen.';
+                    this.installStatus = 'App installed successfully! You can launch Divine Aura from your home screen.';
                 });
             },
             async triggerInstall() {
@@ -41,7 +41,7 @@
         <div class="bg-ivory-soft border-b border-ivory-deep py-12">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <x-breadcrumb :items="[['label' => 'Contact Us']]" />
-                <h1 class="mt-4 font-serif text-4xl sm:text-5xl font-semibold text-celestial">Contact Divine Astrology</h1>
+                <h1 class="mt-4 font-serif text-4xl sm:text-5xl font-semibold text-celestial">Contact Divine Aura</h1>
                 <p class="mt-2 text-sm sm:text-base text-ink-muted">Have a question about crystals, orders, consultations, or installing our mobile app? We are here to assist.</p>
             </div>
         </div>
@@ -58,7 +58,7 @@
                             </div>
                             <div>
                                 <p class="text-xs font-semibold uppercase tracking-wider text-champagne-dark">Phone &amp; WhatsApp</p>
-                                <a href="https://wa.me/{{ $whatsappDigits }}?text={{ urlencode('Namaste Divine Astrology, I would like assistance.') }}" target="_blank" rel="noopener" class="mt-0.5 inline-flex items-center gap-2 text-celestial font-semibold hover:underline">
+                                <a href="https://wa.me/{{ $whatsappDigits }}?text={{ urlencode('Namaste Divine Aura, I would like assistance.') }}" target="_blank" rel="noopener" class="mt-0.5 inline-flex items-center gap-2 text-celestial font-semibold hover:underline">
                                     {{ $whatsappDisplay }}
                                     <span class="text-[11px] rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 font-medium">WhatsApp Chat &rarr;</span>
                                 </a>
@@ -73,12 +73,12 @@
                     {{-- PWA Mobile App Install Card --}}
                     <div class="rounded-2xl border border-[#C8A46B]/50 bg-lavender-band p-6 shadow-card">
                         <div class="flex items-start gap-4">
-                            <img src="{{ asset('images/icons/icon-192.png') }}" alt="Divine Astrology App Icon" class="h-14 w-14 rounded-2xl border border-[#C8A46B]/60 shadow-sm shrink-0 object-cover">
+                            <img src="{{ asset('images/icons/icon-192.png') }}" alt="Divine Aura App Icon" class="h-14 w-14 rounded-2xl border border-[#C8A46B]/60 shadow-sm shrink-0 object-cover">
                             <div>
                                 <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A68249]">App</span>
-                                <h2 class="mt-1 font-serif text-2xl font-semibold text-[#5B3A62]">Install Divine Astrology App</h2>
+                                <h2 class="mt-1 font-serif text-2xl font-semibold text-[#5B3A62]">Install Divine Aura App</h2>
                                 <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">
-                                    Use Divine Astrology like a native mobile app on Android &amp; iPhone with fast one-tap home screen launch.
+                                    Use Divine Aura like a native mobile app on Android &amp; iPhone with fast one-tap home screen launch.
                                 </p>
                             </div>
                         </div>
@@ -149,10 +149,10 @@
             <div class="relative w-full max-w-xl rounded-2xl bg-white p-6 sm:p-8 shadow-2xl border border-[#C8A46B]/50">
                 <div class="flex items-start justify-between gap-4 pb-4 border-b border-ivory-deep">
                     <div class="flex items-center gap-3">
-                        <img src="{{ asset('images/icons/icon-192.png') }}" alt="Divine Astrology" class="h-11 w-11 rounded-xl border border-[#C8A46B]/50 object-cover">
+                        <img src="{{ asset('images/icons/icon-192.png') }}" alt="Divine Aura" class="h-11 w-11 rounded-xl border border-[#C8A46B]/50 object-cover">
                         <div>
                             <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A68249]">Install Mobile App</span>
-                            <h3 id="pwa-modal-title" class="font-serif text-2xl font-semibold text-[#5B3A62]">Add Divine Astrology to Home Screen</h3>
+                            <h3 id="pwa-modal-title" class="font-serif text-2xl font-semibold text-[#5B3A62]">Add Divine Aura to Home Screen</h3>
                         </div>
                     </div>
                     <button type="button" @click="pwaModalOpen = false" class="p-2 rounded-full hover:bg-lavender-band text-[#5B3A62]" aria-label="Close modal">
@@ -216,7 +216,7 @@
                         </li>
                         <li class="flex items-start gap-3 rounded-xl border border-ivory-deep/80 p-3 bg-white">
                             <span class="h-6 w-6 rounded-full bg-[#5B3A62] text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
-                            <span>Tap <strong>"Install"</strong>. The Divine Astrology app icon will appear on your home screen and open full-screen!</span>
+                            <span>Tap <strong>"Install"</strong>. The Divine Aura app icon will appear on your home screen and open full-screen!</span>
                         </li>
                     </ol>
                 </div>
@@ -238,7 +238,7 @@
                         </li>
                         <li class="flex items-start gap-3 rounded-xl border border-ivory-deep/80 p-3 bg-white">
                             <span class="h-6 w-6 rounded-full bg-[#5B3A62] text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
-                            <span>Tap <strong>"Add"</strong> in the top-right corner. Divine Astrology will launch full-screen like a native iOS app!</span>
+                            <span>Tap <strong>"Add"</strong> in the top-right corner. Divine Aura will launch full-screen like a native iOS app!</span>
                         </li>
                     </ol>
                 </div>

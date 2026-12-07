@@ -4,10 +4,12 @@
 @section('page_title', 'Certificates & Credentials')
 
 @section('content')
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <p class="text-xs text-ink-muted">Manage official diplomas and certificates displayed on <a href="{{ route('certificates.index') }}" target="_blank" class="text-celestial font-semibold underline">/certificates</a>.</p>
-        <a href="{{ route('admin.certificates.create') }}" class="btn-primary !py-2.5">+ Add Certificate</a>
-    </div>
+    <p class="text-xs text-ink-muted mb-3">Manage official diplomas and certificates displayed on <a href="{{ route('certificates.index') }}" target="_blank" class="text-celestial font-semibold underline">/certificates</a>.</p>
+    <x-admin-filter-bar
+        placeholder="Search title, Student ID, recipient..."
+        :addUrl="route('admin.certificates.create')"
+        addLabel="+ Add Certificate"
+    />
 
     <div class="card-luxury overflow-x-auto">
         <table class="w-full text-sm text-left">

@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\BookingController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CertificateController;
+use App\Http\Controllers\Admin\ConsultationSlotController;
 use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\CrystalController;
 use App\Http\Controllers\Admin\CustomerController;
@@ -25,6 +26,7 @@ use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\ShippingMethodController;
+use App\Http\Controllers\Admin\SubscriberController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -88,6 +90,15 @@ Route::middleware('admin.auth')->group(function () {
 
     Route::get('bookings', [BookingController::class, 'index'])->name('bookings.index');
     Route::patch('bookings/{booking}', [BookingController::class, 'update'])->name('bookings.update');
+
+    Route::get('subscribers', [SubscriberController::class, 'index'])->name('subscribers.index');
+    Route::delete('subscribers/{subscriber}', [SubscriberController::class, 'destroy'])->name('subscribers.destroy');
+
+    Route::get('slots', [ConsultationSlotController::class, 'index'])->name('slots.index');
+    Route::post('slots', [ConsultationSlotController::class, 'store'])->name('slots.store');
+    Route::post('slots/bulk', [ConsultationSlotController::class, 'bulkGenerate'])->name('slots.bulk');
+    Route::patch('slots/{slot}', [ConsultationSlotController::class, 'update'])->name('slots.update');
+    Route::delete('slots/{slot}', [ConsultationSlotController::class, 'destroy'])->name('slots.destroy');
 
     Route::get('enquiries', [EnquiryController::class, 'index'])->name('enquiries.index');
     Route::patch('enquiries/{enquiry}', [EnquiryController::class, 'update'])->name('enquiries.update');

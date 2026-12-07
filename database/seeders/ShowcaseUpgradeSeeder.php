@@ -155,7 +155,7 @@ class ShowcaseUpgradeSeeder extends Seeder
                 'category' => 'Sanctuary',
                 'caption' => 'Certified Lal Kitab Astrologer and Crystal Healer guiding thoughtful, transparent spiritual conversations.',
                 'image_path' => 'images/gallery/09-founder-ankita-garg.jpg',
-                'alt_text' => 'Ankita Garg Founder of Divine Blessing and Divine Astrology',
+                'alt_text' => 'Ankita Garg Founder of Divine Blessing and Divine Aura',
                 'sort_order' => 9,
                 'is_featured' => true,
                 'is_active' => true,

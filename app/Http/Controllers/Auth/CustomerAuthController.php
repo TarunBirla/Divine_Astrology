@@ -55,7 +55,7 @@ class CustomerAuthController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:150', 'unique:users,email'],
-            'phone' => ['nullable', 'string', 'max:25'],
+            'phone' => ['required', 'string', 'min:7', 'max:25'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
@@ -64,7 +64,7 @@ class CustomerAuthController extends Controller
         $user = User::create([
             'name' => $validated['name'],
             'email' => strtolower($validated['email']),
-            'phone' => $validated['phone'] ?? null,
+            'phone' => trim($validated['phone']),
             'password' => Hash::make($validated['password']),
             'is_admin' => false,
             'is_active' => true,
@@ -74,7 +74,7 @@ class CustomerAuthController extends Controller
         $request->session()->regenerate();
         $this->cartService->mergeGuestCartToUser($user, $guestToken);
 
-        return redirect()->route('account.dashboard')->with('success', 'Welcome to Divine Astrology!');
+        return redirect()->route('account.dashboard')->with('success', 'Welcome to Divine Aura!');
     }
 
     public function logout(Request $request): RedirectResponse

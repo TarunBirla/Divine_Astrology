@@ -263,7 +263,7 @@ class HeaderMenuUpgradeSeeder extends Seeder
                 ['slug' => $slug],
                 [
                     'name' => $name,
-                    'description' => "Explore ethically curated {$name} from Divine Astrology.",
+                    'description' => "Explore ethically curated {$name} from Divine Aura.",
                     'sort_order' => 20 + $idx,
                     'is_active' => true,
                     'is_featured' => false,
@@ -325,6 +325,8 @@ class HeaderMenuUpgradeSeeder extends Seeder
         ];
 
         foreach ($roots as $rootDef) {
+            $shouldBeActive = ! in_array($rootDef['group_key'], ['color', 'decor', 'jewellery'], true);
+
             $parent = NavigationItem::firstOrCreate(
                 ['parent_id' => null, 'group_key' => $rootDef['group_key']],
                 [
@@ -333,9 +335,13 @@ class HeaderMenuUpgradeSeeder extends Seeder
                     'url' => $rootDef['url'],
                     'columns' => $rootDef['columns'],
                     'sort_order' => $rootDef['sort_order'],
-                    'is_active' => true,
+                    'is_active' => $shouldBeActive,
                 ]
             );
+
+            if (! $shouldBeActive && $parent->is_active) {
+                $parent->update(['is_active' => false]);
+            }
 
             foreach ($rootDef['children'] as $cIdx => $childRow) {
                 $cTitle = $childRow[0];

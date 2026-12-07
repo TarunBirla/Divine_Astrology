@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Enquiry extends Model
 {
@@ -18,6 +19,10 @@ class Enquiry extends Model
         'practice',
         'preferred_date',
         'preferred_time',
+        'consultation_slot_id',
+        'consultation_price',
+        'payment_reference',
+        'payment_status',
         'message',
         'status',
         'admin_notes',
@@ -25,7 +30,13 @@ class Enquiry extends Model
 
     protected $casts = [
         'preferred_date' => 'date',
+        'consultation_price' => 'decimal:2',
     ];
+
+    public function slot(): BelongsTo
+    {
+        return $this->belongsTo(ConsultationSlot::class, 'consultation_slot_id');
+    }
 
     public function getResolvedPracticeAttribute(): ?string
     {

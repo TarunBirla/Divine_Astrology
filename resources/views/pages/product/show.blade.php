@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', ($product->seo_title ?: $product->name) . ' — Divine Astrology')
+@section('title', ($product->seo_title ?: $product->name) . ' — Divine Aura')
 @section('meta_description', $product->seo_description ?: $product->short_description)
 
 @push('meta')
@@ -11,7 +11,7 @@
             'name' => $product->name,
             'sku' => $product->sku,
             'description' => $product->short_description ?: $product->name,
-            'brand' => ['@type' => 'Brand', 'name' => 'Divine Astrology'],
+            'brand' => ['@type' => 'Brand', 'name' => 'Divine Aura'],
             'offers' => [
                 '@type' => 'Offer',
                 'priceCurrency' => config('divine.currency', 'INR'),
@@ -68,7 +68,7 @@
                             <div class="mx-auto h-24 w-24 rounded-full bg-white/90 border border-champagne/40 flex items-center justify-center shadow-sm">
                                 <i data-lucide="sparkles" class="w-10 h-10"></i>
                             </div>
-                            <p class="mt-4 text-xs uppercase tracking-[0.2em] text-ink-subtle">{{ $product->category?->name ?? 'Divine Astrology' }}</p>
+                            <p class="mt-4 text-xs uppercase tracking-[0.2em] text-ink-subtle">{{ $product->category?->name ?? 'Divine Aura' }}</p>
                         </div>
                     </template>
                 </div>

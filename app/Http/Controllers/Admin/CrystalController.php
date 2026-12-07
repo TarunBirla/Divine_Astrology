@@ -11,11 +11,27 @@ use Illuminate\View\View;
 
 class CrystalController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $crystals = Crystal::with([
+        $query = Crystal::with([
             'products' => fn ($q) => $q->select('products.id', 'products.name', 'products.slug')->orderBy('products.name'),
-        ])->withCount('products')->orderBy('sort_order')->paginate(20);
+        ])->withCount('products');
+
+        if ($search = trim((string) $request->input('q'))) {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('chakra', 'like', "%{$search}%")
+                    ->orWhere('element', 'like', "%{$search}%")
+                    ->orWhere('color', 'like', "%{$search}%")
+                    ->orWhereHas('products', fn ($pq) => $pq->where('name', 'like', "%{$search}%"));
+            });
+        }
+
+        if ($request->filled('status')) {
+            $query->where('is_active', $request->input('status') === 'active');
+        }
+
+        $crystals = $query->orderBy('sort_order')->paginate(20)->withQueryString();
 
         return view('admin.crystals.index', compact('crystals'));
     }

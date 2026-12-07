@@ -24,7 +24,22 @@
             </form>
         </div>
 
-        <div class="lg:col-span-8 card-luxury overflow-x-auto">
+        <div class="lg:col-span-8 space-y-4">
+            <form method="GET" class="flex flex-wrap items-center gap-2">
+                <input type="text" name="q" value="{{ request('q') }}" placeholder="Search admin name or email..." class="input-luxury !w-56 !py-2 text-xs">
+                <select name="role_id" class="input-luxury !w-40 !py-2 text-xs">
+                    <option value="">All Roles</option>
+                    @foreach ($roles as $r)
+                        <option value="{{ $r->id }}" @selected((int) request('role_id') === $r->id)>{{ $r->name }}</option>
+                    @endforeach
+                </select>
+                <button type="submit" class="btn-secondary !py-2 !px-4 text-xs">Filter</button>
+                @if (request()->except('page'))
+                    <a href="{{ route('admin.users.index') }}" class="text-xs text-ink-muted underline">Reset</a>
+                @endif
+            </form>
+
+            <div class="card-luxury overflow-x-auto">
             <table class="w-full text-sm text-left">
                 <thead class="bg-ivory-soft text-xs uppercase text-ink-muted border-b border-ivory-deep">
                     <tr><th class="px-5 py-3">User</th><th class="px-5 py-3">Role</th><th class="px-5 py-3 text-right">Actions</th></tr>
@@ -70,6 +85,8 @@
                     @endforeach
                 </tbody>
             </table>
+            </div>
+            <x-pagination :paginator="$admins" />
         </div>
     </div>
 @endsection

@@ -4,9 +4,12 @@
 @section('page_title', 'Coupons & Discounts')
 
 @section('content')
-    <div class="flex justify-end mb-6">
-        <a href="{{ route('admin.coupons.create') }}" class="btn-primary !py-2.5">+ Add Coupon</a>
-    </div>
+    <x-admin-filter-bar
+        placeholder="Search coupon code..."
+        :statusOptions="['active' => 'Active', 'inactive' => 'Disabled']"
+        :addUrl="route('admin.coupons.create')"
+        addLabel="+ Add Coupon"
+    />
     <div class="card-luxury overflow-x-auto">
         <table class="w-full text-sm text-left">
             <thead class="bg-ivory-soft text-xs uppercase text-ink-muted border-b border-ivory-deep">

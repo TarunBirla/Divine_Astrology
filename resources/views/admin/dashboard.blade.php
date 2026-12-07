@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Admin Dashboard — Divine Astrology')
+@section('title', 'Admin Dashboard — Divine Aura')
 @section('page_title', 'Executive Overview')
 
 @section('content')

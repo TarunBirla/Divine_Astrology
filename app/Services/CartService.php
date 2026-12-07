@@ -241,6 +241,41 @@ class CartService extends BaseService
         $cart->update(['coupon_id' => null]);
     }
 
+    public function getStockIssues(?Cart $cart = null): array
+    {
+        $cart = $cart ?: $this->resolveCart(false);
+        if (! $cart) {
+            return [];
+        }
+
+        $cart->load(['items.product', 'items.variant']);
+        $issues = [];
+
+        foreach ($cart->items as $item) {
+            if (! $item->product || ! $item->product->is_active) {
+                $issues[] = 'An item in your bag is no longer available.';
+                continue;
+            }
+
+            if (! $item->product->track_inventory) {
+                continue;
+            }
+
+            $available = $item->variant
+                ? (int) $item->variant->stock_quantity
+                : (int) $item->product->stock_quantity;
+
+            if ($available < $item->quantity) {
+                $label = $item->product->name . ($item->variant ? " ({$item->variant->name})" : '');
+                $issues[] = $available <= 0
+                    ? "{$label} is currently out of stock."
+                    : "Only {$available} unit(s) available in stock for {$label} (you requested {$item->quantity}).";
+            }
+        }
+
+        return $issues;
+    }
+
     public function getSummary(?int $shippingMethodId = null): array
     {
         $cart = $this->resolveCart(false);

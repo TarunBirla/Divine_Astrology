@@ -23,7 +23,7 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer('layouts.app', function ($view) {
             $announcement = 'Complimentary Pan-India Shipping on Orders Above ₹1,499 • Energized & Ethically Sourced Crystals';
-            $siteName = 'Divine Astrology';
+            $siteName = 'Divine Aura';
             $headerMenus = collect();
 
             try {
@@ -34,6 +34,7 @@ class AppServiceProvider extends ServiceProvider
                 if (Schema::hasTable('navigation_items')) {
                     $headerMenus = NavigationItem::active()
                         ->roots()
+                        ->whereNotIn('group_key', ['color', 'decor', 'jewellery'])
                         ->with(['children' => fn ($q) => $q->active()->orderBy('sort_order')->orderBy('id')])
                         ->orderBy('sort_order')
                         ->orderBy('id')

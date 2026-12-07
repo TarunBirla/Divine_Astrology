@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', ($blog->seo_title ?: $blog->title) . ' — Divine Astrology')
+@section('title', ($blog->seo_title ?: $blog->title) . ' — Divine Aura')
 @section('meta_description', $blog->seo_description ?: $blog->excerpt)
 @section('og_type', 'article')
 

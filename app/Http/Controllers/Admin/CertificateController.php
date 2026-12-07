@@ -11,9 +11,24 @@ use Illuminate\View\View;
 
 class CertificateController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $certificates = Certificate::orderBy('sort_order')->orderBy('id')->paginate(20);
+        $query = Certificate::orderBy('sort_order')->orderBy('id');
+
+        if ($search = trim((string) $request->input('q'))) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('student_id', 'like', "%{$search}%")
+                    ->orWhere('recipient_name', 'like', "%{$search}%")
+                    ->orWhere('issuing_institute', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('status')) {
+            $query->where('is_active', $request->input('status') === 'active');
+        }
+
+        $certificates = $query->paginate(20)->withQueryString();
 
         return view('admin.certificates.index', compact('certificates'));
     }

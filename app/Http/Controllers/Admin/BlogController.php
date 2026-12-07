@@ -12,9 +12,22 @@ use Illuminate\View\View;
 
 class BlogController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $blogs = Blog::latest()->paginate(20);
+        $query = Blog::latest();
+
+        if ($search = trim((string) $request->input('q'))) {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('category', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('status')) {
+            $query->where('is_published', $request->input('status') === 'published');
+        }
+
+        $blogs = $query->paginate(20)->withQueryString();
 
         return view('admin.blogs.index', compact('blogs'));
     }

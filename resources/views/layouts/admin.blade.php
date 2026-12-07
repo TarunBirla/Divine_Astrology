@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Admin Dashboard — Divine Astrology')</title>
+    <title>@yield('title', 'Admin Dashboard — Divine Aura')</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/newlogo.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,11 +31,8 @@
         >
             <div class="h-16 px-6 flex items-center justify-between border-b border-ivory-deep">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
-                    <span class="h-8 w-8 rounded-lg bg-celestial text-white flex items-center justify-center font-serif font-bold">DA</span>
-                    <div>
-                        <span class="block font-serif text-lg font-semibold text-celestial leading-none">Divine Astrology</span>
-                        <span class="block text-[10px] uppercase tracking-widest text-champagne-dark mt-0.5">Admin Console</span>
-                    </div>
+                    <img src="{{ asset('images/newlogo.png') }}" alt="Divine Aura" class="h-9 w-auto max-w-[140px] object-contain shrink-0">
+                    <span class="text-[9px] font-semibold uppercase tracking-widest text-champagne-dark">Admin</span>
                 </a>
                 <button type="button" @click="sidebarOpen = false" class="lg:hidden p-1.5 rounded-lg hover:bg-ivory-soft">
                     <i data-lucide="x" class="w-4 h-4"></i>
@@ -62,6 +60,8 @@
                         ['label' => 'Pages', 'icon' => 'file-text', 'route' => route('admin.pages.index'), 'active' => request()->routeIs('admin.pages.*')],
                         ['label' => 'Blogs', 'icon' => 'file-text', 'route' => route('admin.blogs.index'), 'active' => request()->routeIs('admin.blogs.*')],
                         ['label' => 'Consultations', 'icon' => 'sparkles', 'route' => route('admin.bookings.index'), 'active' => request()->routeIs('admin.bookings.*')],
+                        ['label' => 'Consultation Slots', 'icon' => 'clock', 'route' => route('admin.slots.index'), 'active' => request()->routeIs('admin.slots.*')],
+                        ['label' => 'Subscribers', 'icon' => 'mail', 'route' => route('admin.subscribers.index'), 'active' => request()->routeIs('admin.subscribers.*')],
                         ['label' => 'Inventory', 'icon' => 'boxes', 'route' => route('admin.inventory.index'), 'active' => request()->routeIs('admin.inventory.*')],
                         ['label' => 'Reports', 'icon' => 'bar-chart-3', 'route' => route('admin.reports.index'), 'active' => request()->routeIs('admin.reports.*')],
                         ['label' => 'Admin Users', 'icon' => 'shield-check', 'route' => route('admin.users.index'), 'active' => request()->routeIs('admin.users.*')],

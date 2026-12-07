@@ -5,22 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Divine Astrology — Authentic Crystals, Rudraksha & Spiritual Luxury')</title>
-    <meta name="description" content="@yield('meta_description', 'Discover ethically sourced healing crystals, Rudraksha, crystal bracelets, spiritual jewelry, and thoughtful gifting at Divine Astrology.')">
+    <title>@yield('title', 'Divine Aura — Authentic Crystals, Rudraksha & Spiritual Luxury')</title>
+    <meta name="description" content="@yield('meta_description', 'Discover ethically sourced healing crystals, Rudraksha, crystal bracelets, spiritual jewelry, and thoughtful gifting at Divine Aura.')">
     <link rel="canonical" href="@yield('canonical', url()->current())">
-    <meta property="og:site_name" content="Divine Astrology">
-    <meta property="og:title" content="@yield('title', 'Divine Astrology — Authentic Crystals, Rudraksha & Spiritual Luxury')">
-    <meta property="og:description" content="@yield('meta_description', 'Discover ethically sourced healing crystals, Rudraksha, crystal bracelets, spiritual jewelry, and thoughtful gifting at Divine Astrology.')">
+    <meta property="og:site_name" content="Divine Aura">
+    <meta property="og:title" content="@yield('title', 'Divine Aura — Authentic Crystals, Rudraksha & Spiritual Luxury')">
+    <meta property="og:description" content="@yield('meta_description', 'Discover ethically sourced healing crystals, Rudraksha, crystal bracelets, spiritual jewelry, and thoughtful gifting at Divine Aura.')">
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta name="theme-color" content="#4A2852">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Divine Astrology">
+    <meta name="apple-mobile-web-app-title" content="Divine Aura">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/icons/icon-192.png') }}">
-    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo.jpg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('images/newlogo.png') }}">
     @stack('meta')
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +33,7 @@
     <script src="{{ asset('js/lucide.min.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
     <script src="{{ asset('js/pwa.js') }}?v=1" defer></script>
-    <script src="{{ asset('js/assistant.js') }}?v=2" defer></script>
+    <script src="{{ asset('js/assistant.js') }}?v=3" defer></script>
     <script src="{{ asset('js/animations.js') }}?v=3" defer></script>
     <script src="{{ asset('js/alpine.min.js') }}" defer></script>
     @stack('styles')
@@ -45,12 +45,12 @@
             <div class="preloader-orbit">
                 <div class="preloader-ring-outer"></div>
                 <div class="preloader-ring-inner"></div>
-                <div class="preloader-logo-wrap">
-                    <img src="{{ asset('images/logo.jpg') }}" alt="Divine Astrology Logo" class="h-full w-full object-cover">
+                <div class="preloader-logo-wrap !rounded-2xl !w-24 !h-16 !p-1.5 bg-white/95">
+                    <img src="{{ asset('images/newlogo.png') }}" alt="Divine Aura Logo" class="h-full w-full object-contain">
                 </div>
             </div>
-            <p class="mt-4 font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#4A2852]">Divine Astrology</p>
-            <p class="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A68249]">Divine Blessing by Ankita Garg</p>
+            <p class="mt-4 font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#4A2852]">Divine Aura</p>
+            <p class="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A68249]">Wear Your Energy</p>
             <div class="preloader-bar-track">
                 <div class="preloader-bar-fill"></div>
             </div>
@@ -84,13 +84,7 @@
 
                 {{-- Brand Logo --}}
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 group shrink-0">
-                    <span class="h-11 w-11 rounded-full overflow-hidden border border-[#C8A46B]/60 bg-white shadow-sm shrink-0">
-                        <img src="{{ asset('images/logo.jpg') }}" alt="Divine Blessing by Ankita Garg" class="h-full w-full object-cover">
-                    </span>
-                    <div class="leading-none">
-                        <span class="block font-serif text-lg xl:text-2xl font-semibold tracking-tight text-celestial">Divine Astrology</span>
-                        <span class="block text-[9px] xl:text-[10px] uppercase tracking-[0.18em] text-champagne-dark mt-0.5">By Ankita Garg</span>
-                    </div>
+                    <img src="{{ asset('images/newlogo.png') }}" alt="Divine Aura — Wear Your Energy" class="h-11 sm:h-12 w-auto max-w-[180px] object-contain">
                 </a>
 
                 {{-- Desktop Navigation (Dynamic Database Mega-Menus + Static Sanctuary Links) --}}
@@ -139,7 +133,7 @@
                             <div class="nav-dropdown-card">
                                 <a href="{{ route('pages.about') }}" class="nav-dropdown-item {{ request()->routeIs('pages.about') ? 'is-active' : '' }}">
                                     <i data-lucide="sparkles" class="w-4 h-4 text-[#C8A46B]"></i>
-                                    <span>About Ankita &amp; Sanctuary</span>
+                                    <span>About US</span>
                                 </a>
                                 <a href="{{ route('gallery.index') }}" class="nav-dropdown-item {{ request()->routeIs('gallery.*') ? 'is-active' : '' }}">
                                     <i data-lucide="image" class="w-4 h-4 text-[#C8A46B]"></i>
@@ -351,7 +345,7 @@
                         </template>
                     </div>
                     <div>
-                        <span class="text-xs font-semibold uppercase tracking-widest text-champagne-dark" x-text="quickView.product.category || 'Divine Astrology'"></span>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-champagne-dark" x-text="quickView.product.category || 'Divine Aura'"></span>
                         <h3 class="mt-1 font-serif text-2xl font-semibold text-celestial" x-text="quickView.product.name"></h3>
                         <p class="mt-2 text-xs text-ink-subtle">SKU: <span x-text="quickView.product.sku"></span></p>
                         <div class="mt-4 flex items-baseline gap-2">
@@ -393,7 +387,7 @@
         <div class="fixed inset-y-0 left-0 w-80 max-w-[85vw] bg-ivory p-6 shadow-2xl flex flex-col justify-between overflow-y-auto">
             <div>
                 <div class="flex items-center justify-between pb-5 border-b border-ivory-deep">
-                    <span class="font-serif text-xl font-semibold text-celestial">Divine Astrology</span>
+                    <span class="font-serif text-xl font-semibold text-celestial">Divine Aura</span>
                     <button type="button" @click="mobileMenuOpen = false" class="p-2 rounded-lg hover:bg-ivory-soft">
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
@@ -571,11 +565,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
                 <div>
                     <div class="flex items-center gap-3">
-                        <img src="{{ asset('images/logo.jpg') }}" alt="Divine Blessing by Ankita Garg" class="h-12 w-12 rounded-full object-cover border border-[#C8A46B]/50 shrink-0">
-                        <div>
-                            <h3 class="font-serif text-2xl font-semibold text-white leading-none">Divine Astrology</h3>
-                            <span class="text-[10px] uppercase tracking-[0.18em]" style="color: #C8A46B;">Divine Blessing by Ankita Garg</span>
-                        </div>
+                        <img src="{{ asset('images/newlogo.png') }}" alt="Divine Aura — Wear Your Energy" class="h-12 w-auto max-w-[200px] rounded-xl bg-white/95 px-2.5 py-1 object-contain border border-[#C8A46B]/50 shrink-0">
                     </div>
                     <p class="mt-4 text-sm leading-relaxed text-white/80">
                         Thoughtfully curated crystals, Rudraksha beads, spiritual jewelry, and meaningful gift hampers designed to bring serenity and intention into everyday life.
@@ -617,7 +607,7 @@
             </div>
 
             <div class="mt-12 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
-                <p>&copy; {{ date('Y') }} Divine Astrology. All rights reserved.</p>
+                <p>&copy; {{ date('Y') }} Divine Aura. All rights reserved.</p>
                 <div class="flex flex-wrap items-center gap-5">
                     <a href="{{ route('pages.privacy') }}">Privacy Policy</a>
                     <a href="{{ route('pages.terms') }}">Terms &amp; Conditions</a>
@@ -663,7 +653,7 @@
     @php
         $waDigits = config('divine.whatsapp_number', '919575370343');
         $waDisplay = config('divine.whatsapp_display', '+91 95753 70343');
-        $waHref = 'https://wa.me/' . $waDigits . '?text=' . urlencode('Namaste Divine Astrology, I would like to connect with you.');
+        $waHref = 'https://wa.me/' . $waDigits . '?text=' . urlencode('Namaste Divine Aura, I would like to connect with you.');
     @endphp
 
     {{-- Right-Side Icon-Only Dock (Back to Top, Download PWA, WhatsApp, AI Assistant) --}}
@@ -676,6 +666,7 @@
             whatsappDisplay: @js($waDisplay),
             urls: {
                 bookEndpoint: @js(route('assistant.book')),
+                slotsEndpoint: @js(route('booking.slots')),
                 bookPage: @js(route('booking.create')),
                 crystals: @js(route('crystals.index')),
                 certificates: @js(route('certificates.index')),
@@ -725,7 +716,7 @@
                 type="button"
                 @click="handleDockPwaClick()"
                 class="floating-dock-btn floating-pwa-btn"
-                aria-label="Download Divine Astrology App"
+                aria-label="Download Divine Aura App"
                 title="Download Mobile App (Android & iOS)"
             >
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -772,15 +763,15 @@
             @click.self="globalPwaOpen = false"
             role="dialog"
             aria-modal="true"
-            aria-label="Download Divine Astrology App"
+            aria-label="Download Divine Aura App"
         >
             <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-[#C8A46B]/50">
                 <div class="flex items-start justify-between gap-3 pb-3 border-b border-ivory-deep">
                     <div class="flex items-center gap-3">
-                        <img src="{{ asset('images/icons/icon-192.png') }}" alt="Divine Astrology App" class="h-10 w-10 rounded-xl border border-[#C8A46B]/50 object-cover">
+                        <img src="{{ asset('images/newlogo.png') }}" alt="Divine Aura App" class="h-10 w-auto max-w-[140px] rounded-xl border border-[#C8A46B]/50 object-contain px-1.5 bg-white">
                         <div>
                             <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A68249]">Install Mobile App</span>
-                            <h3 class="font-serif text-xl font-semibold text-[#5B3A62]">Divine Astrology App</h3>
+                            <h3 class="font-serif text-xl font-semibold text-[#5B3A62]">Divine Aura App</h3>
                         </div>
                     </div>
                     <button type="button" @click="globalPwaOpen = false" class="p-1.5 rounded-full hover:bg-lavender-band text-[#5B3A62]" aria-label="Close">
@@ -811,7 +802,7 @@
             </div>
         </div>
 
-        <div x-show="open" x-cloak class="ai-chat-panel" role="dialog" aria-label="Divine Astrology AI Assistant">
+        <div x-show="open" x-cloak class="ai-chat-panel" role="dialog" aria-label="Divine Aura AI Assistant">
             {{-- Header --}}
             <div style="background: linear-gradient(135deg, #4A2852 0%, #5B3A62 100%);" class="px-4 py-3 text-white flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
@@ -935,21 +926,46 @@
 
                                         <div>
                                             <label class="block text-[11px] font-semibold text-ink-muted mb-1">Preferred Date *</label>
-                                            <input type="date" x-model="form.preferred_date" min="{{ now()->format('Y-m-d') }}" class="input-luxury !py-2 !text-xs w-full">
+                                            <input type="date" x-model="form.preferred_date" @change="fetchDateSlots()" min="{{ now()->format('Y-m-d') }}" class="input-luxury !py-2 !text-xs w-full">
                                         </div>
 
                                         <div>
-                                            <label class="block text-[11px] font-semibold text-ink-muted mb-1.5">Preferred Time (IST)</label>
-                                            <div class="grid grid-cols-2 gap-1.5">
-                                                <template x-for="slot in timeSlots" :key="slot">
-                                                    <button
-                                                        type="button"
-                                                        @click="form.preferred_time = slot"
-                                                        :class="form.preferred_time === slot ? 'ai-slot-pill is-selected' : 'ai-slot-pill'"
-                                                        x-text="slot"
-                                                    ></button>
-                                                </template>
+                                            <div class="flex items-center justify-between mb-1.5">
+                                                <label class="block text-[11px] font-semibold text-ink-muted">Available Slots (50 Min &bull; ₹1,100)</label>
+                                                <span x-show="loadingDateSlots" class="text-[10px] text-[#A68249]">Loading...</span>
                                             </div>
+
+                                            <template x-if="dateSlots.length > 0">
+                                                <div class="grid grid-cols-2 gap-1.5">
+                                                    <template x-for="slot in dateSlots" :key="slot.id">
+                                                        <button
+                                                            type="button"
+                                                            :disabled="slot.is_booked"
+                                                            @click="selectDateSlot(slot)"
+                                                            :class="slot.is_booked
+                                                                ? 'ai-slot-pill !bg-red-50 !text-red-400 !border-red-200 cursor-not-allowed opacity-75'
+                                                                : (form.slot_id === slot.id ? 'ai-slot-pill is-selected' : 'ai-slot-pill')"
+                                                            class="flex items-center justify-between gap-1 text-left"
+                                                        >
+                                                            <span x-text="slot.start_time"></span>
+                                                            <span class="text-[10px]" x-text="slot.is_booked ? 'Booked' : ('₹' + Number(slot.price).toLocaleString('en-IN'))"></span>
+                                                        </button>
+                                                    </template>
+                                                </div>
+                                            </template>
+
+                                            <template x-if="!loadingDateSlots && dateSlots.length === 0">
+                                                <div class="grid grid-cols-2 gap-1.5">
+                                                    <template x-for="slot in timeSlots" :key="slot">
+                                                        <button
+                                                            type="button"
+                                                            @click="form.slot_id = null; form.preferred_time = slot"
+                                                            :class="form.preferred_time === slot ? 'ai-slot-pill is-selected' : 'ai-slot-pill'"
+                                                            x-text="slot"
+                                                        ></button>
+                                                    </template>
+                                                </div>
+                                            </template>
                                         </div>
 
                                         <template x-if="bookingError">

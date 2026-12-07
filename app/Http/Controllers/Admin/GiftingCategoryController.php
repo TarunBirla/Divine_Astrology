@@ -11,11 +11,25 @@ use Illuminate\View\View;
 
 class GiftingCategoryController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $collections = GiftingCategory::with([
+        $query = GiftingCategory::with([
             'products' => fn ($q) => $q->select('products.id', 'products.name', 'products.slug')->orderBy('products.name'),
-        ])->withCount('products')->orderBy('sort_order')->paginate(20);
+        ])->withCount('products');
+
+        if ($search = trim((string) $request->input('q'))) {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('occasion', 'like', "%{$search}%")
+                    ->orWhereHas('products', fn ($pq) => $pq->where('name', 'like', "%{$search}%"));
+            });
+        }
+
+        if ($request->filled('status')) {
+            $query->where('is_active', $request->input('status') === 'active');
+        }
+
+        $collections = $query->orderBy('sort_order')->paginate(20)->withQueryString();
 
         return view('admin.gifting.index', compact('collections'));
     }

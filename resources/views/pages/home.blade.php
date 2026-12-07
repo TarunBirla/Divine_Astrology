@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Divine Astrology — Sacred Guidance, Crystals & Mindful Living')
+@section('title', 'Divine Aura — Sacred Guidance, Crystals & Mindful Living')
 
 @section('content')
     @php
@@ -108,7 +108,7 @@
     <section class="bg-cream-band section-band-compact px-4">
         <div class="max-w-3xl mx-auto text-center reveal">
             <p class="font-serif italic text-lg text-[#7A6B7F]">Welcome to</p>
-            <h2 class="mt-1 font-serif text-4xl sm:text-5xl font-medium text-ink">Divine Astrology</h2>
+            <h2 class="mt-1 font-serif text-4xl sm:text-5xl font-medium text-ink">Divine Aura</h2>
             <p class="mt-5 text-sm sm:text-base leading-relaxed text-ink-muted max-w-2xl mx-auto">
                 A sanctuary for self-discovery, mindful energy alignment, and sacred connection. Discover the wisdom of natural crystals, authentic Rudraksha, and intention-led rituals — curated with care, just for you.
             </p>
@@ -166,49 +166,8 @@
         </div>
     </section>
 
-    {{-- 4. Vision & Founder Story (Ankita Garg Arched Portrait + Narrative) --}}
-    <section class="bg-white section-band">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-                <div class="lg:col-span-5">
-                    <div class="arch-frame-wrap arch-reveal">
-                        <div class="arch-frame-outline"></div>
-                        <div class="arch-frame-img shadow-luxury">
-                            <img src="{{ asset('images/founder-ankita.jpg') }}" alt="Ankita Garg — Founder, Divine Blessing" class="h-full w-full object-cover object-top">
-                        </div>
-                        <div class="arch-caption-card arch-caption-float">
-                            <p class="font-serif italic text-xl text-[#5B3A62]">Ankita Garg</p>
-                            <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A68249] mt-0.5">Founder, Divine Blessing</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-7">
-                    <span class="eyebrow-label">
-                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                        Meet Your Guide &bull; Our Vision
-                    </span>
-                    <h2 class="mt-3 font-serif text-4xl sm:text-5xl font-medium leading-[1.12] text-ink">
-                        A compassionate heart.<br>
-                        A meaningful connection.
-                    </h2>
-                    <p class="mt-5 text-sm sm:text-base leading-relaxed text-ink-muted">
-                        Divine Astrology &amp; Divine Blessing is a calm sanctuary founded by Ankita Garg. Through ethically sourced crystals, authentic Rudraksha, and mindful spiritual tools, our vision is simple: to help you pause, reflect, and reconnect with what matters most.
-                    </p>
-                    <p class="mt-4 text-sm sm:text-base leading-relaxed text-ink-muted">
-                        Every journey is personal. Every conversation begins with listening. Here, you are met with warmth, transparency, and an approach that keeps your own choices at the center.
-                    </p>
-                    <p class="mt-5 font-serif italic text-xl text-[#5B3A62]">With light &amp; intention</p>
-
-                    <div class="mt-7">
-                        <a href="{{ route('pages.about') }}" class="btn-secondary px-6 py-2.5 text-xs font-semibold">
-                            More About Ankita &rarr;
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    {{-- 4. Founders Section (2-Column Grid: Ankita & Vippul Vasudeva) --}}
+    <x-founders-grid variant="home" />
 
     {{-- 5. The Divine Difference (3x2 Hairline Pillars) --}}
     <section class="bg-lavender-band py-20">
@@ -216,7 +175,7 @@
             <div class="text-center max-w-2xl mx-auto mb-14">
                 <span class="eyebrow-label justify-center">
                     <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                    The Divine Astrology Difference
+                    The Divine Aura Difference
                 </span>
                 <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-ink">Guidance that feels personal</h2>
             </div>
@@ -447,7 +406,7 @@
 
             @php
                 $faqs = [
-                    ['Are Divine Astrology crystals natural and authentic?', 'Yes. Every stone and Rudraksha bead is ethically sourced, quality-checked, and left natural without synthetic enhancement.'],
+                    ['Are Divine Aura crystals natural and authentic?', 'Yes. Every stone and Rudraksha bead is ethically sourced, quality-checked, and left natural without synthetic enhancement.'],
                     ['Can I place an order without creating an account?', 'Yes. Both guest checkout and registered customer accounts are supported, and every guest receives a secure order tracking link.'],
                     ['How are crystals prepared before shipping?', 'Each piece is carefully inspected, gently cleansed, and packed in protective keepsake packaging prior to dispatch.'],
                     ['Do you offer bulk or corporate spiritual gifting?', 'Yes, we curate custom hampers for festivals, weddings, and corporate teams through our dedicated Gifting enquiry page.'],

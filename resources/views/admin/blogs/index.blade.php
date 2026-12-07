@@ -4,9 +4,12 @@
 @section('page_title', 'Editorial & Astrology Blog')
 
 @section('content')
-    <div class="flex justify-end mb-6">
-        <a href="{{ route('admin.blogs.create') }}" class="btn-primary !py-2.5">+ New Article</a>
-    </div>
+    <x-admin-filter-bar
+        placeholder="Search article title or category..."
+        :statusOptions="['published' => 'Published', 'draft' => 'Draft']"
+        :addUrl="route('admin.blogs.create')"
+        addLabel="+ New Article"
+    />
     <div class="card-luxury overflow-x-auto">
         <table class="w-full text-sm text-left">
             <thead class="bg-ivory-soft text-xs uppercase text-ink-muted border-b border-ivory-deep">

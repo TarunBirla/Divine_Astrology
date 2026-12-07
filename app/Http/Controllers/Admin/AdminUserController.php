@@ -13,9 +13,22 @@ use Illuminate\View\View;
 
 class AdminUserController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $admins = User::with('roles')->where('is_admin', true)->latest()->paginate(20);
+        $query = User::with('roles')->where('is_admin', true)->latest();
+
+        if ($search = trim((string) $request->input('q'))) {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%");
+            });
+        }
+
+        if ($roleId = $request->integer('role_id')) {
+            $query->whereHas('roles', fn ($rq) => $rq->where('roles.id', $roleId));
+        }
+
+        $admins = $query->paginate(20)->withQueryString();
         $roles = Role::orderBy('name')->get();
 
         return view('admin.users.index', compact('admins', 'roles'));

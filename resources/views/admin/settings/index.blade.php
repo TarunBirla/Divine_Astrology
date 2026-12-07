@@ -8,7 +8,7 @@
         <form method="POST" action="{{ route('admin.settings.update') }}" class="space-y-5">
             @csrf @method('PUT')
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div><label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Brand Name *</label><input type="text" name="site_name" value="{{ old('site_name', $settings['site_name'] ?? 'Divine Astrology') }}" required class="input-luxury"></div>
+                <div><label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Brand Name *</label><input type="text" name="site_name" value="{{ old('site_name', $settings['site_name'] ?? 'Divine Aura') }}" required class="input-luxury"></div>
                 <div><label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Support Email *</label><input type="email" name="support_email" value="{{ old('support_email', $settings['support_email'] ?? '') }}" required class="input-luxury"></div>
                 <div><label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Support Phone</label><input type="text" name="support_phone" value="{{ old('support_phone', $settings['support_phone'] ?? '') }}" class="input-luxury"></div>
                 <div><label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Store Address</label><input type="text" name="store_address" value="{{ old('store_address', $settings['store_address'] ?? '') }}" class="input-luxury"></div>

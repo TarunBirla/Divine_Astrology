@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Shop All Crystals, Bracelets & Spiritual Jewelry — Divine Astrology')
+@section('title', 'Shop All Crystals, Bracelets & Spiritual Jewelry — Divine Aura')
 
 @section('content')
     <div class="bg-ivory-soft border-b border-ivory-deep py-10" x-data="{ mobileFiltersOpen: false }">

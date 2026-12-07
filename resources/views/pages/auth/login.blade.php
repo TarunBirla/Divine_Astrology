@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Sign In — Divine Astrology')
+@section('title', 'Sign In — Divine Aura')
 
 @section('content')
     <div class="max-w-md mx-auto px-4 py-16">
@@ -35,7 +35,7 @@
             </form>
 
             <div class="mt-6 pt-5 border-t border-ivory-deep text-center text-xs text-ink-muted">
-                New to Divine Astrology?
+                New to Divine Aura?
                 <a href="{{ route('register') }}" class="font-semibold text-celestial underline">Create an account</a>
             </div>
         </div>

@@ -13,7 +13,7 @@ class RoleAndPermissionSeeder extends Seeder
     public function run(): void
     {
         $roles = [
-            ['name' => 'Super Admin', 'slug' => 'super-admin', 'description' => 'Full access to all Divine Astrology modules'],
+            ['name' => 'Super Admin', 'slug' => 'super-admin', 'description' => 'Full access to all Divine Aura modules'],
             ['name' => 'Admin', 'slug' => 'admin', 'description' => 'Store administrator with full catalog and order control'],
             ['name' => 'Manager', 'slug' => 'manager', 'description' => 'Manages products, orders, and manual payment verification'],
             ['name' => 'Staff', 'slug' => 'staff', 'description' => 'Handles order packing and customer enquiries'],

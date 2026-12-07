@@ -14,6 +14,8 @@ function divineAssistant(config) {
             { key: 'Crystal Consultation', desc: 'Personalized crystal pairing for your goals.' },
         ],
         timeSlots: ['Flexible', 'Morning', 'Afternoon', 'Evening'],
+        dateSlots: [],
+        loadingDateSlots: false,
         crystalGoals: [
             {
                 key: 'wealth',
@@ -68,6 +70,8 @@ function divineAssistant(config) {
             practice: 'Numerology Reading',
             preferred_date: config.minDate || '',
             preferred_time: 'Flexible',
+            slot_id: null,
+            payment_reference: '',
             name: config.userName || '',
             email: config.userEmail || '',
             phone: config.userPhone || '',
@@ -146,13 +150,47 @@ function divineAssistant(config) {
             this.form.practice = practiceKey;
             this.bookingError = '';
             this.bookingCardStep = 'schedule';
+            this.fetchDateSlots();
             this.scrollToBottom();
+        },
+
+        async fetchDateSlots() {
+            if (!this.form.preferred_date || !config.urls.slotsEndpoint) {
+                this.dateSlots = [];
+                return;
+            }
+            this.loadingDateSlots = true;
+            this.form.slot_id = null;
+            try {
+                const res = await fetch(config.urls.slotsEndpoint + '?date=' + encodeURIComponent(this.form.preferred_date));
+                const data = await res.json();
+                this.dateSlots = Array.isArray(data.slots) ? data.slots : [];
+                const firstOpen = this.dateSlots.find(s => !s.is_booked);
+                if (firstOpen) {
+                    this.selectDateSlot(firstOpen);
+                }
+            } catch (e) {
+                this.dateSlots = [];
+            } finally {
+                this.loadingDateSlots = false;
+            }
+        },
+
+        selectDateSlot(slot) {
+            if (!slot || slot.is_booked) return;
+            this.form.slot_id = slot.id;
+            this.form.preferred_time = slot.time_range + ' (' + slot.duration_minutes + ' min)';
+            this.bookingError = '';
         },
 
         goToDetailsStep() {
             this.bookingError = '';
             if (!this.form.preferred_date) {
                 this.bookingError = 'Please choose your preferred date.';
+                return;
+            }
+            if (this.dateSlots.length > 0 && !this.form.slot_id) {
+                this.bookingError = 'Please choose an available (unbooked) slot.';
                 return;
             }
             this.bookingCardStep = 'details';

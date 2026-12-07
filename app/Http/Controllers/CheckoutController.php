@@ -30,12 +30,28 @@ class CheckoutController extends Controller
                 ->with('error', 'Your bag is empty. Add items before proceeding to checkout.');
         }
 
+        $stockIssues = $this->cartService->getStockIssues($summary['cart']);
+        if ($stockIssues !== []) {
+            return redirect()->route('cart.index')
+                ->with('error', implode(' ', $stockIssues));
+        }
+
         $user = Auth::user();
         $addresses = $user ? $user->addresses()->orderByDesc('is_default')->get() : collect();
         $upiId = Setting::getValue('manual_upi_id', 'divineastrology@upi');
         $bankDetails = Setting::getValue('manual_bank_details', '');
 
         return view('pages.checkout', compact('summary', 'user', 'addresses', 'upiId', 'bankDetails'));
+    }
+
+    public function stockCheck(): \Illuminate\Http\JsonResponse
+    {
+        $issues = $this->cartService->getStockIssues();
+
+        return response()->json([
+            'ok' => $issues === [],
+            'issues' => $issues,
+        ]);
     }
 
     public function store(CheckoutRequest $request): RedirectResponse

@@ -4,6 +4,10 @@
 @section('page_title', 'Customer Reviews')
 
 @section('content')
+    <x-admin-filter-bar
+        placeholder="Search product, reviewer, comment..."
+        :statusOptions="['approved' => 'Approved', 'pending' => 'Pending']"
+    />
     <div class="card-luxury overflow-x-auto">
         <table class="w-full text-sm text-left">
             <thead class="bg-ivory-soft text-xs uppercase text-ink-muted border-b border-ivory-deep">

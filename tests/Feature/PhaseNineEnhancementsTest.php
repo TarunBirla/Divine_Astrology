@@ -161,4 +161,137 @@ class PhaseNineEnhancementsTest extends TestCase
                 ->assertSee($limitedPyriteName);
         }
     }
+
+    public function test_divine_aura_rebrand_founders_register_phone_slots_emails_and_stock_validation(): void
+    {
+        \Illuminate\Support\Facades\Mail::fake();
+
+        // 1. Header hides By Color / Decor / Jewellery & uses Divine Aura + newlogo.png + Founders Grid
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertSee('Divine Aura')
+            ->assertSee('newlogo.png')
+            ->assertSee('Vippul Vasudeva')
+            ->assertSee('Founder &amp; Crystal Wellness Specialist', false)
+            ->assertDontSee('>By Color<', false)
+            ->assertDontSee('>Decor<', false)
+            ->assertDontSee('>Jewellery<', false);
+
+        $this->get('/about-us')
+            ->assertStatus(200)
+            ->assertSee('Ankita')
+            ->assertSee('Vippul Vasudeva');
+
+        $this->get('/certificates')
+            ->assertStatus(200)
+            ->assertSee('Certificate of Authenticity')
+            ->assertSee('Natural Crystal &amp; Gemstone Identification Report', false);
+
+        // 2. Phone is required on /register
+        $this->post('/register', [
+            'name' => 'No Phone User',
+            'email' => 'nophone@example.com',
+            'phone' => '',
+            'password' => 'Password@123',
+            'password_confirmation' => 'Password@123',
+        ])->assertSessionHasErrors('phone');
+
+        $this->post('/register', [
+            'name' => 'Phone User',
+            'email' => 'withphone@example.com',
+            'phone' => '9876543210',
+            'password' => 'Password@123',
+            'password_confirmation' => 'Password@123',
+        ])->assertRedirect('/my-account');
+
+        // 3. Date-wise Consultation Slot booking locks slot & mails both Customer and Admin
+        $slotDate = now()->addDays(5)->format('Y-m-d');
+        $slot = \App\Models\ConsultationSlot::create([
+            'slot_date' => $slotDate,
+            'start_time' => '11:00 AM',
+            'duration_minutes' => 50,
+            'price' => 1100.00,
+            'is_booked' => false,
+            'is_active' => true,
+        ]);
+
+        $this->getJson('/consultation-slots?date=' . $slotDate)
+            ->assertStatus(200)
+            ->assertJsonPath('slots.0.id', $slot->id)
+            ->assertJsonPath('slots.0.is_booked', false);
+
+        $this->post('/book', [
+            'preferred_date' => $slotDate,
+            'slot_id' => $slot->id,
+            'name' => 'Ananya Mehta',
+            'email' => 'ananya@example.com',
+            'phone' => '9811122233',
+            'payment_reference' => 'UTRSLOT1100',
+            'consent' => '1',
+        ])->assertRedirect('/book');
+
+        $this->assertTrue($slot->fresh()->is_booked);
+        \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\BookingNotificationMail::class, 2);
+
+        // Second attempt to book same slot fails validation
+        $this->post('/book', [
+            'preferred_date' => $slotDate,
+            'slot_id' => $slot->id,
+            'name' => 'Second Client',
+            'email' => 'second@example.com',
+            'phone' => '9811122244',
+            'consent' => '1',
+        ])->assertSessionHasErrors('slot_id');
+
+        // 4. Footer Newsletter shows in Admin /admin/subscribers
+        $this->post('/newsletter/subscribe', ['email' => 'circle@example.com'])->assertRedirect();
+        $admin = User::where('email', config('divine.installation.default_admin_email'))->firstOrFail();
+        $this->actingAs($admin)->get('/admin/subscribers?q=circle')
+            ->assertStatus(200)
+            ->assertSee('circle@example.com');
+
+        // 5. Checkout removes Delivery Method section, checks stock strictly, and sends Customer + Admin Stock emails
+        $product = Product::where('sku', 'DA-PND-RSQ-002')->firstOrFail();
+        $product->update(['stock_quantity' => 3]);
+
+        $this->postJson('/cart/add', ['product_id' => $product->id, 'quantity' => 2])->assertStatus(200);
+        $this->get('/checkout')
+            ->assertStatus(200)
+            ->assertDontSee('Delivery Method')
+            ->assertSee('3 in stock');
+
+        // Simulate stock dropping below cart quantity before checkout POST
+        $product->update(['stock_quantity' => 1]);
+        $this->post('/checkout', [
+            'customer_name' => 'Stock Tester',
+            'customer_email' => 'stocktester@example.com',
+            'customer_phone' => '9876500000',
+            'shipping_address_line_1' => '11 Crystal Street',
+            'shipping_city' => 'Pune',
+            'shipping_state' => 'Maharashtra',
+            'shipping_postal_code' => '411001',
+            'shipping_country' => 'India',
+            'payment_method' => 'manual_upi',
+        ])->assertSessionHasErrors('cart');
+
+        // Restore enough stock & verify emails with remaining stock alert
+        $product->update(['stock_quantity' => 5]);
+        $this->post('/checkout', [
+            'customer_name' => 'Stock Tester',
+            'customer_email' => 'stocktester@example.com',
+            'customer_phone' => '9876500000',
+            'shipping_address_line_1' => '11 Crystal Street',
+            'shipping_city' => 'Pune',
+            'shipping_state' => 'Maharashtra',
+            'shipping_postal_code' => '411001',
+            'shipping_country' => 'India',
+            'payment_method' => 'manual_upi',
+        ])->assertRedirect();
+
+        $this->assertSame(3, $product->fresh()->stock_quantity);
+        \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\OrderCustomerConfirmationMail::class);
+        \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\OrderAdminStockAlertMail::class, function ($mail) {
+            return $mail->stockReport[0]['remaining_stock'] === 3;
+        });
+    }
 }

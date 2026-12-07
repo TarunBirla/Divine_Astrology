@@ -80,7 +80,7 @@ class FullCatalogProductsSeeder extends Seeder
                     'name' => $this->friendlyCategoryProductName($category->name),
                     'slug' => $slug,
                     'short_description' => "Ethically sourced and carefully cleansed {$category->name} curated for daily calm and mindful space.",
-                    'description' => "Hand-selected {$category->name} crafted with natural minerals and traditional reverence. Presented in protective keepsake packaging by Divine Astrology.",
+                    'description' => "Hand-selected {$category->name} crafted with natural minerals and traditional reverence. Presented in protective keepsake packaging by Divine Aura.",
                     'color' => $color,
                     'material' => 'Natural Crystal & Artisanal Finish',
                     'price' => $price,

@@ -12,11 +12,14 @@
             <a href="{{ route('admin.bookings.index', ['status' => 'new']) }}" class="rounded-full px-3.5 py-1.5 font-semibold {{ request('status') === 'new' ? 'bg-celestial text-white' : 'bg-white border border-ivory-deep text-ink-muted hover:text-celestial' }}">
                 New ({{ $counts['new'] }})
             </a>
+            <a href="{{ route('admin.bookings.index', ['status' => 'confirmed']) }}" class="rounded-full px-3.5 py-1.5 font-semibold {{ request('status') === 'confirmed' ? 'bg-celestial text-white' : 'bg-white border border-ivory-deep text-ink-muted hover:text-celestial' }}">
+                Confirmed ({{ $counts['confirmed'] ?? 0 }})
+            </a>
             <a href="{{ route('admin.bookings.index', ['status' => 'in_review']) }}" class="rounded-full px-3.5 py-1.5 font-semibold {{ request('status') === 'in_review' ? 'bg-celestial text-white' : 'bg-white border border-ivory-deep text-ink-muted hover:text-celestial' }}">
                 In Review ({{ $counts['in_review'] }})
             </a>
             <a href="{{ route('admin.bookings.index', ['status' => 'resolved']) }}" class="rounded-full px-3.5 py-1.5 font-semibold {{ request('status') === 'resolved' ? 'bg-celestial text-white' : 'bg-white border border-ivory-deep text-ink-muted hover:text-celestial' }}">
-                Confirmed ({{ $counts['resolved'] }})
+                Completed ({{ $counts['resolved'] }})
             </a>
         </div>
 
@@ -86,8 +89,9 @@
                                 <div class="flex items-center gap-2">
                                     <select name="status" class="input-luxury !py-1.5 text-xs flex-1">
                                         <option value="new" @selected($booking->status === 'new')>New Request</option>
+                                        <option value="confirmed" @selected($booking->status === 'confirmed')>Confirmed Slot</option>
                                         <option value="in_review" @selected($booking->status === 'in_review')>In Review / Contacted</option>
-                                        <option value="resolved" @selected($booking->status === 'resolved')>Confirmed / Completed</option>
+                                        <option value="resolved" @selected($booking->status === 'resolved')>Completed / Resolved</option>
                                     </select>
                                     <button type="submit" class="btn-secondary !py-1.5 !px-3 text-xs shrink-0">Save</button>
                                 </div>

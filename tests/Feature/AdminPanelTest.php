@@ -75,7 +75,7 @@ class AdminPanelTest extends TestCase
         $this->assertDatabaseHas('coupons', ['code' => 'FESTIVE15']);
 
         $this->actingAs($admin)->put('/admin/settings', [
-            'site_name' => 'Divine Astrology',
+            'site_name' => 'Divine Aura',
             'support_email' => 'hello@divineastrology.com',
             'currency_code' => 'INR',
             'currency_symbol' => '₹',

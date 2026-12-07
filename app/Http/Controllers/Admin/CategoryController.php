@@ -11,12 +11,26 @@ use Illuminate\View\View;
 
 class CategoryController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $categories = Category::with([
+        $query = Category::with([
             'parent',
             'products' => fn ($q) => $q->select('products.id', 'products.category_id', 'products.name', 'products.slug')->orderBy('products.name'),
-        ])->withCount('products')->orderBy('sort_order')->paginate(20);
+        ])->withCount('products');
+
+        if ($search = trim((string) $request->input('q'))) {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('slug', 'like', "%{$search}%")
+                    ->orWhereHas('products', fn ($pq) => $pq->where('name', 'like', "%{$search}%"));
+            });
+        }
+
+        if ($request->filled('status')) {
+            $query->where('is_active', $request->input('status') === 'active');
+        }
+
+        $categories = $query->orderBy('sort_order')->paginate(20)->withQueryString();
 
         return view('admin.categories.index', compact('categories'));
     }

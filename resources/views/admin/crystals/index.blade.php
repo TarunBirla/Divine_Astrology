@@ -4,9 +4,11 @@
 @section('page_title', 'Crystal Collection')
 
 @section('content')
-    <div class="flex justify-end mb-6">
-        <a href="{{ route('admin.crystals.create') }}" class="btn-primary !py-2.5">+ Add Crystal</a>
-    </div>
+    <x-admin-filter-bar
+        placeholder="Search crystal, chakra, product..."
+        :addUrl="route('admin.crystals.create')"
+        addLabel="+ Add Crystal"
+    />
     <div class="card-luxury overflow-x-auto">
         <table class="w-full text-sm text-left">
             <thead class="bg-ivory-soft text-xs uppercase text-ink-muted border-b border-ivory-deep">

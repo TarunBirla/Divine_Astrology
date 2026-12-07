@@ -4,9 +4,12 @@
 @section('page_title', 'Shipping Methods')
 
 @section('content')
-    <div class="flex justify-end mb-6">
-        <a href="{{ route('admin.shipping.create') }}" class="btn-primary !py-2.5">+ Add Shipping Method</a>
-    </div>
+    <x-admin-filter-bar
+        placeholder="Search shipping method..."
+        :statusOptions="['active' => 'Active', 'inactive' => 'Disabled']"
+        :addUrl="route('admin.shipping.create')"
+        addLabel="+ Add Shipping Method"
+    />
     <div class="card-luxury overflow-x-auto">
         <table class="w-full text-sm text-left">
             <thead class="bg-ivory-soft text-xs uppercase text-ink-muted border-b border-ivory-deep">

@@ -4,6 +4,10 @@
 @section('page_title', 'Storefront Pages')
 
 @section('content')
+    <x-admin-filter-bar
+        placeholder="Search page title or slug..."
+        :statusOptions="['active' => 'Published', 'inactive' => 'Draft']"
+    />
     <div class="card-luxury overflow-x-auto">
         <table class="w-full text-sm text-left">
             <thead class="bg-ivory-soft text-xs uppercase text-ink-muted border-b border-ivory-deep">

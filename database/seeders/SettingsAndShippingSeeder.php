@@ -13,16 +13,16 @@ class SettingsAndShippingSeeder extends Seeder
     public function run(): void
     {
         $settings = [
-            ['key' => 'site_name', 'value' => 'Divine Astrology', 'group' => 'general', 'type' => 'string'],
+            ['key' => 'site_name', 'value' => 'Divine Aura', 'group' => 'general', 'type' => 'string'],
             ['key' => 'announcement_bar', 'value' => 'Complimentary Pan-India Shipping on Orders Above ₹1,499 • Energized & Ethically Sourced Crystals', 'group' => 'general', 'type' => 'string'],
             ['key' => 'support_email', 'value' => 'care@divineastrology.com', 'group' => 'contact', 'type' => 'string'],
-            ['key' => 'support_phone', 'value' => '+91 98765 43210', 'group' => 'contact', 'type' => 'string'],
+            ['key' => 'support_phone', 'value' => '+91 95753 70343', 'group' => 'contact', 'type' => 'string'],
             ['key' => 'store_address', 'value' => 'Jaipur & Mumbai, India', 'group' => 'contact', 'type' => 'string'],
             ['key' => 'currency_code', 'value' => 'INR', 'group' => 'commerce', 'type' => 'string'],
             ['key' => 'currency_symbol', 'value' => '₹', 'group' => 'commerce', 'type' => 'string'],
             ['key' => 'gst_percentage', 'value' => '0', 'group' => 'commerce', 'type' => 'string'],
             ['key' => 'manual_upi_id', 'value' => 'divineastrology@upi', 'group' => 'payment', 'type' => 'string'],
-            ['key' => 'manual_bank_details', 'value' => "Account Name: Divine Astrology\nBank: HDFC Bank\nA/C No: 50200012345678\nIFSC: HDFC0000123", 'group' => 'payment', 'type' => 'text'],
+            ['key' => 'manual_bank_details', 'value' => "Account Name: Divine Aura\nBank: HDFC Bank\nA/C No: 50200012345678\nIFSC: HDFC0000123", 'group' => 'payment', 'type' => 'text'],
         ];
 
         foreach ($settings as $item) {
@@ -69,10 +69,10 @@ class SettingsAndShippingSeeder extends Seeder
         );
 
         $pages = [
-            ['title' => 'About Us', 'slug' => 'about-us', 'content' => '<p>Divine Astrology curates ethically sourced crystals, authentic Rudraksha beads, and spiritual accessories rooted in traditional Vedic and crystal wisdom.</p>'],
+            ['title' => 'About Us', 'slug' => 'about-us', 'content' => '<p>Divine Aura curates ethically sourced crystals, authentic Rudraksha beads, and spiritual accessories rooted in traditional Vedic and crystal wisdom.</p>'],
             ['title' => 'Frequently Asked Questions', 'slug' => 'faq', 'content' => '<p>All crystals and Rudraksha pieces are natural, quality-inspected, and carefully packaged prior to dispatch.</p>'],
             ['title' => 'Privacy Policy', 'slug' => 'privacy-policy', 'content' => '<p>We respect your privacy and protect your personal order and address information.</p>'],
-            ['title' => 'Terms and Conditions', 'slug' => 'terms-and-conditions', 'content' => '<p>By placing an order on Divine Astrology, you agree to our transparent terms of service and traditional spiritual product disclaimers.</p>'],
+            ['title' => 'Terms and Conditions', 'slug' => 'terms-and-conditions', 'content' => '<p>By placing an order on Divine Aura, you agree to our transparent terms of service and traditional spiritual product disclaimers.</p>'],
             ['title' => 'Shipping Policy', 'slug' => 'shipping-policy', 'content' => '<p>Orders are typically dispatched within 24–48 business hours with live tracking details.</p>'],
             ['title' => 'Return and Refund Policy', 'slug' => 'return-and-refund-policy', 'content' => '<p>Eligible unused items in original packaging may be returned within 7 days of delivery.</p>'],
         ];

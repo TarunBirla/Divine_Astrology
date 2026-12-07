@@ -16,7 +16,7 @@ class AdminAuthMiddleware
     {
         if (! Auth::check()) {
             return redirect()->route('admin.login')
-                ->with('error', 'Please sign in to access the Divine Astrology Admin Panel.');
+                ->with('error', 'Please sign in to access the Divine Aura Admin Panel.');
         }
 
         $user = Auth::user();

@@ -1,50 +1,24 @@
 @extends('layouts.app')
 
-@section('title', 'Request an Appointment — Divine Astrology')
-@section('meta_description', 'Take the first step towards clarity and connection. Request a personal numerology, tarot, crystal, or healing consultation.')
+@section('title', 'Book a Consultation — Divine Aura')
+@section('meta_description', 'Choose your preferred consultation date and 50-minute time slot with Divine Aura.')
 
 @section('content')
-    {{-- Page Intro Hero Band --}}
-    <section class="bg-lavender-band section-band-compact text-center px-4 border-b border-[#E6DCEB]">
-        <div class="max-w-3xl mx-auto">
-            <div class="flex justify-center">
-                <x-breadcrumb :items="[['label' => 'Request a Consultation']]" />
-            </div>
-            <div class="mt-6">
-                <span class="eyebrow-label justify-center">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                    Request a Consultation
-                </span>
-            </div>
-            <h1 class="mt-3 font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-ink">A moment, just for you</h1>
-            <p class="mt-3 text-sm sm:text-base text-ink-muted max-w-xl mx-auto">
-                Take the first step towards clarity and connection. Your session begins with a simple request.
-            </p>
-        </div>
-    </section>
-
-    {{-- 4-Step Consultation Wizard --}}
-    <section class="bg-cream-band section-band px-4" x-data="bookingWizard({
-        initialPractice: @js(old('practice', '')),
-        initialDate: @js(old('preferred_date', '')),
-        initialTime: @js(old('preferred_time', 'Flexible')),
-        initialName: @js(old('name', auth()->user()?->name ?? '')),
-        initialEmail: @js(old('email', auth()->user()?->email ?? '')),
-        initialPhone: @js(old('phone', auth()->user()?->phone ?? '')),
-        initialMessage: @js(old('message', '')),
-        hasErrors: {{ $errors->any() ? 'true' : 'false' }},
-    })">
-        <div class="max-w-3xl mx-auto">
-            {{-- Progress Steps --}}
-            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-8 mb-8 text-[11px] sm:text-xs text-ink-muted">
-                <button type="button" @click="goStep(1)" :class="step === 1 ? 'text-[#5B3A62] font-semibold' : ''">1. Your practice</button>
-                <button type="button" @click="if (practice) goStep(2)" :class="step === 2 ? 'text-[#5B3A62] font-semibold' : ''">2. Your preference</button>
-                <button type="button" @click="if (practice && preferred_date) goStep(3)" :class="step === 3 ? 'text-[#5B3A62] font-semibold' : ''">3. Your details</button>
-                <button type="button" @click="if (canReview()) goStep(4)" :class="step === 4 ? 'text-[#5B3A62] font-semibold' : ''">4. Review</button>
-            </div>
-
+    <section
+        class="bg-cream-band py-8 sm:py-10 px-4"
+        x-data="consultationSlotBooking({
+            minDate: @js($minDate),
+            initialDate: @js(old('preferred_date', $defaultDate)),
+            initialSlotId: @js(old('slot_id') ? (int) old('slot_id') : null),
+            initialSlots: @js($initialSlots),
+            slotsEndpoint: @js(route('booking.slots')),
+            defaultFee: {{ (float) $defaultFee }},
+            defaultDuration: {{ (int) $defaultDuration }},
+        })"
+    >
+        <div class="max-w-7xl mx-auto">
             @if ($errors->any())
-                <div class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
+                <div class="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
                     <ul class="list-disc pl-5 space-y-1">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
@@ -53,186 +27,221 @@
                 </div>
             @endif
 
-            {{-- Centered Form Panel --}}
-            <form method="POST" action="{{ route('booking.store') }}" class="bg-white border border-[#E6DCEB] rounded-lg p-5 sm:p-9 shadow-luxury">
+            <form method="POST" action="{{ route('booking.store') }}" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 @csrf
-                <input type="hidden" name="practice" :value="practice">
+                <input type="hidden" name="slot_id" :value="selectedSlot ? selectedSlot.id : ''">
+                <input type="hidden" name="preferred_time" :value="selectedSlot ? (selectedSlot.time_range + ' (' + selectedSlot.duration_minutes + ' min)') : 'Flexible'">
 
-                {{-- STEP 1: Practice --}}
-                <div x-show="step === 1">
-                    <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink">Which practice speaks to you?</h2>
-                    <p class="mt-1 text-xs text-ink-muted mb-6">Choose the service you would like to explore.</p>
+                {{-- Left Column: Date, Date-Wise Slots (50 Min • ₹1,100), Payment --}}
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="bg-white border border-[#E6DCEB] rounded-2xl p-5 sm:p-6 shadow-card space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#EFE8F5]">
+                            <div>
+                                <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-celestial leading-tight">
+                                    Book Your Consultation
+                                </h1>
+                                <p class="text-xs text-ink-muted mt-0.5">
+                                    50-Minute Personal Session &bull; Choose Date &amp; Available Slot
+                                </p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-lavender-band border border-[#C8A46B]/50 px-3.5 py-1.5 text-xs font-bold text-[#5B3A62]">
+                                50 Min &bull; ₹<span x-text="activeFee.toLocaleString('en-IN')"></span>
+                            </span>
+                        </div>
 
-                    <div class="space-y-3">
-                        @foreach ($practices as $item)
-                            <button
-                                type="button"
-                                @click="practice = @js($item['key'])"
-                                :aria-pressed="practice === @js($item['key'])"
-                                :class="practice === @js($item['key']) ? 'bg-lavender-band border-[#5B3A62] text-[#5B3A62]' : 'bg-white border-[#EAE0F0] hover:bg-[#FAF7F2]'"
-                                class="w-full min-h-[72px] rounded-md border px-4 sm:px-5 py-3.5 flex items-center justify-between gap-4 text-left transition"
-                            >
-                                <div class="flex items-center gap-3.5 min-w-0">
-                                    <span class="h-9 w-9 rounded-full bg-cream-band border border-[#EAE0F0] flex items-center justify-center text-[#5B3A62] shrink-0">
-                                        <i data-lucide="{{ $item['icon'] }}" class="w-4 h-4"></i>
-                                    </span>
-                                    <div class="min-w-0">
-                                        <span class="block text-sm font-semibold text-ink">{{ $item['key'] }}</span>
-                                        <span class="block text-xs text-ink-muted line-clamp-1">{{ $item['desc'] }}</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+                            <div class="sm:col-span-5">
+                                <label for="preferred_date" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
+                                    Preferred Date *
+                                </label>
+                                <input
+                                    id="preferred_date"
+                                    name="preferred_date"
+                                    type="date"
+                                    min="{{ $minDate }}"
+                                    x-model="selectedDate"
+                                    @change="loadSlots()"
+                                    required
+                                    class="input-luxury !py-2.5 text-sm"
+                                >
+                            </div>
+
+                            @if ($upcomingDates->isNotEmpty())
+                                <div class="sm:col-span-7">
+                                    <span class="block text-[10px] font-semibold uppercase tracking-wider text-ink-subtle mb-1.5">Quick Dates</span>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        @foreach ($upcomingDates->take(5) as $dStr)
+                                            <button
+                                                type="button"
+                                                @click="selectedDate = @js($dStr); loadSlots()"
+                                                :class="selectedDate === @js($dStr) ? 'bg-[#5B3A62] text-white border-[#5B3A62]' : 'bg-ivory-soft text-ink border-[#E6DCEB] hover:border-[#C8A46B]'"
+                                                class="rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition cursor-pointer"
+                                            >
+                                                {{ \Carbon\Carbon::parse($dStr)->format('d M') }}
+                                            </button>
+                                        @endforeach
                                     </div>
                                 </div>
-                                <span class="text-sm font-semibold text-[#5B3A62] shrink-0" x-text="practice === @js($item['key']) ? '✓' : '→'"></span>
-                            </button>
-                        @endforeach
+                            @endif
+                        </div>
+
+                        {{-- Date-Wise Time Slots Grid --}}
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                                    Available Time Slots (IST) *
+                                </label>
+                                <span x-show="loadingSlots" class="text-[11px] text-champagne-dark font-medium">Checking slots...</span>
+                            </div>
+
+                            <template x-if="slots.length > 0">
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                                    <template x-for="slot in slots" :key="slot.id">
+                                        <button
+                                            type="button"
+                                            :disabled="slot.is_booked"
+                                            @click="if (!slot.is_booked) selectedSlot = slot"
+                                            :class="slot.is_booked
+                                                ? 'bg-red-50/70 border-red-200 text-red-400 cursor-not-allowed opacity-75'
+                                                : (selectedSlot && selectedSlot.id === slot.id
+                                                    ? 'bg-[#5B3A62] text-white border-[#5B3A62] shadow-md ring-2 ring-[#C8A46B]/50'
+                                                    : 'bg-white border-[#E6DCEB] text-ink hover:border-[#C8A46B] hover:bg-[#FAF7F2] cursor-pointer')"
+                                            class="rounded-xl border p-3 text-left transition flex flex-col justify-between gap-1"
+                                        >
+                                            <div class="flex items-center justify-between gap-1">
+                                                <span class="text-xs font-bold" x-text="slot.start_time"></span>
+                                                <template x-if="slot.is_booked">
+                                                    <span class="rounded-full bg-red-100 text-red-700 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider">Booked</span>
+                                                </template>
+                                                <template x-if="!slot.is_booked">
+                                                    <span class="text-[10px] font-semibold opacity-80" x-text="slot.duration_minutes + 'm'"></span>
+                                                </template>
+                                            </div>
+                                            <span class="text-[11px] font-semibold" :class="slot.is_booked ? 'line-through' : ''" x-text="'₹' + Number(slot.price).toLocaleString('en-IN')"></span>
+                                        </button>
+                                    </template>
+                                </div>
+                            </template>
+
+                            <template x-if="!loadingSlots && slots.length === 0">
+                                <div class="rounded-xl border border-dashed border-[#C8A46B]/60 bg-ivory-soft/70 p-4 text-xs text-ink-muted">
+                                    No pre-scheduled slots are set for this date yet — submit your request and our team will confirm your preferred 50-minute session (₹{{ number_format((float) $defaultFee, 0) }}) via email &amp; WhatsApp.
+                                </div>
+                            </template>
+                        </div>
                     </div>
 
-                    <div class="mt-7 flex justify-end">
-                        <button
-                            type="button"
-                            @click="if (practice) step = 2"
-                            :disabled="!practice"
-                            class="btn-primary btn-shimmer px-7 py-2.5 text-sm w-full sm:w-auto justify-center"
-                        >
-                            Continue &rarr;
-                        </button>
+                    {{-- Payment Box (₹1,100 Consultation Fee) --}}
+                    <div class="bg-white border border-[#E6DCEB] rounded-2xl p-5 sm:p-6 shadow-card">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h2 class="font-serif text-xl font-semibold text-celestial">Consultation Payment (₹<span x-text="activeFee.toLocaleString('en-IN')"></span>)</h2>
+                            <span class="text-[11px] font-medium text-champagne-dark">Confirmation sent to Customer &amp; Admin Email</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center text-xs">
+                            <div class="rounded-xl bg-lavender-band/70 border border-[#E6DCEB] p-3.5 space-y-1">
+                                <p class="font-semibold text-celestial">Manual UPI / Bank Payment</p>
+                                <p class="text-ink-muted">UPI ID: <strong class="text-celestial select-all">{{ $upiId }}</strong></p>
+                                <p class="text-[11px] text-ink-subtle">Pay ₹<span x-text="activeFee.toLocaleString('en-IN')"></span> for the 50-min slot &amp; share UTR reference (optional).</p>
+                            </div>
+                            <div>
+                                <label for="payment_reference" class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">
+                                    UPI / Transaction Reference (Optional)
+                                </label>
+                                <input id="payment_reference" name="payment_reference" type="text" value="{{ old('payment_reference') }}" placeholder="Enter UTR / Transaction ID" class="input-luxury !py-2.5 text-xs">
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                {{-- STEP 2: Preference --}}
-                <div x-show="step === 2" x-cloak>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink">Your preferred date</h2>
+                {{-- Right Column: Client Details & Single Submit --}}
+                <div class="lg:col-span-5 bg-white border border-[#E6DCEB] rounded-2xl p-5 sm:p-6 shadow-luxury space-y-4">
+                    <h2 class="font-serif text-2xl font-semibold text-celestial pb-2 border-b border-[#EFE8F5]">Your Details</h2>
 
-                    <div class="my-5 bg-lavender-band border-l-2 border-[#C8A46B] px-5 py-4 text-xs leading-relaxed text-[#5B3A62]">
-                        Availability will be agreed directly with Ankita Garg. Your selection is a preference, not a reserved time slot.
-                    </div>
-
-                    <div class="space-y-4">
+                    <div class="space-y-3">
                         <div>
-                            <label class="block text-xs font-medium text-ink mb-1.5">Consultation mode</label>
-                            <input type="text" readonly value="Online — arrangements agreed after your request" class="input-luxury bg-cream-band/60 text-ink-muted">
+                            <label for="booking_name" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1">Full Name *</label>
+                            <input id="booking_name" name="name" type="text" value="{{ old('name', auth()->user()?->name) }}" required minlength="2" maxlength="120" class="input-luxury !py-2">
                         </div>
 
-                        <div>
-                            <label for="preferred_date" class="block text-xs font-medium text-ink mb-1.5">Preferred date *</label>
-                            <input id="preferred_date" name="preferred_date" type="date" min="{{ $minDate }}" x-model="preferred_date" required class="input-luxury">
-                        </div>
-
-                        <div>
-                            <label for="preferred_time" class="block text-xs font-medium text-ink mb-1.5">Preferred time of day (India Standard Time) *</label>
-                            <select id="preferred_time" name="preferred_time" x-model="preferred_time" class="input-luxury">
-                                <option value="Flexible">Flexible</option>
-                                <option value="Morning">Morning</option>
-                                <option value="Afternoon">Afternoon</option>
-                                <option value="Evening">Evening</option>
-                            </select>
-                        </div>
-
-                        <p class="text-xs text-ink-muted pt-1">
-                            Exact session time and duration will be confirmed together.
-                        </p>
-                    </div>
-
-                    <div class="mt-7 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
-                        <button type="button" @click="step = 1" class="btn-secondary px-5 py-2.5 text-sm justify-center">&larr; Back</button>
-                        <button type="button" @click="if (preferred_date) step = 3" :disabled="!preferred_date" class="btn-primary btn-shimmer px-7 py-2.5 text-sm justify-center">
-                            Continue &rarr;
-                        </button>
-                    </div>
-                </div>
-
-                {{-- STEP 3: Details --}}
-                <div x-show="step === 3" x-cloak>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink">A little about you</h2>
-
-                    <div class="mt-5 space-y-4">
-                        <div>
-                            <label for="booking_name" class="block text-xs font-medium text-ink mb-1.5">Full name *</label>
-                            <input id="booking_name" name="name" type="text" x-model="name" required minlength="2" maxlength="120" class="input-luxury">
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label for="booking_email" class="block text-xs font-medium text-ink mb-1.5">Email address *</label>
-                                <input id="booking_email" name="email" type="email" x-model="email" required class="input-luxury">
+                                <label for="booking_email" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1">Email *</label>
+                                <input id="booking_email" name="email" type="email" value="{{ old('email', auth()->user()?->email) }}" required class="input-luxury !py-2">
                             </div>
                             <div>
-                                <label for="booking_phone" class="block text-xs font-medium text-ink mb-1.5">Mobile number *</label>
-                                <input id="booking_phone" name="phone" type="tel" x-model="phone" required minlength="7" class="input-luxury">
+                                <label for="booking_phone" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1">Mobile *</label>
+                                <input id="booking_phone" name="phone" type="tel" value="{{ old('phone', auth()->user()?->phone) }}" required minlength="7" class="input-luxury !py-2">
                             </div>
                         </div>
 
                         <div>
-                            <label for="booking_message" class="block text-xs font-medium text-ink mb-1.5">What would you like to explore? (optional)</label>
-                            <textarea id="booking_message" name="message" rows="4" x-model="message" maxlength="4000" class="input-luxury" placeholder="Share any questions or intentions you would like to focus on..."></textarea>
+                            <label for="booking_message" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1">Notes / Birth Details (Optional)</label>
+                            <textarea id="booking_message" name="message" rows="2" maxlength="4000" class="input-luxury !py-2 text-xs" placeholder="Share any specific questions or intentions...">{{ old('message') }}</textarea>
                         </div>
 
-                        <label class="flex items-start gap-2.5 text-xs text-ink-muted pt-1">
-                            <input type="checkbox" name="consent" value="1" x-model="consent" required class="mt-0.5 rounded border-[#EAE0F0] text-[#5B3A62]">
-                            <span>I agree to the <a href="{{ route('pages.privacy') }}" class="underline text-[#5B3A62]">privacy policy</a> and consent to being contacted about my consultation request.</span>
+                        <div class="rounded-xl bg-ivory-soft border border-[#E6DCEB] p-3 text-xs space-y-1">
+                            <div class="flex justify-between">
+                                <span class="text-ink-muted">Selected Date:</span>
+                                <strong class="text-celestial" x-text="selectedDate || '—'"></strong>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-ink-muted">Selected Slot:</span>
+                                <strong class="text-celestial" x-text="selectedSlot ? selectedSlot.time_range : (slots.length > 0 ? 'Choose a slot' : 'Flexible (50 min)')"></strong>
+                            </div>
+                            <div class="flex justify-between pt-1 border-t border-[#E6DCEB]">
+                                <span class="text-ink-muted">Consultation Fee:</span>
+                                <strong class="text-celestial">₹<span x-text="activeFee.toLocaleString('en-IN')"></span></strong>
+                            </div>
+                        </div>
+
+                        <label class="flex items-start gap-2 text-xs text-ink-muted">
+                            <input type="checkbox" name="consent" value="1" required class="mt-0.5 rounded border-[#EAE0F0] text-[#5B3A62]">
+                            <span>I agree to the <a href="{{ route('pages.privacy') }}" class="underline text-[#5B3A62]">privacy policy</a> and receive booking email updates.</span>
                         </label>
                     </div>
 
-                    <div class="mt-7 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
-                        <button type="button" @click="step = 2" class="btn-secondary px-5 py-2.5 text-sm justify-center">&larr; Back</button>
-                        <button type="button" @click="if (canReview()) step = 4" :disabled="!canReview()" class="btn-primary btn-shimmer px-7 py-2.5 text-sm justify-center">
-                            Continue &rarr;
-                        </button>
-                    </div>
-                </div>
-
-                {{-- STEP 4: Review & Submit --}}
-                <div x-show="step === 4" x-cloak>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink">Review your request</h2>
-
-                    <div class="mt-5 rounded-md bg-lavender-band/70 border border-[#EAE0F0] p-5 space-y-3 text-xs">
-                        <div class="flex justify-between gap-4"><span class="text-ink-muted">Service</span><strong class="text-ink text-right" x-text="practice"></strong></div>
-                        <div class="flex justify-between gap-4"><span class="text-ink-muted">Mode</span><strong class="text-ink text-right">Online</strong></div>
-                        <div class="flex justify-between gap-4"><span class="text-ink-muted">Preferred date</span><strong class="text-ink text-right" x-text="preferred_date"></strong></div>
-                        <div class="flex justify-between gap-4"><span class="text-ink-muted">Preferred time (IST)</span><strong class="text-ink text-right" x-text="preferred_time"></strong></div>
-                        <div class="flex justify-between gap-4"><span class="text-ink-muted">Name</span><strong class="text-ink text-right" x-text="name"></strong></div>
-                        <div class="flex justify-between gap-4"><span class="text-ink-muted">Email</span><strong class="text-ink text-right break-all" x-text="email"></strong></div>
-                        <div class="flex justify-between gap-4"><span class="text-ink-muted">Mobile</span><strong class="text-ink text-right" x-text="phone"></strong></div>
-                    </div>
-
-                    <template x-if="message.trim().length > 0">
-                        <div class="mt-4 text-xs text-ink-muted bg-cream-band p-4 rounded-md border border-[#EAE0F0]">
-                            <strong class="block text-ink mb-1">Your Notes:</strong>
-                            <p x-text="message"></p>
-                        </div>
-                    </template>
-
-                    <div class="my-5 bg-lavender-band border-l-2 border-[#C8A46B] px-5 py-4 text-xs leading-relaxed text-[#5B3A62]">
-                        No payment is collected at this stage. Your appointment is only confirmed once timing, fees, and details have been agreed with Ankita Garg.
-                    </div>
-
-                    <div class="mt-7 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
-                        <button type="button" @click="step = 3" class="btn-secondary px-5 py-2.5 text-sm justify-center">&larr; Back</button>
-                        <button type="submit" class="btn-primary btn-shimmer px-6 py-3 text-sm justify-center">
-                            Send Appointment Request &rarr;
-                        </button>
-                    </div>
+                    <button
+                        type="submit"
+                        :disabled="slots.length > 0 && !selectedSlot"
+                        class="btn-primary btn-shimmer w-full justify-center py-3 text-sm"
+                    >
+                        <span x-text="(slots.length > 0 && !selectedSlot) ? 'Select an Available Time Slot First' : 'Confirm & Book Consultation (₹' + activeFee.toLocaleString('en-IN') + ')'"></span>
+                    </button>
                 </div>
             </form>
         </div>
     </section>
 
     <script>
-        function bookingWizard(cfg) {
+        function consultationSlotBooking(cfg) {
+            const initialSlots = Array.isArray(cfg.initialSlots) ? cfg.initialSlots : [];
+            const preselected = cfg.initialSlotId
+                ? initialSlots.find(s => s.id === cfg.initialSlotId && !s.is_booked)
+                : (initialSlots.find(s => !s.is_booked) || null);
+
             return {
-                step: cfg.hasErrors ? 3 : 1,
-                practice: cfg.initialPractice || '',
-                preferred_date: cfg.initialDate || '',
-                preferred_time: cfg.initialTime || 'Flexible',
-                name: cfg.initialName || '',
-                email: cfg.initialEmail || '',
-                phone: cfg.initialPhone || '',
-                message: cfg.initialMessage || '',
-                consent: false,
-                goStep(n) {
-                    this.step = n;
+                selectedDate: cfg.initialDate || cfg.minDate,
+                slots: initialSlots,
+                selectedSlot: preselected,
+                loadingSlots: false,
+                defaultFee: Number(cfg.defaultFee || 1100),
+                get activeFee() {
+                    return this.selectedSlot ? Number(this.selectedSlot.price) : this.defaultFee;
                 },
-                canReview() {
-                    return this.practice && this.preferred_date && this.name.trim().length >= 2 && this.email.trim() !== '' && this.phone.trim().length >= 7 && this.consent;
+                async loadSlots() {
+                    if (!this.selectedDate) return;
+                    this.loadingSlots = true;
+                    this.selectedSlot = null;
+                    try {
+                        const res = await fetch(`${cfg.slotsEndpoint}?date=${encodeURIComponent(this.selectedDate)}`);
+                        const data = await res.json();
+                        this.slots = Array.isArray(data.slots) ? data.slots : [];
+                        this.selectedSlot = this.slots.find(s => !s.is_booked) || null;
+                    } catch (e) {
+                        this.slots = [];
+                    } finally {
+                        this.loadingSlots = false;
+                    }
                 },
             };
         }

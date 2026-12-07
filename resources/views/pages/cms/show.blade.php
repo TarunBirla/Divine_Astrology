@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', ($page->seo_title ?: $page->title) . ' — Divine Astrology')
+@section('title', ($page->seo_title ?: $page->title) . ' — Divine Aura')
 @section('meta_description', $page->seo_description ?: $page->title)
 
 @section('content')

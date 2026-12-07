@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Set New Password — Divine Astrology')
+@section('title', 'Set New Password — Divine Aura')
 
 @section('content')
     <div class="max-w-md mx-auto px-4 py-16">

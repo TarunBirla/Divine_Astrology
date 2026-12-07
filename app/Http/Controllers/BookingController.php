@@ -2,14 +2,25 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\BookingNotificationMail;
+use App\Models\ConsultationSlot;
 use App\Models\Enquiry;
+use App\Models\Setting;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Throwable;
 
 class BookingController extends Controller
 {
     public const PRACTICES = [
+        ['key' => 'Personal Consultation', 'icon' => 'sparkles', 'desc' => 'Holistic energy, crystal alignment, and spiritual reflection session.'],
         ['key' => 'Numerology Reading', 'icon' => 'sparkles', 'desc' => 'Discover patterns in your numbers and deeper clarity for your path.'],
         ['key' => 'Tarot Guidance', 'icon' => 'moon', 'desc' => 'Find a fresh, compassionate perspective on life and choices ahead.'],
         ['key' => 'Candle Healing', 'icon' => 'flame', 'desc' => 'Create space for stillness, mindful intentions, and inner calm.'],
@@ -19,9 +30,55 @@ class BookingController extends Controller
 
     public function create(): View
     {
+        $minDate = now()->format('Y-m-d');
+        $defaultDate = $minDate;
+        $initialSlots = collect();
+        $upcomingDates = collect();
+
+        if (Schema::hasTable('consultation_slots')) {
+            $firstAvailable = ConsultationSlot::available()
+                ->whereDate('slot_date', '>=', $minDate)
+                ->orderBy('slot_date')
+                ->first();
+
+            if ($firstAvailable) {
+                $defaultDate = $firstAvailable->slot_date->format('Y-m-d');
+            }
+
+            $initialSlots = $this->formatSlotsForDate($defaultDate);
+            $upcomingDates = ConsultationSlot::active()
+                ->whereDate('slot_date', '>=', $minDate)
+                ->select('slot_date')
+                ->distinct()
+                ->orderBy('slot_date')
+                ->take(10)
+                ->pluck('slot_date')
+                ->map(fn ($d) => \Carbon\Carbon::parse($d)->format('Y-m-d'));
+        }
+
+        $upiId = Schema::hasTable('settings') ? Setting::getValue('manual_upi_id', 'divineastrology@upi') : 'divineastrology@upi';
+        $bankDetails = Schema::hasTable('settings') ? Setting::getValue('manual_bank_details', '') : '';
+
         return view('pages.book', [
             'practices' => self::PRACTICES,
-            'minDate' => now()->format('Y-m-d'),
+            'minDate' => $minDate,
+            'defaultDate' => $defaultDate,
+            'initialSlots' => $initialSlots,
+            'upcomingDates' => $upcomingDates,
+            'defaultFee' => (float) config('divine.consultation_price', 1100),
+            'defaultDuration' => (int) config('divine.consultation_duration', 50),
+            'upiId' => $upiId,
+            'bankDetails' => $bankDetails,
+        ]);
+    }
+
+    public function slotsByDate(Request $request): JsonResponse
+    {
+        $date = trim((string) $request->query('date', now()->format('Y-m-d')));
+
+        return response()->json([
+            'date' => $date,
+            'slots' => $this->formatSlotsForDate($date),
         ]);
     }
 
@@ -30,9 +87,11 @@ class BookingController extends Controller
         $practiceNames = array_column(self::PRACTICES, 'key');
 
         $validated = $request->validate([
-            'practice' => ['required', 'string', 'in:' . implode(',', $practiceNames)],
+            'practice' => ['nullable', 'string', 'in:' . implode(',', $practiceNames)],
             'preferred_date' => ['required', 'date', 'after_or_equal:today'],
-            'preferred_time' => ['required', 'in:Flexible,Morning,Afternoon,Evening'],
+            'slot_id' => ['nullable', 'integer', 'exists:consultation_slots,id'],
+            'preferred_time' => ['nullable', 'string', 'max:60'],
+            'payment_reference' => ['nullable', 'string', 'max:150'],
             'name' => ['required', 'string', 'min:2', 'max:120'],
             'email' => ['required', 'email', 'max:150'],
             'phone' => ['required', 'string', 'min:7', 'max:25'],
@@ -40,77 +99,158 @@ class BookingController extends Controller
             'consent' => ['accepted'],
         ]);
 
-        $formattedMessage = implode("\n", array_filter([
-            "Practice: {$validated['practice']}",
-            'Mode: Online (arrangements agreed directly)',
-            "Preferred Date: {$validated['preferred_date']}",
-            "Preferred Time (IST): {$validated['preferred_time']}",
-            ! empty($validated['message']) ? "\nClient Notes:\n{$validated['message']}" : null,
-        ]));
+        [$booking, $slot] = $this->createBookingRecord($validated, 'Website /book');
 
-        Enquiry::create([
-            'type' => 'booking',
-            'name' => $validated['name'],
-            'email' => strtolower($validated['email']),
-            'phone' => $validated['phone'],
-            'subject' => "Appointment Request: {$validated['practice']}",
-            'practice' => $validated['practice'],
-            'preferred_date' => $validated['preferred_date'],
-            'preferred_time' => $validated['preferred_time'],
-            'message' => $formattedMessage,
-            'status' => 'new',
-        ]);
+        $this->dispatchBookingEmails($booking, $slot);
 
         return redirect()->route('booking.create')
-            ->with('success', 'Your appointment request has been received. Ankita Garg & our team will connect with you shortly to confirm timing.');
+            ->with('success', 'Your consultation slot is booked! Confirmation email has been sent to you and our team.');
     }
 
-    public function storeFromAssistant(Request $request): \Illuminate\Http\JsonResponse
+    public function storeFromAssistant(Request $request): JsonResponse
     {
         $practiceNames = array_column(self::PRACTICES, 'key');
 
         $validated = $request->validate([
-            'practice' => ['required', 'string', 'in:' . implode(',', $practiceNames)],
+            'practice' => ['nullable', 'string', 'in:' . implode(',', $practiceNames)],
             'preferred_date' => ['required', 'date', 'after_or_equal:today'],
-            'preferred_time' => ['required', 'in:Flexible,Morning,Afternoon,Evening'],
+            'slot_id' => ['nullable', 'integer', 'exists:consultation_slots,id'],
+            'preferred_time' => ['nullable', 'string', 'max:60'],
+            'payment_reference' => ['nullable', 'string', 'max:150'],
             'name' => ['required', 'string', 'min:2', 'max:120'],
             'email' => ['required', 'email', 'max:150'],
             'phone' => ['required', 'string', 'min:7', 'max:25'],
             'message' => ['nullable', 'string', 'max:4000'],
         ]);
 
-        $formattedMessage = implode("\n", array_filter([
-            'Source: AI Assistant Chat',
-            "Practice: {$validated['practice']}",
-            'Mode: Online (arrangements agreed directly)',
-            "Preferred Date: {$validated['preferred_date']}",
-            "Preferred Time (IST): {$validated['preferred_time']}",
-            ! empty($validated['message']) ? "\nClient Notes:\n{$validated['message']}" : null,
-        ]));
+        [$booking, $slot] = $this->createBookingRecord($validated, 'AI Assistant Chat');
 
-        $booking = Enquiry::create([
-            'type' => 'booking',
-            'name' => $validated['name'],
-            'email' => strtolower($validated['email']),
-            'phone' => $validated['phone'],
-            'subject' => "Appointment Request: {$validated['practice']}",
-            'practice' => $validated['practice'],
-            'preferred_date' => $validated['preferred_date'],
-            'preferred_time' => $validated['preferred_time'],
-            'message' => $formattedMessage,
-            'status' => 'new',
-        ]);
+        $this->dispatchBookingEmails($booking, $slot);
 
         return response()->json([
             'ok' => true,
-            'message' => 'Your consultation request has been received! Ankita Garg & our team will connect with you shortly to confirm your slot.',
+            'message' => 'Your consultation slot has been confirmed! Email confirmation has been sent to you and our team.',
             'booking' => [
                 'id' => $booking->id,
                 'practice' => $booking->practice,
                 'preferred_date' => $booking->preferred_date?->format('d M Y'),
                 'preferred_time' => $booking->preferred_time,
+                'price' => (float) $booking->consultation_price,
                 'name' => $booking->name,
             ],
         ]);
+    }
+
+    private function formatSlotsForDate(string $date): \Illuminate\Support\Collection
+    {
+        if (! Schema::hasTable('consultation_slots') || ! preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+            return collect();
+        }
+
+        return ConsultationSlot::active()
+            ->whereDate('slot_date', $date)
+            ->orderBy('id')
+            ->get()
+            ->map(fn (ConsultationSlot $slot) => [
+                'id' => $slot->id,
+                'slot_date' => $slot->slot_date->format('Y-m-d'),
+                'start_time' => $slot->start_time,
+                'time_range' => $slot->time_range,
+                'duration_minutes' => $slot->duration_minutes,
+                'price' => (float) $slot->price,
+                'is_booked' => (bool) $slot->is_booked,
+            ])
+            ->values();
+    }
+
+    private function createBookingRecord(array $validated, string $source): array
+    {
+        $practice = $validated['practice'] ?? 'Personal Consultation';
+
+        return DB::transaction(function () use ($validated, $practice, $source) {
+            $slot = null;
+            $preferredDate = $validated['preferred_date'];
+            $preferredTime = $validated['preferred_time'] ?? 'Flexible';
+            $fee = (float) config('divine.consultation_price', 1100);
+
+            if (Schema::hasTable('consultation_slots')) {
+                $dateHasAdminSlots = ConsultationSlot::active()
+                    ->whereDate('slot_date', $preferredDate)
+                    ->exists();
+
+                if (! empty($validated['slot_id'])) {
+                    $slot = ConsultationSlot::where('id', (int) $validated['slot_id'])
+                        ->lockForUpdate()
+                        ->firstOrFail();
+
+                    if ($slot->is_booked || ! $slot->is_active) {
+                        throw ValidationException::withMessages([
+                            'slot_id' => 'This time slot is already booked. Please select another available slot.',
+                        ]);
+                    }
+
+                    $preferredDate = $slot->slot_date->format('Y-m-d');
+                    $preferredTime = $slot->time_range . " ({$slot->duration_minutes} min)";
+                    $fee = (float) $slot->price;
+                } elseif ($dateHasAdminSlots) {
+                    throw ValidationException::withMessages([
+                        'slot_id' => 'Please select an available time slot for the chosen date.',
+                    ]);
+                }
+            }
+
+            $formattedMessage = implode("\n", array_filter([
+                "Source: {$source}",
+                "Practice: {$practice}",
+                'Mode: Online Consultation (50 Min)',
+                "Preferred Date: {$preferredDate}",
+                "Slot / Time (IST): {$preferredTime}",
+                'Fee: ₹' . number_format($fee, 2),
+                ! empty($validated['payment_reference']) ? "Payment Ref / UTR: {$validated['payment_reference']}" : null,
+                ! empty($validated['message']) ? "\nClient Notes:\n{$validated['message']}" : null,
+            ]));
+
+            $booking = Enquiry::create([
+                'type' => 'booking',
+                'name' => $validated['name'],
+                'email' => strtolower($validated['email']),
+                'phone' => $validated['phone'],
+                'subject' => "Appointment Request: {$practice}",
+                'practice' => $practice,
+                'preferred_date' => $preferredDate,
+                'preferred_time' => $preferredTime,
+                'consultation_slot_id' => $slot?->id,
+                'consultation_price' => $fee,
+                'payment_reference' => $validated['payment_reference'] ?? null,
+                'payment_status' => ! empty($validated['payment_reference']) ? 'submitted' : 'pending',
+                'message' => $formattedMessage,
+                'status' => $slot ? 'confirmed' : 'new',
+            ]);
+
+            if ($slot) {
+                $slot->update([
+                    'is_booked' => true,
+                    'booked_booking_id' => $booking->id,
+                ]);
+            }
+
+            return [$booking, $slot];
+        });
+    }
+
+    private function dispatchBookingEmails(Enquiry $booking, ?ConsultationSlot $slot): void
+    {
+        $adminEmail = trim((string) config('divine.admin_mail', 'infoharry@nimadtech.in'));
+
+        try {
+            if (! empty($booking->email)) {
+                Mail::to($booking->email)->send(new BookingNotificationMail($booking, $slot, false));
+            }
+            if ($adminEmail !== '') {
+                Mail::to($adminEmail)->send(new BookingNotificationMail($booking, $slot, true));
+            }
+        } catch (Throwable $e) {
+            Log::warning('Booking email dispatch failed: ' . $e->getMessage(), ['booking_id' => $booking->id]);
+        }
     }
 }

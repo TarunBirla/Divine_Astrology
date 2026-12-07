@@ -4,9 +4,11 @@
 @section('page_title', 'Gifting Collections')
 
 @section('content')
-    <div class="flex justify-end mb-6">
-        <a href="{{ route('admin.gifting.create') }}" class="btn-primary !py-2.5">+ Add Collection</a>
-    </div>
+    <x-admin-filter-bar
+        placeholder="Search gifting or product..."
+        :addUrl="route('admin.gifting.create')"
+        addLabel="+ Add Collection"
+    />
     <div class="card-luxury overflow-x-auto">
         <table class="w-full text-sm text-left">
             <thead class="bg-ivory-soft text-xs uppercase text-ink-muted border-b border-ivory-deep">

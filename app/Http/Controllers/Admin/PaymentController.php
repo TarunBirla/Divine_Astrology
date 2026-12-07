@@ -20,6 +20,13 @@ class PaymentController extends Controller
     {
         $query = Payment::with(['order', 'verifier']);
 
+        if ($search = trim((string) $request->input('q'))) {
+            $query->where(function ($q) use ($search) {
+                $q->where('transaction_reference', 'like', "%{$search}%")
+                    ->orWhereHas('order', fn ($oq) => $oq->where('order_number', 'like', "%{$search}%")->orWhere('customer_name', 'like', "%{$search}%"));
+            });
+        }
+
         if ($method = $request->input('payment_method')) {
             $query->where('payment_method', $method);
         }

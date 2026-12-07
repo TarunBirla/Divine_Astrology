@@ -6,8 +6,9 @@
 @section('content')
     <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div class="flex flex-wrap items-center gap-3">
-            <form method="GET" class="flex items-center gap-2">
-                <select name="category" class="input-luxury !w-44 !py-2">
+            <form method="GET" class="flex flex-wrap items-center gap-2">
+                <input type="text" name="q" value="{{ request('q') }}" placeholder="Search photo title or caption..." class="input-luxury !w-52 !py-2 text-xs">
+                <select name="category" class="input-luxury !w-44 !py-2 text-xs">
                     <option value="">All Categories</option>
                     @foreach ($categories as $cat)
                         <option value="{{ $cat }}" @selected(request('category') === $cat)>{{ $cat }}</option>

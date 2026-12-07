@@ -4,9 +4,11 @@
 @section('page_title', 'Shop by Meaning')
 
 @section('content')
-    <div class="flex justify-end mb-6">
-        <a href="{{ route('admin.meanings.create') }}" class="btn-primary !py-2.5">+ Add Meaning</a>
-    </div>
+    <x-admin-filter-bar
+        placeholder="Search meaning or product..."
+        :addUrl="route('admin.meanings.create')"
+        addLabel="+ Add Meaning"
+    />
     <div class="card-luxury overflow-x-auto">
         <table class="w-full text-sm text-left">
             <thead class="bg-ivory-soft text-xs uppercase text-ink-muted border-b border-ivory-deep">

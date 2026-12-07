@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Create Account — Divine Astrology')
+@section('title', 'Create Account — Divine Aura')
 
 @section('content')
     <div class="max-w-md mx-auto px-4 py-16">
@@ -17,16 +17,16 @@
             <form method="POST" action="{{ route('register.submit') }}" class="mt-6 space-y-4">
                 @csrf
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1">Full Name</label>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1">Full Name *</label>
                     <input type="text" name="name" value="{{ old('name') }}" required class="input-luxury">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1">Email Address</label>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1">Email Address *</label>
                     <input type="email" name="email" value="{{ old('email') }}" required class="input-luxury">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1">Phone (Optional)</label>
-                    <input type="text" name="phone" value="{{ old('phone') }}" class="input-luxury">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1">Mobile / Phone Number *</label>
+                    <input type="tel" name="phone" value="{{ old('phone') }}" required minlength="7" maxlength="25" placeholder="+91 98765 43210" class="input-luxury">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1">Password</label>

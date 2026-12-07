@@ -136,6 +136,8 @@ class FullPlatformAuditTest extends TestCase
             '/admin/gallery/create',
             "/admin/gallery/{$galleryItem->id}/edit",
             '/admin/bookings',
+            '/admin/slots',
+            '/admin/subscribers',
             '/admin/pages',
             "/admin/pages/{$page->id}/edit",
             '/admin/blogs',

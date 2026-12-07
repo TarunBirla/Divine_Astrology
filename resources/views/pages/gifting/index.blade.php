@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Spiritual & Corporate Gifting — Divine Astrology')
+@section('title', 'Spiritual & Corporate Gifting — Divine Aura')
 
 @section('content')
     <div class="bg-ivory-soft border-b border-ivory-deep py-12">

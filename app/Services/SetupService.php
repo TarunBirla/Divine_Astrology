@@ -117,6 +117,11 @@ class SetupService extends BaseService
                 '--force' => true,
             ]);
 
+            Artisan::call('db:seed', [
+                '--class' => 'Database\\Seeders\\DivineAuraCatalogUpgradeSeeder',
+                '--force' => true,
+            ]);
+
             // 4. Create or update Super Admin account if custom email/password was supplied
             $effectiveEmail = $adminEmail ?: config('divine.installation.default_admin_email');
             $usedCustomPassword = $adminPassword !== null && trim($adminPassword) !== '';
@@ -222,7 +227,12 @@ class SetupService extends BaseService
                 '--force' => true,
             ]);
 
-            foreach (['certificates', 'gallery_items', 'navigation_items'] as $newTable) {
+            Artisan::call('db:seed', [
+                '--class' => 'Database\\Seeders\\DivineAuraCatalogUpgradeSeeder',
+                '--force' => true,
+            ]);
+
+            foreach (['certificates', 'gallery_items', 'navigation_items', 'consultation_slots', 'newsletter_subscribers'] as $newTable) {
                 if (! Schema::hasTable($newTable)) {
                     throw new RuntimeException("Expected upgraded table missing: {$newTable}");
                 }
@@ -271,6 +281,12 @@ class SetupService extends BaseService
                     : 0,
                 'bookings_count' => Schema::hasTable('enquiries')
                     ? (int) DB::table('enquiries')->where('type', 'booking')->count()
+                    : 0,
+                'slots_count' => Schema::hasTable('consultation_slots')
+                    ? (int) DB::table('consultation_slots')->count()
+                    : 0,
+                'variants_count' => Schema::hasTable('product_variants')
+                    ? (int) DB::table('product_variants')->count()
                     : 0,
                 'products_preserved' => $existingProducts,
                 'orders_preserved' => $existingOrders,

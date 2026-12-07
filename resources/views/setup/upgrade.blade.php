@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
-    <title>Database Upgrade — Divine Astrology</title>
+    <title>Database Upgrade — Divine Aura</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
     <div class="w-full max-w-2xl rounded-2xl border border-ivory-deep bg-white p-8 shadow-luxury">
         <div class="pb-6 border-b border-ivory-deep">
             <x-badge variant="gold">Non-Destructive Database Sync</x-badge>
-            <h1 class="mt-3 font-serif text-3xl font-semibold text-celestial">Divine Astrology Schema &amp; Data Upgrade</h1>
+            <h1 class="mt-3 font-serif text-3xl font-semibold text-celestial">Divine Aura Schema &amp; Data Upgrade</h1>
             <p class="mt-1 text-sm text-ink-muted">Adds new tables and showcase records safely while keeping all existing live data untouched.</p>
         </div>
 
@@ -43,11 +43,11 @@
                     </div>
                     <div class="rounded-xl border border-ivory-deep bg-white p-3.5">
                         <span class="block text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">Products &amp; Photos Synced</span>
-                        <span class="mt-1 block text-lg font-semibold text-celestial">{{ $result['products_count'] ?? 0 }} Products &bull; {{ $result['product_images_count'] ?? 0 }} Images</span>
+                        <span class="mt-1 block text-lg font-semibold text-celestial">{{ $result['products_count'] ?? 0 }} Products &bull; {{ $result['variants_count'] ?? 0 }} Variants &bull; {{ $result['product_images_count'] ?? 0 }} Images</span>
                     </div>
                     <div class="rounded-xl border border-ivory-deep bg-white p-3.5">
-                        <span class="block text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">Enquiries Booking Columns</span>
-                        <span class="mt-1 block text-sm font-semibold text-ink">Verified ({{ $result['bookings_count'] }} bookings)</span>
+                        <span class="block text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">Consultation Slots (50m • ₹1,100)</span>
+                        <span class="mt-1 block text-sm font-semibold text-ink">{{ $result['slots_count'] ?? 0 }} Slots Active &bull; {{ $result['bookings_count'] }} Bookings</span>
                     </div>
                     <div class="sm:col-span-2 rounded-xl border border-ivory-deep bg-white p-3.5">
                         <span class="block text-[10px] uppercase tracking-wider text-ink-subtle font-semibold">Existing Data Preserved</span>

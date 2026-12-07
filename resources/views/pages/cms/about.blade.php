@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', ($page->seo_title ?: 'About Us') . ' — Divine Astrology')
-@section('meta_description', $page->seo_description ?: 'Rooted in clarity. Guided by intention. Discover the story, mission, and vision of Divine Astrology.')
+@section('title', ($page->seo_title ?: 'About Us') . ' — Divine Aura')
+@section('meta_description', $page->seo_description ?: 'Rooted in clarity. Guided by intention. Discover the story, mission, and vision of Divine Aura.')
 
 @section('content')
     {{-- 1. Page Intro Banner (Soft Lavender Band) --}}
@@ -13,7 +13,7 @@
             <div class="mt-6">
                 <span class="eyebrow-label justify-center">
                     <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                    About Divine Astrology
+                    About Divine Aura
                 </span>
             </div>
             <h1 class="mt-3 font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-ink">A space to reconnect</h1>
@@ -23,51 +23,8 @@
         </div>
     </section>
 
-    {{-- 2. Founder Story (Warm Cream Band) --}}
-    <section class="bg-cream-band section-band">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-                <div class="lg:col-span-5">
-                    <div class="arch-frame-wrap arch-reveal">
-                        <div class="arch-frame-outline"></div>
-                        <div class="arch-frame-img shadow-luxury">
-                            <img src="{{ asset('images/founder-ankita.jpg') }}" alt="Ankita Garg — Founder, Divine Blessing" class="h-full w-full object-cover object-top">
-                        </div>
-                        <div class="arch-caption-card arch-caption-float">
-                            <p class="font-serif italic text-xl text-[#5B3A62]">Ankita Garg</p>
-                            <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A68249] mt-0.5">Founder, Divine Blessing</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-7">
-                    <span class="eyebrow-label">
-                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                        Meet Your Guide
-                    </span>
-                    <h2 class="mt-3 font-serif text-4xl sm:text-5xl font-medium leading-[1.12] text-ink">
-                        A compassionate heart.<br>
-                        A meaningful connection.
-                    </h2>
-                    <p class="mt-5 text-sm sm:text-base leading-relaxed text-ink-muted">
-                        Divine Astrology &amp; Divine Blessing is a space for thoughtful spiritual living, founded by Ankita Garg. Through ethically sourced natural crystals, authentic Rudraksha beads, and intention-led keepsakes, our focus is simple: to help you pause, reflect, and reconnect with what matters to you.
-                    </p>
-                    <p class="mt-4 text-sm sm:text-base leading-relaxed text-ink-muted">
-                        Every journey is personal. Every conversation begins with listening. Here, you are met with warmth, transparency, and an approach that keeps your own choices at the center.
-                    </p>
-                    <p class="mt-5 font-serif italic text-xl text-[#5B3A62]">With light &amp; intention</p>
-                    <div class="mt-6 flex flex-wrap gap-3">
-                        <a href="{{ route('certificates.index') }}" class="btn-secondary btn-shimmer px-5 py-2.5 text-xs font-semibold">
-                            View Verified Certificates &rarr;
-                        </a>
-                        <a href="{{ route('gallery.index') }}" class="btn-secondary btn-shimmer px-5 py-2.5 text-xs font-semibold">
-                            Sanctuary Gallery
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    {{-- 2. Founders 2-Column Grid (Ankita & Vippul Vasudeva) --}}
+    <x-founders-grid variant="about" />
 
     {{-- 3. Mission & Vision (Soft Lavender Band) --}}
     <section class="bg-lavender-band py-20">
@@ -123,7 +80,7 @@
             <div class="text-center max-w-2xl mx-auto mb-14">
                 <span class="eyebrow-label justify-center">
                     <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                    The Divine Astrology Difference
+                    The Divine Aura Difference
                 </span>
                 <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-ink">Guidance that feels personal</h2>
             </div>

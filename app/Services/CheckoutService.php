@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Mail\OrderAdminStockAlertMail;
+use App\Mail\OrderCustomerConfirmationMail;
 use App\Models\Address;
 use App\Models\Order;
 use App\Models\OrderItem;
@@ -11,8 +13,11 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Throwable;
 
 class CheckoutService extends BaseService
 {
@@ -135,12 +140,27 @@ class CheckoutService extends BaseService
                 'customer_notes' => $data['customer_notes'] ?? null,
             ]);
 
+            $stockReport = [];
+
             foreach ($summary['items'] as $cartItem) {
                 $product = $cartItem->product;
                 $variant = $cartItem->variant;
                 $unitPrice = $cartItem->live_unit_price;
 
                 $this->inventoryService->deductStock($product, $variant, $cartItem->quantity, $order);
+
+                $remainingStock = $variant
+                    ? (int) $variant->fresh()->stock_quantity
+                    : (int) $product->fresh()->stock_quantity;
+
+                $stockReport[] = [
+                    'name' => $product->name,
+                    'variant' => $variant?->name,
+                    'sku' => $variant ? $variant->sku : $product->sku,
+                    'ordered_qty' => $cartItem->quantity,
+                    'remaining_stock' => $remainingStock,
+                    'line_total' => round($unitPrice * $cartItem->quantity, 2),
+                ];
 
                 OrderItem::create([
                     'order_id' => $order->id,
@@ -169,9 +189,7 @@ class CheckoutService extends BaseService
                 'currency' => $order->currency,
                 'status' => 'pending',
                 'paid_at' => null,
-                'notes' => $data['payment_method'] === 'cod'
-                    ? 'Cash on Delivery selected at checkout.'
-                    : 'Awaiting manual payment verification by admin.',
+                'notes' => 'Awaiting manual payment verification by admin.',
             ]);
 
             PaymentTransaction::create([
@@ -185,7 +203,26 @@ class CheckoutService extends BaseService
 
             $this->cartService->clearCart($summary['cart']);
 
-            return $order->load(['items', 'payment']);
+            $loadedOrder = $order->load(['items', 'payment']);
+
+            DB::afterCommit(function () use ($loadedOrder, $stockReport) {
+                $adminEmail = trim((string) config('divine.admin_mail', 'infoharry@nimadtech.in'));
+
+                try {
+                    if (! empty($loadedOrder->customer_email)) {
+                        Mail::to($loadedOrder->customer_email)->send(new OrderCustomerConfirmationMail($loadedOrder));
+                    }
+                    if ($adminEmail !== '') {
+                        Mail::to($adminEmail)->send(new OrderAdminStockAlertMail($loadedOrder, $stockReport));
+                    }
+                } catch (Throwable $e) {
+                    Log::warning('Order notification email failed: ' . $e->getMessage(), [
+                        'order_number' => $loadedOrder->order_number,
+                    ]);
+                }
+            });
+
+            return $loadedOrder;
         });
     }
 

@@ -62,6 +62,7 @@ Route::delete('/cart/coupon', [CartController::class, 'removeCoupon'])->name('ca
 
 // Checkout, Order Success & Order Tracking (Guest + Logged-In)
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
+Route::get('/checkout/stock-check', [CheckoutController::class, 'stockCheck'])->name('checkout.stock-check');
 Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
 Route::get('/order-success/{token}', [CheckoutController::class, 'success'])->name('order.success');
 Route::get('/track-order', [CheckoutController::class, 'trackForm'])->name('order.track');
@@ -108,6 +109,7 @@ Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/certificates', [ShowcaseController::class, 'certificates'])->name('certificates.index');
 Route::get('/gallery', [ShowcaseController::class, 'gallery'])->name('gallery.index');
 
+Route::get('/consultation-slots', [BookingController::class, 'slotsByDate'])->name('booking.slots');
 Route::get('/book', [BookingController::class, 'create'])->name('booking.create');
 Route::post('/book', [BookingController::class, 'store'])->name('booking.store');
 Route::post('/ai-assistant/book', [BookingController::class, 'storeFromAssistant'])->name('assistant.book');

@@ -33,7 +33,7 @@ class CmsAndSeoTest extends TestCase
 
         $this->get('/contact-us')
             ->assertStatus(200)
-            ->assertSee('Contact Divine Astrology')
+            ->assertSee('Contact Divine Aura')
             ->assertSee('Install App Guide (Android &amp; iOS)', false)
             ->assertSee('Add to Home Screen')
             ->assertSee('919575370343')
@@ -113,8 +113,10 @@ class CmsAndSeoTest extends TestCase
     {
         $this->get('/book')
             ->assertStatus(200)
-            ->assertSee('A moment, just for you')
-            ->assertSee('Numerology Reading')
+            ->assertDontSee('A moment, just for you')
+            ->assertSee('Book Your Consultation')
+            ->assertSee('50 Min')
+            ->assertSee('1,100')
             ->assertSee('animations.css')
             ->assertSee('animations.js');
 

@@ -116,5 +116,20 @@ class DatabaseAndSetupTest extends TestCase
         $this->get('/crystal/selenite')->assertStatus(200)->assertSee('images/products/');
         $this->get('/shop?color=purple')->assertStatus(200)->assertSee('images/products/');
         $this->get('/gifting/corporate-gifts')->assertStatus(200)->assertSee('images/products/');
+
+        // Divine Aura Retail Price List, Multi Fluorite, Amazonite, 50gm/100gm tumbles & Consultation Slots synced
+        $this->assertDatabaseHas('products', ['name' => 'Multi Fluorite', 'price' => 950.00]);
+        $this->assertDatabaseHas('products', ['name' => 'Amazonite', 'price' => 1020.00]);
+        $this->assertDatabaseHas('products', ['name' => 'Rose Quartz Tumbles', 'price' => 399.00]);
+        $this->assertDatabaseHas('product_variants', ['name' => '50gm', 'price' => 399.00]);
+        $this->assertDatabaseHas('product_variants', ['name' => '100gm', 'price' => 749.00]);
+        $this->assertDatabaseHas('product_variants', ['name' => '50gm', 'price' => 299.00]); // Selenite 50gm
+        $this->assertDatabaseHas('product_variants', ['name' => '100gm', 'price' => 549.00]); // Selenite 100gm
+        $this->assertGreaterThanOrEqual(49, \App\Models\ConsultationSlot::count());
+
+        // Hidden header roots (By Color, Decor, Jewellery) are deactivated
+        $this->assertDatabaseHas('navigation_items', ['group_key' => 'color', 'is_active' => 0]);
+        $this->assertDatabaseHas('navigation_items', ['group_key' => 'decor', 'is_active' => 0]);
+        $this->assertDatabaseHas('navigation_items', ['group_key' => 'jewellery', 'is_active' => 0]);
     }
 }

@@ -11,9 +11,22 @@ use Illuminate\View\View;
 
 class ShippingMethodController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $methods = ShippingMethod::orderBy('sort_order')->paginate(20);
+        $query = ShippingMethod::orderBy('sort_order');
+
+        if ($search = trim((string) $request->input('q'))) {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('estimated_days', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('status')) {
+            $query->where('is_active', $request->input('status') === 'active');
+        }
+
+        $methods = $query->paginate(20)->withQueryString();
 
         return view('admin.shipping.index', compact('methods'));
     }

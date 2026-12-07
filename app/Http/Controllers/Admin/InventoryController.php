@@ -12,16 +12,28 @@ use Illuminate\View\View;
 
 class InventoryController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
         $lowStockProducts = Product::where('track_inventory', true)
             ->whereColumn('stock_quantity', '<=', 'low_stock_threshold')
             ->orderBy('stock_quantity')
             ->get();
 
-        $transactions = InventoryTransaction::with(['product', 'variant', 'order'])
-            ->latest()
-            ->paginate(25);
+        $txQuery = InventoryTransaction::with(['product', 'variant', 'order'])->latest();
+
+        if ($search = trim((string) $request->input('q'))) {
+            $txQuery->where(function ($q) use ($search) {
+                $q->where('note', 'like', "%{$search}%")
+                    ->orWhere('reason', 'like', "%{$search}%")
+                    ->orWhereHas('product', fn ($pq) => $pq->where('name', 'like', "%{$search}%")->orWhere('sku', 'like', "%{$search}%"));
+            });
+        }
+
+        if ($reason = trim((string) $request->input('reason'))) {
+            $txQuery->where('reason', $reason);
+        }
+
+        $transactions = $txQuery->paginate(25)->withQueryString();
 
         $products = Product::orderBy('name')->get(['id', 'name', 'sku', 'stock_quantity']);
 

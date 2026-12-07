@@ -27,10 +27,11 @@ class BookingController extends Controller
             });
         }
 
-        $bookings = $query->paginate(20)->withQueryString();
+        $bookings = $query->with('slot')->paginate(20)->withQueryString();
         $counts = [
             'all' => Enquiry::where('type', 'booking')->count(),
             'new' => Enquiry::where('type', 'booking')->where('status', 'new')->count(),
+            'confirmed' => Enquiry::where('type', 'booking')->where('status', 'confirmed')->count(),
             'in_review' => Enquiry::where('type', 'booking')->where('status', 'in_review')->count(),
             'resolved' => Enquiry::where('type', 'booking')->where('status', 'resolved')->count(),
         ];
@@ -43,7 +44,7 @@ class BookingController extends Controller
         abort_unless($booking->type === 'booking', 404);
 
         $validated = $request->validate([
-            'status' => ['required', 'in:new,in_review,resolved'],
+            'status' => ['required', 'in:new,confirmed,in_review,resolved'],
             'admin_notes' => ['nullable', 'string', 'max:2000'],
         ]);
 

@@ -4,9 +4,17 @@
 @section('page_title', 'Homepage Banners')
 
 @section('content')
-    <div class="flex justify-end mb-6">
-        <a href="{{ route('admin.banners.create') }}" class="btn-primary !py-2.5">+ Add Banner</a>
-    </div>
+    <x-admin-filter-bar
+        placeholder="Search banner title..."
+        :addUrl="route('admin.banners.create')"
+        addLabel="+ Add Banner"
+    >
+        <select name="placement" class="input-luxury !w-36 !py-2 text-xs">
+            <option value="">All Placements</option>
+            <option value="hero" @selected(request('placement') === 'hero')>Hero</option>
+            <option value="promo" @selected(request('placement') === 'promo')>Promo</option>
+        </select>
+    </x-admin-filter-bar>
     <div class="card-luxury overflow-x-auto">
         <table class="w-full text-sm text-left">
             <thead class="bg-ivory-soft text-xs uppercase text-ink-muted border-b border-ivory-deep">
