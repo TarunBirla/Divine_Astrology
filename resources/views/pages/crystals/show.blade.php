@@ -1,6 +1,29 @@
 @extends('layouts.app')
 
-@section('title', ($crystal->seo_title ?: $crystal->name . ' Crystal') . ' — Divine Aura')
+@section('title', ($crystal->seo_title ?: "{$crystal->name} Crystal Meaning, Chakra & Astrological Guide") . ' — Divine Aura')
+@section('meta_description', $crystal->seo_description ?: ($crystal->short_description ?: "Explore {$crystal->name} natural crystal properties, Chakra ({$crystal->chakra}), Element ({$crystal->element}), Astrological link ({$crystal->planet_association}), and authentic {$crystal->name} bracelets & stones at Divine Aura."))
+@section('meta_keywords', implode(', ', array_filter([
+    $crystal->name . ' crystal',
+    $crystal->name . ' benefits',
+    $crystal->chakra ? $crystal->chakra . ' Chakra' : null,
+    $crystal->element ? $crystal->element . ' Element' : null,
+    $crystal->planet_association,
+    'healing crystals astrology India',
+    'Divine Aura',
+])))
+
+@push('meta')
+    @php
+        $crystalLd = [
+            '@context' => 'https://schema.org',
+            '@type' => 'DefinedTerm',
+            'name' => $crystal->name . ' Crystal',
+            'description' => $crystal->short_description ?: $crystal->traditional_associations,
+            'inDefinedTermSet' => route('crystals.index'),
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($crystalLd, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
     <div class="bg-ivory-soft border-b border-ivory-deep py-12">

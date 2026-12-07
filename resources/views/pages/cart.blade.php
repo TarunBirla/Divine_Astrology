@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Shopping Bag — Divine Aura')
+@section('robots', 'noindex, nofollow')
 
 @section('content')
     @php $symbol = config('divine.currency_symbol', '₹'); @endphp

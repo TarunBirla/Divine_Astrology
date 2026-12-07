@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Checkout — Divine Aura')
+@section('robots', 'noindex, nofollow')
 
 @section('content')
     @php

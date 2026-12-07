@@ -1,0 +1,17 @@
+# Protect root sensitive files from direct HTTP access (Apache / cPanel)
+Options -Indexes
+
+<FilesMatch "^(\.env|\.git|composer\.(json|lock)|phpunit\.xml|artisan|package.*\.json|README\.md|DEPLOYMENT\.md|vendor\.zip)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(vendor|storage|database|bootstrap|config|resources|routes|tests|app)/ - [F,L]
+</IfModule>

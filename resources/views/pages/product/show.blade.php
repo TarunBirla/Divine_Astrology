@@ -1,27 +1,59 @@
 @extends('layouts.app')
 
 @section('title', ($product->seo_title ?: $product->name) . ' — Divine Aura')
-@section('meta_description', $product->seo_description ?: $product->short_description)
+@section('meta_description', $product->seo_description ?: ($product->short_description ?: "Buy authentic {$product->name} at Divine Aura. Ethically sourced natural crystal cleansed before dispatch."))
+@section('meta_keywords', implode(', ', array_filter([
+    $product->name,
+    $product->category?->name,
+    $product->material,
+    $product->color ? $product->color . ' Crystal' : null,
+    $product->crystals->pluck('name')->implode(', '),
+    $product->meanings->pluck('name')->implode(', '),
+    'Divine Aura crystals India',
+])))
+@section('og_type', 'product')
+@section('og_image', $product->images->first()?->url ?: asset('images/newlogo.png'))
 
 @push('meta')
     @php
-        $productLd = [
+        $jsonFlags = JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
+        $productLd = array_filter([
             '@context' => 'https://schema.org/',
             '@type' => 'Product',
             'name' => $product->name,
             'sku' => $product->sku,
+            'image' => $product->images->pluck('url')->values()->all(),
             'description' => $product->short_description ?: $product->name,
+            'category' => $product->category?->name,
+            'material' => $product->material,
+            'color' => $product->color,
             'brand' => ['@type' => 'Brand', 'name' => 'Divine Aura'],
+            'aggregateRating' => $product->reviews_count > 0 ? [
+                '@type' => 'AggregateRating',
+                'ratingValue' => (string) ($product->rating_average ?: 4.9),
+                'reviewCount' => (int) $product->reviews_count,
+            ] : null,
             'offers' => [
                 '@type' => 'Offer',
                 'priceCurrency' => config('divine.currency', 'INR'),
                 'price' => (string) $product->price,
+                'itemCondition' => 'https://schema.org/NewCondition',
                 'availability' => $product->stock_quantity > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
                 'url' => route('product.show', $product->slug),
             ],
+        ]);
+        $breadcrumbLd = [
+            '@context' => 'https://schema.org',
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => array_values(array_filter([
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'Shop', 'item' => route('shop')],
+                ['@type' => 'ListItem', 'position' => 3, 'name' => $product->name, 'item' => route('product.show', $product->slug)],
+            ])),
         ];
     @endphp
-    <script type="application/ld+json">{!! json_encode($productLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    <script type="application/ld+json">{!! json_encode($productLd, $jsonFlags) !!}</script>
+    <script type="application/ld+json">{!! json_encode($breadcrumbLd, $jsonFlags) !!}</script>
 @endpush
 
 @section('content')

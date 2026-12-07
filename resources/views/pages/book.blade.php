@@ -1,7 +1,26 @@
 @extends('layouts.app')
 
-@section('title', 'Book a Consultation — Divine Aura')
-@section('meta_description', 'Choose your preferred consultation date and 50-minute time slot with Divine Aura.')
+@section('title', 'Book Astrology & Crystal Consultation (50 Min • ₹1,100) — Divine Aura')
+@section('meta_description', 'Schedule your 50-minute 1-on-1 astrology, numerology, tarot, and crystal wellness consultation slot online with Divine Aura.')
+@section('meta_keywords', 'book astrology consultation India, crystal healing session, Lal Kitab astrologer consultation, numerology reading, Divine Aura booking')
+
+@push('meta')
+    @php
+        $serviceLd = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Service',
+            'name' => '50-Minute Astrology & Crystal Wellness Consultation',
+            'provider' => ['@type' => 'Organization', 'name' => 'Divine Aura'],
+            'areaServed' => 'IN',
+            'offers' => [
+                '@type' => 'Offer',
+                'priceCurrency' => 'INR',
+                'price' => (string) ($defaultFee ?? 1100),
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($serviceLd, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
     <section

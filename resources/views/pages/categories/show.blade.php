@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
-@section('title', ($category->seo_title ?: $category->name) . ' — Divine Aura')
+@section('title', ($category->seo_title ?: "{$category->name} — Authentic Healing Crystals") . ' — Divine Aura')
+@section('meta_description', $category->seo_description ?: ($category->description ?: "Shop ethically sourced {$category->name} crystals and spiritual creations at Divine Aura."))
+@section('meta_keywords', "{$category->name}, healing crystals India, spiritual jewelry, Rudraksha, Divine Aura")
 
 @section('content')
     <div class="bg-ivory-soft border-b border-ivory-deep py-12">

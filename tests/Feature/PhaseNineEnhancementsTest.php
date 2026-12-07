@@ -297,4 +297,70 @@ class PhaseNineEnhancementsTest extends TestCase
             return $mail->stockReport[0]['remaining_stock'] === 3;
         });
     }
+
+    public function test_security_hardening_and_astrology_crystal_seo_schemas(): void
+    {
+        // 1. Security headers + CSP + Permissions Policy
+        $home = $this->get('/');
+        $home->assertStatus(200)
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
+            ->assertHeader('X-XSS-Protection', '1; mode=block')
+            ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+            ->assertHeader('Cross-Origin-Opener-Policy', 'same-origin')
+            ->assertHeader('Content-Security-Policy');
+
+        // 2. Astrology & Crystals SEO Metadata & JSON-LD Schemas
+        $home->assertSee('application/ld+json', false)
+            ->assertSee('"@type":"Store"', false)
+            ->assertSee('"@type":"WebSite"', false)
+            ->assertSee('meta name="keywords"', false)
+            ->assertSee('twitter:card');
+
+        $this->get('/crystal/pyrite')
+            ->assertStatus(200)
+            ->assertSee('Pyrite Crystal Meaning')
+            ->assertSee('"@type":"DefinedTerm"', false);
+
+        $this->get('/book')
+            ->assertStatus(200)
+            ->assertSee('"@type":"Service"', false);
+
+        $this->get('/sitemap.xml')
+            ->assertStatus(200)
+            ->assertSee('/book');
+
+        // 3. Inactive users are blocked from Customer & Admin login/routes
+        $suspendedUser = User::create([
+            'name' => 'Suspended User',
+            'email' => 'suspended@example.com',
+            'phone' => '9876543299',
+            'password' => Hash::make('Password@123'),
+            'is_admin' => true,
+            'is_active' => false,
+        ]);
+
+        $this->post('/admin/login', [
+            'email' => 'suspended@example.com',
+            'password' => 'Password@123',
+        ])->assertSessionHasErrors('email');
+
+        $this->actingAs($suspendedUser)->get('/admin')->assertStatus(403);
+
+        // 4. Stored XSS payload in booking quick-view is safely base64-encoded (not raw JS/HTML in onclick)
+        $this->post('/book', [
+            'preferred_date' => now()->addDays(4)->format('Y-m-d'),
+            'name' => 'Test" onclick="alert(1)',
+            'email' => 'xss@example.com',
+            'phone' => '9876543211',
+            'message' => '<script>alert(1)</script>',
+            'consent' => '1',
+        ])->assertRedirect('/book');
+
+        $admin = User::where('email', config('divine.installation.default_admin_email'))->firstOrFail();
+        $this->actingAs($admin)->get('/admin/bookings')
+            ->assertStatus(200)
+            ->assertDontSee('<script>alert(1)</script>', false)
+            ->assertSee('data-aqv=', false);
+    }
 }

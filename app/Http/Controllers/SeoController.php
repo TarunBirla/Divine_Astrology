@@ -18,6 +18,7 @@ class SeoController extends Controller
         $urls = collect([
             ['loc' => route('home'), 'priority' => '1.0'],
             ['loc' => route('shop'), 'priority' => '0.9'],
+            ['loc' => route('booking.create'), 'priority' => '0.9'],
             ['loc' => route('categories.index'), 'priority' => '0.8'],
             ['loc' => route('meanings.index'), 'priority' => '0.8'],
             ['loc' => route('crystals.index'), 'priority' => '0.8'],
@@ -50,7 +51,7 @@ class SeoController extends Controller
             $urls->push(['loc' => url('/' . $pg->slug), 'lastmod' => $pg->updated_at->toAtomString(), 'priority' => '0.5']);
         });
 
-        $xml = view('seo.sitemap', ['urls' => $urls])->render();
+        $xml = view('seo.sitemap', ['urls' => $urls->unique('loc')->values()])->render();
 
         return response($xml, 200, ['Content-Type' => 'application/xml']);
     }

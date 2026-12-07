@@ -156,6 +156,17 @@
     </div>
 
     <script>
+        window.openAdminQuickViewFromEl = function (el) {
+            try {
+                const b64 = el.getAttribute('data-aqv') || '';
+                const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+                const jsonStr = new TextDecoder().decode(bytes);
+                window.openAdminQuickView(JSON.parse(jsonStr));
+            } catch (e) {
+                console.error('Failed to open quick view', e);
+            }
+        };
+
         window.openAdminQuickView = function (data) {
             const modal = document.getElementById('adminQuickViewModal');
             document.getElementById('aqvTitle').textContent = data.title || 'Record Details';

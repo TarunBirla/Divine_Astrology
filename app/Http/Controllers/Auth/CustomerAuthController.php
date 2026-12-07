@@ -40,7 +40,16 @@ class CustomerAuthController extends Controller
         }
 
         $request->session()->regenerate();
-        $this->cartService->mergeGuestCartToUser(Auth::user(), $guestToken);
+        $user = Auth::user();
+        if (! ($user->is_active ?? true)) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return back()->withErrors(['email' => 'Your account has been suspended. Please contact support.']);
+        }
+
+        $this->cartService->mergeGuestCartToUser($user, $guestToken);
 
         return redirect()->intended(route('account.dashboard'));
     }

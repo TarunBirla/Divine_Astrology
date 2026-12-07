@@ -16,7 +16,7 @@
             <tbody class="divide-y divide-ivory-deep/60">
                 @forelse ($reviews as $r)
                     @php
-                        $reviewPreview = json_encode([
+                        $reviewPreview = [
                             'title' => $r->product?->name ?? 'Product Review',
                             'subtitle' => 'By ' . $r->reviewer_name . ' • Rating ' . $r->rating . '/5',
                             'badge' => $r->is_approved ? 'Approved' : 'Pending Moderation',
@@ -25,7 +25,7 @@
                                 ['label' => 'Rating', 'value' => $r->rating . ' / 5'],
                             ],
                             'body' => $r->comment,
-                        ]);
+                        ];
                     @endphp
                     <tr>
                         <td class="px-5 py-3 font-medium text-celestial">{{ $r->product?->name }}</td>
@@ -35,7 +35,7 @@
                         <td class="px-5 py-3"><x-badge variant="{{ $r->is_approved ? 'sage' : 'gold' }}">{{ $r->is_approved ? 'Approved' : 'Pending' }}</x-badge></td>
                         <td class="px-5 py-3 text-right whitespace-nowrap">
                             <x-admin-actions
-                                viewOnclick="window.openAdminQuickView({{ $reviewPreview }})"
+                                :viewData="$reviewPreview"
                                 viewTitle="Read Full Review"
                                 :deleteUrl="route('admin.reviews.destroy', $r)"
                                 confirmText="Delete this review?"

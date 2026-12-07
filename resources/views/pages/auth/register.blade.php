@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Create Account — Divine Aura')
+@section('robots', 'noindex, nofollow')
 
 @section('content')
     <div class="max-w-md mx-auto px-4 py-16">

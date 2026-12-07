@@ -38,12 +38,12 @@ class AuthController extends Controller
         $isAdmin = (bool) ($user->is_admin ?? false)
             || (method_exists($user, 'hasAnyRole') && $user->hasAnyRole(['super-admin', 'admin', 'manager', 'staff']));
 
-        if (! $isAdmin) {
+        if (! $isAdmin || ! ($user->is_active ?? true)) {
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return back()->withErrors(['email' => 'This account does not have admin privileges.']);
+            return back()->withErrors(['email' => 'This account is inactive or lacks admin privileges.']);
         }
 
         return redirect()->intended(route('admin.dashboard'));

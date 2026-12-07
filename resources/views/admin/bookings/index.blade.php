@@ -46,7 +46,7 @@
             <tbody class="divide-y divide-ivory-deep/60">
                 @forelse ($bookings as $booking)
                     @php
-                        $bookingPreview = json_encode([
+                        $bookingPreview = [
                             'title' => $booking->name,
                             'subtitle' => ($booking->resolved_practice ?? 'Consultation') . ' • Requested ' . $booking->created_at->format('d M Y, h:i A'),
                             'badge' => $booking->status === 'resolved' ? 'Confirmed / Resolved' : ucfirst(str_replace('_', ' ', $booking->status)),
@@ -60,7 +60,7 @@
                                 $booking->resolved_notes ? "Client Notes:\n" . $booking->resolved_notes : null,
                                 $booking->admin_notes ? "Admin Notes / Session Link:\n" . $booking->admin_notes : null,
                             ])->filter()->implode("\n\n"),
-                        ]);
+                        ];
                     @endphp
                     <tr class="align-top">
                         <td class="px-5 py-3.5">
@@ -100,7 +100,7 @@
                         </td>
                         <td class="px-5 py-3.5 text-right whitespace-nowrap">
                             <x-admin-actions
-                                viewOnclick="window.openAdminQuickView({{ $bookingPreview }})"
+                                :viewData="$bookingPreview"
                                 viewTitle="View Full Booking"
                             />
                         </td>

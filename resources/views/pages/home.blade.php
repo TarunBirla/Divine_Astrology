@@ -1,6 +1,37 @@
 @extends('layouts.app')
 
-@section('title', 'Divine Aura — Sacred Guidance, Crystals & Mindful Living')
+@section('title', 'Divine Aura — Authentic Healing Crystals, Rudraksha & Astrology Consultations')
+@section('meta_description', 'Shop 100% natural, ethically sourced healing crystals, Pyrite, Rose Quartz, Amethyst, Nepalese Rudraksha & crystal gifting or book a 50-minute consultation at Divine Aura.')
+@section('meta_keywords', 'Divine Aura, healing crystals India, crystal bracelets, Pyrite bracelet, Rose Quartz, Amethyst geode, Rudraksha mala, Lal Kitab astrology, crystal wellness consultation, Ankita, Vippul Vasudeva')
+
+@push('meta')
+    @php
+        $jsonFlags = JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
+        $orgLd = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Store',
+            'name' => 'Divine Aura',
+            'alternateName' => 'Divine Aura — Wear Your Energy',
+            'url' => route('home'),
+            'logo' => asset('images/newlogo.png'),
+            'telephone' => '+91-95753-70343',
+            'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Jaipur & Mumbai', 'addressCountry' => 'IN'],
+        ];
+        $siteLd = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebSite',
+            'name' => 'Divine Aura',
+            'url' => route('home'),
+            'potentialAction' => [
+                '@type' => 'SearchAction',
+                'target' => route('shop') . '?q={search_term_string}',
+                'query-input' => 'required name=search_term_string',
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($orgLd, $jsonFlags) !!}</script>
+    <script type="application/ld+json">{!! json_encode($siteLd, $jsonFlags) !!}</script>
+@endpush
 
 @section('content')
     @php

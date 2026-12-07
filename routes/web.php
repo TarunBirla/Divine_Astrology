@@ -24,11 +24,11 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::post('/newsletter/subscribe', [HomeController::class, 'subscribeNewsletter'])->name('newsletter.subscribe');
+Route::post('/newsletter/subscribe', [HomeController::class, 'subscribeNewsletter'])->middleware('throttle:10,1')->name('newsletter.subscribe');
 
 // Shop & Live Search
 Route::get('/shop', [ShopController::class, 'index'])->name('shop');
-Route::get('/search/suggestions', [ShopController::class, 'suggestions'])->name('search.suggestions');
+Route::get('/search/suggestions', [ShopController::class, 'suggestions'])->middleware('throttle:60,1')->name('search.suggestions');
 
 // Category Discovery
 Route::get('/shop-by-category', [CatalogDiscoveryController::class, 'categories'])->name('categories.index');
@@ -45,7 +45,7 @@ Route::get('/crystal/{slug}', [CatalogDiscoveryController::class, 'showCrystal']
 // Gifting & Bulk Corporate Enquiry
 Route::get('/gifting', [CatalogDiscoveryController::class, 'gifting'])->name('gifting.index');
 Route::get('/gifting/{slug}', [CatalogDiscoveryController::class, 'showGifting'])->name('gifting.show');
-Route::post('/gifting/enquiry', [CatalogDiscoveryController::class, 'submitBulkGiftingEnquiry'])->name('gifting.enquiry');
+Route::post('/gifting/enquiry', [CatalogDiscoveryController::class, 'submitBulkGiftingEnquiry'])->middleware('throttle:5,1')->name('gifting.enquiry');
 
 // Product Detail & Quick View
 Route::get('/product/{slug}', [ProductController::class, 'show'])->name('product.show');
@@ -54,30 +54,30 @@ Route::get('/products/{slug}/quick-view', [ProductController::class, 'quickView'
 // Cart (Guest + Logged-In)
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 Route::get('/cart/drawer', [CartController::class, 'drawer'])->name('cart.drawer');
-Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
-Route::patch('/cart/items/{item}', [CartController::class, 'updateItem'])->name('cart.items.update');
-Route::delete('/cart/items/{item}', [CartController::class, 'removeItem'])->name('cart.items.remove');
-Route::post('/cart/coupon', [CartController::class, 'applyCoupon'])->name('cart.coupon.apply');
-Route::delete('/cart/coupon', [CartController::class, 'removeCoupon'])->name('cart.coupon.remove');
+Route::post('/cart/add', [CartController::class, 'add'])->middleware('throttle:60,1')->name('cart.add');
+Route::patch('/cart/items/{item}', [CartController::class, 'updateItem'])->middleware('throttle:60,1')->name('cart.items.update');
+Route::delete('/cart/items/{item}', [CartController::class, 'removeItem'])->middleware('throttle:60,1')->name('cart.items.remove');
+Route::post('/cart/coupon', [CartController::class, 'applyCoupon'])->middleware('throttle:20,1')->name('cart.coupon.apply');
+Route::delete('/cart/coupon', [CartController::class, 'removeCoupon'])->middleware('throttle:20,1')->name('cart.coupon.remove');
 
 // Checkout, Order Success & Order Tracking (Guest + Logged-In)
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
-Route::get('/checkout/stock-check', [CheckoutController::class, 'stockCheck'])->name('checkout.stock-check');
-Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+Route::get('/checkout/stock-check', [CheckoutController::class, 'stockCheck'])->middleware('throttle:60,1')->name('checkout.stock-check');
+Route::post('/checkout', [CheckoutController::class, 'store'])->middleware('throttle:15,1')->name('checkout.store');
 Route::get('/order-success/{token}', [CheckoutController::class, 'success'])->name('order.success');
 Route::get('/track-order', [CheckoutController::class, 'trackForm'])->name('order.track');
-Route::post('/track-order', [CheckoutController::class, 'trackSearch'])->name('order.track.search');
+Route::post('/track-order', [CheckoutController::class, 'trackSearch'])->middleware('throttle:15,1')->name('order.track.search');
 
 // Customer Authentication
 Route::middleware('guest')->group(function () {
     Route::get('/login', [CustomerAuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [CustomerAuthController::class, 'login'])->middleware('throttle:10,1')->name('login.submit');
     Route::get('/register', [CustomerAuthController::class, 'showRegister'])->name('register');
-    Route::post('/register', [CustomerAuthController::class, 'register'])->name('register.submit');
+    Route::post('/register', [CustomerAuthController::class, 'register'])->middleware('throttle:5,1')->name('register.submit');
     Route::get('/forgot-password', [CustomerAuthController::class, 'showForgotPassword'])->name('password.request');
-    Route::post('/forgot-password', [CustomerAuthController::class, 'sendResetLink'])->name('password.email');
+    Route::post('/forgot-password', [CustomerAuthController::class, 'sendResetLink'])->middleware('throttle:5,1')->name('password.email');
     Route::get('/reset-password/{token}', [CustomerAuthController::class, 'showResetPassword'])->name('password.reset');
-    Route::post('/reset-password', [CustomerAuthController::class, 'resetPassword'])->name('password.update');
+    Route::post('/reset-password', [CustomerAuthController::class, 'resetPassword'])->middleware('throttle:5,1')->name('password.update');
 });
 
 // Logged-In Customer Account & Wishlist
@@ -99,7 +99,7 @@ Route::middleware('auth')->group(function () {
 });
 
 // Product Reviews
-Route::post('/product/{product}/reviews', [ReviewController::class, 'store'])->name('product.reviews.store');
+Route::post('/product/{product}/reviews', [ReviewController::class, 'store'])->middleware('throttle:5,1')->name('product.reviews.store');
 
 // Blog & Editorial
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
@@ -111,11 +111,11 @@ Route::get('/gallery', [ShowcaseController::class, 'gallery'])->name('gallery.in
 
 Route::get('/consultation-slots', [BookingController::class, 'slotsByDate'])->name('booking.slots');
 Route::get('/book', [BookingController::class, 'create'])->name('booking.create');
-Route::post('/book', [BookingController::class, 'store'])->name('booking.store');
-Route::post('/ai-assistant/book', [BookingController::class, 'storeFromAssistant'])->name('assistant.book');
+Route::post('/book', [BookingController::class, 'store'])->middleware('throttle:10,1')->name('booking.store');
+Route::post('/ai-assistant/book', [BookingController::class, 'storeFromAssistant'])->middleware('throttle:10,1')->name('assistant.book');
 
 Route::get('/contact-us', [PageController::class, 'contact'])->name('contact');
-Route::post('/contact-us', [PageController::class, 'submitContact'])->name('contact.submit');
+Route::post('/contact-us', [PageController::class, 'submitContact'])->middleware('throttle:5,1')->name('contact.submit');
 
 Route::get('/about-us', [PageController::class, 'show'])->defaults('slug', 'about-us')->name('pages.about');
 Route::get('/faq', [PageController::class, 'show'])->defaults('slug', 'faq')->name('pages.faq');

@@ -25,8 +25,14 @@ class AdminAuthMiddleware
         $hasAdminAccess = (bool) ($user->is_admin ?? false)
             || (method_exists($user, 'hasAnyRole') && $user->hasAnyRole(['super-admin', 'admin', 'manager', 'staff']));
 
-        if (! $hasAdminAccess) {
-            abort(403, 'Unauthorized: Admin access required.');
+        if (! $hasAdminAccess || ! ($user->is_active ?? true)) {
+            if (Auth::check() && ! ($user->is_active ?? true)) {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+            }
+
+            abort(403, 'Unauthorized: Active admin access required.');
         }
 
         return $next($request);

@@ -5,14 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Divine Aura — Authentic Crystals, Rudraksha & Spiritual Luxury')</title>
-    <meta name="description" content="@yield('meta_description', 'Discover ethically sourced healing crystals, Rudraksha, crystal bracelets, spiritual jewelry, and thoughtful gifting at Divine Aura.')">
+    <title>@yield('title', 'Divine Aura — Authentic Crystals, Rudraksha & Astrology Consultations')</title>
+    <meta name="description" content="@yield('meta_description', 'Shop ethically sourced healing crystals, natural crystal bracelets, Nepalese Rudraksha, and book Lal Kitab astrology & crystal wellness consultations at Divine Aura.')">
+    <meta name="keywords" content="@yield('meta_keywords', 'Divine Aura, healing crystals India, crystal bracelets, Pyrite bracelet, Rose Quartz, Amethyst cluster, Rudraksha mala, Lal Kitab astrology, crystal healing consultation')">
+    <meta name="robots" content="@yield('robots', 'index, follow')">
     <link rel="canonical" href="@yield('canonical', url()->current())">
     <meta property="og:site_name" content="Divine Aura">
-    <meta property="og:title" content="@yield('title', 'Divine Aura — Authentic Crystals, Rudraksha & Spiritual Luxury')">
-    <meta property="og:description" content="@yield('meta_description', 'Discover ethically sourced healing crystals, Rudraksha, crystal bracelets, spiritual jewelry, and thoughtful gifting at Divine Aura.')">
+    <meta property="og:title" content="@yield('title', 'Divine Aura — Authentic Crystals, Rudraksha & Astrology Consultations')">
+    <meta property="og:description" content="@yield('meta_description', 'Shop ethically sourced healing crystals, natural crystal bracelets, Nepalese Rudraksha, and book Lal Kitab astrology & crystal wellness consultations at Divine Aura.')">
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="@yield('og_image', asset('images/newlogo.png'))">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('title', 'Divine Aura — Authentic Crystals, Rudraksha & Astrology Consultations')">
+    <meta name="twitter:description" content="@yield('meta_description', 'Ethically sourced healing crystals, crystal bracelets, Rudraksha, and consultations by Ankita at Divine Aura.')">
+    <meta name="twitter:image" content="@yield('og_image', asset('images/newlogo.png'))">
     <meta name="theme-color" content="#4A2852">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -565,7 +572,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
                 <div>
                     <div class="flex items-center gap-3">
-                        <img src="{{ asset('images/newlogo.png') }}" alt="Divine Aura — Wear Your Energy" class="h-12 w-auto max-w-[200px] rounded-xl bg-white/95 px-2.5 py-1 object-contain border border-[#C8A46B]/50 shrink-0">
+                        <img src="{{ asset('images/newlogo.png') }}" alt="Divine Aura — Wear Your Energy" class="h-12 w-auto max-w-[200px] rounded-xl  px-2.5 py-1 object-contain   shrink-0">
                     </div>
                     <p class="mt-4 text-sm leading-relaxed text-white/80">
                         Thoughtfully curated crystals, Rudraksha beads, spiritual jewelry, and meaningful gift hampers designed to bring serenity and intention into everyday life.
