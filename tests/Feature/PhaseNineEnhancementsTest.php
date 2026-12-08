@@ -182,8 +182,9 @@ class PhaseNineEnhancementsTest extends TestCase
 
         $this->get('/about-us')
             ->assertStatus(200)
-            ->assertSee('Ankita')
-            ->assertSee('Vippul Vasudeva');
+            ->assertSee('Ankita Garg')
+            ->assertSee('Vippul Vasudeva')
+            ->assertSee('Co-Founder &amp; CEO', false);
 
         $this->get('/certificates')
             ->assertStatus(200)
@@ -212,7 +213,7 @@ class PhaseNineEnhancementsTest extends TestCase
         $slot = \App\Models\ConsultationSlot::create([
             'slot_date' => $slotDate,
             'start_time' => '11:00 AM',
-            'duration_minutes' => 50,
+            'duration_minutes' => 40,
             'price' => 1100.00,
             'is_booked' => false,
             'is_active' => true,
@@ -393,14 +394,16 @@ class PhaseNineEnhancementsTest extends TestCase
             }
         }
 
-        // Homepage uses responsive thumbnails & zero skipped <h4> footer jumps
+        // Homepage uses responsive thumbnails, larger mobile brand logo, & zero skipped <h4> footer jumps
         $this->get('/')
             ->assertStatus(200)
             ->assertDontSee('<h4', false)
+            ->assertSee('Ankita Garg')
+            ->assertSee('site-brand-logo')
             ->assertSee('newlogo-sm.png')
             ->assertSee('thumbs/hero-crystals-480.jpg')
             ->assertSee('thumbs/sanctuary-ritual-480.jpg')
-            ->assertSee('thumbs/founders/ankita-192.jpg')
-            ->assertSee('thumbs/founders/vippul-192.jpg');
+            ->assertSee('thumbs/founders/ankita-320.jpg')
+            ->assertSee('thumbs/founders/vippul-320.jpg');
     }
 }

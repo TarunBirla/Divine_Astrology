@@ -110,7 +110,7 @@ function divineAssistant(config) {
                 id: this.nextMsgId++,
                 sender: 'bot',
                 showBookingWidget: true,
-                text: 'Namaste! Choose your date and available 50-min consultation slot (₹1,100) below:',
+                text: 'Namaste! Choose your date and available slot (40-min ₹1,100 or 10-min Crystal Consultation ₹250) below:',
             });
             this.fetchDateSlots();
             this.scrollToBottom();
@@ -152,7 +152,7 @@ function divineAssistant(config) {
             }
             this.fetchDateSlots();
             this.pushUser('Book Consultation');
-            this.pushBot('Select your preferred date and available 50-min slot (₹1,100):', {
+            this.pushBot('Select your preferred date and available slot (40-min ₹1,100 or 10-min Crystal ₹250):', {
                 showBookingWidget: true,
             });
         },
@@ -327,7 +327,7 @@ function divineAssistant(config) {
                 return;
             }
 
-            this.pushBot('Select your preferred date and available 50-min consultation slot below:', {
+            this.pushBot('Select your preferred date and available consultation slot below:', {
                 showBookingWidget: true,
             });
             this.bookingCardStep = 'schedule';

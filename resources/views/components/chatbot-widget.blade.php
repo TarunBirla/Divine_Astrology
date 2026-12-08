@@ -126,19 +126,40 @@
                             </div>
                         </template>
 
-                        {{-- Embedded Consultation Slot Booking Widget (50 Min / ₹1,100) --}}
+                        {{-- Embedded Consultation Slot Booking Widget (40 Min ₹1,100 & 10 Min Crystal ₹250) --}}
                         <template x-if="msg.showBookingWidget">
                             <div class="mt-3 pt-3 border-t border-[#EFE8F5]">
                                 <div class="flex items-center justify-between mb-2">
-                                    <span class="font-serif text-sm font-semibold text-[#4A2852]">Book Consultation (50 Min)</span>
-                                    <span class="text-[10px] font-semibold text-[#A68249]">₹1,100</span>
+                                    <span class="font-serif text-sm font-semibold text-[#4A2852]">Book Consultation</span>
+                                    <span class="text-[10px] font-semibold text-[#A68249]" x-text="(form.consultation_plan === 'crystal_10' ? '10 Min' : '40 Min') + ' • ₹' + (form.consultation_plan === 'crystal_10' ? '250' : '1,100')"></span>
                                 </div>
 
-                                {{-- Step 1: Date & Time Slot --}}
+                                {{-- Step 1: Plan, Date & Time Slot --}}
                                 <div x-show="bookingCardStep === 'schedule'" class="space-y-3">
                                     <div class="flex items-center justify-between">
                                         <p class="text-[11px] font-semibold uppercase tracking-wider text-[#A68249]">Step 1 of 2 &bull; Date &amp; Slot</p>
-                                        <span class="text-[11px] font-semibold text-[#5B3A62]">50 Min &bull; ₹1,100</span>
+                                        <span class="text-[11px] font-semibold text-[#5B3A62]" x-text="(form.consultation_plan === 'crystal_10' ? '10 Min' : '40 Min') + ' • ₹' + (form.consultation_plan === 'crystal_10' ? '250' : '1,100')"></span>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-1.5">
+                                        <button
+                                            type="button"
+                                            @click="selectPlan('personal_40')"
+                                            :class="form.consultation_plan === 'personal_40' ? 'ai-slot-pill is-selected' : 'ai-slot-pill'"
+                                            class="text-left"
+                                        >
+                                            <span class="block text-[11px] font-semibold">40 Min Astrology</span>
+                                            <span class="text-[10px] opacity-85">₹1,100</span>
+                                        </button>
+                                        <button
+                                            type="button"
+                                            @click="selectPlan('crystal_10')"
+                                            :class="form.consultation_plan === 'crystal_10' ? 'ai-slot-pill is-selected' : 'ai-slot-pill'"
+                                            class="text-left"
+                                        >
+                                            <span class="block text-[11px] font-semibold">10 Min Crystal</span>
+                                            <span class="text-[10px] opacity-85">₹250</span>
+                                        </button>
                                     </div>
 
                                     <div>
@@ -148,7 +169,7 @@
 
                                     <div>
                                         <div class="flex items-center justify-between mb-1.5">
-                                            <label class="block text-[11px] font-semibold text-ink-muted">Available Slots (50 Min &bull; ₹1,100)</label>
+                                            <label class="block text-[11px] font-semibold text-ink-muted" x-text="'Available Slots (' + (form.consultation_plan === 'crystal_10' ? '10 Min • ₹250' : '40 Min • ₹1,100') + ')'"></label>
                                             <span x-show="loadingDateSlots" class="text-[10px] text-[#A68249]">Loading...</span>
                                         </div>
 
@@ -165,7 +186,7 @@
                                                         class="flex items-center justify-between gap-1 text-left"
                                                     >
                                                         <span x-text="slot.start_time"></span>
-                                                        <span class="text-[10px]" x-text="slot.is_booked ? 'Booked' : ('₹' + Number(slot.price).toLocaleString('en-IN'))"></span>
+                                                        <span class="text-[10px]" x-text="slot.is_booked ? 'Booked' : ('₹' + Number(form.consultation_plan === 'crystal_10' ? 250 : slot.price).toLocaleString('en-IN'))"></span>
                                                     </button>
                                                 </template>
                                             </div>
@@ -202,7 +223,7 @@
                                     </div>
 
                                     <div class="rounded-lg bg-lavender-band/70 px-3 py-2 text-[11px] text-[#5B3A62] font-medium">
-                                        <span x-text="form.preferred_date"></span> &bull; <span x-text="form.preferred_time"></span> &bull; ₹1,100
+                                        <span x-text="form.preferred_date"></span> &bull; <span x-text="form.preferred_time"></span> &bull; ₹<span x-text="form.consultation_plan === 'crystal_10' ? '250' : '1,100'"></span>
                                     </div>
 
                                     <input type="text" x-model="form.name" placeholder="Full Name *" class="input-luxury !py-1.5 !text-xs w-full">
@@ -221,7 +242,7 @@
                                         :disabled="bookingSubmitting"
                                         class="btn-primary w-full justify-center !py-2 text-xs"
                                     >
-                                        <span x-text="bookingSubmitting ? 'Booking Slot...' : 'Confirm & Book Consultation (₹1,100) ✓'"></span>
+                                        <span x-text="bookingSubmitting ? 'Booking Slot...' : ('Confirm & Book Consultation (₹' + (form.consultation_plan === 'crystal_10' ? '250' : '1,100') + ') ✓')"></span>
                                     </button>
                                 </div>
 

@@ -42,7 +42,9 @@ class CmsAndSeoTest extends TestCase
             ->assertSee('floating-right-dock')
             ->assertSee('floating-pwa-btn')
             ->assertSee('AI Assistant')
-            ->assertSee('Book Consultation (50 Min)')
+            ->assertSee('40 Min Astrology')
+            ->assertSee('10 Min Crystal')
+            ->assertDontSee('Book Consultation (50 Min)')
             ->assertSee('Step 1 of 2 &bull; Date &amp; Slot', false)
             ->assertDontSee('Find Right Crystal')
             ->assertSee('manifest.webmanifest');
@@ -116,13 +118,19 @@ class CmsAndSeoTest extends TestCase
         $this->get('/book')
             ->assertStatus(200)
             ->assertDontSee('A moment, just for you')
+            ->assertDontSee('50 Min')
+            ->assertDontSee('50-minute')
             ->assertSee('Book Your Consultation')
-            ->assertSee('50 Min')
+            ->assertSee('40 Min')
             ->assertSee('1,100')
+            ->assertSee('Crystal Consultation')
+            ->assertSee('10 Min')
+            ->assertSee('250')
             ->assertSee('animations.css')
             ->assertSee('animations.js');
 
         $this->post('/book', [
+            'consultation_plan' => 'personal_40',
             'practice' => 'Tarot Guidance',
             'preferred_date' => now()->addDays(3)->format('Y-m-d'),
             'preferred_time' => 'Evening',
@@ -132,6 +140,24 @@ class CmsAndSeoTest extends TestCase
             'message' => 'Career clarity and intention guidance.',
             'consent' => '1',
         ])->assertRedirect('/book');
+
+        $this->post('/book', [
+            'consultation_plan' => 'crystal_10',
+            'practice' => 'Crystal Consultation',
+            'preferred_date' => now()->addDays(4)->format('Y-m-d'),
+            'preferred_time' => 'Morning',
+            'name' => 'Riya Kapoor',
+            'email' => 'riya@example.com',
+            'phone' => '9876598765',
+            'consent' => '1',
+        ])->assertRedirect('/book');
+
+        $this->assertDatabaseHas('enquiries', [
+            'type' => 'booking',
+            'email' => 'riya@example.com',
+            'practice' => 'Crystal Consultation',
+            'consultation_price' => 250.00,
+        ]);
 
         $this->assertDatabaseHas('enquiries', [
             'type' => 'booking',

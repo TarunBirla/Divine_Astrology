@@ -19,6 +19,21 @@ use Throwable;
 
 class BookingController extends Controller
 {
+    public const PLANS = [
+        'personal_40' => [
+            'key' => 'personal_40',
+            'label' => 'Personal & Astrology Consultation',
+            'badge' => '40 Min Session',
+            'practice' => 'Personal Consultation',
+        ],
+        'crystal_10' => [
+            'key' => 'crystal_10',
+            'label' => 'Crystal Consultation',
+            'badge' => '10 Min Quick Session',
+            'practice' => 'Crystal Consultation',
+        ],
+    ];
+
     public const PRACTICES = [
         ['key' => 'Personal Consultation', 'icon' => 'sparkles', 'desc' => 'Holistic energy, crystal alignment, and spiritual reflection session.'],
         ['key' => 'Numerology Reading', 'icon' => 'sparkles', 'desc' => 'Discover patterns in your numbers and deeper clarity for your path.'],
@@ -59,14 +74,41 @@ class BookingController extends Controller
         $upiId = Schema::hasTable('settings') ? Setting::getValue('manual_upi_id', 'divineastrology@upi') : 'divineastrology@upi';
         $bankDetails = Schema::hasTable('settings') ? Setting::getValue('manual_bank_details', '') : '';
 
+        $defaultFee = (float) config('divine.consultation_price', 1100);
+        $defaultDuration = (int) config('divine.consultation_duration', 40);
+        $crystalFee = (float) config('divine.crystal_consultation_price', 250);
+        $crystalDuration = (int) config('divine.crystal_consultation_duration', 10);
+
+        $plans = [
+            [
+                'key' => 'personal_40',
+                'label' => 'Astrology & Personal Consultation',
+                'subtitle' => 'Full 1-on-1 spiritual, astrology & life guidance session',
+                'duration' => $defaultDuration,
+                'price' => $defaultFee,
+                'practice' => 'Personal Consultation',
+            ],
+            [
+                'key' => 'crystal_10',
+                'label' => 'Crystal Consultation',
+                'subtitle' => 'Focused session to select your right natural crystal or bracelet',
+                'duration' => $crystalDuration,
+                'price' => $crystalFee,
+                'practice' => 'Crystal Consultation',
+            ],
+        ];
+
         return view('pages.book', [
             'practices' => self::PRACTICES,
+            'plans' => $plans,
             'minDate' => $minDate,
             'defaultDate' => $defaultDate,
             'initialSlots' => $initialSlots,
             'upcomingDates' => $upcomingDates,
-            'defaultFee' => (float) config('divine.consultation_price', 1100),
-            'defaultDuration' => (int) config('divine.consultation_duration', 50),
+            'defaultFee' => $defaultFee,
+            'defaultDuration' => $defaultDuration,
+            'crystalFee' => $crystalFee,
+            'crystalDuration' => $crystalDuration,
             'upiId' => $upiId,
             'bankDetails' => $bankDetails,
         ]);
@@ -87,6 +129,7 @@ class BookingController extends Controller
         $practiceNames = array_column(self::PRACTICES, 'key');
 
         $validated = $request->validate([
+            'consultation_plan' => ['nullable', 'string', 'in:personal_40,crystal_10'],
             'practice' => ['nullable', 'string', 'in:' . implode(',', $practiceNames)],
             'preferred_date' => ['required', 'date', 'after_or_equal:today'],
             'slot_id' => ['nullable', 'integer', 'exists:consultation_slots,id'],
@@ -112,6 +155,7 @@ class BookingController extends Controller
         $practiceNames = array_column(self::PRACTICES, 'key');
 
         $validated = $request->validate([
+            'consultation_plan' => ['nullable', 'string', 'in:personal_40,crystal_10'],
             'practice' => ['nullable', 'string', 'in:' . implode(',', $practiceNames)],
             'preferred_date' => ['required', 'date', 'after_or_equal:today'],
             'slot_id' => ['nullable', 'integer', 'exists:consultation_slots,id'],
@@ -165,13 +209,22 @@ class BookingController extends Controller
 
     private function createBookingRecord(array $validated, string $source): array
     {
-        $practice = $validated['practice'] ?? 'Personal Consultation';
+        $requestedPlan = $validated['consultation_plan'] ?? null;
+        $practice = $validated['practice']
+            ?? ($requestedPlan === 'crystal_10' ? 'Crystal Consultation' : 'Personal Consultation');
 
-        return DB::transaction(function () use ($validated, $practice, $source) {
+        $isCrystalPlan = $requestedPlan === 'crystal_10' || ($requestedPlan === null && $practice === 'Crystal Consultation');
+
+        return DB::transaction(function () use ($validated, $practice, $source, $isCrystalPlan) {
             $slot = null;
             $preferredDate = $validated['preferred_date'];
             $preferredTime = $validated['preferred_time'] ?? 'Flexible';
-            $fee = (float) config('divine.consultation_price', 1100);
+            $duration = $isCrystalPlan
+                ? (int) config('divine.crystal_consultation_duration', 10)
+                : (int) config('divine.consultation_duration', 40);
+            $fee = $isCrystalPlan
+                ? (float) config('divine.crystal_consultation_price', 250)
+                : (float) config('divine.consultation_price', 1100);
 
             if (Schema::hasTable('consultation_slots')) {
                 $dateHasAdminSlots = ConsultationSlot::active()
@@ -190,8 +243,15 @@ class BookingController extends Controller
                     }
 
                     $preferredDate = $slot->slot_date->format('Y-m-d');
-                    $preferredTime = $slot->time_range . " ({$slot->duration_minutes} min)";
-                    $fee = (float) $slot->price;
+                    if ($isCrystalPlan) {
+                        $duration = (int) config('divine.crystal_consultation_duration', 10);
+                        $fee = (float) config('divine.crystal_consultation_price', 250);
+                        $preferredTime = $slot->start_time . " ({$duration} min)";
+                    } else {
+                        $duration = (int) $slot->duration_minutes;
+                        $fee = (float) $slot->price;
+                        $preferredTime = $slot->time_range . " ({$duration} min)";
+                    }
                 } elseif ($dateHasAdminSlots) {
                     throw ValidationException::withMessages([
                         'slot_id' => 'Please select an available time slot for the chosen date.',
@@ -202,7 +262,7 @@ class BookingController extends Controller
             $formattedMessage = implode("\n", array_filter([
                 "Source: {$source}",
                 "Practice: {$practice}",
-                'Mode: Online Consultation (50 Min)',
+                "Mode: Online Consultation ({$duration} Min)",
                 "Preferred Date: {$preferredDate}",
                 "Slot / Time (IST): {$preferredTime}",
                 'Fee: ₹' . number_format($fee, 2),

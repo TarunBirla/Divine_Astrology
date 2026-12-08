@@ -1,13 +1,19 @@
 @extends('layouts.admin')
 
 @section('title', 'Consultation Slots — Admin')
-@section('page_title', 'Consultation Slots (50 Min • ₹1,100)')
+@section('page_title', 'Consultation Slots (40 Min • ₹1,100 & 10 Min • ₹250)')
 
 @section('content')
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
         {{-- Add Single Date Slot --}}
         <div class="lg:col-span-6 card-luxury p-5">
-            <h2 class="font-serif text-xl font-semibold text-celestial mb-3">Add Date-Wise Slot</h2>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h2 class="font-serif text-xl font-semibold text-celestial">Add Date-Wise Slot</h2>
+                <div class="flex flex-wrap gap-1.5 text-[11px]">
+                    <button type="button" onclick="this.closest('form, .card-luxury').querySelector('input[name=duration_minutes]').value=40; this.closest('form, .card-luxury').querySelector('input[name=price]').value=1100;" class="px-2.5 py-1 rounded-full bg-ivory-soft border border-[#E6DCEB] font-semibold text-[#5B3A62] hover:border-[#C8A46B]">40m • ₹1,100</button>
+                    <button type="button" onclick="this.closest('form, .card-luxury').querySelector('input[name=duration_minutes]').value=10; this.closest('form, .card-luxury').querySelector('input[name=price]').value=250;" class="px-2.5 py-1 rounded-full bg-ivory-soft border border-[#E6DCEB] font-semibold text-[#5B3A62] hover:border-[#C8A46B]">10m Crystal • ₹250</button>
+                </div>
+            </div>
             <form method="POST" action="{{ route('admin.slots.store') }}" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 @csrf
                 <div>
@@ -20,7 +26,7 @@
                 </div>
                 <div>
                     <label class="block text-[11px] font-semibold uppercase text-ink-muted mb-1">Duration (Min)</label>
-                    <input type="number" name="duration_minutes" value="50" min="15" max="240" class="input-luxury !py-2">
+                    <input type="number" name="duration_minutes" value="40" min="5" max="240" class="input-luxury !py-2">
                 </div>
                 <div>
                     <label class="block text-[11px] font-semibold uppercase text-ink-muted mb-1">Fee (₹) *</label>
@@ -32,10 +38,16 @@
             </form>
         </div>
 
-        {{-- Bulk Generate Standard 50-Min Slots --}}
+        {{-- Bulk Generate Standard 40-Min / 10-Min Slots --}}
         <div class="lg:col-span-6 card-luxury p-5">
-            <h2 class="font-serif text-xl font-semibold text-celestial mb-3">Quick Generate Day Schedule</h2>
-            <p class="text-xs text-ink-muted mb-3">Creates 7 standard 50-minute slots (10 AM – 6:30 PM) across your chosen dates.</p>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h2 class="font-serif text-xl font-semibold text-celestial">Quick Generate Day Schedule</h2>
+                <div class="flex flex-wrap gap-1.5 text-[11px]">
+                    <button type="button" onclick="this.closest('.card-luxury').querySelector('input[name=duration_minutes]').value=40; this.closest('.card-luxury').querySelector('input[name=price]').value=1100;" class="px-2.5 py-1 rounded-full bg-ivory-soft border border-[#E6DCEB] font-semibold text-[#5B3A62] hover:border-[#C8A46B]">40m • ₹1,100</button>
+                    <button type="button" onclick="this.closest('.card-luxury').querySelector('input[name=duration_minutes]').value=10; this.closest('.card-luxury').querySelector('input[name=price]').value=250;" class="px-2.5 py-1 rounded-full bg-ivory-soft border border-[#E6DCEB] font-semibold text-[#5B3A62] hover:border-[#C8A46B]">10m Crystal • ₹250</button>
+                </div>
+            </div>
+            <p class="text-xs text-ink-muted mb-3">Creates 7 standard 40-minute slots (₹1,100) or 10-minute Crystal Consultation slots (₹250) from 10 AM – 6:30 PM.</p>
             <form method="POST" action="{{ route('admin.slots.bulk') }}" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 @csrf
                 <div>
@@ -48,7 +60,7 @@
                 </div>
                 <div>
                     <label class="block text-[11px] font-semibold uppercase text-ink-muted mb-1">Duration (Min)</label>
-                    <input type="number" name="duration_minutes" value="50" min="15" max="240" class="input-luxury !py-2">
+                    <input type="number" name="duration_minutes" value="40" min="5" max="240" class="input-luxury !py-2">
                 </div>
                 <div>
                     <label class="block text-[11px] font-semibold uppercase text-ink-muted mb-1">Fee (₹) *</label>

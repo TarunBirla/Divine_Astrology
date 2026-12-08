@@ -958,25 +958,27 @@ code, pre, .font-mono {
 }
 .founder-card-head {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 1.15rem;
-    padding-bottom: 1.25rem;
+    text-align: center;
+    gap: 1rem;
+    padding-bottom: 1.35rem;
     border-bottom: 1px solid #EFE8F5;
 }
 .founder-avatar-wrap {
-    width: 84px;
-    height: 84px;
+    width: 148px;
+    height: 148px;
     border-radius: 9999px;
     overflow: hidden;
-    border: 2.5px solid #C8A46B;
+    border: 3px solid #C8A46B;
     background: #FAF7F2;
     flex-shrink: 0;
-    box-shadow: 0 4px 14px rgba(74, 40, 82, 0.14);
+    box-shadow: 0 10px 26px rgba(74, 40, 82, 0.16);
 }
 @media (min-width: 640px) {
     .founder-avatar-wrap {
-        width: 96px;
-        height: 96px;
+        width: 164px;
+        height: 164px;
     }
 }
 .founder-avatar-img {
@@ -1181,4 +1183,66 @@ code, pre, .font-mono {
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
+}
+
+/* =========================================================
+   Mobile Logo & Responsive Layout Polish
+   ========================================================= */
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.site-navbar-row {
+    min-height: 74px;
+}
+
+.site-brand-logo {
+    height: 58px;
+    width: auto;
+    max-width: min(56vw, 210px);
+    object-fit: contain;
+    display: block;
+}
+
+@media (min-width: 640px) {
+    .site-brand-logo {
+        height: 54px;
+        max-width: 185px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .site-navbar-row {
+        min-height: 80px;
+    }
+    .site-brand-logo {
+        height: 56px;
+        max-width: 190px;
+    }
+}
+
+@media (max-width: 639px) {
+    .founder-card {
+        padding: 1.35rem;
+    }
+    .founder-name {
+        font-size: 1.45rem !important;
+    }
+    .founder-bio {
+        font-size: 0.875rem !important;
+        line-height: 1.65 !important;
+    }
+    .da-chat-body {
+        min-height: 220px;
+        max-height: 46vh;
+    }
+    .btn-primary,
+    .btn-secondary {
+        max-width: 100%;
+    }
+    .site-footer {
+        padding-bottom: 4.75rem;
+    }
 }

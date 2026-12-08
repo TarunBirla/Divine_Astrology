@@ -111,21 +111,32 @@ class CatalogDiscoveryController extends Controller
         return view('pages.crystals.show', compact('crystal', 'products', 'relatedCrystals'));
     }
 
-    public function gifting(): View
+    public function gifting(Request $request): View
     {
-        $giftingCategories = GiftingCategory::withCount(['products' => fn ($q) => $q->active()])
+        $giftType = in_array($request->query('type'), ['bracelets', 'tumbles'], true)
+            ? (string) $request->query('type')
+            : 'all';
+
+        $giftingCategories = GiftingCategory::withCount([
+            'products' => fn ($q) => $this->applyCrystalGiftingFilter($q->active()),
+        ])
             ->active()
             ->orderBy('sort_order')
             ->get();
 
-        $featuredGifts = \App\Models\Product::with(['primaryImage', 'category', 'variants'])
+        $featuredGiftsQuery = \App\Models\Product::with(['primaryImage', 'category', 'variants'])
             ->active()
-            ->whereHas('giftingCategories')
-            ->latest()
-            ->take(8)
+            ->where(function ($q) use ($giftType) {
+                $this->applyCrystalGiftingFilter($q, $giftType);
+            });
+
+        $featuredGifts = $featuredGiftsQuery
+            ->orderByRaw("CASE WHEN sku LIKE 'DA-CATLG-%' THEN 0 WHEN sku LIKE 'DA-TMB-%' THEN 1 ELSE 2 END")
+            ->orderBy('id')
+            ->take(40)
             ->get();
 
-        return view('pages.gifting.index', compact('giftingCategories', 'featuredGifts'));
+        return view('pages.gifting.index', compact('giftingCategories', 'featuredGifts', 'giftType'));
     }
 
     public function showGifting(string $slug): View
@@ -135,12 +146,37 @@ class CatalogDiscoveryController extends Controller
         $products = $giftingCategory->products()
             ->with(['primaryImage', 'category', 'variants'])
             ->active()
-            ->latest()
-            ->paginate(12);
+            ->where(fn ($q) => $this->applyCrystalGiftingFilter($q))
+            ->orderByRaw("CASE WHEN products.sku LIKE 'DA-CATLG-%' THEN 0 WHEN products.sku LIKE 'DA-TMB-%' THEN 1 ELSE 2 END")
+            ->orderBy('products.id')
+            ->paginate(48);
 
         $allCollections = GiftingCategory::active()->orderBy('sort_order')->get();
 
         return view('pages.gifting.show', compact('giftingCategory', 'products', 'allCollections'));
+    }
+
+    private function applyCrystalGiftingFilter($query, string $type = 'all')
+    {
+        if ($type === 'bracelets') {
+            return $query->where(function ($q) {
+                $q->whereHas('category', fn ($c) => $c->where('slug', 'bracelets'))
+                    ->orWhere('name', 'like', '%Bracelet%');
+            });
+        }
+
+        if ($type === 'tumbles') {
+            return $query->where(function ($q) {
+                $q->whereHas('category', fn ($c) => $c->where('slug', 'tumble-stones'))
+                    ->orWhere('name', 'like', '%Tumbles%');
+            });
+        }
+
+        return $query->where(function ($q) {
+            $q->whereHas('category', fn ($c) => $c->whereIn('slug', ['bracelets', 'tumble-stones']))
+                ->orWhere('name', 'like', '%Bracelet%')
+                ->orWhere('name', 'like', '%Tumbles%');
+        });
     }
 
     public function submitBulkGiftingEnquiry(Request $request): RedirectResponse

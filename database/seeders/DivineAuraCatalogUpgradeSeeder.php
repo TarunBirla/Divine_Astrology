@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ConsultationSlotController;
 use App\Models\Category;
 use App\Models\ConsultationSlot;
 use App\Models\Crystal;
+use App\Models\GiftingCategory;
 use App\Models\NavigationItem;
 use App\Models\Product;
 use App\Models\ProductImage;
@@ -21,9 +22,9 @@ class DivineAuraCatalogUpgradeSeeder extends Seeder
      * Additive live upgrade seeder triggered by /db-upgrade:
      * 1. Rebrands untouched site_name / bank settings to Divine Aura.
      * 2. Hides By Color, Decor, and Jewellery header menu items cleanly.
-     * 3. Seeds Retail Price List products (28 crystals/rudraksha + Multi Fluorite + Amazonite)
+     * 3. Seeds PDF Crystal Bracelet catalog (27 items) + Multi Fluorite
      *    and 7 Crystal Tumble products with 50gm & 100gm weight variants + images.
-     * 4. Seeds 7 days of 50-min consultation slots (₹1,100) if none exist yet.
+     * 4. Syncs Gifting categories strictly to Crystal Bracelets & Tumbles and ensures 40-min (₹1,100) slots exist.
      */
     public function run(): void
     {
@@ -51,37 +52,39 @@ class DivineAuraCatalogUpgradeSeeder extends Seeder
             ['name' => 'Raw & Tumble Stones', 'description' => 'Pocket-sized polished tumbles and natural crystal weight packs.', 'sort_order' => 4, 'is_active' => true]
         );
 
-        // 1. Official Retail Price Schedule + Multi Fluorite + Amazonite
+        // 1. Official PDF Bracelet Catalog (27 marble-photo items) + Multi Fluorite
         $priceList = [
-            ['name' => 'Green Aventurine', 'slug' => 'green-aventurine', 'price' => 900, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-green-jade-guasha.jpg', 'color' => 'Green'],
-            ['name' => 'Tiger Eye', 'slug' => 'tiger-eye', 'price' => 900, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-gemstone-jewellery.jpg', 'color' => 'Yellow'],
-            ['name' => 'Amethyst', 'slug' => 'amethyst', 'price' => 1060, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-amethyst-cluster.jpg', 'color' => 'Purple'],
-            ['name' => 'Rose Quartz', 'slug' => 'rose-quartz', 'price' => 900, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-rose-quartz.jpg', 'color' => 'Pink'],
-            ['name' => 'Smoky Quartz', 'slug' => 'smoky-quartz', 'price' => 1150, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-black-tourmaline.jpg', 'color' => 'Grey'],
-            ['name' => 'Black Tourmaline', 'slug' => 'black-tourmaline', 'price' => 980, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-black-tourmaline.jpg', 'color' => 'Black'],
-            ['name' => 'Sulemani Hakik', 'slug' => 'sulemani-hakik', 'price' => 1100, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-black-tourmaline.jpg', 'color' => 'Black'],
-            ['name' => 'Citrine', 'slug' => 'citrine', 'price' => 1080, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-pyrite-abundance.jpg', 'color' => 'Yellow'],
-            ['name' => 'Carnelian', 'slug' => 'carnelian', 'price' => 900, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-chakra-tumbles-selenite.jpg', 'color' => 'Orange'],
-            ['name' => 'Red Jasper', 'slug' => 'red-jasper', 'price' => 950, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-chakra-tumbles-selenite.jpg', 'color' => 'Red'],
-            ['name' => 'Unakite', 'slug' => 'unakite', 'price' => 1000, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-green-jade-guasha.jpg', 'color' => 'Green'],
-            ['name' => 'Labradorite', 'slug' => 'labradorite', 'price' => 1100, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-black-tourmaline.jpg', 'color' => 'Grey'],
-            ['name' => 'Feroza', 'slug' => 'feroza', 'price' => 1150, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-gemstone-jewellery.jpg', 'color' => 'Blue'],
-            ['name' => 'Lapis Lazuli', 'slug' => 'lapis-lazuli', 'price' => 1020, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-gemstone-jewellery.jpg', 'color' => 'Blue'],
-            ['name' => 'Black Obsidian', 'slug' => 'black-obsidian', 'price' => 930, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-black-tourmaline.jpg', 'color' => 'Black'],
-            ['name' => 'Sodalite', 'slug' => 'sodalite', 'price' => 900, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-gemstone-jewellery.jpg', 'color' => 'Blue'],
-            ['name' => 'Blood Stone', 'slug' => 'blood-stone', 'price' => 1000, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-chakra-tumbles-selenite.jpg', 'color' => 'Green'],
-            ['name' => 'Howlite', 'slug' => 'howlite', 'price' => 930, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-buddha-decor.jpg', 'color' => 'White'],
-            ['name' => 'Moon Stone', 'slug' => 'moon-stone', 'price' => 1450, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-rose-quartz.jpg', 'color' => 'White'],
-            ['name' => 'Pyrite', 'slug' => 'pyrite', 'price' => 980, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-pyrite-abundance.jpg', 'color' => 'Yellow'],
-            ['name' => 'Kunzite', 'slug' => 'kunzite', 'price' => 1400, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-rose-quartz.jpg', 'color' => 'Pink'],
-            ['name' => 'Moss Agate', 'slug' => 'moss-agate', 'price' => 900, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-green-jade-guasha.jpg', 'color' => 'Green'],
-            ['name' => '7 Mukhi Rudraksha', 'slug' => '7-mukhi', 'price' => 950, 'cat' => $rudrakshaCat->id, 'img' => 'images/products/prod-rudraksha-mala.jpg', 'color' => 'Brown'],
-            ['name' => '5 Mukhi Rudraksha', 'slug' => '5-mukhi', 'price' => 850, 'cat' => $rudrakshaCat->id, 'img' => 'images/products/prod-rudraksha-mala.jpg', 'color' => 'Brown'],
-            ['name' => '2 Mukhi Rudraksha', 'slug' => '2-mukhi', 'price' => 850, 'cat' => $rudrakshaCat->id, 'img' => 'images/products/prod-rudraksha-mala.jpg', 'color' => 'Brown'],
-            ['name' => 'Clear Quartz', 'slug' => 'clear-quartz', 'price' => 950, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-pyramid-tower-lamp.jpg', 'color' => 'Clear'],
-            ['name' => 'Multi Fluorite', 'slug' => 'multi-fluorite', 'price' => 950, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-green-jade-guasha.jpg', 'color' => 'Multicolor'],
-            ['name' => 'Amazonite', 'slug' => 'amazonite', 'price' => 1020, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-gemstone-jewellery.jpg', 'color' => 'Blue'],
+            ['name' => 'Green Aventurine Bracelet', 'slug' => 'green-aventurine', 'price' => 900, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/green-aventurine.jpg', 'color' => 'Green', 'pdf' => true],
+            ['name' => 'Tiger Eye Bracelet', 'slug' => 'tiger-eye', 'price' => 900, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/tiger-eye.jpg', 'color' => 'Yellow', 'pdf' => true],
+            ['name' => 'Amethyst Bracelet', 'slug' => 'amethyst', 'price' => 1060, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/amethyst.jpg', 'color' => 'Purple', 'pdf' => true],
+            ['name' => 'Rose Quartz Bracelet', 'slug' => 'rose-quartz', 'price' => 900, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/rose-quartz.jpg', 'color' => 'Pink', 'pdf' => true],
+            ['name' => 'Smoky Quartz Bracelet', 'slug' => 'smoky-quartz', 'price' => 1150, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/smoky-quartz.jpg', 'color' => 'Grey', 'pdf' => true],
+            ['name' => 'Black Tourmaline Bracelet', 'slug' => 'black-tourmaline', 'price' => 980, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/black-tourmaline.jpg', 'color' => 'Black', 'pdf' => true],
+            ['name' => 'Sulemani Hakik Bracelet', 'slug' => 'sulemani-hakik', 'price' => 1100, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/sulemani-hakik.jpg', 'color' => 'Black', 'pdf' => true],
+            ['name' => 'Citrine Bracelet', 'slug' => 'citrine', 'price' => 1080, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/citrine.jpg', 'color' => 'Yellow', 'pdf' => true],
+            ['name' => 'Carnelian Bracelet', 'slug' => 'carnelian', 'price' => 900, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/carnelian.jpg', 'color' => 'Orange', 'pdf' => true],
+            ['name' => 'Red Jasper Bracelet', 'slug' => 'red-jasper', 'price' => 950, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/red-jasper.jpg', 'color' => 'Red', 'pdf' => true],
+            ['name' => 'Unakite Bracelet', 'slug' => 'unakite', 'price' => 1000, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/unakite.jpg', 'color' => 'Green', 'pdf' => true],
+            ['name' => 'Labradorite Bracelet', 'slug' => 'labradorite', 'price' => 1100, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/labradorite.jpg', 'color' => 'Grey', 'pdf' => true],
+            ['name' => 'Firoza Bracelet', 'slug' => 'feroza', 'price' => 1150, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/feroza.jpg', 'color' => 'Blue', 'pdf' => true],
+            ['name' => 'Lapis Lazuli Bracelet', 'slug' => 'lapis-lazuli', 'price' => 1020, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/lapis-lazuli.jpg', 'color' => 'Blue', 'pdf' => true],
+            ['name' => 'Black Obsidian Bracelet', 'slug' => 'black-obsidian', 'price' => 930, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/black-obsidian.jpg', 'color' => 'Black', 'pdf' => true],
+            ['name' => 'Sodalite Bracelet', 'slug' => 'sodalite', 'price' => 900, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/sodalite.jpg', 'color' => 'Blue', 'pdf' => true],
+            ['name' => 'Moonstone Bracelet', 'slug' => 'moon-stone', 'price' => 1450, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/moon-stone.jpg', 'color' => 'White', 'pdf' => true],
+            ['name' => 'Bloodstone Bracelet', 'slug' => 'blood-stone', 'price' => 1000, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/blood-stone.jpg', 'color' => 'Green', 'pdf' => true],
+            ['name' => 'Howlite Bracelet', 'slug' => 'howlite', 'price' => 930, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/howlite.jpg', 'color' => 'White', 'pdf' => true],
+            ['name' => 'Pyrite Bracelet', 'slug' => 'pyrite', 'price' => 980, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/pyrite.jpg', 'color' => 'Yellow', 'pdf' => true],
+            ['name' => 'Kunzite Bracelet', 'slug' => 'kunzite', 'price' => 1400, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/kunzite.jpg', 'color' => 'Pink', 'pdf' => true],
+            ['name' => 'Moss Agate Bracelet', 'slug' => 'moss-agate', 'price' => 900, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/moss-agate.jpg', 'color' => 'Green', 'pdf' => true],
+            ['name' => 'Saat Mukhi Rudraksha Bracelet', 'slug' => '7-mukhi', 'price' => 950, 'cat' => $rudrakshaCat->id, 'img' => 'images/products/bracelets/7-mukhi.jpg', 'color' => 'Brown', 'pdf' => true],
+            ['name' => 'Panch Mukhi Rudraksha Bracelet', 'slug' => '5-mukhi', 'price' => 850, 'cat' => $rudrakshaCat->id, 'img' => 'images/products/bracelets/5-mukhi.jpg', 'color' => 'Brown', 'pdf' => true],
+            ['name' => 'Do Mukhi Rudraksha Bracelet', 'slug' => '2-mukhi', 'price' => 850, 'cat' => $rudrakshaCat->id, 'img' => 'images/products/bracelets/2-mukhi.jpg', 'color' => 'Brown', 'pdf' => true],
+            ['name' => 'Clear Quartz Bracelet', 'slug' => 'clear-quartz', 'price' => 950, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/clear-quartz.jpg', 'color' => 'Clear', 'pdf' => true],
+            ['name' => 'Multi Fluorite', 'slug' => 'multi-fluorite', 'price' => 950, 'cat' => $braceletCat->id, 'img' => 'images/products/prod-green-jade-guasha.jpg', 'color' => 'Multicolor', 'pdf' => false],
+            ['name' => 'Amazonite Bracelet', 'slug' => 'amazonite', 'price' => 1020, 'cat' => $braceletCat->id, 'img' => 'images/products/bracelets/amazonite.jpg', 'color' => 'Blue', 'pdf' => true],
         ];
+
+        $giftProductIds = [];
 
         foreach ($priceList as $item) {
             $sku = 'DA-CATLG-' . strtoupper(str_replace('-', '', Str::limit($item['slug'], 12, '')));
@@ -110,15 +113,16 @@ class DivineAuraCatalogUpgradeSeeder extends Seeder
                 ]
             );
 
-            if ($product->images()->count() === 0) {
-                ProductImage::create([
-                    'product_id' => $product->id,
+            ProductImage::updateOrCreate(
+                ['product_id' => $product->id, 'is_primary' => true],
+                [
                     'image_path' => $item['img'],
                     'alt_text' => $item['name'],
-                    'is_primary' => true,
                     'sort_order' => 1,
-                ]);
-            }
+                ]
+            );
+
+            $giftProductIds[] = $product->id;
 
             $crystal = Crystal::where('name', 'like', '%' . Str::before($item['name'], ' ') . '%')->first();
             if ($crystal) {
@@ -164,15 +168,16 @@ class DivineAuraCatalogUpgradeSeeder extends Seeder
                 ]
             );
 
-            if ($product->images()->count() === 0) {
-                ProductImage::create([
-                    'product_id' => $product->id,
+            $giftProductIds[] = $product->id;
+
+            ProductImage::updateOrCreate(
+                ['product_id' => $product->id, 'is_primary' => true],
+                [
                     'image_path' => $pack['img'],
                     'alt_text' => $pack['name'],
-                    'is_primary' => true,
                     'sort_order' => 1,
-                ]);
-            }
+                ]
+            );
 
             foreach ([['50gm', $pack['p50']], ['100gm', $pack['p100']]] as [$wtLabel, $wtPrice]) {
                 ProductVariant::updateOrCreate(
@@ -190,15 +195,38 @@ class DivineAuraCatalogUpgradeSeeder extends Seeder
             }
         }
 
-        // 3. Ensure Upcoming 7 Days of Default 50-Min ₹1,100 Consultation Slots Exist
+        // 2b. Sync Gifting Categories strictly to Crystal Bracelets & Tumbles
+        if (Schema::hasTable('gifting_categories')) {
+            $eligibleGiftIds = Product::active()
+                ->where(function ($q) use ($giftProductIds, $braceletCat, $tumbleCat) {
+                    $q->whereIn('id', $giftProductIds)
+                        ->orWhereIn('category_id', [$braceletCat->id, $tumbleCat->id])
+                        ->orWhere('name', 'like', '%Bracelet%')
+                        ->orWhere('name', 'like', '%Tumbles%');
+                })
+                ->pluck('id')
+                ->all();
+
+            foreach (GiftingCategory::active()->get() as $giftingCategory) {
+                $giftingCategory->products()->sync($eligibleGiftIds);
+            }
+        }
+
+        // 3. Ensure Upcoming 7 Days of Default 40-Min ₹1,100 Consultation Slots Exist
         if (Schema::hasTable('consultation_slots')) {
+            // Safely transition any existing unbooked legacy 50-min ₹1,100 slots to 40-min
+            ConsultationSlot::where('duration_minutes', 50)
+                ->where('price', 1100.00)
+                ->where('is_booked', false)
+                ->update(['duration_minutes' => 40]);
+
             for ($d = 0; $d < 7; $d++) {
                 $dateStr = now()->addDays($d)->format('Y-m-d');
                 foreach (ConsultationSlotController::DEFAULT_TIMES as $time) {
                     ConsultationSlot::firstOrCreate(
                         ['slot_date' => $dateStr, 'start_time' => $time],
                         [
-                            'duration_minutes' => 50,
+                            'duration_minutes' => 40,
                             'price' => 1100.00,
                             'is_booked' => false,
                             'is_active' => true,

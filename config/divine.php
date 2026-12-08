@@ -9,7 +9,9 @@ return [
     'whatsapp_display' => env('WHATSAPP_DISPLAY', '+91 95753 70343'),
     'admin_mail' => env('ADMIN_MAIL', 'infoharry@nimadtech.in'),
     'consultation_price' => (float) env('CONSULTATION_PRICE', 1100),
-    'consultation_duration' => (int) env('CONSULTATION_DURATION', 50),
+    'consultation_duration' => (int) env('CONSULTATION_DURATION', 40),
+    'crystal_consultation_price' => (float) env('CRYSTAL_CONSULTATION_PRICE', 250),
+    'crystal_consultation_duration' => (int) env('CRYSTAL_CONSULTATION_DURATION', 10),
 
     'installation' => [
         'secret' => env('INSTALLATION_SECRET', ''),

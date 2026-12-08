@@ -16,24 +16,24 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch" data-reveal-stagger>
-            {{-- 1. Ankita --}}
+            {{-- 1. Ankita Garg --}}
             <article class="da-card-hover reveal founder-card">
                 <div>
                     <div class="founder-card-head">
                         <div class="founder-avatar-wrap">
                             <img
-                                src="{{ asset('images/thumbs/founders/ankita-192.jpg') }}"
-                                srcset="{{ asset('images/thumbs/founders/ankita-192.jpg') }} 192w, {{ asset('images/founders/ankita.jpg') }} 967w"
-                                sizes="(max-width: 640px) 84px, 96px"
-                                width="96"
-                                height="96"
+                                src="{{ asset('images/thumbs/founders/ankita-320.jpg') }}"
+                                srcset="{{ asset('images/thumbs/founders/ankita-192.jpg') }} 192w, {{ asset('images/thumbs/founders/ankita-320.jpg') }} 320w, {{ asset('images/founders/ankita.jpg') }} 967w"
+                                sizes="(max-width: 640px) 148px, 164px"
+                                width="164"
+                                height="164"
                                 loading="lazy"
-                                alt="Ankita — Founder & Crystal Wellness Specialist, Divine Aura"
+                                alt="Ankita Garg — Founder & Crystal Wellness Specialist, Divine Aura"
                                 class="founder-avatar-img"
                             >
                         </div>
-                        <div class="min-w-0">
-                            <h3 class="founder-name">Ankita</h3>
+                        <div class="min-w-0 w-full">
+                            <h3 class="founder-name">Ankita Garg</h3>
                             <p class="founder-role">Founder &amp; Crystal Wellness Specialist</p>
                         </div>
                     </div>
@@ -43,7 +43,7 @@
                     </p>
                 </div>
 
-                <div class="mt-6 pt-4 border-t border-[#EFE8F5] flex flex-wrap items-center gap-4">
+                <div class="mt-6 pt-4 border-t border-[#EFE8F5] flex flex-wrap items-center justify-center sm:justify-start gap-4">
                     <a href="{{ route('certificates.index') }}" class="text-xs font-semibold text-[#5B3A62] hover:text-[#A68249] transition">
                         View Verified Diplomas &rarr;
                     </a>
@@ -59,19 +59,19 @@
                     <div class="founder-card-head">
                         <div class="founder-avatar-wrap">
                             <img
-                                src="{{ asset('images/thumbs/founders/vippul-192.jpg') }}"
-                                srcset="{{ asset('images/thumbs/founders/vippul-192.jpg') }} 192w, {{ asset('images/founders/vippul.jpg') }} 892w"
-                                sizes="(max-width: 640px) 84px, 96px"
-                                width="96"
-                                height="96"
+                                src="{{ asset('images/thumbs/founders/vippul-320.jpg') }}"
+                                srcset="{{ asset('images/thumbs/founders/vippul-192.jpg') }} 192w, {{ asset('images/thumbs/founders/vippul-320.jpg') }} 320w, {{ asset('images/founders/vippul.jpg') }} 892w"
+                                sizes="(max-width: 640px) 148px, 164px"
+                                width="164"
+                                height="164"
                                 loading="lazy"
                                 alt="Vippul Vasudeva — Co-Founder & CEO, Divine Aura"
                                 class="founder-avatar-img"
                             >
                         </div>
-                        <div class="min-w-0">
+                        <div class="min-w-0 w-full">
                             <h3 class="founder-name">Vippul Vasudeva</h3>
-                            <p class="founder-role">(Co-Founder &amp; CEO)</p>
+                            <p class="founder-role">Co-Founder &amp; CEO</p>
                         </div>
                     </div>
 

@@ -22,6 +22,7 @@ function divineChatbot(config) {
         loadingDateSlots: false,
         timeSlots: ['Flexible', 'Morning', 'Afternoon', 'Evening'],
         form: {
+            consultation_plan: 'personal_40',
             practice: 'Personal Consultation',
             preferred_date: config.minDate || '',
             preferred_time: 'Flexible',
@@ -400,10 +401,21 @@ function divineChatbot(config) {
             }
             this.pushLocalMessage({
                 sender: 'bot',
-                text: 'Choose your preferred date and available 50-min consultation slot (₹1,100) below:',
+                text: 'Choose your session plan (40-min Astrology ₹1,100 or 10-min Crystal Consultation ₹250), date, and available slot below:',
                 showBookingWidget: true,
             });
             this.fetchDateSlots();
+        },
+
+        selectPlan(plan) {
+            this.form.consultation_plan = plan === 'crystal_10' ? 'crystal_10' : 'personal_40';
+            this.form.practice = this.form.consultation_plan === 'crystal_10'
+                ? 'Crystal Consultation'
+                : 'Personal Consultation';
+            if (this.form.slot_id && this.dateSlots.length > 0) {
+                const slot = this.dateSlots.find((s) => s.id === this.form.slot_id);
+                if (slot) this.selectDateSlot(slot);
+            }
         },
 
         async fetchDateSlots() {
@@ -431,7 +443,8 @@ function divineChatbot(config) {
         selectDateSlot(slot) {
             if (!slot || slot.is_booked) return;
             this.form.slot_id = slot.id;
-            this.form.preferred_time = slot.time_range + ' (' + slot.duration_minutes + ' min)';
+            const mins = this.form.consultation_plan === 'crystal_10' ? 10 : (slot.duration_minutes || 40);
+            this.form.preferred_time = (this.form.consultation_plan === 'crystal_10' ? slot.start_time : slot.time_range) + ' (' + mins + ' min)';
             this.bookingError = '';
         },
 

@@ -25,7 +25,9 @@ class ChatbotFrontendWidgetTest extends TestCase
             ->assertSee('chatbot\/action', false)
             ->assertSee('chatbot\/history', false)
             ->assertSee('chatbot\/clear', false)
-            ->assertSee('Book Consultation (50 Min)')
+            ->assertSee('40 Min Astrology')
+            ->assertSee('10 Min Crystal')
+            ->assertDontSee('Book Consultation (50 Min)')
             ->assertSee('Step 1 of 2 &bull; Date &amp; Slot', false);
     }
 

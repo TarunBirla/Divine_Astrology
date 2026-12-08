@@ -6,9 +6,9 @@
     <div class="bg-ivory-soft border-b border-ivory-deep py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <x-breadcrumb :items="[['label' => 'Gifting']]" />
-            <h1 class="mt-4 font-serif text-4xl sm:text-5xl font-semibold text-celestial">Meaningful Gifting &amp; Corporate Hampers</h1>
+            <h1 class="mt-4 font-serif text-4xl sm:text-5xl font-semibold text-celestial">Crystal Bracelets &amp; Tumbles Gifting</h1>
             <p class="mt-3 max-w-2xl text-sm sm:text-base text-ink-muted">
-                Celebrate birthdays, anniversaries, weddings, festivals, and team milestones with thoughtfully packaged crystal gift sets.
+                Curated gifting featuring only natural crystal bracelets and energized crystal tumbles—ready for birthdays, milestones, festivals, and corporate hampers.
             </p>
         </div>
     </div>
@@ -34,7 +34,23 @@
 
         @if ($featuredGifts->isNotEmpty())
             <section>
-                <h2 class="font-serif text-3xl font-semibold text-celestial mb-6">Curated Gift Favorites</h2>
+                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="font-serif text-3xl font-semibold text-celestial">Crystal Bracelets &amp; Tumbles</h2>
+                        <p class="mt-1 text-sm text-ink-muted">Hand-selected crystal bracelets and natural tumble packs crafted for gifting.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a href="{{ route('gifting.index') }}" class="px-3.5 py-2 rounded-full text-xs font-semibold border transition {{ ($giftType ?? 'all') === 'all' ? 'bg-celestial text-white border-celestial' : 'bg-white text-ink border-ivory-deep hover:border-champagne' }}">
+                            All Gifts
+                        </a>
+                        <a href="{{ route('gifting.index', ['type' => 'bracelets']) }}" class="px-3.5 py-2 rounded-full text-xs font-semibold border transition {{ ($giftType ?? 'all') === 'bracelets' ? 'bg-celestial text-white border-celestial' : 'bg-white text-ink border-ivory-deep hover:border-champagne' }}">
+                            Crystal Bracelets
+                        </a>
+                        <a href="{{ route('gifting.index', ['type' => 'tumbles']) }}" class="px-3.5 py-2 rounded-full text-xs font-semibold border transition {{ ($giftType ?? 'all') === 'tumbles' ? 'bg-celestial text-white border-celestial' : 'bg-white text-ink border-ivory-deep hover:border-champagne' }}">
+                            Crystal Tumbles
+                        </a>
+                    </div>
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-reveal-stagger>
                     @foreach ($featuredGifts as $product)
                         <x-product-card :product="$product" />

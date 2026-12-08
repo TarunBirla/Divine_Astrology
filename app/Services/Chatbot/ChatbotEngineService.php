@@ -778,12 +778,14 @@ class ChatbotEngineService
 
     private function handleConsultationInfo(): array
     {
-        $duration = (int) config('divine.consultation_duration', 50);
+        $duration = (int) config('divine.consultation_duration', 40);
         $price = (float) config('divine.consultation_price', 1100);
+        $crystalDuration = (int) config('divine.crystal_consultation_duration', 10);
+        $crystalPrice = (float) config('divine.crystal_consultation_price', 250);
         $practices = implode(', ', array_column(BookingController::PRACTICES, 'key'));
 
         return [
-            'text' => "One-on-one consultations are {$duration} minutes (Fee: ₹" . number_format($price, 0) . "). Practices covered: {$practices}.",
+            'text' => "One-on-one consultations are {$duration} minutes (₹" . number_format($price, 0) . "), and quick Crystal Consultations are {$crystalDuration} minutes (₹" . number_format($crystalPrice, 0) . "). Practices covered: {$practices}.",
             'quick_replies' => [
                 ['label' => 'Check Available Slots', 'action' => 'quick_action', 'params' => ['key' => 'book_consultation'], 'primary' => true],
                 ['label' => 'Open Booking Page', 'url' => route('booking.create')],
@@ -815,7 +817,7 @@ class ChatbotEngineService
         $buttons[] = ['label' => 'Open Full Booking Page', 'url' => route('booking.create'), 'primary' => true];
 
         return [
-            'text' => 'Select an available date (e.g. "15 December" or tap a date below) to view open 50-min consultation slots (₹' . number_format((float) config('divine.consultation_price', 1100), 0) . '):',
+            'text' => 'Select an available date (e.g. "15 December" or tap a date below) to view open slots — 40-min Consultation (₹' . number_format((float) config('divine.consultation_price', 1100), 0) . ') or 10-min Crystal Consultation (₹' . number_format((float) config('divine.crystal_consultation_price', 250), 0) . '):',
             'message_type' => 'slot_picker',
             'quick_replies' => $buttons,
         ];

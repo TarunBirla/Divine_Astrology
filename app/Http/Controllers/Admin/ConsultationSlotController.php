@@ -57,7 +57,7 @@ class ConsultationSlotController extends Controller
         $validated = $request->validate([
             'slot_date' => ['required', 'date'],
             'start_time' => ['required', 'string', 'max:32'],
-            'duration_minutes' => ['nullable', 'integer', 'min:15', 'max:240'],
+            'duration_minutes' => ['nullable', 'integer', 'min:5', 'max:240'],
             'price' => ['required', 'numeric', 'min:0'],
         ]);
 
@@ -67,7 +67,7 @@ class ConsultationSlotController extends Controller
                 'start_time' => trim($validated['start_time']),
             ],
             [
-                'duration_minutes' => (int) ($validated['duration_minutes'] ?? 50),
+                'duration_minutes' => (int) ($validated['duration_minutes'] ?? 40),
                 'price' => (float) $validated['price'],
                 'is_active' => true,
             ]
@@ -81,7 +81,7 @@ class ConsultationSlotController extends Controller
         $validated = $request->validate([
             'from_date' => ['required', 'date'],
             'to_date' => ['nullable', 'date', 'after_or_equal:from_date'],
-            'duration_minutes' => ['nullable', 'integer', 'min:15', 'max:240'],
+            'duration_minutes' => ['nullable', 'integer', 'min:5', 'max:240'],
             'price' => ['required', 'numeric', 'min:0'],
         ]);
 
@@ -101,7 +101,7 @@ class ConsultationSlotController extends Controller
                         'start_time' => $time,
                     ],
                     [
-                        'duration_minutes' => (int) ($validated['duration_minutes'] ?? 50),
+                        'duration_minutes' => (int) ($validated['duration_minutes'] ?? 40),
                         'price' => (float) $validated['price'],
                         'is_booked' => false,
                         'is_active' => true,
@@ -120,7 +120,7 @@ class ConsultationSlotController extends Controller
     {
         $validated = $request->validate([
             'price' => ['required', 'numeric', 'min:0'],
-            'duration_minutes' => ['required', 'integer', 'min:15', 'max:240'],
+            'duration_minutes' => ['required', 'integer', 'min:5', 'max:240'],
             'is_active' => ['nullable', 'boolean'],
             'is_booked' => ['nullable', 'boolean'],
         ]);

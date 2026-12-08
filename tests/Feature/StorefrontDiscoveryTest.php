@@ -91,8 +91,26 @@ class StorefrontDiscoveryTest extends TestCase
             ->assertSee('Amazonite');
         $this->get('/crystal/pyrite')->assertStatus(200)->assertSee('Natural Pyrite Abundance Bracelet');
 
-        $this->get('/gifting')->assertStatus(200)->assertSee('Corporate &amp; Festive Hampers', false);
-        $this->get('/gifting/corporate-gifts')->assertStatus(200)->assertSee('Natural Pyrite Abundance Bracelet');
+        $this->seed(\Database\Seeders\DivineAuraCatalogUpgradeSeeder::class);
+
+        $this->get('/gifting')
+            ->assertStatus(200)
+            ->assertSee('Corporate &amp; Festive Hampers', false)
+            ->assertSee('Crystal Bracelets &amp; Tumbles Gifting', false)
+            ->assertSee('Green Aventurine Bracelet')
+            ->assertSee('images/thumbs/products/bracelets/green-aventurine.jpg')
+            ->assertSee('Rose Quartz Tumbles')
+            ->assertDontSee('Meditating Brass &amp; Crystal Buddha Idol', false);
+
+        $this->get('/gifting?type=tumbles')
+            ->assertStatus(200)
+            ->assertSee('Rose Quartz Tumbles')
+            ->assertDontSee('Green Aventurine Bracelet');
+
+        $this->get('/gifting/corporate-gifts')
+            ->assertStatus(200)
+            ->assertSee('Natural Pyrite Abundance Bracelet')
+            ->assertSee('Green Aventurine Bracelet');
     }
 
     public function test_bulk_gifting_enquiry_saves_to_database(): void

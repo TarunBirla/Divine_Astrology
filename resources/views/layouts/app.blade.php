@@ -46,12 +46,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=13">
+    <link rel="stylesheet" href="{{ asset('css/theme.css') }}?v=14">
     <link rel="stylesheet" href="{{ asset('css/animations.css') }}?v=3">
     <script src="{{ asset('js/lucide.min.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
     <script src="{{ asset('js/pwa.js') }}?v=1" defer></script>
-    <script src="{{ asset('js/chatbot.js') }}?v=1" defer></script>
+    <script src="{{ asset('js/chatbot.js') }}?v=2" defer></script>
     <script src="{{ asset('js/animations.js') }}?v=3" defer></script>
     <script src="{{ asset('js/alpine.min.js') }}" defer></script>
     @stack('styles')
@@ -96,28 +96,28 @@
 
     {{-- Main Sticky Header --}}
     <header class="site-navbar sticky top-0 z-40 border-b border-ivory-deep/80 bg-white/95 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-            <div class="flex h-16 lg:h-20 items-center justify-between gap-2 xl:gap-3">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 relative">
+            <div class="site-navbar-row flex h-16 lg:h-20 items-center justify-between gap-2 xl:gap-3">
                 {{-- Mobile Menu Button --}}
                 <button
                     type="button"
                     @click="mobileMenuOpen = true"
-                    class="lg:hidden inline-flex items-center justify-center rounded-xl p-2 text-celestial hover:bg-ivory-soft"
+                    class="lg:hidden inline-flex items-center justify-center rounded-xl p-2 text-celestial hover:bg-ivory-soft shrink-0"
                     aria-label="Open menu"
                 >
                     <i data-lucide="menu" class="w-6 h-6"></i>
                 </button>
 
                 {{-- Brand Logo --}}
-                <a href="{{ route('home') }}" class="flex items-center gap-2.5 group shrink-0">
+                <a href="{{ route('home') }}" class="flex items-center gap-2 group shrink-0">
                     <img
                         src="{{ asset('images/newlogo-sm.png') }}?v=2"
                         srcset="{{ asset('images/newlogo-sm.png') }}?v=2 360w, {{ asset('images/newlogo.png') }}?v=2 1024w"
-                        sizes="(max-width: 640px) 134px, 146px"
-                        width="146"
-                        height="48"
+                        sizes="(max-width: 640px) 190px, 175px"
+                        width="180"
+                        height="58"
                         alt="Divine Aura — Wear Your Energy"
-                        class="h-11 sm:h-12 w-auto max-w-[180px] rounded-xl object-contain"
+                        class="site-brand-logo rounded-xl object-contain"
                     >
                 </a>
 

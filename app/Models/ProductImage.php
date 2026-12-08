@@ -57,7 +57,11 @@ class ProductImage extends Model
 
         $clean = ltrim($path, '/');
         if (str_starts_with($clean, 'images/products/')) {
-            $thumb = 'images/thumbs/products/' . basename($clean);
+            $rel = substr($clean, strlen('images/products/'));
+            $thumb = 'images/thumbs/products/' . $rel;
+            if (! file_exists(public_path($thumb))) {
+                $thumb = 'images/thumbs/products/' . basename($clean);
+            }
             if (file_exists(public_path($thumb))) {
                 return asset($thumb);
             }

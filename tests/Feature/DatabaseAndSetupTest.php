@@ -118,9 +118,10 @@ class DatabaseAndSetupTest extends TestCase
         $this->get('/shop?color=purple')->assertStatus(200)->assertSee('images/products/');
         $this->get('/gifting/corporate-gifts')->assertStatus(200)->assertSee('images/products/');
 
-        // Divine Aura Retail Price List, Multi Fluorite, Amazonite, 50gm/100gm tumbles & Consultation Slots synced
+        // Divine Aura PDF Bracelet Catalog, Multi Fluorite, Amazonite Bracelet, 50gm/100gm tumbles & Consultation Slots synced
         $this->assertDatabaseHas('products', ['name' => 'Multi Fluorite', 'price' => 950.00]);
-        $this->assertDatabaseHas('products', ['name' => 'Amazonite', 'price' => 1020.00]);
+        $this->assertDatabaseHas('products', ['name' => 'Amazonite Bracelet', 'price' => 1020.00]);
+        $this->assertDatabaseHas('products', ['name' => 'Green Aventurine Bracelet', 'price' => 900.00]);
         $this->assertDatabaseHas('products', ['name' => 'Rose Quartz Tumbles', 'price' => 399.00]);
         $this->assertDatabaseHas('product_variants', ['name' => '50gm', 'price' => 399.00]);
         $this->assertDatabaseHas('product_variants', ['name' => '100gm', 'price' => 749.00]);
