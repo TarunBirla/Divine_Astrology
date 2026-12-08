@@ -977,8 +977,8 @@ code, pre, .font-mono {
 }
 @media (min-width: 640px) {
     .founder-avatar-wrap {
-        width: 164px;
-        height: 164px;
+        width: 300px;
+        height: 300px;
     }
 }
 .founder-avatar-img {
