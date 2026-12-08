@@ -966,8 +966,10 @@ code, pre, .font-mono {
     border-bottom: 1px solid #EFE8F5;
 }
 .founder-avatar-wrap {
-    width: 148px;
-    height: 148px;
+    width: min(76vw, 300px);
+    height: min(76vw, 300px);
+    max-width: 300px;
+    max-height: 300px;
     border-radius: 9999px;
     overflow: hidden;
     border: 3px solid #C8A46B;
@@ -975,7 +977,7 @@ code, pre, .font-mono {
     flex-shrink: 0;
     box-shadow: 0 10px 26px rgba(74, 40, 82, 0.16);
 }
-@media (min-width: 640px) {
+@media (min-width: 400px) {
     .founder-avatar-wrap {
         width: 300px;
         height: 300px;
