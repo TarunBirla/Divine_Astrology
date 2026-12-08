@@ -24,7 +24,7 @@
                             <img
                                 src="{{ asset('images/thumbs/founders/ankita-320.jpg') }}"
                                 srcset="{{ asset('images/thumbs/founders/ankita-192.jpg') }} 192w, {{ asset('images/thumbs/founders/ankita-320.jpg') }} 320w, {{ asset('images/founders/ankita.jpg') }} 967w"
-                                sizes="(max-width: 640px) 148px, 164px"
+                                sizes="300px"
                                 width="300"
                                 height="300"
                                 loading="lazy"
@@ -61,7 +61,7 @@
                             <img
                                 src="{{ asset('images/thumbs/founders/vippul-320.jpg') }}"
                                 srcset="{{ asset('images/thumbs/founders/vippul-192.jpg') }} 192w, {{ asset('images/thumbs/founders/vippul-320.jpg') }} 320w, {{ asset('images/founders/vippul.jpg') }} 892w"
-                                sizes="(max-width: 640px) 148px, 164px"
+                                sizes="300px"
                                 width="300"
                                 height="300"
                                 loading="lazy"
