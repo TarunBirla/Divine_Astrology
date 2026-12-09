@@ -37,7 +37,7 @@
         x-data="consultationSlotBooking({
             minDate: @js($minDate),
             initialDate: @js(old('preferred_date', $defaultDate)),
-            initialPlan: @js(old('consultation_plan', 'personal_40')),
+            initialPlan: @js(old('consultation_plan', $defaultPlan ?? 'personal_40')),
             initialSlotId: @js(old('slot_id') ? (int) old('slot_id') : null),
             initialSlots: @js($initialSlots),
             slotsEndpoint: @js(route('booking.slots')),

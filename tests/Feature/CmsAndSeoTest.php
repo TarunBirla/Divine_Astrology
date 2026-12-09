@@ -115,8 +115,21 @@ class CmsAndSeoTest extends TestCase
 
     public function test_consultation_booking_page_renders_and_saves_request(): void
     {
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertSee('da-consultation-popup')
+            ->assertSee('crystal-consultation-popup-sm.jpg')
+            ->assertSee(route('booking.create', ['plan' => 'crystal_10']), false);
+
+        $this->get('/book?plan=crystal_10')
+            ->assertStatus(200)
+            ->assertDontSee('da-consultation-popup')
+            ->assertSee('initialPlan:')
+            ->assertSee('crystal_10');
+
         $this->get('/book')
             ->assertStatus(200)
+            ->assertDontSee('da-consultation-popup')
             ->assertDontSee('A moment, just for you')
             ->assertDontSee('50 Min')
             ->assertDontSee('50-minute')

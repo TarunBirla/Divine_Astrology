@@ -43,7 +43,7 @@ class BookingController extends Controller
         ['key' => 'Crystal Consultation', 'icon' => 'hexagon', 'desc' => 'Select natural crystals and Rudraksha aligned with your intentions.'],
     ];
 
-    public function create(): View
+    public function create(Request $request): View
     {
         $minDate = now()->format('Y-m-d');
         $defaultDate = $minDate;
@@ -98,9 +98,12 @@ class BookingController extends Controller
             ],
         ];
 
+        $defaultPlan = $request->query('plan') === 'crystal_10' ? 'crystal_10' : 'personal_40';
+
         return view('pages.book', [
             'practices' => self::PRACTICES,
             'plans' => $plans,
+            'defaultPlan' => $defaultPlan,
             'minDate' => $minDate,
             'defaultDate' => $defaultDate,
             'initialSlots' => $initialSlots,
