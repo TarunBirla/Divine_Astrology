@@ -146,6 +146,7 @@ class FullPlatformAuditTest extends TestCase
             '/admin/enquiries',
             '/admin/inventory',
             '/admin/reports',
+            '/admin/qr-codes',
             '/admin/users',
             '/admin/settings',
         ];

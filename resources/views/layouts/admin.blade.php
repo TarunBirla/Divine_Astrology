@@ -64,6 +64,7 @@
                         ['label' => 'Subscribers', 'icon' => 'mail', 'route' => route('admin.subscribers.index'), 'active' => request()->routeIs('admin.subscribers.*')],
                         ['label' => 'Inventory', 'icon' => 'boxes', 'route' => route('admin.inventory.index'), 'active' => request()->routeIs('admin.inventory.*')],
                         ['label' => 'Reports', 'icon' => 'bar-chart-3', 'route' => route('admin.reports.index'), 'active' => request()->routeIs('admin.reports.*')],
+                        ['label' => 'QR Codes', 'icon' => 'qr-code', 'route' => route('admin.qr-codes.index'), 'active' => request()->routeIs('admin.qr-codes.*')],
                         ['label' => 'Admin Users', 'icon' => 'shield-check', 'route' => route('admin.users.index'), 'active' => request()->routeIs('admin.users.*')],
                         ['label' => 'Shipping', 'icon' => 'boxes', 'route' => route('admin.shipping.index'), 'active' => request()->routeIs('admin.shipping.*')],
                         ['label' => 'Settings', 'icon' => 'settings', 'route' => route('admin.settings.index'), 'active' => request()->routeIs('admin.settings.*')],

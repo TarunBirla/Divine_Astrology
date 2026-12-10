@@ -22,6 +22,7 @@ use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\QrCodeController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\SettingController;
@@ -108,6 +109,8 @@ Route::middleware('admin.auth')->group(function () {
     Route::post('inventory/adjust', [InventoryController::class, 'adjust'])->name('inventory.adjust');
 
     Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
+    Route::get('qr-codes', [QrCodeController::class, 'index'])->name('qr-codes.index');
+    Route::get('qr-codes/download/{page}', [QrCodeController::class, 'download'])->name('qr-codes.download');
 
     Route::get('users', [AdminUserController::class, 'index'])->name('users.index');
     Route::post('users', [AdminUserController::class, 'store'])->name('users.store');
