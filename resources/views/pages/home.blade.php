@@ -80,7 +80,7 @@
                     height="768"
                     @if ($idx > 0) loading="lazy" @else fetchpriority="high" @endif
                     alt="{{ $slide->title }}"
-                    class="hero-slide-img absolute inset-0 h-full w-full object-cover object-right opacity-90"
+                    class="hero-slide-img absolute inset-0 h-full w-full object-cover object-right"
                 >
                 <div class="hero-banner-overlay"></div>
 
