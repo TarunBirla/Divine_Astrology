@@ -28,33 +28,38 @@ class CmsAndSeoTest extends TestCase
         $this->get('/faq')
             ->assertStatus(200)
             ->assertSee('Frequently Asked Questions')
-            ->assertSee('Q1. Are Crystal ऊर्जा crystals and Rudraksha 100% natural and genuine?')
-            ->assertSee('Q13. What should I do if I receive a damaged, broken, or incorrect item?')
-            ->assertDontSee('Divine Aura');
+            ->assertSee('Are Crystal ऊर्जा crystals and Rudraksha 100% natural and genuine?')
+            ->assertSee('What should I do if I receive a damaged, broken, or incorrect item?')
+            ->assertDontSee('Divine Aura')
+            ->assertDontSee('Section 3:');
         $this->get('/privacy-policy')
             ->assertStatus(200)
             ->assertSee('Privacy Policy')
-            ->assertSee('2.9 Grievance Redressal')
+            ->assertSee('Grievance Redressal')
             ->assertSee('Grievance Officer, Crystal ऊर्जा')
-            ->assertDontSee('Divine Aura');
+            ->assertDontSee('Divine Aura')
+            ->assertDontSee('Section 2:');
         $this->get('/terms-and-conditions')
             ->assertStatus(200)
             ->assertSee('Terms and Conditions')
-            ->assertSee('1.1 Introduction')
-            ->assertSee('1.7 Spiritual Wellness Disclaimer')
-            ->assertDontSee('Divine Aura');
+            ->assertSee('Introduction &amp; Acceptance', false)
+            ->assertSee('Spiritual Wellness Disclaimer')
+            ->assertDontSee('Divine Aura')
+            ->assertDontSee('Section 1:');
         $this->get('/shipping-policy')
             ->assertStatus(200)
             ->assertSee('Shipping Policy')
-            ->assertSee('4.4 Shipping Charges')
+            ->assertSee('Shipping Charges')
             ->assertSee('FREE Standard Shipping')
-            ->assertDontSee('Divine Aura');
+            ->assertDontSee('Divine Aura')
+            ->assertDontSee('Section 4:');
         $this->get('/return-and-refund-policy')
             ->assertStatus(200)
             ->assertSee('Return and Refund Policy')
-            ->assertSee('5.2 Mandatory Reporting Window')
-            ->assertSee('5.6 Bracelet Size Exchanges')
-            ->assertDontSee('Divine Aura');
+            ->assertSee('Mandatory Reporting Window')
+            ->assertSee('Bracelet Size Exchanges')
+            ->assertDontSee('Divine Aura')
+            ->assertDontSee('Section 5:');
 
         $this->get('/contact-us')
             ->assertStatus(200)
