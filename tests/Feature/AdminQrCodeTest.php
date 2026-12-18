@@ -28,7 +28,7 @@ class AdminQrCodeTest extends TestCase
             ->get('/admin/qr-codes')
             ->assertStatus(200)
             ->assertSee('QR Codes')
-            ->assertSee('Divine Aura — Home Page')
+            ->assertSee('Crystal ऊर्जा — Home Page')
             ->assertSee('Book a Consultation Page')
             ->assertSee('/book')
             ->assertSee('Download PNG (800px)')
@@ -52,7 +52,7 @@ class AdminQrCodeTest extends TestCase
             ->assertHeader('Content-Type', 'image/png');
 
         $this->assertStringContainsString(
-            'divine-aura-home-qr.png',
+            'crystal-urja-home-qr.png',
             (string) $pngResp->headers->get('Content-Disposition')
         );
 
@@ -68,7 +68,7 @@ class AdminQrCodeTest extends TestCase
 
         $this->assertStringContainsString('image/svg+xml', (string) $svgResp->headers->get('Content-Type'));
         $this->assertStringContainsString(
-            'divine-aura-book-consultation-qr.svg',
+            'crystal-urja-book-consultation-qr.svg',
             (string) $svgResp->headers->get('Content-Disposition')
         );
         $this->assertStringContainsString('<svg', $svgResp->getContent());

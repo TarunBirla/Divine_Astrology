@@ -33,7 +33,7 @@ class CmsAndSeoTest extends TestCase
 
         $this->get('/contact-us')
             ->assertStatus(200)
-            ->assertSee('Contact Divine Aura')
+            ->assertSee('Contact Crystal ऊर्जा')
             ->assertSee('Install App Guide (Android &amp; iOS)', false)
             ->assertSee('Add to Home Screen')
             ->assertSee('919575370343')

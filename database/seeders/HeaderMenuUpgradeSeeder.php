@@ -263,7 +263,7 @@ class HeaderMenuUpgradeSeeder extends Seeder
                 ['slug' => $slug],
                 [
                     'name' => $name,
-                    'description' => "Explore ethically curated {$name} from Divine Aura.",
+                    'description' => "Explore ethically curated {$name} from Crystal ऊर्जा.",
                     'sort_order' => 20 + $idx,
                     'is_active' => true,
                     'is_featured' => false,

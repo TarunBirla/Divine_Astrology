@@ -23,7 +23,7 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer('layouts.app', function ($view) {
             $announcement = 'Complimentary Pan-India Shipping on Orders Above ₹1,499 • Energized & Ethically Sourced Crystals';
-            $siteName = 'Divine Aura';
+            $siteName = 'Crystal ऊर्जा';
             $headerMenus = collect();
 
             try {

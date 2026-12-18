@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Book Astrology & Crystal Session — Divine Aura')
-@section('meta_description', 'Schedule a 40-min astrology consultation (₹1,100) or 10-min crystal consultation (₹250) online with Divine Aura.')
-@section('meta_keywords', 'book astrology consultation India, crystal consultation 250, 40 min astrology session, numerology reading, Divine Aura booking')
+@section('title', 'Book Astrology & Crystal Session — Crystal ऊर्जा')
+@section('meta_description', 'Schedule a 40-min astrology consultation (₹1,100) or 10-min crystal consultation (₹250) online with Crystal ऊर्जा.')
+@section('meta_keywords', 'book astrology consultation India, crystal consultation 250, 40 min astrology session, numerology reading, Crystal ऊर्जा booking')
 
 @push('meta')
     @php
@@ -10,7 +10,7 @@
             '@context' => 'https://schema.org',
             '@type' => 'Service',
             'name' => 'Astrology (40 Min) & Crystal (10 Min) Consultation',
-            'provider' => ['@type' => 'Organization', 'name' => 'Divine Aura'],
+            'provider' => ['@type' => 'Organization', 'name' => 'Crystal ऊर्जा'],
             'areaServed' => 'IN',
             'offers' => [
                 [

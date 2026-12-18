@@ -6,22 +6,22 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     @php
-        $rawSeoTitle = trim(html_entity_decode(strip_tags($__env->yieldContent('title', 'Divine Aura — Healing Crystals, Rudraksha & Astrology')), ENT_QUOTES, 'UTF-8'));
+        $rawSeoTitle = trim(html_entity_decode(strip_tags($__env->yieldContent('title', 'Crystal ऊर्जा — Healing Crystals, Rudraksha & Astrology')), ENT_QUOTES, 'UTF-8'));
         $seoTitle = mb_strlen($rawSeoTitle, 'UTF-8') > 58
             ? rtrim(mb_substr($rawSeoTitle, 0, 57, 'UTF-8'))
             : $rawSeoTitle;
 
-        $rawSeoDesc = trim(html_entity_decode(strip_tags($__env->yieldContent('meta_description', 'Shop ethically sourced healing crystals, natural crystal bracelets, Rudraksha & gifting or book astrology consultations at Divine Aura.')), ENT_QUOTES, 'UTF-8'));
+        $rawSeoDesc = trim(html_entity_decode(strip_tags($__env->yieldContent('meta_description', 'Shop ethically sourced healing crystals, natural crystal bracelets, Rudraksha & gifting or book astrology consultations at Crystal ऊर्जा.')), ENT_QUOTES, 'UTF-8'));
         $seoDesc = mb_strlen($rawSeoDesc, 'UTF-8') > 150
             ? rtrim(mb_substr($rawSeoDesc, 0, 147, 'UTF-8')) . '...'
             : $rawSeoDesc;
     @endphp
     <title>{{ $seoTitle }}</title>
     <meta name="description" content="{{ $seoDesc }}">
-    <meta name="keywords" content="@yield('meta_keywords', 'Divine Aura, healing crystals India, crystal bracelets, Pyrite bracelet, Rose Quartz, Amethyst cluster, Rudraksha mala, Lal Kitab astrology, crystal healing consultation')">
+    <meta name="keywords" content="@yield('meta_keywords', 'Crystal ऊर्जा, healing crystals India, crystal bracelets, Pyrite bracelet, Rose Quartz, Amethyst cluster, Rudraksha mala, Lal Kitab astrology, crystal healing consultation')">
     <meta name="robots" content="@yield('robots', 'index, follow')">
     <link rel="canonical" href="@yield('canonical', url()->current())">
-    <meta property="og:site_name" content="Divine Aura">
+    <meta property="og:site_name" content="Crystal ऊर्जा">
     <meta property="og:title" content="{{ $seoTitle }}">
     <meta property="og:description" content="{{ $seoDesc }}">
     <meta property="og:type" content="@yield('og_type', 'website')">
@@ -35,7 +35,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Divine Aura">
+    <meta name="apple-mobile-web-app-title" content="Crystal ऊर्जा">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/icons/icon-192.png') }}?v=2">
     <link rel="icon" type="image/png" href="{{ asset('images/logo-icon.png') }}?v=2">
@@ -70,13 +70,13 @@
                         sizes="72px"
                         width="72"
                         height="72"
-                        alt="Divine Aura Emblem"
+                        alt="Crystal ऊर्जा Emblem"
                         class="h-full w-full object-cover rounded-full"
                     >
                 </div>
             </div>
-            <p class="mt-4 font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#4A2852]">Divine Aura</p>
-            <p class="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A68249]">Wear Your Energy</p>
+            <p class="mt-4 font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#4A2852]">Crystal ऊर्जा</p>
+            <p class="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A68249]">Shop Positive • Wear Positive</p>
             <div class="preloader-bar-track">
                 <div class="preloader-bar-fill"></div>
             </div>
@@ -116,7 +116,7 @@
                         sizes="(max-width: 640px) 190px, 175px"
                         width="180"
                         height="58"
-                        alt="Divine Aura — Wear Your Energy"
+                        alt="Crystal ऊर्जा — Shop Positive • Wear Positive"
                         class="site-brand-logo rounded-xl object-contain"
                     >
                 </a>
@@ -379,7 +379,7 @@
                         </template>
                     </div>
                     <div>
-                        <span class="text-xs font-semibold uppercase tracking-widest text-champagne-dark" x-text="quickView.product.category || 'Divine Aura'"></span>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-champagne-dark" x-text="quickView.product.category || 'Crystal ऊर्जा'"></span>
                         <h3 class="mt-1 font-serif text-2xl font-semibold text-celestial" x-text="quickView.product.name"></h3>
                         <p class="mt-2 text-xs text-ink-subtle">SKU: <span x-text="quickView.product.sku"></span></p>
                         <div class="mt-4 flex items-baseline gap-2">
@@ -421,7 +421,7 @@
         <div class="fixed inset-y-0 left-0 w-80 max-w-[85vw] bg-ivory p-6 shadow-2xl flex flex-col justify-between overflow-y-auto">
             <div>
                 <div class="flex items-center justify-between pb-5 border-b border-ivory-deep">
-                    <span class="font-serif text-xl font-semibold text-celestial">Divine Aura</span>
+                    <span class="font-serif text-xl font-semibold text-celestial">Crystal ऊर्जा</span>
                     <button type="button" @click="mobileMenuOpen = false" class="p-2 rounded-lg hover:bg-ivory-soft">
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
@@ -606,7 +606,7 @@
                             width="146"
                             height="48"
                             loading="lazy"
-                            alt="Divine Aura — Wear Your Energy"
+                            alt="Crystal ऊर्जा — Shop Positive • Wear Positive"
                             class="h-12 w-auto max-w-[200px] rounded-xl object-contain shrink-0"
                         >
                     </div>
@@ -650,7 +650,7 @@
             </div>
 
             <div class="mt-12 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
-                <p>&copy; {{ date('Y') }} Divine Aura. All rights reserved.</p>
+                <p>&copy; {{ date('Y') }} Crystal ऊर्जा. All rights reserved.</p>
                 <div class="flex flex-wrap items-center gap-5">
                     <a href="{{ route('pages.privacy') }}">Privacy Policy</a>
                     <a href="{{ route('pages.terms') }}">Terms &amp; Conditions</a>
@@ -696,7 +696,7 @@
     @php
         $waDigits = config('divine.whatsapp_number', '919575370343');
         $waDisplay = config('divine.whatsapp_display', '+91 95753 70343');
-        $waHref = 'https://wa.me/' . $waDigits . '?text=' . urlencode('Namaste Divine Aura, I would like to connect with you.');
+        $waHref = 'https://wa.me/' . $waDigits . '?text=' . urlencode('Namaste Crystal ऊर्जा, I would like to connect with you.');
     @endphp
 
     {{-- Right-Side Icon-Only Dock (Back to Top, Download PWA, WhatsApp, AI Assistant) --}}
@@ -754,7 +754,7 @@
                 type="button"
                 @click="handleDockPwaClick()"
                 class="floating-dock-btn floating-pwa-btn"
-                aria-label="Download Divine Aura App"
+                aria-label="Download Crystal ऊर्जा App"
                 title="Download Mobile App (Android & iOS)"
             >
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -801,7 +801,7 @@
             @click.self="globalPwaOpen = false"
             role="dialog"
             aria-modal="true"
-            aria-label="Download Divine Aura App"
+            aria-label="Download Crystal ऊर्जा App"
         >
             <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-[#C8A46B]/50">
                 <div class="flex items-start justify-between gap-3 pb-3 border-b border-ivory-deep">
@@ -813,12 +813,12 @@
                             width="122"
                             height="40"
                             loading="lazy"
-                            alt="Divine Aura App"
+                            alt="Crystal ऊर्जा App"
                             class="h-10 w-auto max-w-[140px] rounded-xl border border-[#C8A46B]/50 object-contain"
                         >
                         <div>
                             <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A68249]">Install Mobile App</span>
-                            <h3 class="font-serif text-xl font-semibold text-[#5B3A62]">Divine Aura App</h3>
+                            <h3 class="font-serif text-xl font-semibold text-[#5B3A62]">Crystal ऊर्जा App</h3>
                         </div>
                     </div>
                     <button type="button" @click="globalPwaOpen = false" class="p-1.5 rounded-full hover:bg-lavender-band text-[#5B3A62]" aria-label="Close">

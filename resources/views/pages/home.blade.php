@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Divine Aura — Healing Crystals, Rudraksha & Astrology')
-@section('meta_description', 'Shop ethically sourced healing crystals, crystal bracelets, Rudraksha & gifting or book Lal Kitab consultations at Divine Aura.')
-@section('meta_keywords', 'Divine Aura, healing crystals India, crystal bracelets, Pyrite bracelet, Rose Quartz, Amethyst geode, Rudraksha mala, Lal Kitab astrology, crystal wellness consultation, Ankita, Vippul Vasudeva')
+@section('title', 'Crystal ऊर्जा — Healing Crystals, Rudraksha & Astrology')
+@section('meta_description', 'Shop ethically sourced healing crystals, crystal bracelets, Rudraksha & gifting or book Lal Kitab consultations at Crystal ऊर्जा.')
+@section('meta_keywords', 'Crystal ऊर्जा, healing crystals India, crystal bracelets, Pyrite bracelet, Rose Quartz, Amethyst geode, Rudraksha mala, Lal Kitab astrology, crystal wellness consultation, Ankita, Vippul Vasudeva')
 
 @push('meta')
     @php
@@ -10,8 +10,8 @@
         $orgLd = [
             '@context' => 'https://schema.org',
             '@type' => 'Store',
-            'name' => 'Divine Aura',
-            'alternateName' => 'Divine Aura — Wear Your Energy',
+            'name' => 'Crystal ऊर्जा',
+            'alternateName' => 'Crystal ऊर्जा — Shop Positive • Wear Positive',
             'url' => route('home'),
             'logo' => asset('images/newlogo.png'),
             'telephone' => '+91-95753-70343',
@@ -20,7 +20,7 @@
         $siteLd = [
             '@context' => 'https://schema.org',
             '@type' => 'WebSite',
-            'name' => 'Divine Aura',
+            'name' => 'Crystal ऊर्जा',
             'url' => route('home'),
             'potentialAction' => [
                 '@type' => 'SearchAction',
@@ -158,7 +158,7 @@
     <section class="bg-cream-band section-band-compact px-4">
         <div class="max-w-3xl mx-auto text-center reveal">
             <p class="font-serif italic text-lg text-[#7A6B7F]">Welcome to</p>
-            <h2 class="mt-1 font-serif text-4xl sm:text-5xl font-medium text-ink">Divine Aura</h2>
+            <h2 class="mt-1 font-serif text-4xl sm:text-5xl font-medium text-ink">Crystal ऊर्जा</h2>
             <p class="mt-5 text-sm sm:text-base leading-relaxed text-ink-muted max-w-2xl mx-auto">
                 A sanctuary for self-discovery, mindful energy alignment, and sacred connection. Discover the wisdom of natural crystals, authentic Rudraksha, and intention-led rituals — curated with care, just for you.
             </p>
@@ -234,7 +234,7 @@
             <div class="text-center max-w-2xl mx-auto mb-14">
                 <span class="eyebrow-label justify-center">
                     <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                    The Divine Aura Difference
+                    The Crystal ऊर्जा Difference
                 </span>
                 <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-ink">Guidance that feels personal</h2>
             </div>
@@ -476,7 +476,7 @@
 
             @php
                 $faqs = [
-                    ['Are Divine Aura crystals natural and authentic?', 'Yes. Every stone and Rudraksha bead is ethically sourced, quality-checked, and left natural without synthetic enhancement.'],
+                    ['Are Crystal ऊर्जा crystals natural and authentic?', 'Yes. Every stone and Rudraksha bead is ethically sourced, quality-checked, and left natural without synthetic enhancement.'],
                     ['Can I place an order without creating an account?', 'Yes. Both guest checkout and registered customer accounts are supported, and every guest receives a secure order tracking link.'],
                     ['How are crystals prepared before shipping?', 'Each piece is carefully inspected, gently cleansed, and packed in protective keepsake packaging prior to dispatch.'],
                     ['Do you offer bulk or corporate spiritual gifting?', 'Yes, we curate custom hampers for festivals, weddings, and corporate teams through our dedicated Gifting enquiry page.'],

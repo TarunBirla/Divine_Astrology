@@ -82,7 +82,7 @@ class ChatbotEngineService
             $this->stateService->resetConversation($conversation);
 
             return $this->finalizeBotReply($conversation, $customerMessage, null, 'greeting', 3.0, [
-                'text' => 'Conversation reset. How may I assist you with Divine Aura crystals, gifting, orders, or consultations?',
+                'text' => 'Conversation reset. How may I assist you with Crystal ऊर्जा crystals, gifting, orders, or consultations?',
                 'quick_replies' => $this->getInitialQuickActions(),
             ], false);
         }
@@ -148,7 +148,7 @@ class ChatbotEngineService
             $this->stateService->resetConversation($conversation);
 
             return $this->finalizeBotReply($conversation, $customerMessage, null, 'greeting', 3.0, [
-                'text' => 'Namaste! Welcome to Divine Aura Assistant. Choose a quick option or type your question below:',
+                'text' => 'Namaste! Welcome to Crystal ऊर्जा Assistant. Choose a quick option or type your question below:',
                 'quick_replies' => $this->getInitialQuickActions(),
             ], false);
         }
@@ -313,7 +313,7 @@ class ChatbotEngineService
             }
 
             return [
-                'text' => 'Please enter your valid Divine Aura Order Number (for example `DA-20261201-ABC123`), or type `cancel` to return to the main menu.',
+                'text' => 'Please enter your valid Crystal ऊर्जा Order Number (for example `DA-20261201-ABC123`), or type `cancel` to return to the main menu.',
                 'quick_replies' => [
                     ['label' => 'Open Track Order Page', 'url' => route('order.track')],
                     ['label' => 'Cancel', 'action' => 'reset_menu', 'params' => []],
@@ -358,7 +358,7 @@ class ChatbotEngineService
     ): array {
         return match ($slug) {
             'greeting' => [
-                'text' => $intent?->response_template ?: 'Namaste! Welcome to Divine Aura. How can I guide you today?',
+                'text' => $intent?->response_template ?: 'Namaste! Welcome to Crystal ऊर्जा. How can I guide you today?',
                 'quick_replies' => $this->getInitialQuickActions(),
             ],
             'thanks' => [
@@ -399,7 +399,7 @@ class ChatbotEngineService
         $this->stateService->setStep($conversation, 'product_recommendation', 'crystal_finder.awaiting_intention', $conversation->state ?? []);
 
         return [
-            'text' => 'Choose your spiritual goal or intention to see curated Divine Aura crystals:',
+            'text' => 'Choose your spiritual goal or intention to see curated Crystal ऊर्जा crystals:',
             'quick_replies' => $intentions->map(fn (ChatbotProductIntention $i) => [
                 'label' => $i->name,
                 'action' => 'select_intention',
@@ -473,7 +473,7 @@ class ChatbotEngineService
             : route('shop');
 
         $text = $products->isNotEmpty()
-            ? "For **{$intention->name}**, here are curated recommendations from our live Divine Aura catalog:"
+            ? "For **{$intention->name}**, here are curated recommendations from our live Crystal ऊर्जा catalog:"
             : "We currently don't have products matching {$intention->name} within that filter. You can browse all crystals in our shop:";
 
         return [
@@ -560,7 +560,7 @@ class ChatbotEngineService
             'price' => 'Here is live pricing from our catalog:',
             'availability' => 'Here is real-time stock availability:',
             'details' => $prefix !== '' ? $prefix . 'Matching products:' : 'Here are matching product details:',
-            default => 'Here are matching products from Divine Aura:',
+            default => 'Here are matching products from Crystal ऊर्जा:',
         };
 
         return [
@@ -765,7 +765,7 @@ class ChatbotEngineService
 
         return [
             'text' => $products->isNotEmpty()
-                ? "Here are thoughtful Divine Aura gift picks{$budgetLabel}:"
+                ? "Here are thoughtful Crystal ऊर्जा gift picks{$budgetLabel}:"
                 : "No gift items matched{$budgetLabel}. Explore our full gifting collection:",
             'message_type' => $products->isNotEmpty() ? 'product_cards' : 'text',
             'cards' => $this->formatProductCards($products),
@@ -892,7 +892,7 @@ class ChatbotEngineService
         }
 
         return [
-            'text' => 'Please enter your Divine Aura Order Number (for example `DA-20261201-XXXXXX`):',
+            'text' => 'Please enter your Crystal ऊर्जा Order Number (for example `DA-20261201-XXXXXX`):',
             'quick_replies' => [
                 ['label' => 'Open Track Order Page', 'url' => route('order.track')],
             ],
@@ -1069,9 +1069,9 @@ class ChatbotEngineService
         $waDigits = config('divine.whatsapp_number', '919575370343');
 
         return [
-            'text' => "Our Divine Aura support team is happy to assist you directly:\n• WhatsApp / Phone: {$phone}\n• Email: {$email}",
+            'text' => "Our Crystal ऊर्जा support team is happy to assist you directly:\n• WhatsApp / Phone: {$phone}\n• Email: {$email}",
             'quick_replies' => [
-                ['label' => 'Chat on WhatsApp', 'url' => "https://wa.me/{$waDigits}?text=" . urlencode('Namaste Divine Aura, I need assistance.'), 'external' => true, 'primary' => true],
+                ['label' => 'Chat on WhatsApp', 'url' => "https://wa.me/{$waDigits}?text=" . urlencode('Namaste Crystal ऊर्जा, I need assistance.'), 'external' => true, 'primary' => true],
                 ['label' => 'Contact Us Page', 'url' => route('contact')],
             ],
         ];

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', ($page->seo_title ?: 'About Us') . ' — Divine Aura')
-@section('meta_description', $page->seo_description ?: 'Rooted in clarity. Guided by intention. Discover the story, mission, and vision of Divine Aura.')
+@section('title', ($page->seo_title ?: 'About Us') . ' — Crystal ऊर्जा')
+@section('meta_description', $page->seo_description ?: 'Rooted in clarity. Guided by intention. Discover the story, mission, and vision of Crystal ऊर्जा.')
 
 @section('content')
     {{-- 1. Page Intro Banner (Soft Lavender Band) --}}
@@ -13,7 +13,7 @@
             <div class="mt-6">
                 <span class="eyebrow-label justify-center">
                     <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                    About Divine Aura
+                    About Crystal ऊर्जा
                 </span>
             </div>
             <h1 class="mt-3 font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-ink">A space to reconnect</h1>
@@ -80,7 +80,7 @@
             <div class="text-center max-w-2xl mx-auto mb-14">
                 <span class="eyebrow-label justify-center">
                     <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                    The Divine Aura Difference
+                    The Crystal ऊर्जा Difference
                 </span>
                 <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-ink">Guidance that feels personal</h2>
             </div>

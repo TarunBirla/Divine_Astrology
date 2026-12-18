@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', ($crystal->seo_title ?: "{$crystal->name} Crystal Meaning & Guide") . ' — Divine Aura')
-@section('meta_description', $crystal->seo_description ?: ($crystal->short_description ?: "Explore {$crystal->name} crystal properties, {$crystal->chakra} chakra, astrological guide, and natural stones at Divine Aura."))
+@section('title', ($crystal->seo_title ?: "{$crystal->name} Crystal Meaning & Guide") . ' — Crystal ऊर्जा')
+@section('meta_description', $crystal->seo_description ?: ($crystal->short_description ?: "Explore {$crystal->name} crystal properties, {$crystal->chakra} chakra, astrological guide, and natural stones at Crystal ऊर्जा."))
 @section('meta_keywords', implode(', ', array_filter([
     $crystal->name . ' crystal',
     $crystal->name . ' benefits',
@@ -9,7 +9,7 @@
     $crystal->element ? $crystal->element . ' Element' : null,
     $crystal->planet_association,
     'healing crystals astrology India',
-    'Divine Aura',
+    'Crystal ऊर्जा',
 ])))
 
 @push('meta')

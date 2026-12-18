@@ -7,7 +7,7 @@
     x-cloak
     :class="minimized ? 'ai-chat-panel is-minimized' : 'ai-chat-panel'"
     role="dialog"
-    aria-label="Divine Aura Assistant"
+    aria-label="Crystal ऊर्जा Assistant"
 >
     {{-- Branded Purple & Gold Header --}}
     <div style="background: linear-gradient(135deg, #4A2852 0%, #5B3A62 100%);" class="px-4 py-3 text-white flex items-center justify-between gap-2">
@@ -18,11 +18,11 @@
                 sizes="36px"
                 width="36"
                 height="36"
-                alt="Divine Aura"
+                alt="Crystal ऊर्जा"
                 class="h-9 w-9 rounded-full border border-[#C8A46B]/80 object-cover shrink-0 bg-[#121318]"
             >
             <div class="min-w-0">
-                <p class="font-serif text-lg font-semibold leading-none truncate">Divine Aura Assistant</p>
+                <p class="font-serif text-lg font-semibold leading-none truncate">Crystal ऊर्जा Assistant</p>
                 <p class="text-[10px] tracking-wide text-[#E5C98B] mt-0.5 truncate">Your Personal Spiritual Shopping Assistant</p>
             </div>
         </div>
@@ -50,7 +50,7 @@
                 type="button"
                 @click="close()"
                 class="p-1.5 rounded-full hover:bg-white/10 text-white transition"
-                aria-label="Close Divine Aura Assistant"
+                aria-label="Close Crystal ऊर्जा Assistant"
                 title="Close"
             >
                 <i data-lucide="x" class="w-4 h-4"></i>
@@ -65,7 +65,7 @@
             <template x-if="booting && messages.length === 0">
                 <div class="da-chat-msg-bot text-ink-muted flex items-center gap-2">
                     <div class="da-typing-dots"><span></span><span></span><span></span></div>
-                    <span>Connecting to Divine Aura Assistant...</span>
+                    <span>Connecting to Crystal ऊर्जा Assistant...</span>
                 </div>
             </template>
 

@@ -113,7 +113,7 @@ function divineChatbot(config) {
 
                 const { ok, data } = await this.postJson(config.urls.start, payload);
                 if (!ok || !data.conversation_token) {
-                    this.errorBanner = data.message || 'Unable to connect to Divine Aura Assistant.';
+                    this.errorBanner = data.message || 'Unable to connect to Crystal ऊर्जा Assistant.';
                     return;
                 }
 
@@ -138,7 +138,7 @@ function divineChatbot(config) {
                         id: this.nextLocalId++,
                         sender: 'bot',
                         messageType: 'text',
-                        text: data.welcome_message || 'Namaste! Welcome to Divine Aura.',
+                        text: data.welcome_message || 'Namaste! Welcome to Crystal ऊर्जा.',
                         cards: [],
                         slots: [],
                         order: null,
@@ -354,7 +354,7 @@ function divineChatbot(config) {
                                 id: this.nextLocalId++,
                                 sender: 'bot',
                                 messageType: 'text',
-                                text: 'Chat cleared! How can Divine Aura Assistant help you today?',
+                                text: 'Chat cleared! How can Crystal ऊर्जा Assistant help you today?',
                                 cards: [],
                                 slots: [],
                                 order: null,

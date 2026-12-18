@@ -11,7 +11,7 @@ class PhaseOneSmokeTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
-        $response->assertSee('Divine Aura');
+        $response->assertSee('Crystal ऊर्जा');
     }
 
     public function test_admin_login_renders_and_dashboard_requires_auth(): void
@@ -28,6 +28,6 @@ class PhaseOneSmokeTest extends TestCase
     {
         $this->get('/setup')
             ->assertStatus(200)
-            ->assertSee('Divine Aura Database Setup');
+            ->assertSee('Crystal ऊर्जा Database Setup');
     }
 }

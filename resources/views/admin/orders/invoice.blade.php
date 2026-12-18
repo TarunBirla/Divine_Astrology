@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Invoice {{ $order->order_number }} — Divine Aura</title>
+    <title>Invoice {{ $order->order_number }} — Crystal ऊर्जा</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body class="bg-white text-ink p-8 max-w-3xl mx-auto">
     <div class="flex justify-between items-start pb-6 border-b border-ivory-deep">
         <div class="flex items-center gap-3">
-            <img src="{{ asset('images/newlogo.png') }}?v=2" alt="Divine Aura" class="h-12 w-auto rounded-lg object-contain">
+            <img src="{{ asset('images/newlogo.png') }}?v=2" alt="Crystal ऊर्जा" class="h-12 w-auto rounded-lg object-contain">
             <div>
-                <h1 class="font-serif text-2xl font-bold text-celestial">Divine Aura</h1>
+                <h1 class="font-serif text-2xl font-bold text-celestial">Crystal ऊर्जा</h1>
                 <p class="text-xs text-ink-muted mt-0.5">Tax / Order Invoice</p>
             </div>
         </div>

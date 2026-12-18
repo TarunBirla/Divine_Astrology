@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', ($meaning->seo_title ?: "{$meaning->name} Crystals") . ' — Divine Aura')
-@section('meta_description', $meaning->seo_description ?: ($meaning->description ?: ($meaning->tagline ?: "Discover natural crystals for {$meaning->name} at Divine Aura.")))
-@section('meta_keywords', "{$meaning->name} crystals, intention crystals, astrology crystals India, Divine Aura")
+@section('title', ($meaning->seo_title ?: "{$meaning->name} Crystals") . ' — Crystal ऊर्जा')
+@section('meta_description', $meaning->seo_description ?: ($meaning->description ?: ($meaning->tagline ?: "Discover natural crystals for {$meaning->name} at Crystal ऊर्जा.")))
+@section('meta_keywords', "{$meaning->name} crystals, intention crystals, astrology crystals India, Crystal ऊर्जा")
 
 @section('content')
     <div class="bg-ivory-soft border-b border-ivory-deep py-12">

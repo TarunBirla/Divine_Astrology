@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'My Account — Divine Aura')
+@section('title', 'My Account — Crystal ऊर्जा')
 
 @section('content')
     <div class="bg-ivory-soft border-b border-ivory-deep py-10">

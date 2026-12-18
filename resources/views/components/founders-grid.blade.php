@@ -7,7 +7,7 @@
         <div class="text-center max-w-2xl mx-auto mb-12">
             <span class="eyebrow-label justify-center">
                 <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                Leadership &amp; Stewardship &bull; Divine Aura
+                Leadership &amp; Stewardship &bull; Crystal ऊर्जा
             </span>
             <h2 class="mt-2 font-serif text-3xl sm:text-5xl font-medium text-ink">Meet Our Founders</h2>
             <p class="mt-3 text-sm sm:text-base text-ink-muted">
@@ -28,7 +28,7 @@
                                 width="300"
                                 height="300"
                                 loading="lazy"
-                                alt="Ankita Garg — Founder & Crystal Wellness Specialist, Divine Aura"
+                                alt="Ankita Garg — Founder & Crystal Wellness Specialist, Crystal ऊर्जा"
                                 class="founder-avatar-img"
                             >
                         </div>
@@ -39,7 +39,7 @@
                     </div>
 
                     <p class="founder-bio">
-                        Ankita, a certified practitioner across multiple holistic and spiritual modalities, founded Divine Aura with a heartfelt mission to bring authentic healing, positivity, and balance into everyday life. Through Divine Aura, she combines her deep knowledge of energy work with a passion for genuine, handpicked crystals—carefully selecting and energizing each piece to support your emotional well-being, spiritual alignment, and personal growth. Every crystal you find here is chosen with pure intention to help raise your vibration and bring peace and abundance into your space.
+                        Ankita, a certified practitioner across multiple holistic and spiritual modalities, founded Crystal ऊर्जा with a heartfelt mission to bring authentic healing, positivity, and balance into everyday life. Through Crystal ऊर्जा, she combines her deep knowledge of energy work with a passion for genuine, handpicked crystals—carefully selecting and energizing each piece to support your emotional well-being, spiritual alignment, and personal growth. Every crystal you find here is chosen with pure intention to help raise your vibration and bring peace and abundance into your space.
                     </p>
                 </div>
 
@@ -65,7 +65,7 @@
                                 width="300"
                                 height="300"
                                 loading="lazy"
-                                alt="Vippul Vasudeva — Co-Founder & CEO, Divine Aura"
+                                alt="Vippul Vasudeva — Co-Founder & CEO, Crystal ऊर्जा"
                                 class="founder-avatar-img"
                             >
                         </div>
@@ -76,7 +76,7 @@
                     </div>
 
                     <p class="founder-bio">
-                        As one of the driving forces behind the founding of Divine Aura, Vippul plays a pivotal role in establishing the brand’s vision, strategic direction, and long-term growth. As Co-Founder and CEO, he brings expertise in business strategy, operations management, brand development, and financial management, focusing on building a strong and sustainable business foundation. He is also actively involved in curating high-quality, authentic products that reflect Divine Aura’s commitment to quality, trust, and customer satisfaction. With a vision to bridge spirituality, astrology, and authentic energy products, he strives to establish Divine Aura as a trusted and recognised brand that creates meaningful value in people’s lives.
+                        As one of the driving forces behind the founding of Crystal ऊर्जा, Vippul plays a pivotal role in establishing the brand’s vision, strategic direction, and long-term growth. As Co-Founder and CEO, he brings expertise in business strategy, operations management, brand development, and financial management, focusing on building a strong and sustainable business foundation. He is also actively involved in curating high-quality, authentic products that reflect Crystal ऊर्जा’s commitment to quality, trust, and customer satisfaction. With a vision to bridge spirituality, astrology, and authentic energy products, he strives to establish Crystal ऊर्जा as a trusted and recognised brand that creates meaningful value in people’s lives.
                     </p>
                 </div>
 

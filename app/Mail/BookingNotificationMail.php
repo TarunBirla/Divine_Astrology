@@ -26,7 +26,7 @@ class BookingNotificationMail extends Mailable
         $prefix = $this->isAdminCopy ? '[New Consultation Booking]' : 'Consultation Request Confirmed';
 
         return new Envelope(
-            subject: "{$prefix} — Divine Aura ({$this->booking->name})",
+            subject: "{$prefix} — Crystal ऊर्जा ({$this->booking->name})",
         );
     }
 

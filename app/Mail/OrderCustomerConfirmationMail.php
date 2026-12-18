@@ -20,7 +20,7 @@ class OrderCustomerConfirmationMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "Order Confirmed ({$this->order->order_number}) — Divine Aura",
+            subject: "Order Confirmed ({$this->order->order_number}) — Crystal ऊर्जा",
         );
     }
 

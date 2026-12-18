@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
-    <title>Database Upgrade — Divine Aura</title>
+    <title>Database Upgrade — Crystal ऊर्जा</title>
     <link rel="icon" type="image/png" href="{{ asset('images/logo-icon.png') }}?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
     <div class="w-full max-w-2xl rounded-2xl border border-ivory-deep bg-white p-8 shadow-luxury">
         <div class="pb-6 border-b border-ivory-deep">
             <x-badge variant="gold">Non-Destructive Database Sync</x-badge>
-            <h1 class="mt-3 font-serif text-3xl font-semibold text-celestial">Divine Aura Schema &amp; Data Upgrade</h1>
+            <h1 class="mt-3 font-serif text-3xl font-semibold text-celestial">Crystal ऊर्जा Schema &amp; Data Upgrade</h1>
             <p class="mt-1 text-sm text-ink-muted">Adds new tables and showcase records safely while keeping all existing live data untouched.</p>
         </div>
 

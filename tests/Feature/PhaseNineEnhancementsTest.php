@@ -166,10 +166,10 @@ class PhaseNineEnhancementsTest extends TestCase
     {
         \Illuminate\Support\Facades\Mail::fake();
 
-        // 1. Header hides By Color / Decor / Jewellery & uses Divine Aura + newlogo.png + Founders Grid
+        // 1. Header hides By Color / Decor / Jewellery & uses Crystal ऊर्जा + newlogo.png + Founders Grid
         $this->get('/')
             ->assertStatus(200)
-            ->assertSee('Divine Aura')
+            ->assertSee('Crystal ऊर्जा')
             ->assertSee('newlogo.png')
             ->assertSee('logo-icon.png')
             ->assertSee('Step 1 of 2 &bull; Date &amp; Slot', false)

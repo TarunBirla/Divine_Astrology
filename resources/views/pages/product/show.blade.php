@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', ($product->seo_title ?: $product->name) . ' — Divine Aura')
-@section('meta_description', $product->seo_description ?: ($product->short_description ?: "Buy authentic {$product->name} at Divine Aura. Ethically sourced natural crystal cleansed before dispatch."))
+@section('title', ($product->seo_title ?: $product->name) . ' — Crystal ऊर्जा')
+@section('meta_description', $product->seo_description ?: ($product->short_description ?: "Buy authentic {$product->name} at Crystal ऊर्जा. Ethically sourced natural crystal cleansed before dispatch."))
 @section('meta_keywords', implode(', ', array_filter([
     $product->name,
     $product->category?->name,
@@ -9,7 +9,7 @@
     $product->color ? $product->color . ' Crystal' : null,
     $product->crystals->pluck('name')->implode(', '),
     $product->meanings->pluck('name')->implode(', '),
-    'Divine Aura crystals India',
+    'Crystal ऊर्जा crystals India',
 ])))
 @section('og_type', 'product')
 @section('og_image', $product->images->first()?->url ?: asset('images/newlogo.png'))
@@ -27,7 +27,7 @@
             'category' => $product->category?->name,
             'material' => $product->material,
             'color' => $product->color,
-            'brand' => ['@type' => 'Brand', 'name' => 'Divine Aura'],
+            'brand' => ['@type' => 'Brand', 'name' => 'Crystal ऊर्जा'],
             'aggregateRating' => $product->reviews_count > 0 ? [
                 '@type' => 'AggregateRating',
                 'ratingValue' => (string) ($product->rating_average ?: 4.9),
@@ -100,7 +100,7 @@
                             <div class="mx-auto h-24 w-24 rounded-full bg-white/90 border border-champagne/40 flex items-center justify-center shadow-sm">
                                 <i data-lucide="sparkles" class="w-10 h-10"></i>
                             </div>
-                            <p class="mt-4 text-xs uppercase tracking-[0.2em] text-ink-subtle">{{ $product->category?->name ?? 'Divine Aura' }}</p>
+                            <p class="mt-4 text-xs uppercase tracking-[0.2em] text-ink-subtle">{{ $product->category?->name ?? 'Crystal ऊर्जा' }}</p>
                         </div>
                     </template>
                 </div>
