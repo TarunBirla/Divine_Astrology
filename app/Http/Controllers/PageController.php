@@ -19,6 +19,10 @@ class PageController extends Controller
             return view('pages.cms.about', compact('page'));
         }
 
+        if ($slug === 'faq') {
+            return view('pages.cms.faq', compact('page'));
+        }
+
         return view('pages.cms.show', compact('page'));
     }
 
