@@ -25,11 +25,36 @@ class CmsAndSeoTest extends TestCase
             ->assertSee('A space to reconnect')
             ->assertSee('Our Mission')
             ->assertSee('Our Vision');
-        $this->get('/faq')->assertStatus(200)->assertSee('Frequently Asked Questions');
-        $this->get('/privacy-policy')->assertStatus(200)->assertSee('Privacy Policy');
-        $this->get('/terms-and-conditions')->assertStatus(200)->assertSee('Terms and Conditions');
-        $this->get('/shipping-policy')->assertStatus(200)->assertSee('Shipping Policy');
-        $this->get('/return-and-refund-policy')->assertStatus(200)->assertSee('Return and Refund Policy');
+        $this->get('/faq')
+            ->assertStatus(200)
+            ->assertSee('Frequently Asked Questions')
+            ->assertSee('Q1. Are Crystal ऊर्जा crystals and Rudraksha 100% natural and genuine?')
+            ->assertSee('Q13. What should I do if I receive a damaged, broken, or incorrect item?')
+            ->assertDontSee('Divine Aura');
+        $this->get('/privacy-policy')
+            ->assertStatus(200)
+            ->assertSee('Privacy Policy')
+            ->assertSee('2.9 Grievance Redressal')
+            ->assertSee('Grievance Officer, Crystal ऊर्जा')
+            ->assertDontSee('Divine Aura');
+        $this->get('/terms-and-conditions')
+            ->assertStatus(200)
+            ->assertSee('Terms and Conditions')
+            ->assertSee('1.1 Introduction')
+            ->assertSee('1.7 Spiritual Wellness Disclaimer')
+            ->assertDontSee('Divine Aura');
+        $this->get('/shipping-policy')
+            ->assertStatus(200)
+            ->assertSee('Shipping Policy')
+            ->assertSee('4.4 Shipping Charges')
+            ->assertSee('FREE Standard Shipping')
+            ->assertDontSee('Divine Aura');
+        $this->get('/return-and-refund-policy')
+            ->assertStatus(200)
+            ->assertSee('Return and Refund Policy')
+            ->assertSee('5.2 Mandatory Reporting Window')
+            ->assertSee('5.6 Bracelet Size Exchanges')
+            ->assertDontSee('Divine Aura');
 
         $this->get('/contact-us')
             ->assertStatus(200)

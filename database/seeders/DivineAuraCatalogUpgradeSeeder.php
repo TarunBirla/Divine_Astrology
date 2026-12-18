@@ -33,6 +33,10 @@ class DivineAuraCatalogUpgradeSeeder extends Seeder
             Setting::where('key', 'support_phone')->update(['value' => '+91 95753 70343']);
         }
 
+        if (Schema::hasTable('pages')) {
+            $this->call(PolicyPagesSeeder::class);
+        }
+
         if (Schema::hasTable('navigation_items')) {
             NavigationItem::whereNull('parent_id')
                 ->whereIn('group_key', ['color', 'decor', 'jewellery'])

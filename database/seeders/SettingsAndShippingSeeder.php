@@ -70,15 +70,12 @@ class SettingsAndShippingSeeder extends Seeder
 
         $pages = [
             ['title' => 'About Us', 'slug' => 'about-us', 'content' => '<p>Crystal ऊर्जा curates ethically sourced crystals, authentic Rudraksha beads, and spiritual accessories rooted in traditional Vedic and crystal wisdom.</p>'],
-            ['title' => 'Frequently Asked Questions', 'slug' => 'faq', 'content' => '<p>All crystals and Rudraksha pieces are natural, quality-inspected, and carefully packaged prior to dispatch.</p>'],
-            ['title' => 'Privacy Policy', 'slug' => 'privacy-policy', 'content' => '<p>We respect your privacy and protect your personal order and address information.</p>'],
-            ['title' => 'Terms and Conditions', 'slug' => 'terms-and-conditions', 'content' => '<p>By placing an order on Crystal ऊर्जा, you agree to our transparent terms of service and traditional spiritual product disclaimers.</p>'],
-            ['title' => 'Shipping Policy', 'slug' => 'shipping-policy', 'content' => '<p>Orders are typically dispatched within 24–48 business hours with live tracking details.</p>'],
-            ['title' => 'Return and Refund Policy', 'slug' => 'return-and-refund-policy', 'content' => '<p>Eligible unused items in original packaging may be returned within 7 days of delivery.</p>'],
         ];
 
         foreach ($pages as $page) {
             Page::updateOrCreate(['slug' => $page['slug']], $page + ['is_active' => true]);
         }
+
+        $this->call(PolicyPagesSeeder::class);
     }
 }
