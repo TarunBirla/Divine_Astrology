@@ -37,9 +37,27 @@
                 '@type' => 'Offer',
                 'priceCurrency' => config('divine.currency', 'INR'),
                 'price' => (string) $product->price,
+                'priceValidUntil' => now()->addYear()->toDateString(),
                 'itemCondition' => 'https://schema.org/NewCondition',
                 'availability' => $product->stock_quantity > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
                 'url' => route('product.show', $product->slug),
+                'seller' => ['@type' => 'Organization', 'name' => 'Crystal ऊर्जा'],
+                'shippingDetails' => [
+                    '@type' => 'OfferShippingDetails',
+                    'shippingDestination' => ['@type' => 'DefinedRegion', 'addressCountry' => 'IN'],
+                    'shippingRate' => [
+                        '@type' => 'MonetaryAmount',
+                        'value' => (float) $product->price >= 999 ? '0' : '70',
+                        'currency' => config('divine.currency', 'INR'),
+                    ],
+                ],
+                'hasMerchantReturnPolicy' => [
+                    '@type' => 'MerchantReturnPolicy',
+                    'applicableCountry' => 'IN',
+                    'returnPolicyCategory' => 'https://schema.org/MerchantReturnFiniteReturnWindow',
+                    'merchantReturnDays' => 2,
+                    'returnMethod' => 'https://schema.org/ReturnByMail',
+                ],
             ],
         ]);
         $breadcrumbLd = [

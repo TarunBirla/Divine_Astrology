@@ -103,7 +103,40 @@
             ],
         ],
     ];
+
+    $jsonFlags = JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
+    $faqEntities = [];
+    foreach ($faqGroups as $group) {
+        foreach ($group['items'] as $item) {
+            $faqEntities[] = [
+                '@type' => 'Question',
+                'name' => $item['q'],
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($item['a']), ENT_QUOTES, 'UTF-8'))),
+                ],
+            ];
+        }
+    }
+    $faqPageLd = [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => $faqEntities,
+    ];
+    $breadcrumbLd = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => $page->title, 'item' => route('pages.faq')],
+        ],
+    ];
 @endphp
+
+@push('meta')
+    <script type="application/ld+json">{!! json_encode($faqPageLd, $jsonFlags) !!}</script>
+    <script type="application/ld+json">{!! json_encode($breadcrumbLd, $jsonFlags) !!}</script>
+@endpush
 
 @section('content')
     <div class="bg-ivory-soft border-b border-ivory-deep py-12">

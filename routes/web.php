@@ -128,6 +128,8 @@ Route::get('/return-and-refund-policy', [PageController::class, 'show'])->defaul
 // SEO
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('seo.sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('seo.robots');
+Route::get('/llms.txt', [SeoController::class, 'llms'])->name('seo.llms');
+Route::get('/llms-full.txt', [SeoController::class, 'llmsFull'])->name('seo.llms_full');
 
 // Hybrid Rule-Based Chatbot Backend API
 Route::prefix('chatbot')->name('chatbot.')->group(function () {

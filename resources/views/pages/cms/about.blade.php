@@ -3,6 +3,38 @@
 @section('title', ($page->seo_title ?: 'About Us') . ' — Crystal ऊर्जा')
 @section('meta_description', $page->seo_description ?: 'Rooted in clarity. Guided by intention. Discover the story, mission, and vision of Crystal ऊर्जा.')
 
+@push('meta')
+    @php
+        $jsonFlags = JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
+        $aboutLd = [
+            '@context' => 'https://schema.org',
+            '@type' => 'AboutPage',
+            'name' => 'About Crystal ऊर्जा',
+            'url' => url('/about-us'),
+            'mainEntity' => [
+                '@type' => 'Organization',
+                'name' => 'Crystal ऊर्जा',
+                'url' => route('home'),
+                'logo' => asset('images/newlogo.png'),
+                'founder' => [
+                    ['@type' => 'Person', 'name' => 'Ankita Garg', 'jobTitle' => 'Co-Founder & CEO'],
+                    ['@type' => 'Person', 'name' => 'Vippul Vasudeva', 'jobTitle' => 'Founder & Crystal Wellness Specialist'],
+                ],
+            ],
+        ];
+        $breadcrumbLd = [
+            '@context' => 'https://schema.org',
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => 'About Us', 'item' => url('/about-us')],
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($aboutLd, $jsonFlags) !!}</script>
+    <script type="application/ld+json">{!! json_encode($breadcrumbLd, $jsonFlags) !!}</script>
+@endpush
+
 @section('content')
     {{-- 1. Page Intro Banner (Soft Lavender Band) --}}
     <section class="bg-lavender-band py-16 sm:py-20 text-center px-4 border-b border-[#E6DCEB]">

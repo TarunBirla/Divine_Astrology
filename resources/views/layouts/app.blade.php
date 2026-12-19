@@ -19,8 +19,12 @@
     <title>{{ $seoTitle }}</title>
     <meta name="description" content="{{ $seoDesc }}">
     <meta name="keywords" content="@yield('meta_keywords', 'Crystal ऊर्जा, healing crystals India, crystal bracelets, Pyrite bracelet, Rose Quartz, Amethyst cluster, Rudraksha mala, Lal Kitab astrology, crystal healing consultation')">
-    <meta name="robots" content="@yield('robots', 'index, follow')">
+    <meta name="robots" content="@yield('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')">
     <link rel="canonical" href="@yield('canonical', url()->current())">
+    <link rel="alternate" hreflang="en-in" href="@yield('canonical', url()->current())">
+    <link rel="alternate" hreflang="x-default" href="@yield('canonical', url()->current())">
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="{{ url('/llms.txt') }}">
+    <meta property="og:locale" content="en_IN">
     <meta property="og:site_name" content="Crystal ऊर्जा">
     <meta property="og:title" content="{{ $seoTitle }}">
     <meta property="og:description" content="{{ $seoDesc }}">

@@ -140,7 +140,41 @@ class CmsAndSeoTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Disallow: /admin')
             ->assertSee('Disallow: /setup')
+            ->assertSee('User-agent: OAI-SearchBot')
+            ->assertSee('User-agent: GPTBot')
+            ->assertSee('User-agent: Google-Extended')
+            ->assertSee('User-agent: PerplexityBot')
+            ->assertSee('User-agent: ClaudeBot')
+            ->assertSee('User-agent: Bingbot')
             ->assertSee('Sitemap:');
+
+        $this->get('/llms.txt')
+            ->assertStatus(200)
+            ->assertSee('# Crystal ऊर्जा')
+            ->assertSee('Ankita Garg')
+            ->assertSee('Vippul Vasudeva')
+            ->assertSee('/llms-full.txt');
+
+        $this->get('/llms-full.txt')
+            ->assertStatus(200)
+            ->assertSee('## Active Categories')
+            ->assertSee('## Featured Active Products');
+
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertSee('max-image-preview:large', false)
+            ->assertSee('hreflang="en-in"', false)
+            ->assertSee('llms.txt', false)
+            ->assertSee('"@type":"FAQPage"', false);
+
+        $this->get('/faq')
+            ->assertStatus(200)
+            ->assertSee('"@type":"FAQPage"', false)
+            ->assertSee('"@type":"BreadcrumbList"', false);
+
+        $this->get('/about-us')
+            ->assertStatus(200)
+            ->assertSee('"@type":"AboutPage"', false);
     }
 
     public function test_consultation_booking_page_renders_and_saves_request(): void

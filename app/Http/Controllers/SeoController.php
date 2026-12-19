@@ -9,6 +9,7 @@ use App\Models\GiftingCategory;
 use App\Models\Meaning;
 use App\Models\Page;
 use App\Models\Product;
+use App\Models\Setting;
 use Illuminate\Http\Response;
 
 class SeoController extends Controller
@@ -58,16 +59,127 @@ class SeoController extends Controller
 
     public function robots(): Response
     {
-        $content = implode("\n", [
-            'User-agent: *',
+        $privatePaths = [
             'Disallow: /admin',
             'Disallow: /setup',
             'Disallow: /db-upgrade',
             'Disallow: /cart',
             'Disallow: /checkout',
-            'Sitemap: ' . url('/sitemap.xml'),
-        ]);
+            'Disallow: /account',
+            'Disallow: /wishlist',
+            'Disallow: /api/',
+        ];
 
-        return response($content, 200, ['Content-Type' => 'text/plain']);
+        $aiCrawlers = [
+            'OAI-SearchBot',
+            'GPTBot',
+            'ChatGPT-User',
+            'Google-Extended',
+            'PerplexityBot',
+            'ClaudeBot',
+            'Claude-Web',
+            'anthropic-ai',
+            'Applebot-Extended',
+            'Bingbot',
+        ];
+
+        $lines = array_merge(['User-agent: *', 'Allow: /'], $privatePaths, ['']);
+
+        foreach ($aiCrawlers as $bot) {
+            $lines[] = "User-agent: {$bot}";
+            $lines[] = 'Allow: /';
+            foreach ($privatePaths as $rule) {
+                $lines[] = $rule;
+            }
+            $lines[] = '';
+        }
+
+        $lines[] = 'Sitemap: ' . url('/sitemap.xml');
+        $lines[] = '# AI Discovery: ' . url('/llms.txt');
+
+        return response(implode("\n", $lines), 200, ['Content-Type' => 'text/plain; charset=utf-8']);
+    }
+
+    public function llms(): Response
+    {
+        $email = Setting::getValue('support_email', 'care@divineastrology.com');
+        $phone = Setting::getValue('support_phone', '+91 95753 70343');
+        $address = Setting::getValue('store_address', 'Jaipur & Mumbai, India');
+
+        $lines = [
+            '# Crystal ऊर्जा',
+            '',
+            '> Shop Positive • Wear Positive — India\'s spiritual sanctuary for 100% authentic, earth-mined healing crystals, Rudraksha beads, intentional gifting, and Lal Kitab / crystal consultations.',
+            '',
+            '## Brand & Leadership (E-E-A-T)',
+            '- **Brand Name:** Crystal ऊर्जा (A Brand of Divine Blessing)',
+            '- **Founders:** Ankita Garg (Co-Founder & CEO, Certified Crystal Healer & Lal Kitab Astrologer) & Vippul Vasudeva (Founder & Crystal Wellness Specialist)',
+            '- **Location:** ' . $address,
+            '- **Support Hours:** Monday – Saturday, 10:00 AM – 6:00 PM IST',
+            '- **Support Email:** ' . $email,
+            '- **WhatsApp / Phone:** ' . $phone,
+            '',
+            '## Core Offerings & Pricing (INR)',
+            '- **Healing Crystals & Bracelets:** Amethyst, Rose Quartz, Citrine, Pyrite, Green Aventurine, Black Tourmaline, Tiger Eye, Clear Quartz, Selenite, Labradorite, Lapis Lazuli, and 50gm/100gm crystal tumbles.',
+            '- **Authentic Rudraksha:** Natural 2 Mukhi, 5 Mukhi, and 7 Mukhi Rudraksha beads and malas.',
+            '- **Astrology & Personal Consultation:** 40-minute 1-on-1 online session (₹1,100).',
+            '- **Crystal Consultation:** 10–15 minute focused crystal selection session (₹250).',
+            '',
+            '## Shipping, Payments & Returns (India)',
+            '- **Prepaid Shipping:** Free standard shipping across India on orders ₹999 and above (flat ₹70 below ₹999); 1–3 business days dispatch, 2–7 business days delivery.',
+            '- **Payments:** UPI, Credit/Debit Cards, Net Banking, Digital Wallets, and COD on eligible pin codes up to ₹7,000 (₹80 COD fee).',
+            '- **Returns & Replacements:** Approved for transit damage, manufacturing defects, or incorrect/missing items reported within 24–48 hours with an unedited 360-degree unboxing video.',
+            '',
+            '## Key Pages',
+            '- [Home](' . route('home') . ')',
+            '- [Shop All Crystals](' . route('shop') . ')',
+            '- [Book Consultation](' . route('booking.create') . ')',
+            '- [About Us](' . url('/about-us') . ')',
+            '- [Certificates & Authenticity](' . route('certificates.index') . ')',
+            '- [Frequently Asked Questions](' . route('pages.faq') . ')',
+            '- [Shipping Policy](' . route('pages.shipping') . ')',
+            '- [Return & Refund Policy](' . route('pages.returns') . ')',
+            '- [Privacy Policy](' . route('pages.privacy') . ')',
+            '- [Terms & Conditions](' . route('pages.terms') . ')',
+            '- [Full Catalog & Guides Index](' . route('seo.llms_full') . ')',
+        ];
+
+        return response(implode("\n", $lines), 200, ['Content-Type' => 'text/plain; charset=utf-8']);
+    }
+
+    public function llmsFull(): Response
+    {
+        $lines = [
+            $this->llms()->getContent(),
+            '',
+            '## Active Categories',
+        ];
+
+        Category::active()->get(['name', 'slug', 'description'])->each(function ($cat) use (&$lines) {
+            $desc = trim(strip_tags((string) $cat->description));
+            $lines[] = '- [' . $cat->name . '](' . route('categories.show', $cat->slug) . ')' . ($desc !== '' ? ': ' . $desc : '');
+        });
+
+        $lines[] = '';
+        $lines[] = '## Crystal Meanings & Intentions';
+        Meaning::active()->get(['name', 'slug', 'tagline'])->each(function ($m) use (&$lines) {
+            $lines[] = '- [' . $m->name . '](' . route('meanings.show', $m->slug) . ')' . ($m->tagline ? ': ' . $m->tagline : '');
+        });
+
+        $lines[] = '';
+        $lines[] = '## Featured Active Products';
+        Product::active()->take(60)->get(['name', 'slug', 'price', 'short_description'])->each(function ($p) use (&$lines) {
+            $desc = trim(strip_tags((string) $p->short_description));
+            $lines[] = '- [' . $p->name . '](' . route('product.show', $p->slug) . ') — ₹' . number_format((float) $p->price, 0) . ($desc !== '' ? ' — ' . $desc : '');
+        });
+
+        $lines[] = '';
+        $lines[] = '## Journal & Spiritual Guides';
+        Blog::published()->take(30)->get(['title', 'slug', 'excerpt'])->each(function ($b) use (&$lines) {
+            $excerpt = trim(strip_tags((string) $b->excerpt));
+            $lines[] = '- [' . $b->title . '](' . route('blog.show', $b->slug) . ')' . ($excerpt !== '' ? ': ' . $excerpt : '');
+        });
+
+        return response(implode("\n", $lines), 200, ['Content-Type' => 'text/plain; charset=utf-8']);
     }
 }

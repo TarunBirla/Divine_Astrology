@@ -10,27 +10,70 @@
         $orgLd = [
             '@context' => 'https://schema.org',
             '@type' => 'Store',
+            '@id' => route('home') . '#organization',
             'name' => 'Crystal ऊर्जा',
             'alternateName' => 'Crystal ऊर्जा — Shop Positive • Wear Positive',
+            'description' => 'Ethically sourced earth-mined healing crystals, authentic Rudraksha beads, intentional gifting, and Lal Kitab / crystal consultations in India.',
             'url' => route('home'),
             'logo' => asset('images/newlogo.png'),
+            'email' => rescue(fn () => \App\Models\Setting::getValue('support_email', 'care@divineastrology.com'), 'care@divineastrology.com', false),
             'telephone' => '+91-95753-70343',
+            'priceRange' => '₹₹',
+            'founder' => [
+                ['@type' => 'Person', 'name' => 'Ankita Garg', 'jobTitle' => 'Co-Founder & CEO, Certified Crystal Healer & Lal Kitab Astrologer'],
+                ['@type' => 'Person', 'name' => 'Vippul Vasudeva', 'jobTitle' => 'Founder & Crystal Wellness Specialist'],
+            ],
+            'openingHoursSpecification' => [
+                '@type' => 'OpeningHoursSpecification',
+                'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                'opens' => '10:00',
+                'closes' => '18:00',
+            ],
             'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Jaipur & Mumbai', 'addressCountry' => 'IN'],
         ];
         $siteLd = [
             '@context' => 'https://schema.org',
             '@type' => 'WebSite',
+            '@id' => route('home') . '#website',
             'name' => 'Crystal ऊर्जा',
             'url' => route('home'),
+            'publisher' => ['@id' => route('home') . '#organization'],
             'potentialAction' => [
                 '@type' => 'SearchAction',
                 'target' => route('shop') . '?q={search_term_string}',
                 'query-input' => 'required name=search_term_string',
             ],
         ];
+        $homeFaqLd = [
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'mainEntity' => [
+                [
+                    '@type' => 'Question',
+                    'name' => 'Are Crystal ऊर्जा crystals natural and authentic?',
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Yes. Every stone and Rudraksha bead is ethically sourced, quality-checked, and left natural without synthetic enhancement.'],
+                ],
+                [
+                    '@type' => 'Question',
+                    'name' => 'Can I place an order without creating an account?',
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Yes. Both guest checkout and registered customer accounts are supported, and every guest receives a secure order tracking link.'],
+                ],
+                [
+                    '@type' => 'Question',
+                    'name' => 'How are crystals prepared before shipping?',
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Each piece is carefully inspected, gently cleansed, and packed in protective keepsake packaging prior to dispatch.'],
+                ],
+                [
+                    '@type' => 'Question',
+                    'name' => 'Do you offer bulk or corporate spiritual gifting?',
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Yes, we curate custom hampers for festivals, weddings, and corporate teams through our dedicated Gifting enquiry page.'],
+                ],
+            ],
+        ];
     @endphp
     <script type="application/ld+json">{!! json_encode($orgLd, $jsonFlags) !!}</script>
     <script type="application/ld+json">{!! json_encode($siteLd, $jsonFlags) !!}</script>
+    <script type="application/ld+json">{!! json_encode($homeFaqLd, $jsonFlags) !!}</script>
 @endpush
 
 @section('content')
