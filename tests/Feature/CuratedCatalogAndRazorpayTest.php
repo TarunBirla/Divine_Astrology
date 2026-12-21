@@ -138,7 +138,10 @@ class CuratedCatalogAndRazorpayTest extends TestCase
         $this->get('/checkout')
             ->assertStatus(200)
             ->assertSee('Razorpay Instant Checkout')
-            ->assertSee('Demo Mode');
+            ->assertSee('Demo Mode')
+            ->assertDontSee('Manual UPI Transfer')
+            ->assertDontSee('Manual Bank Transfer')
+            ->assertDontSee('UTR / Transaction Reference');
 
         $orderInit = $this->postJson('/checkout/razorpay/order')
             ->assertStatus(200)

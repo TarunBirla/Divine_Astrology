@@ -103,8 +103,9 @@ class PhaseNineEnhancementsTest extends TestCase
         $this->get('/checkout')
             ->assertStatus(200)
             ->assertDontSee('Cash on Delivery')
-            ->assertSee('Manual UPI Transfer')
-            ->assertSee('Manual Bank Transfer');
+            ->assertDontSee('Manual UPI Transfer')
+            ->assertDontSee('Manual Bank Transfer')
+            ->assertSee('Razorpay Instant Checkout');
 
         $this->post('/checkout', [
             'customer_name' => 'Test User',

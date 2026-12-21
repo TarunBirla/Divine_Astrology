@@ -36,7 +36,7 @@
         razorpayIsDemo: {{ !empty($razorpay['is_demo']) ? 'true' : 'false' }},
         razorpayOrderUrl: @js(route('checkout.razorpay.order')),
         razorpayVerifyUrl: @js(route('checkout.razorpay.verify')),
-        paymentMethod: '{{ old('payment_method', !empty($razorpay['enabled']) ? 'razorpay' : 'manual_upi') }}',
+        paymentMethod: 'razorpay',
         createAccount: {{ old('create_account') ? 'true' : 'false' }},
         addresses: @js($addresses),
     })">
@@ -154,50 +154,25 @@
                     @endauth
                 </div>
 
-                {{-- Compact Payment Method (Razorpay Demo/Live + Manual UPI / Bank Transfer) --}}
+                {{-- Payment Method (Razorpay Only) --}}
                 <div class="rounded-2xl border border-ivory-deep bg-white p-5 sm:p-6 shadow-card space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h2 class="font-serif text-xl font-semibold text-celestial">Payment Method</h2>
-                        <span class="text-[11px] text-ink-muted" x-text="paymentMethod === 'razorpay' ? (razorpayIsDemo ? 'Razorpay Demo / Test Mode Ready' : 'Secured by Razorpay') : 'Verified manually by our team'"></span>
+                        <span class="text-[11px] text-ink-muted" x-text="razorpayIsDemo ? 'Razorpay Demo / Test Mode Ready' : 'Secured by Razorpay'"></span>
                     </div>
 
-                    @if (!empty($razorpay['enabled']))
-                        <label class="flex items-start justify-between gap-3 rounded-xl border-2 p-3.5 cursor-pointer transition" :class="paymentMethod === 'razorpay' ? 'border-celestial bg-lavender-band/60' : 'border-ivory-deep hover:border-champagne'">
-                            <div class="flex items-start gap-2.5">
-                                <input type="radio" name="payment_method" value="razorpay" x-model="paymentMethod" class="mt-0.5 text-celestial focus:ring-champagne">
-                                <div class="text-xs">
-                                    <span class="font-semibold text-celestial block">Razorpay Instant Checkout (UPI / Cards / NetBanking)</span>
-                                    <span class="text-ink-muted">Pay instantly with GPay, PhonePe, Paytm, Visa/Mastercard, or NetBanking.</span>
-                                </div>
-                            </div>
-                            <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider {{ !empty($razorpay['is_demo']) ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-emerald-100 text-emerald-800 border border-emerald-200' }}">
-                                {{ !empty($razorpay['is_demo']) ? 'Demo Mode' : 'Live Razorpay' }}
-                            </span>
-                        </label>
-                    @endif
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <label class="flex items-start gap-2.5 rounded-xl border border-ivory-deep p-3.5 cursor-pointer hover:border-champagne" :class="paymentMethod === 'manual_upi' ? 'border-celestial bg-ivory-soft' : ''">
-                            <input type="radio" name="payment_method" value="manual_upi" x-model="paymentMethod" class="mt-0.5 text-celestial focus:ring-champagne">
+                    <label class="flex items-start justify-between gap-3 rounded-xl border-2 border-celestial bg-lavender-band/60 p-3.5 cursor-pointer transition">
+                        <div class="flex items-start gap-2.5">
+                            <input type="radio" name="payment_method" value="razorpay" x-model="paymentMethod" checked class="mt-0.5 text-celestial focus:ring-champagne">
                             <div class="text-xs">
-                                <span class="font-semibold text-celestial block">Manual UPI Transfer</span>
-                                <span class="text-ink-muted">UPI ID: <strong class="text-celestial">{{ $upiId }}</strong></span>
+                                <span class="font-semibold text-celestial block">Razorpay Instant Checkout (UPI / Cards / NetBanking)</span>
+                                <span class="text-ink-muted">Pay instantly with GPay, PhonePe, Paytm, Visa/Mastercard, or NetBanking.</span>
                             </div>
-                        </label>
-
-                        <label class="flex items-start gap-2.5 rounded-xl border border-ivory-deep p-3.5 cursor-pointer hover:border-champagne" :class="paymentMethod === 'bank_transfer' ? 'border-celestial bg-ivory-soft' : ''">
-                            <input type="radio" name="payment_method" value="bank_transfer" x-model="paymentMethod" class="mt-0.5 text-celestial focus:ring-champagne">
-                            <div class="text-xs">
-                                <span class="font-semibold text-celestial block">Manual Bank Transfer</span>
-                                <span class="text-[11px] text-ink-muted whitespace-pre-line">{{ $bankDetails }}</span>
-                            </div>
-                        </label>
-                    </div>
-
-                    <div x-show="paymentMethod !== 'razorpay'" x-cloak>
-                        <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">UTR / Transaction Reference (Optional)</label>
-                        <input type="text" name="transaction_reference" value="{{ old('transaction_reference') }}" class="input-luxury !py-2 text-xs" placeholder="Enter UPI/Bank reference if transferred">
-                    </div>
+                        </div>
+                        <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider {{ !empty($razorpay['is_demo']) ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-emerald-100 text-emerald-800 border border-emerald-200' }}">
+                            {{ !empty($razorpay['is_demo']) ? 'Demo Mode' : 'Live Razorpay' }}
+                        </span>
+                    </label>
                 </div>
             </div>
 
@@ -255,7 +230,7 @@
                 </div>
 
                 <button type="submit" :disabled="submitting" class="btn-primary w-full justify-center py-3 text-sm">
-                    <span x-text="submitting ? 'Processing Checkout...' : (paymentMethod === 'razorpay' ? 'Pay Now with Razorpay ({{ $symbol }}{{ number_format($summary['grand_total'], 2) }})' : 'Place Order')"></span>
+                    <span x-text="submitting ? 'Processing Checkout...' : 'Pay Now with Razorpay ({{ $symbol }}{{ number_format($summary['grand_total'], 2) }})'"></span>
                 </button>
             </aside>
         </form>
