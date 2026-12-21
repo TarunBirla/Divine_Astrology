@@ -13,6 +13,13 @@ return [
     'crystal_consultation_price' => (float) env('CRYSTAL_CONSULTATION_PRICE', 250),
     'crystal_consultation_duration' => (int) env('CRYSTAL_CONSULTATION_DURATION', 10),
 
+    'razorpay' => [
+        'enabled' => filter_var(env('RAZORPAY_ENABLED', true), FILTER_VALIDATE_BOOLEAN),
+        'mode' => env('RAZORPAY_MODE', 'demo'), // demo | live
+        'key_id' => env('RAZORPAY_KEY_ID', 'rzp_test_CrystalUrjaDemo'),
+        'key_secret' => env('RAZORPAY_KEY_SECRET', 'demo_secret_key_for_local_testing'),
+    ],
+
     'installation' => [
         'secret' => env('INSTALLATION_SECRET', ''),
         'lock_file' => storage_path('app/installed.lock'),

@@ -30,7 +30,11 @@ class ShopController extends Controller
             $category = Category::where('slug', $categorySlug)->first();
             if ($category) {
                 $childIds = $category->children()->pluck('id')->all();
-                $query->whereIn('category_id', array_merge([$category->id], $childIds));
+                $allIds = array_merge([$category->id], $childIds);
+                $query->where(function ($q) use ($allIds, $category) {
+                    $q->whereIn('category_id', $allIds)
+                        ->orWhereHas('meanings', fn ($mq) => $mq->where('slug', $category->slug));
+                });
             }
         }
 

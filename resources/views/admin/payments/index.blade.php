@@ -9,6 +9,7 @@
             <input type="text" name="q" value="{{ request('q') }}" placeholder="Search Order #, UTR ref..." class="input-luxury !w-52 !py-2">
             <select name="payment_method" class="input-luxury !w-44 !py-2">
                 <option value="">All Methods</option>
+                <option value="razorpay" @selected(request('payment_method') === 'razorpay')>Razorpay</option>
                 <option value="manual_upi" @selected(request('payment_method') === 'manual_upi')>Manual UPI</option>
                 <option value="bank_transfer" @selected(request('payment_method') === 'bank_transfer')>Bank Transfer</option>
             </select>

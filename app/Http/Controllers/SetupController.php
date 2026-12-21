@@ -59,4 +59,26 @@ class SetupController extends Controller
             ]);
         }
     }
+
+    /**
+     * Deletes all prior catalog products/categories and seeds only the curated
+     * Crystal Urja Product Types, Wellness Categories, Stones (50gm/100gm),
+     * Crystal Trees, Rudraksha & 4 Hero Banners with proper images.
+     */
+    public function catalogReset(): View
+    {
+        try {
+            $result = $this->setupService->runCatalogReset();
+
+            return view('setup.catalog-reset', [
+                'result' => $result,
+                'errorMessage' => null,
+            ]);
+        } catch (Throwable $e) {
+            return view('setup.catalog-reset', [
+                'result' => null,
+                'errorMessage' => 'Catalog reset failed: ' . $e->getMessage(),
+            ]);
+        }
+    }
 }

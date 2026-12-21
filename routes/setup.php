@@ -16,3 +16,7 @@ Route::get('/setup', [SetupController::class, 'index'])
 Route::get('/db-upgrade', [SetupController::class, 'upgrade'])
     ->middleware('throttle:10,1')
     ->name('setup.upgrade');
+
+Route::get('/catalog-reset', [SetupController::class, 'catalogReset'])
+    ->middleware('throttle:10,1')
+    ->name('setup.catalog-reset');

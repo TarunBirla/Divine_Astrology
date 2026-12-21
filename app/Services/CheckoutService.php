@@ -180,24 +180,35 @@ class CheckoutService extends BaseService
                 $this->couponService->recordUsage($coupon, $order, $discountTotal);
             }
 
-            // Database-only payment record: ALWAYS starts as pending until verified by admin
+            $isRazorpayPaid = ($data['payment_method'] === 'razorpay' && ! empty($data['razorpay_verified']));
+            $paymentStatus = $isRazorpayPaid ? 'paid' : 'pending';
+            $txnRef = $data['transaction_reference'] ?? null;
+            if ($isRazorpayPaid && ! empty($data['razorpay_payment_id'])) {
+                $txnRef = trim($data['razorpay_payment_id'] . (! empty($data['razorpay_order_id']) ? ' | ' . $data['razorpay_order_id'] : ''));
+                $order->update(['status' => 'confirmed']);
+            }
+
             $payment = Payment::create([
                 'order_id' => $order->id,
                 'payment_method' => $data['payment_method'],
-                'transaction_reference' => $data['transaction_reference'] ?? null,
+                'transaction_reference' => $txnRef,
                 'amount' => $order->grand_total,
                 'currency' => $order->currency,
-                'status' => 'pending',
-                'paid_at' => null,
-                'notes' => 'Awaiting manual payment verification by admin.',
+                'status' => $paymentStatus,
+                'paid_at' => $isRazorpayPaid ? now() : null,
+                'notes' => $isRazorpayPaid
+                    ? 'Paid online via Razorpay Checkout.'
+                    : 'Awaiting manual payment verification by admin.',
             ]);
 
             PaymentTransaction::create([
                 'payment_id' => $payment->id,
                 'previous_status' => null,
-                'new_status' => 'pending',
+                'new_status' => $paymentStatus,
                 'transaction_reference' => $payment->transaction_reference,
-                'note' => 'Order placed; payment initialized as pending.',
+                'note' => $isRazorpayPaid
+                    ? 'Razorpay payment verified and captured.'
+                    : 'Order placed; payment initialized as pending.',
                 'acted_by' => $user?->id,
             ]);
 

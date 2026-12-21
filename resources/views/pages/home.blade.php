@@ -102,8 +102,15 @@
 
         @foreach ($heroSlides as $idx => $slide)
             @php
-                $isCustomBanner = !empty($slide->image_path);
-                $slideBg = $isCustomBanner ? asset('storage/' . $slide->image_path) : asset('images/hero-crystals.jpg');
+                $rawPath = (string) ($slide->image_path ?? '');
+                $isPublicBanner = str_starts_with($rawPath, 'images/');
+                $isCustomBanner = $rawPath !== '' && ! $isPublicBanner;
+                $slideBg = $rawPath === ''
+                    ? asset('images/banners/hero-1.jpg')
+                    : ($isPublicBanner ? asset($rawPath) : asset('storage/' . $rawPath));
+                $thumbBg = $isPublicBanner && str_starts_with($rawPath, 'images/banners/')
+                    ? asset(str_replace('images/banners/', 'images/thumbs/banners/', $rawPath))
+                    : ($rawPath === '' ? asset('images/thumbs/banners/hero-1.jpg') : null);
             @endphp
             <div
                 x-show="active === {{ $idx }}"
@@ -115,8 +122,8 @@
             >
                 <img
                     src="{{ $slideBg }}"
-                    @if (! $isCustomBanner)
-                        srcset="{{ asset('images/thumbs/hero-crystals-768.jpg') }} 768w, {{ asset('images/hero-crystals.jpg') }} 1376w"
+                    @if ($thumbBg)
+                        srcset="{{ $thumbBg }} 768w, {{ $slideBg }} 1376w"
                         sizes="100vw"
                     @endif
                     width="1376"
@@ -130,7 +137,7 @@
                 <div class="hero-banner-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="max-w-xl w-full hero-stagger">
                         @if (!empty($slide->badge_text))
-                            <span class="eyebrow-label" style="color: #C8A46B;">
+                            <span class="hero-badge-pill">
                                 <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                                 {{ $slide->badge_text }}
                             </span>
@@ -162,12 +169,14 @@
                             </p>
                         @endif
 
-                        <div class="mt-7 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4">
-                            <a href="{{ $slide->button_url ?: route('shop') }}" class="btn-gold btn-cta-glow btn-shimmer px-6 py-3 text-sm inline-flex items-center justify-center gap-2 w-full sm:w-auto">
-                                {{ $slide->button_text ?: 'Explore Collection' }} &rarr;
+                        <div class="mt-7 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3.5 sm:gap-4">
+                            <a href="{{ $slide->button_url ?: route('shop') }}" class="hero-btn-highlight btn-shimmer w-full sm:w-auto">
+                                <span>{{ $slide->button_text ?: 'Explore Collection' }}</span>
+                                <span aria-hidden="true">&rarr;</span>
                             </a>
                             <a href="{{ route('booking.create') }}" class="hero-banner-outline-btn btn-shimmer w-full sm:w-auto">
-                                Book a Consultation
+                                <i data-lucide="calendar" class="w-4 h-4"></i>
+                                <span>Book a Consultation</span>
                             </a>
                         </div>
                     </div>

@@ -19,6 +19,39 @@
             </div>
             <div><label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Announcement Bar Text</label><input type="text" name="announcement_bar" value="{{ old('announcement_bar', $settings['announcement_bar'] ?? '') }}" class="input-luxury"></div>
             <div><label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Manual Bank Transfer Details</label><textarea name="manual_bank_details" rows="4" class="input-luxury">{{ old('manual_bank_details', $settings['manual_bank_details'] ?? '') }}</textarea></div>
+
+            <div class="pt-4 border-t border-ivory-deep space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-serif text-lg font-semibold text-celestial">Razorpay Payment Gateway</h2>
+                        <p class="text-xs text-ink-muted">Use Demo mode for testing; switch Mode to Live and enter your live Key ID &amp; Secret anytime.</p>
+                    </div>
+                    <label class="inline-flex items-center gap-2 text-xs font-semibold text-celestial cursor-pointer">
+                        <input type="checkbox" name="razorpay_enabled" value="1" @checked(old('razorpay_enabled', ($settings['razorpay_enabled'] ?? '1') === '1')) class="rounded border-ivory-deep text-celestial">
+                        <span>Enable Razorpay</span>
+                    </label>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Gateway Mode</label>
+                        <select name="razorpay_mode" class="input-luxury">
+                            @php $rzpMode = old('razorpay_mode', $settings['razorpay_mode'] ?? config('divine.razorpay.mode', 'demo')); @endphp
+                            <option value="demo" @selected($rzpMode === 'demo')>Demo / Test Mode</option>
+                            <option value="live" @selected($rzpMode === 'live')>Live Production Mode</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Razorpay Key ID</label>
+                        <input type="text" name="razorpay_key_id" value="{{ old('razorpay_key_id', $settings['razorpay_key_id'] ?? config('divine.razorpay.key_id')) }}" placeholder="rzp_live_..." class="input-luxury">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Razorpay Key Secret</label>
+                        <input type="password" name="razorpay_key_secret" value="" placeholder="{{ !empty($settings['razorpay_key_secret']) ? '•••••••• (Saved — leave blank to keep)' : 'Enter Key Secret' }}" class="input-luxury">
+                    </div>
+                </div>
+            </div>
+
             <button type="submit" class="btn-primary">Save Settings</button>
         </form>
     </div>

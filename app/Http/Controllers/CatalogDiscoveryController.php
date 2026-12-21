@@ -16,11 +16,20 @@ class CatalogDiscoveryController extends Controller
     public function categories(): View
     {
         $categories = Category::with(['children' => fn ($q) => $q->active()])
-            ->withCount(['products' => fn ($q) => $q->active()])
             ->active()
             ->whereNull('parent_id')
             ->orderBy('sort_order')
-            ->get();
+            ->get()
+            ->map(function (Category $cat) {
+                $cat->products_count = \App\Models\Product::active()
+                    ->where(function ($q) use ($cat) {
+                        $q->where('category_id', $cat->id)
+                            ->orWhereHas('meanings', fn ($mq) => $mq->where('slug', $cat->slug));
+                    })
+                    ->count();
+
+                return $cat;
+            });
 
         return view('pages.categories.index', compact('categories'));
     }
@@ -36,9 +45,12 @@ class CatalogDiscoveryController extends Controller
 
         $products = \App\Models\Product::with(['primaryImage', 'category', 'variants'])
             ->active()
-            ->whereIn('category_id', $categoryIds)
-            ->latest()
-            ->paginate(12);
+            ->where(function ($q) use ($categoryIds, $category) {
+                $q->whereIn('category_id', $categoryIds)
+                    ->orWhereHas('meanings', fn ($mq) => $mq->where('slug', $category->slug));
+            })
+            ->orderBy('id')
+            ->paginate(24);
 
         return view('pages.categories.show', compact('category', 'products'));
     }
@@ -160,22 +172,24 @@ class CatalogDiscoveryController extends Controller
     {
         if ($type === 'bracelets') {
             return $query->where(function ($q) {
-                $q->whereHas('category', fn ($c) => $c->where('slug', 'bracelets'))
+                $q->whereHas('category', fn ($c) => $c->whereIn('slug', ['bracelets', 'crystals-bracelets']))
                     ->orWhere('name', 'like', '%Bracelet%');
             });
         }
 
         if ($type === 'tumbles') {
             return $query->where(function ($q) {
-                $q->whereHas('category', fn ($c) => $c->where('slug', 'tumble-stones'))
-                    ->orWhere('name', 'like', '%Tumbles%');
+                $q->whereHas('category', fn ($c) => $c->whereIn('slug', ['tumble-stones', 'crystal-stones']))
+                    ->orWhere('name', 'like', '%Tumbles%')
+                    ->orWhere('name', 'like', '%Crystal Stone%');
             });
         }
 
         return $query->where(function ($q) {
-            $q->whereHas('category', fn ($c) => $c->whereIn('slug', ['bracelets', 'tumble-stones']))
+            $q->whereHas('category', fn ($c) => $c->whereIn('slug', ['bracelets', 'tumble-stones', 'crystals-bracelets', 'crystal-stones']))
                 ->orWhere('name', 'like', '%Bracelet%')
-                ->orWhere('name', 'like', '%Tumbles%');
+                ->orWhere('name', 'like', '%Tumbles%')
+                ->orWhere('name', 'like', '%Crystal Stone%');
         });
     }
 

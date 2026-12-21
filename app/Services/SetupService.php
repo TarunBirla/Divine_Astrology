@@ -325,6 +325,49 @@ class SetupService extends BaseService
         }
     }
 
+    /**
+     * Deletes all prior catalog products/categories/navigation and seeds only the curated
+     * Product Types, Wellness Categories, Crystal Bracelets, Crystal Trees, Rudraksha,
+     * Weight-Based Crystal Stones (50gm/100gm), and 4 Theme Hero Banners.
+     */
+    public function runCatalogReset(): array
+    {
+        $lock = Cache::lock('crystal_urja_catalog_reset_lock', 120);
+
+        if (! $lock->get()) {
+            throw new RuntimeException('Catalog reset is already in progress. Please wait a moment.');
+        }
+
+        try {
+            DB::connection()->getPdo();
+
+            Artisan::call('migrate', ['--force' => true]);
+
+            Artisan::call('db:seed', [
+                '--class' => 'Database\\Seeders\\ChatbotSeeder',
+                '--force' => true,
+            ]);
+
+            Artisan::call('db:seed', [
+                '--class' => 'Database\\Seeders\\CuratedCatalogResetSeeder',
+                '--force' => true,
+            ]);
+
+            Artisan::call('view:clear');
+
+            return [
+                'categories_count' => (int) DB::table('categories')->whereNull('deleted_at')->count(),
+                'products_count' => (int) DB::table('products')->whereNull('deleted_at')->count(),
+                'product_images_count' => (int) DB::table('product_images')->count(),
+                'variants_count' => (int) DB::table('product_variants')->count(),
+                'meanings_count' => (int) DB::table('meanings')->count(),
+                'banners_count' => (int) DB::table('banners')->where('is_active', true)->count(),
+            ];
+        } finally {
+            optional($lock)->release();
+        }
+    }
+
     private function ensureDatabaseExists(): void
     {
         try {

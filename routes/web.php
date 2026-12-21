@@ -65,6 +65,8 @@ Route::delete('/cart/coupon', [CartController::class, 'removeCoupon'])->middlewa
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
 Route::get('/checkout/stock-check', [CheckoutController::class, 'stockCheck'])->middleware('throttle:60,1')->name('checkout.stock-check');
 Route::post('/checkout', [CheckoutController::class, 'store'])->middleware('throttle:15,1')->name('checkout.store');
+Route::post('/checkout/razorpay/order', [CheckoutController::class, 'createRazorpayOrder'])->middleware('throttle:20,1')->name('checkout.razorpay.order');
+Route::post('/checkout/razorpay/verify', [CheckoutController::class, 'verifyRazorpayPayment'])->middleware('throttle:20,1')->name('checkout.razorpay.verify');
 Route::get('/order-success/{token}', [CheckoutController::class, 'success'])->name('order.success');
 Route::get('/track-order', [CheckoutController::class, 'trackForm'])->name('order.track');
 Route::post('/track-order', [CheckoutController::class, 'trackSearch'])->middleware('throttle:15,1')->name('order.track.search');
