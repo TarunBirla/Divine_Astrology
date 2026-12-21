@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Http\Controllers\Admin\ConsultationSlotController;
 use App\Models\Banner;
 use App\Models\Category;
+use App\Models\Certificate;
 use App\Models\ChatbotProductIntention;
 use App\Models\ChatbotProductMapping;
 use App\Models\ConsultationSlot;
@@ -46,6 +47,7 @@ class CuratedCatalogResetSeeder extends Seeder
             $this->seedThemeBanners();
             $this->syncChatbotMappings($seededProducts);
             $this->ensureConsultationSlots();
+            $this->ensureCertificates();
         });
     }
 
@@ -703,6 +705,20 @@ class CuratedCatalogResetSeeder extends Seeder
                     ]
                 );
             }
+        }
+    }
+
+    private function ensureCertificates(): void
+    {
+        if (! Schema::hasTable('certificates')) {
+            return;
+        }
+
+        foreach (ShowcaseUpgradeSeeder::certificateDefinitions() as $cert) {
+            Certificate::firstOrCreate(
+                ['slug' => $cert['slug']],
+                $cert
+            );
         }
     }
 }

@@ -110,6 +110,16 @@ class CuratedCatalogAndRazorpayTest extends TestCase
             ->assertSee('hero-btn-highlight')
             ->assertSee('images/banners/hero-1.jpg')
             ->assertSee('images/banners/hero-4.jpg');
+
+        // H.R.C. Selenite Bracelet certificate + assets exist and render on /certificates
+        $this->assertDatabaseHas('certificates', ['certificate_number' => 'HRCB0330552']);
+        $this->assertFileExists(public_path('images/certificates/hrc-selenite-bracelet-certificate.jpg'));
+        $this->assertFileExists(public_path('images/thumbs/certificates/hrc-selenite-bracelet-certificate.jpg'));
+        $this->get('/certificates')
+            ->assertStatus(200)
+            ->assertSee('Selenite Bracelet Identification Certificate')
+            ->assertSee('HRCB0330552')
+            ->assertSee('hrc-selenite-bracelet-certificate.jpg');
     }
 
     public function test_razorpay_demo_checkout_flow_and_admin_settings_work(): void

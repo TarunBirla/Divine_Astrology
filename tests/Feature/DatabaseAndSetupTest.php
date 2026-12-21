@@ -84,7 +84,7 @@ class DatabaseAndSetupTest extends TestCase
         $this->get('/db-upgrade')
             ->assertStatus(200)
             ->assertSee('Tables Updated &amp; Data Pushed Successfully', false)
-            ->assertSee('2 Records Active')
+            ->assertSee('3 Records Active')
             ->assertSee('10 Photos Active')
             ->assertSee('7 Menus &bull;', false)
             ->assertSee('Products &amp; Photos Synced', false)
@@ -97,6 +97,7 @@ class DatabaseAndSetupTest extends TestCase
 
         $this->assertDatabaseHas('certificates', ['student_id' => 'AVV_LK_1047']);
         $this->assertDatabaseHas('certificates', ['student_id' => 'AVV_CH_1576']);
+        $this->assertDatabaseHas('certificates', ['certificate_number' => 'HRCB0330552']);
         $this->assertSame(10, \App\Models\GalleryItem::count());
         $this->assertGreaterThanOrEqual(30, Crystal::count());
         $this->assertSame(7, \App\Models\NavigationItem::roots()->count());

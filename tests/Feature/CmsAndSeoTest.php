@@ -277,7 +277,10 @@ class CmsAndSeoTest extends TestCase
             ->assertSee('Professional Diploma in Lal Kitab Astrology')
             ->assertSee('AVV_LK_1047')
             ->assertSee('Professional Diploma in Crystal Healing')
-            ->assertSee('AVV_CH_1576');
+            ->assertSee('AVV_CH_1576')
+            ->assertSee('Selenite Bracelet Identification Certificate')
+            ->assertSee('H.R.C. Research Center')
+            ->assertSee('HRCB0330552');
 
         $this->get('/gallery')
             ->assertStatus(200)

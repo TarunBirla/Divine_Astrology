@@ -162,17 +162,17 @@
                             Practitioner Accreditations &bull; Academy Of Vedic Vidya
                         </span>
                         <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-[#1C1B1A]">
-                            Official Diplomas &amp; Verified Credentials
+                            Official Diplomas &amp; Lab Identification Certificates
                         </h2>
                         <p class="mt-2 text-sm text-ink-muted max-w-2xl">
-                            Inspect our founder’s formal accreditations in Lal Kitab Astrology and Crystal Healing. Filter below by title or Student ID.
+                            Inspect our founder’s formal accreditations and independent gemological crystal identification certificates. Filter below by title, Stock Code, or Student ID.
                         </p>
                     </div>
                     <div class="w-full md:w-72">
                         <input
                             type="text"
                             x-model="certSearch"
-                            placeholder="Verify by Student ID or title..."
+                            placeholder="Verify by Stock Code, Student ID, or title..."
                             class="input-luxury !py-2.5 text-xs bg-white"
                         >
                     </div>
@@ -182,7 +182,7 @@
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10" data-reveal-stagger>
                         @foreach ($certificates as $cert)
                             @php
-                                $searchHaystack = strtolower($cert->title . ' ' . $cert->student_id . ' ' . $cert->certificate_number . ' ' . $cert->recipient_name . ' ' . $cert->conferred_title);
+                                $searchHaystack = strtolower($cert->title . ' ' . $cert->issuing_institute . ' ' . $cert->student_id . ' ' . $cert->certificate_number . ' ' . $cert->recipient_name . ' ' . $cert->conferred_title);
                             @endphp
                             <article
                                 x-show="certSearch.trim() === '' || @js($searchHaystack).includes(certSearch.trim().toLowerCase())"

@@ -16,44 +16,7 @@ class ShowcaseUpgradeSeeder extends Seeder
      */
     public function run(): void
     {
-        $certificates = [
-            [
-                'slug' => 'lal-kitab-astrologer-diploma',
-                'title' => 'Professional Diploma in Lal Kitab Astrology',
-                'recipient_name' => 'Ankita Garg',
-                'conferred_title' => 'Lal Kitab Astrologer',
-                'issuing_institute' => 'Academy Of Vedic Vidya',
-                'accreditation_note' => 'Powered by SkillEnable Edutech Pvt. Ltd. • Registration No. 256406 • #startupindia Recognized',
-                'student_id' => 'AVV_LK_1047',
-                'certificate_number' => 'Reg. No. 256406',
-                'issued_date' => '17 Aug 2026',
-                'description' => 'Awarded by the Academy Of Vedic Vidya under the seal and authority of the institute, conferring the professional title of Lal Kitab Astrologer upon Ankita Garg for mastery in Lal Kitab principles and intuitive horoscope reflection.',
-                'image_path' => 'images/certificates/lal-kitab-diploma.png',
-                'pdf_path' => 'images/certificates/lal-kitab-diploma.pdf',
-                'sort_order' => 1,
-                'is_featured' => true,
-                'is_active' => true,
-            ],
-            [
-                'slug' => 'crystal-healer-diploma',
-                'title' => 'Professional Diploma in Crystal Healing',
-                'recipient_name' => 'Ankita Garg',
-                'conferred_title' => 'Crystal Healer',
-                'issuing_institute' => 'Academy Of Vedic Vidya',
-                'accreditation_note' => 'Powered by SkillEnable Edutech Pvt. Ltd. • ISO 9001:2015 Certified (Cert. No. 3050260811690) • DPIIT #startupindia Recognized Startup',
-                'student_id' => 'AVV_CH_1576',
-                'certificate_number' => 'ISO 3050260811690',
-                'issued_date' => '29 Oct 2026',
-                'description' => 'Awarded by the Academy Of Vedic Vidya (ISO 9001:2015 QMS Certified institution), conferring the professional title of Crystal Healer upon Ankita Garg in natural crystal selection, chakra alignment, and calm healing practices.',
-                'image_path' => 'images/certificates/crystal-healer-diploma.jpg',
-                'pdf_path' => null,
-                'sort_order' => 2,
-                'is_featured' => true,
-                'is_active' => true,
-            ],
-        ];
-
-        foreach ($certificates as $cert) {
+        foreach (self::certificateDefinitions() as $cert) {
             Certificate::firstOrCreate(
                 ['slug' => $cert['slug']],
                 $cert
@@ -258,5 +221,67 @@ class ShowcaseUpgradeSeeder extends Seeder
                 'is_featured' => in_array($slug, $featuredSlugs, true),
             ]);
         }
+    }
+
+    /**
+     * Shared official diplomas & third-party gemological lab identification certificates.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public static function certificateDefinitions(): array
+    {
+        return [
+            [
+                'slug' => 'lal-kitab-astrologer-diploma',
+                'title' => 'Professional Diploma in Lal Kitab Astrology',
+                'recipient_name' => 'Ankita Garg',
+                'conferred_title' => 'Lal Kitab Astrologer',
+                'issuing_institute' => 'Academy Of Vedic Vidya',
+                'accreditation_note' => 'Powered by SkillEnable Edutech Pvt. Ltd. • Registration No. 256406 • #startupindia Recognized',
+                'student_id' => 'AVV_LK_1047',
+                'certificate_number' => 'Reg. No. 256406',
+                'issued_date' => '17 Aug 2026',
+                'description' => 'Awarded by the Academy Of Vedic Vidya under the seal and authority of the institute, conferring the professional title of Lal Kitab Astrologer upon Ankita Garg for mastery in Lal Kitab principles and intuitive horoscope reflection.',
+                'image_path' => 'images/certificates/lal-kitab-diploma.png',
+                'pdf_path' => 'images/certificates/lal-kitab-diploma.pdf',
+                'sort_order' => 1,
+                'is_featured' => true,
+                'is_active' => true,
+            ],
+            [
+                'slug' => 'crystal-healer-diploma',
+                'title' => 'Professional Diploma in Crystal Healing',
+                'recipient_name' => 'Ankita Garg',
+                'conferred_title' => 'Crystal Healer',
+                'issuing_institute' => 'Academy Of Vedic Vidya',
+                'accreditation_note' => 'Powered by SkillEnable Edutech Pvt. Ltd. • ISO 9001:2015 Certified (Cert. No. 3050260811690) • DPIIT #startupindia Recognized Startup',
+                'student_id' => 'AVV_CH_1576',
+                'certificate_number' => 'ISO 3050260811690',
+                'issued_date' => '29 Oct 2026',
+                'description' => 'Awarded by the Academy Of Vedic Vidya (ISO 9001:2015 QMS Certified institution), conferring the professional title of Crystal Healer upon Ankita Garg in natural crystal selection, chakra alignment, and calm healing practices.',
+                'image_path' => 'images/certificates/crystal-healer-diploma.jpg',
+                'pdf_path' => null,
+                'sort_order' => 2,
+                'is_featured' => true,
+                'is_active' => true,
+            ],
+            [
+                'slug' => 'hrc-selenite-bracelet-identification-certificate',
+                'title' => 'Selenite Bracelet Identification Certificate',
+                'recipient_name' => 'To Whom It May Concern',
+                'conferred_title' => 'Natural Selenite',
+                'issuing_institute' => 'H.R.C. Research Center',
+                'accreditation_note' => 'Shape/Cut: Beads Bracelet • Dimension: 8mm • Color: Transparent to white • Species/Group: Gypsum group • Hardness: 2 • Transparency: Transparent • Luster: Vitreous',
+                'student_id' => null,
+                'certificate_number' => 'HRCB0330552',
+                'issued_date' => 'Verified Lab Report',
+                'description' => 'Independent H.R.C. Research Center gemological identification certificate verifying Natural Selenite 8mm Beads Bracelet (Gypsum group mineral, Mohs Hardness 2, Vitreous luster).',
+                'image_path' => 'images/certificates/hrc-selenite-bracelet-certificate.jpg',
+                'pdf_path' => null,
+                'sort_order' => 3,
+                'is_featured' => true,
+                'is_active' => true,
+            ],
+        ];
     }
 }
