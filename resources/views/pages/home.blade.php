@@ -169,12 +169,12 @@
                             </p>
                         @endif
 
-                        <div class="mt-7 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3.5 sm:gap-4">
-                            <a href="{{ $slide->button_url ?: route('shop') }}" class="hero-btn-highlight btn-shimmer w-full sm:w-auto">
+                        <div class="hero-banner-actions">
+                            <a href="{{ $slide->button_url ?: route('shop') }}" class="hero-btn-highlight btn-shimmer">
                                 <span>{{ $slide->button_text ?: 'Explore Collection' }}</span>
                                 <span aria-hidden="true">&rarr;</span>
                             </a>
-                            <a href="{{ route('booking.create') }}" class="hero-banner-outline-btn btn-shimmer w-full sm:w-auto">
+                            <a href="{{ route('booking.create') }}" class="hero-banner-outline-btn btn-shimmer">
                                 <i data-lucide="calendar" class="w-4 h-4"></i>
                                 <span>Book a Consultation</span>
                             </a>

@@ -182,40 +182,69 @@ code, pre, .font-mono {
     color: rgba(255, 255, 255, 0.90) !important;
 }
 
+.hero-banner-actions {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.95rem;
+}
+
+.hero-banner-actions > a {
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    white-space: nowrap;
+    line-height: 1.25;
+}
+
+@media (min-width: 640px) {
+    .hero-banner-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.15rem;
+    }
+
+    .hero-banner-actions > a {
+        width: auto;
+    }
+}
+
 .hero-btn-highlight {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.55rem;
-    padding: 0.85rem 1.75rem;
+    padding: 0.82rem 1.75rem;
     border-radius: 0.55rem;
     background: linear-gradient(135deg, #F3D58D 0%, #CFA352 52%, #E5C175 100%) !important;
     color: #24112B !important;
     font-weight: 700 !important;
-    font-size: 0.92rem !important;
+    font-size: 0.9rem !important;
     letter-spacing: 0.02em;
     border: 1.5px solid #FFF2CA !important;
-    box-shadow: 0 10px 28px -6px rgba(232, 199, 123, 0.72), 0 0 0 3px rgba(232, 199, 123, 0.2);
+    box-shadow: 0 10px 26px -6px rgba(232, 199, 123, 0.65), 0 0 0 2px rgba(232, 199, 123, 0.22);
     transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .hero-btn-highlight:hover {
     filter: brightness(1.06);
     transform: translateY(-2px);
-    box-shadow: 0 14px 34px -6px rgba(243, 213, 141, 0.9), 0 0 0 4px rgba(232, 199, 123, 0.32);
+    box-shadow: 0 14px 34px -6px rgba(243, 213, 141, 0.88), 0 0 0 3px rgba(232, 199, 123, 0.32);
 }
 
 .hero-banner-outline-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.45rem;
+    gap: 0.5rem;
     border-radius: 0.55rem;
     background: rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(6px);
-    border: 1.5px solid rgba(232, 199, 123, 0.75);
-    padding: 0.85rem 1.55rem;
-    font-size: 0.88rem;
+    border: 1.5px solid rgba(232, 199, 123, 0.78);
+    padding: 0.82rem 1.6rem;
+    font-size: 0.9rem;
     font-weight: 600;
     color: #FFF9EC !important;
     box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.45);
@@ -226,11 +255,6 @@ code, pre, .font-mono {
     background: rgba(200, 164, 107, 0.24);
     border-color: #F7E7C4;
     transform: translateY(-1px);
-}
-
-.hero-banner-outline-btn:hover {
-    background-color: rgba(255, 255, 255, 0.12);
-    border-color: #FFFFFF;
 }
 
 /* Section Rhythm & Vertical Breathing Room */
