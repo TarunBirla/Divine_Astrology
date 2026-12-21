@@ -124,10 +124,10 @@ class QrCodeController extends Controller
             [
                 'key' => 'home',
                 'badge' => 'Page 1 • Main Storefront',
-                'title' => 'Divine Aura — Home Page',
-                'subtitle' => 'Opens the main Divine Aura storefront & welcome experience directly upon scanning.',
+                'title' => 'Crystal ऊर्जा — Home Page',
+                'subtitle' => 'Opens the main Crystal ऊर्जा storefront & welcome experience directly upon scanning.',
                 'url' => $base . '/',
-                'filename' => 'divine-aura-home-qr',
+                'filename' => 'crystal-urja-home-qr',
             ],
             [
                 'key' => 'book',
@@ -135,7 +135,7 @@ class QrCodeController extends Controller
                 'title' => 'Book a Consultation Page',
                 'subtitle' => 'Takes visitors directly to the slot calendar & consultation booking page (/book).',
                 'url' => $base . '/book',
-                'filename' => 'divine-aura-book-consultation-qr',
+                'filename' => 'crystal-urja-book-consultation-qr',
             ],
         ];
     }

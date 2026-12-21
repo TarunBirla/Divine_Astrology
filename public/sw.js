@@ -1,4 +1,4 @@
-const CACHE_NAME = 'divine-astrology-pwa-v1';
+const CACHE_NAME = 'crystal-urja-pwa-v1';
 const STATIC_ASSETS = [
     '/css/app.css',
     '/css/theme.css',

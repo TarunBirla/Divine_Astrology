@@ -22,7 +22,7 @@ class OrderAdminStockAlertMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "[New Order & Stock Update] {$this->order->order_number} — Divine Aura",
+            subject: "[New Order & Stock Update] {$this->order->order_number} — Crystal ऊर्जा",
         );
     }
 

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', ($giftingCategory->seo_title ?: $giftingCategory->name) . ' — Divine Aura')
+@section('title', ($giftingCategory->seo_title ?: $giftingCategory->name) . ' — Crystal ऊर्जा')
 
 @section('content')
     <div class="bg-ivory-soft border-b border-ivory-deep py-12">

@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'brand_name' => env('APP_NAME', 'Divine Aura'),
+    'brand_name' => env('APP_NAME', 'Crystal ऊर्जा'),
     'currency' => env('STORE_CURRENCY', 'INR'),
     'currency_symbol' => env('STORE_CURRENCY_SYMBOL', '₹'),
     'default_customer_password' => env('DEFAULT_CUSTOMER_PASSWORD', 'Divine@123'),

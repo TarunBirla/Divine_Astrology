@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', ($blog->seo_title ?: $blog->title) . ' — Divine Aura')
+@section('title', ($blog->seo_title ?: $blog->title) . ' — Crystal ऊर्जा')
 @section('meta_description', $blog->seo_description ?: $blog->excerpt)
-@section('meta_keywords', "{$blog->title}, {$blog->category}, crystal healing blog, Lal Kitab astrology, Divine Aura")
+@section('meta_keywords', "{$blog->title}, {$blog->category}, crystal healing blog, Lal Kitab astrology, Crystal ऊर्जा")
 @section('og_type', 'article')
 @if ($blog->featured_image)
     @section('og_image', asset('storage/' . $blog->featured_image))
@@ -17,7 +17,7 @@
             'description' => $blog->seo_description ?: $blog->excerpt,
             'datePublished' => ($blog->published_at ?? $blog->created_at)?->toAtomString(),
             'dateModified' => $blog->updated_at?->toAtomString(),
-            'publisher' => ['@type' => 'Organization', 'name' => 'Divine Aura'],
+            'publisher' => ['@type' => 'Organization', 'name' => 'Crystal ऊर्जा'],
         ];
     @endphp
     <script type="application/ld+json">{!! json_encode($articleLd, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>

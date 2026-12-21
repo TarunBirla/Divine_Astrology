@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Shopping Bag — Divine Aura')
+@section('title', 'Shopping Bag — Crystal ऊर्जा')
 @section('robots', 'noindex, nofollow')
 
 @section('content')

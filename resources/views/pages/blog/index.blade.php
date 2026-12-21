@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Spiritual Journal & Crystal Guides — Divine Aura')
-@section('meta_description', 'Read Divine Aura guides on healing crystal care, Vedic Rudraksha traditions, and mindful daily rituals for harmony and balance.')
+@section('title', 'Spiritual Journal & Crystal Guides — Crystal ऊर्जा')
+@section('meta_description', 'Read Crystal ऊर्जा guides on healing crystal care, Vedic Rudraksha traditions, and mindful daily rituals for harmony and balance.')
 
 @section('content')
     <div class="bg-ivory-soft border-b border-ivory-deep py-12">

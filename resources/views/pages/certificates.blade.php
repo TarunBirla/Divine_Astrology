@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
-@section('title', 'Certificate of Authenticity | Divine Aura')
-@section('meta_description', 'Every Divine Aura crystal is natural, ethically sourced & energized. View our Certificate of Authenticity and verified practitioner diplomas.')
+@section('title', 'Certificate of Authenticity | Crystal ऊर्जा')
+@section('meta_description', 'Every Crystal ऊर्जा crystal is natural, ethically sourced & energized. View our Certificate of Authenticity and verified practitioner diplomas.')
 
 @section('content')
     <div x-data="{ lightboxOpen: false, activeImg: '', activeTitle: '', activeSubtitle: '', certSearch: '' }"
          @keydown.escape.window="lightboxOpen = false">
 
-        {{-- 1. Centered Editorial Certificate Title & Divine Aura Standard (Inspired by World of Oorja) --}}
+        {{-- 1. Centered Editorial Certificate Title & Crystal ऊर्जा Standard (Inspired by World of Oorja) --}}
         <section class="bg-white pt-10 pb-14 sm:pt-14 sm:pb-16 border-b border-[#E4E2DC]">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex justify-center mb-6">
@@ -15,19 +15,19 @@
                 </div>
 
                 <h1 class="font-serif text-3xl sm:text-5xl font-medium text-center text-[#1C1B1A] leading-[1.15]">
-                    Certificate of Authenticity — High-Quality Crystals at Divine Aura
+                    Certificate of Authenticity — High-Quality Crystals at Crystal ऊर्जा
                 </h1>
 
                 <div class="mt-10 space-y-6 text-sm sm:text-[15px] leading-relaxed text-[#3B3834]">
                     <div>
                         <p class="font-semibold uppercase tracking-[0.16em] text-xs text-[#86692E] mb-2">
-                            The Divine Aura Standard
+                            The Crystal ऊर्जा Standard
                         </p>
                         <p class="font-serif text-xl sm:text-2xl text-[#1C1B1A] mb-2">
                             Our Promise of Purity, Power &amp; Provenance
                         </p>
                         <p>
-                            At Divine Aura, every bracelet, raw cluster, pyramid, tumble stone, and sacred Rudraksha mala goes through a strict <strong>4-Step Purity &amp; Authenticity Standard</strong>: responsibly sourced directly from trusted global mineral mines, verified for genuine AAA natural crystal grade without synthetic glass or dye enhancement, hand-knotted with care, and gently energized prior to dispatch.
+                            At Crystal ऊर्जा, every bracelet, raw cluster, pyramid, tumble stone, and sacred Rudraksha mala goes through a strict <strong>4-Step Purity &amp; Authenticity Standard</strong>: responsibly sourced directly from trusted global mineral mines, verified for genuine AAA natural crystal grade without synthetic glass or dye enhancement, hand-knotted with care, and gently energized prior to dispatch.
                         </p>
                     </div>
 
@@ -59,7 +59,7 @@
                 <div class="relative overflow-hidden bg-white border-2 border-[#C8A46B]/70 shadow-xl">
                     {{-- Diagonal Subtle Watermark --}}
                     <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center opacity-[0.045] -rotate-12">
-                        <span class="font-serif text-5xl sm:text-7xl font-bold tracking-[0.2em] uppercase text-[#4A2852]">DIVINE AURA</span>
+                        <span class="font-serif text-5xl sm:text-7xl font-bold tracking-[0.2em] uppercase text-[#4A2852]">CRYSTAL ऊर्जा</span>
                     </div>
 
                     {{-- Card Header --}}
@@ -71,11 +71,11 @@
                                 sizes="122px"
                                 width="122"
                                 height="40"
-                                alt="Divine Aura"
+                                alt="Crystal ऊर्जा"
                                 class="h-10 w-auto rounded-lg object-contain"
                             >
                             <div>
-                                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#4A2852]">Divine Aura Quality &amp; Gemological Desk</p>
+                                <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#4A2852]">Crystal ऊर्जा Quality &amp; Gemological Desk</p>
                                 <p class="text-[11px] text-ink-muted">Jaipur &amp; Mumbai, India &bull; www.divineaura.in</p>
                             </div>
                         </div>

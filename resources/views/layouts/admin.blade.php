@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Admin Dashboard — Divine Aura')</title>
+    <title>@yield('title', 'Admin Dashboard — Crystal ऊर्जा')</title>
     <link rel="icon" type="image/png" href="{{ asset('images/logo-icon.png') }}?v=2">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
         >
             <div class="h-16 px-6 flex items-center justify-between border-b border-ivory-deep">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
-                    <img src="{{ asset('images/newlogo.png') }}?v=2" alt="Divine Aura" class="h-9 w-auto max-w-[140px] rounded-lg object-contain shrink-0">
+                    <img src="{{ asset('images/newlogo.png') }}?v=2" alt="Crystal ऊर्जा" class="h-9 w-auto max-w-[140px] rounded-lg object-contain shrink-0">
                     <span class="text-[9px] font-semibold uppercase tracking-widest text-champagne-dark">Admin</span>
                 </a>
                 <button type="button" @click="sidebarOpen = false" class="lg:hidden p-1.5 rounded-lg hover:bg-ivory-soft">

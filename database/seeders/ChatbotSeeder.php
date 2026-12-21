@@ -94,7 +94,7 @@ class ChatbotSeeder extends Seeder
                 'priority' => 82,
                 'confidence_threshold' => 1.00,
                 'handler_key' => 'gift_finder',
-                'response_template' => 'Tell me who the gift is for and your budget to find thoughtful Divine Aura gift picks.',
+                'response_template' => 'Tell me who the gift is for and your budget to find thoughtful Crystal ऊर्जा gift picks.',
                 'keywords' => [
                     ['find a gift', 'phrase', false, 1.9],
                     ['need a gift', 'phrase', false, 1.9],
@@ -116,7 +116,7 @@ class ChatbotSeeder extends Seeder
                 'priority' => 80,
                 'confidence_threshold' => 1.00,
                 'handler_key' => 'contact_support',
-                'response_template' => 'You can reach our Divine Aura support team directly via WhatsApp, phone, or email.',
+                'response_template' => 'You can reach our Crystal ऊर्जा support team directly via WhatsApp, phone, or email.',
                 'keywords' => [
                     ['talk to support', 'phrase', false, 2.0],
                     ['human agent', 'phrase', true, 2.0],
@@ -172,7 +172,7 @@ class ChatbotSeeder extends Seeder
                 'priority' => 75,
                 'confidence_threshold' => 1.00,
                 'handler_key' => 'product_availability',
-                'response_template' => 'Here is live stock availability from Divine Aura.',
+                'response_template' => 'Here is live stock availability from Crystal ऊर्जा.',
                 'keywords' => [
                     ['in stock', 'phrase', false, 1.8],
                     ['out of stock', 'phrase', true, 1.8],
@@ -345,7 +345,7 @@ class ChatbotSeeder extends Seeder
                 'priority' => 20,
                 'confidence_threshold' => 1.00,
                 'handler_key' => 'greeting',
-                'response_template' => 'Namaste! Welcome to Divine Aura Assistant — Your Personal Spiritual Shopping Assistant. How can I help you today?',
+                'response_template' => 'Namaste! Welcome to Crystal ऊर्जा Assistant — Your Personal Spiritual Shopping Assistant. How can I help you today?',
                 'keywords' => [
                     ['namaste', 'contains', true, 1.4],
                     ['hello', 'contains', false, 1.3],
@@ -460,7 +460,7 @@ class ChatbotSeeder extends Seeder
                 'question' => 'What payment methods are accepted? Is COD available?',
                 'category' => 'payments',
                 'keywords' => 'payment,upi,bank transfer,cod,cash on delivery',
-                'answer' => 'Divine Aura accepts Manual UPI and Bank Transfer payments. Cash on Delivery (COD) is currently not available.',
+                'answer' => 'Crystal ऊर्जा accepts Manual UPI and Bank Transfer payments. Cash on Delivery (COD) is currently not available.',
                 'action_label' => 'Go to Checkout',
                 'linked_page_slug' => 'checkout',
                 'sort_order' => 3,
@@ -477,7 +477,7 @@ class ChatbotSeeder extends Seeder
             ],
             [
                 'slug' => 'authenticity-certificates',
-                'question' => 'Are Divine Aura crystals and Rudraksha natural and certified?',
+                'question' => 'Are Crystal ऊर्जा crystals and Rudraksha natural and certified?',
                 'category' => 'crystals',
                 'keywords' => 'authentic,certificate,certified,diploma,natural,original,fake',
                 'answer' => 'All crystals and Rudraksha pieces are natural, quality-inspected, and carefully packaged prior to dispatch. You can inspect our authenticity standards and official diplomas on our Certificates page.',

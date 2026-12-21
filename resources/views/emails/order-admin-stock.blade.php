@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>New Order & Stock Report — Divine Aura</title>
+    <title>New Order & Stock Report — Crystal ऊर्जा</title>
 </head>
 <body style="margin:0;padding:24px;background:#FAF7F2;font-family:Arial,Helvetica,sans-serif;color:#2A1E2E;">
     <div style="max-width:660px;margin:0 auto;background:#FFFFFF;border:1px solid #E6DCEB;border-radius:16px;overflow:hidden;">
         <div style="background:#4A2852;color:#FFFFFF;padding:22px 28px;">
-            <h1 style="margin:0;font-size:21px;font-weight:600;">Divine Aura — Admin Order &amp; Stock Alert</h1>
+            <h1 style="margin:0;font-size:21px;font-weight:600;">Crystal ऊर्जा — Admin Order &amp; Stock Alert</h1>
             <p style="margin:4px 0 0;font-size:12px;color:#E6C792;text-transform:uppercase;letter-spacing:1px;">
                 Order {{ $order->order_number }} &bull; ₹{{ number_format((float) $order->grand_total, 2) }}
             </p>

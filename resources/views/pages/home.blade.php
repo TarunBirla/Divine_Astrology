@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Divine Aura — Healing Crystals, Rudraksha & Astrology')
-@section('meta_description', 'Shop ethically sourced healing crystals, crystal bracelets, Rudraksha & gifting or book Lal Kitab consultations at Divine Aura.')
-@section('meta_keywords', 'Divine Aura, healing crystals India, crystal bracelets, Pyrite bracelet, Rose Quartz, Amethyst geode, Rudraksha mala, Lal Kitab astrology, crystal wellness consultation, Ankita, Vippul Vasudeva')
+@section('title', 'Crystal ऊर्जा — Healing Crystals, Rudraksha & Astrology')
+@section('meta_description', 'Shop ethically sourced healing crystals, crystal bracelets, Rudraksha & gifting or book Lal Kitab consultations at Crystal ऊर्जा.')
+@section('meta_keywords', 'Crystal ऊर्जा, healing crystals India, crystal bracelets, Pyrite bracelet, Rose Quartz, Amethyst geode, Rudraksha mala, Lal Kitab astrology, crystal wellness consultation, Ankita, Vippul Vasudeva')
 
 @push('meta')
     @php
@@ -10,27 +10,70 @@
         $orgLd = [
             '@context' => 'https://schema.org',
             '@type' => 'Store',
-            'name' => 'Divine Aura',
-            'alternateName' => 'Divine Aura — Wear Your Energy',
+            '@id' => route('home') . '#organization',
+            'name' => 'Crystal ऊर्जा',
+            'alternateName' => 'Crystal ऊर्जा — Shop Positive • Wear Positive',
+            'description' => 'Ethically sourced earth-mined healing crystals, authentic Rudraksha beads, intentional gifting, and Lal Kitab / crystal consultations in India.',
             'url' => route('home'),
             'logo' => asset('images/newlogo.png'),
+            'email' => rescue(fn () => \App\Models\Setting::getValue('support_email', 'care@divineastrology.com'), 'care@divineastrology.com', false),
             'telephone' => '+91-95753-70343',
+            'priceRange' => '₹₹',
+            'founder' => [
+                ['@type' => 'Person', 'name' => 'Ankita Garg', 'jobTitle' => 'Co-Founder & CEO, Certified Crystal Healer & Lal Kitab Astrologer'],
+                ['@type' => 'Person', 'name' => 'Vippul Vasudeva', 'jobTitle' => 'Founder & Crystal Wellness Specialist'],
+            ],
+            'openingHoursSpecification' => [
+                '@type' => 'OpeningHoursSpecification',
+                'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                'opens' => '10:00',
+                'closes' => '18:00',
+            ],
             'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Jaipur & Mumbai', 'addressCountry' => 'IN'],
         ];
         $siteLd = [
             '@context' => 'https://schema.org',
             '@type' => 'WebSite',
-            'name' => 'Divine Aura',
+            '@id' => route('home') . '#website',
+            'name' => 'Crystal ऊर्जा',
             'url' => route('home'),
+            'publisher' => ['@id' => route('home') . '#organization'],
             'potentialAction' => [
                 '@type' => 'SearchAction',
                 'target' => route('shop') . '?q={search_term_string}',
                 'query-input' => 'required name=search_term_string',
             ],
         ];
+        $homeFaqLd = [
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'mainEntity' => [
+                [
+                    '@type' => 'Question',
+                    'name' => 'Are Crystal ऊर्जा crystals natural and authentic?',
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Yes. Every stone and Rudraksha bead is ethically sourced, quality-checked, and left natural without synthetic enhancement.'],
+                ],
+                [
+                    '@type' => 'Question',
+                    'name' => 'Can I place an order without creating an account?',
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Yes. Both guest checkout and registered customer accounts are supported, and every guest receives a secure order tracking link.'],
+                ],
+                [
+                    '@type' => 'Question',
+                    'name' => 'How are crystals prepared before shipping?',
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Each piece is carefully inspected, gently cleansed, and packed in protective keepsake packaging prior to dispatch.'],
+                ],
+                [
+                    '@type' => 'Question',
+                    'name' => 'Do you offer bulk or corporate spiritual gifting?',
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Yes, we curate custom hampers for festivals, weddings, and corporate teams through our dedicated Gifting enquiry page.'],
+                ],
+            ],
+        ];
     @endphp
     <script type="application/ld+json">{!! json_encode($orgLd, $jsonFlags) !!}</script>
     <script type="application/ld+json">{!! json_encode($siteLd, $jsonFlags) !!}</script>
+    <script type="application/ld+json">{!! json_encode($homeFaqLd, $jsonFlags) !!}</script>
 @endpush
 
 @section('content')
@@ -80,7 +123,7 @@
                     height="768"
                     @if ($idx > 0) loading="lazy" @else fetchpriority="high" @endif
                     alt="{{ $slide->title }}"
-                    class="hero-slide-img absolute inset-0 h-full w-full object-cover object-right opacity-90"
+                    class="hero-slide-img absolute inset-0 h-full w-full object-cover object-right"
                 >
                 <div class="hero-banner-overlay"></div>
 
@@ -158,7 +201,7 @@
     <section class="bg-cream-band section-band-compact px-4">
         <div class="max-w-3xl mx-auto text-center reveal">
             <p class="font-serif italic text-lg text-[#7A6B7F]">Welcome to</p>
-            <h2 class="mt-1 font-serif text-4xl sm:text-5xl font-medium text-ink">Divine Aura</h2>
+            <h2 class="mt-1 font-serif text-4xl sm:text-5xl font-medium text-ink">Crystal ऊर्जा</h2>
             <p class="mt-5 text-sm sm:text-base leading-relaxed text-ink-muted max-w-2xl mx-auto">
                 A sanctuary for self-discovery, mindful energy alignment, and sacred connection. Discover the wisdom of natural crystals, authentic Rudraksha, and intention-led rituals — curated with care, just for you.
             </p>
@@ -234,7 +277,7 @@
             <div class="text-center max-w-2xl mx-auto mb-14">
                 <span class="eyebrow-label justify-center">
                     <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                    The Divine Aura Difference
+                    The Crystal ऊर्जा Difference
                 </span>
                 <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-ink">Guidance that feels personal</h2>
             </div>
@@ -476,7 +519,7 @@
 
             @php
                 $faqs = [
-                    ['Are Divine Aura crystals natural and authentic?', 'Yes. Every stone and Rudraksha bead is ethically sourced, quality-checked, and left natural without synthetic enhancement.'],
+                    ['Are Crystal ऊर्जा crystals natural and authentic?', 'Yes. Every stone and Rudraksha bead is ethically sourced, quality-checked, and left natural without synthetic enhancement.'],
                     ['Can I place an order without creating an account?', 'Yes. Both guest checkout and registered customer accounts are supported, and every guest receives a secure order tracking link.'],
                     ['How are crystals prepared before shipping?', 'Each piece is carefully inspected, gently cleansed, and packed in protective keepsake packaging prior to dispatch.'],
                     ['Do you offer bulk or corporate spiritual gifting?', 'Yes, we curate custom hampers for festivals, weddings, and corporate teams through our dedicated Gifting enquiry page.'],

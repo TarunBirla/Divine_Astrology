@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Create Account — Divine Aura')
+@section('title', 'Create Account — Crystal ऊर्जा')
 @section('robots', 'noindex, nofollow')
 
 @section('content')

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Checkout — Divine Aura')
+@section('title', 'Checkout — Crystal ऊर्जा')
 @section('robots', 'noindex, nofollow')
 
 @section('content')
@@ -136,7 +136,7 @@
                     @else
                         <div class="pt-2 border-t border-ivory-deep space-y-2">
                             <div class="rounded-xl bg-lavender-band/70 border border-[#E6DCEB] px-3 py-2 text-[11px] text-ink-muted leading-relaxed">
-                                Your Divine Aura account is created automatically using your email so you can view orders in <strong class="text-celestial">My Account</strong> (Default password: <code class="font-mono font-semibold text-celestial">{{ config('divine.default_customer_password', 'Divine@123') }}</code>).
+                                Your Crystal ऊर्जा account is created automatically using your email so you can view orders in <strong class="text-celestial">My Account</strong> (Default password: <code class="font-mono font-semibold text-celestial">{{ config('divine.default_customer_password', 'Divine@123') }}</code>).
                             </div>
                             <label class="flex items-center gap-2 text-xs font-medium text-celestial">
                                 <input type="checkbox" name="create_account" value="1" x-model="createAccount" class="rounded border-ivory-deep text-celestial focus:ring-champagne">

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
-    <title>Database Installer — Divine Aura</title>
+    <title>Database Installer — Crystal ऊर्जा</title>
     <link rel="icon" type="image/png" href="{{ asset('images/logo-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,7 @@
     <div class="w-full max-w-2xl rounded-2xl border border-ivory-deep bg-white p-8 shadow-luxury">
         <div class="pb-6 border-b border-ivory-deep">
             <x-badge variant="gold">One-Time Server Installer</x-badge>
-            <h1 class="mt-3 font-serif text-3xl font-semibold text-celestial">Divine Aura Database Setup</h1>
+            <h1 class="mt-3 font-serif text-3xl font-semibold text-celestial">Crystal ऊर्जा Database Setup</h1>
             <p class="mt-1 text-sm text-ink-muted">Automatic MySQL schema, roles, store settings, catalog, and super admin setup.</p>
         </div>
 

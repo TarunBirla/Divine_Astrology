@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Sign In — Divine Aura')
+@section('title', 'Sign In — Crystal ऊर्जा')
 @section('robots', 'noindex, nofollow')
 
 @section('content')
@@ -36,7 +36,7 @@
             </form>
 
             <div class="mt-6 pt-5 border-t border-ivory-deep text-center text-xs text-ink-muted">
-                New to Divine Aura?
+                New to Crystal ऊर्जा?
                 <a href="{{ route('register') }}" class="font-semibold text-celestial underline">Create an account</a>
             </div>
         </div>

@@ -83,7 +83,7 @@ class CustomerAuthController extends Controller
         $request->session()->regenerate();
         $this->cartService->mergeGuestCartToUser($user, $guestToken);
 
-        return redirect()->route('account.dashboard')->with('success', 'Welcome to Divine Aura!');
+        return redirect()->route('account.dashboard')->with('success', 'Welcome to Crystal ऊर्जा!');
     }
 
     public function logout(Request $request): RedirectResponse

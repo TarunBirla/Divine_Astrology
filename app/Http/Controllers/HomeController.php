@@ -91,6 +91,6 @@ class HomeController extends Controller
             ['is_active' => true]
         );
 
-        return back()->with('success', 'Thank you for joining the Divine Aura sacred circle.');
+        return back()->with('success', 'Thank you for joining the Crystal ऊर्जा sacred circle.');
     }
 }

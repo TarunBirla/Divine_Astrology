@@ -20,7 +20,7 @@ class DivineAuraCatalogUpgradeSeeder extends Seeder
 {
     /**
      * Additive live upgrade seeder triggered by /db-upgrade:
-     * 1. Rebrands untouched site_name / bank settings to Divine Aura.
+     * 1. Rebrands untouched site_name / bank settings to Crystal ऊर्जा.
      * 2. Hides By Color, Decor, and Jewellery header menu items cleanly.
      * 3. Seeds PDF Crystal Bracelet catalog (27 items) + Multi Fluorite
      *    and 7 Crystal Tumble products with 50gm & 100gm weight variants + images.
@@ -29,8 +29,12 @@ class DivineAuraCatalogUpgradeSeeder extends Seeder
     public function run(): void
     {
         if (Schema::hasTable('settings')) {
-            Setting::where('key', 'site_name')->where('value', 'Divine Astrology')->update(['value' => 'Divine Aura']);
+            Setting::where('key', 'site_name')->whereIn('value', ['Divine Astrology', 'Divine Aura'])->update(['value' => 'Crystal ऊर्जा']);
             Setting::where('key', 'support_phone')->update(['value' => '+91 95753 70343']);
+        }
+
+        if (Schema::hasTable('pages')) {
+            $this->call(PolicyPagesSeeder::class);
         }
 
         if (Schema::hasTable('navigation_items')) {
@@ -96,8 +100,8 @@ class DivineAuraCatalogUpgradeSeeder extends Seeder
                     'category_id' => $item['cat'],
                     'name' => $item['name'],
                     'slug' => $productSlug,
-                    'short_description' => "Authentic {$item['name']} crafted & energized by Divine Aura for daily clarity and harmony.",
-                    'description' => "Hand-selected natural {$item['name']} curated under Divine Aura's strict quality and authenticity standard.",
+                    'short_description' => "Authentic {$item['name']} crafted & energized by Crystal ऊर्जा for daily clarity and harmony.",
+                    'description' => "Hand-selected natural {$item['name']} curated under Crystal ऊर्जा's strict quality and authenticity standard.",
                     'color' => $item['color'],
                     'material' => "Natural {$item['name']}",
                     'price' => (float) $item['price'],

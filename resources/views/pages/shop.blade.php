@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Shop Healing Crystals & Rudraksha — Divine Aura')
-@section('meta_description', 'Browse natural healing crystals, 50gm/100gm crystal tumbles, Rudraksha beads, Pyrite, Amethyst, and Rose Quartz at Divine Aura.')
-@section('meta_keywords', 'buy healing crystals online India, crystal tumbles 50gm 100gm, Pyrite bracelet price, Rose Quartz bracelet, Amethyst, Selenite, Rudraksha mala, Divine Aura shop')
+@section('title', 'Shop Healing Crystals & Rudraksha — Crystal ऊर्जा')
+@section('meta_description', 'Browse natural healing crystals, 50gm/100gm crystal tumbles, Rudraksha beads, Pyrite, Amethyst, and Rose Quartz at Crystal ऊर्जा.')
+@section('meta_keywords', 'buy healing crystals online India, crystal tumbles 50gm 100gm, Pyrite bracelet price, Rose Quartz bracelet, Amethyst, Selenite, Rudraksha mala, Crystal ऊर्जा shop')
 
 @section('content')
     <div class="bg-ivory-soft border-b border-ivory-deep py-10" x-data="{ mobileFiltersOpen: false }">

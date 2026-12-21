@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Sanctuary Gallery — Divine Aura')
-@section('meta_description', 'Explore curated Divine Aura photography: natural healing crystals, Rudraksha malas, Lal Kitab study, candle rituals & crystal gift boxes.')
+@section('title', 'Sanctuary Gallery — Crystal ऊर्जा')
+@section('meta_description', 'Explore curated Crystal ऊर्जा photography: natural healing crystals, Rudraksha malas, Lal Kitab study, candle rituals & crystal gift boxes.')
 
 @section('content')
     @php
@@ -51,7 +51,8 @@
                         Visual Sanctuary &bull; {{ $items->count() }} Curated Frames
                     </span>
                     <h1 class="mt-3 font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-ink">
-                        Divine Gallery
+
+                        Crystal ऊर्जा Gallery
                     </h1>
                     <p class="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
                         A glimpse into our natural crystal collections, sacred Vedic consultation desk, mindful healing rituals, and bespoke keepsake gifting.

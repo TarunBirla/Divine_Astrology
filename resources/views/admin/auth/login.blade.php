@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Admin Sign In — Divine Aura</title>
+    <title>Admin Sign In — Crystal ऊर्जा</title>
     <link rel="icon" type="image/png" href="{{ asset('images/logo-icon.png') }}?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,9 +17,9 @@
 <body class="min-h-screen bg-ivory flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-2xl border border-ivory-deep bg-white p-8 shadow-luxury">
         <div class="text-center">
-            <img src="{{ asset('images/newlogo.png') }}?v=2" alt="Divine Aura" class="mx-auto h-14 w-auto rounded-xl object-contain">
+            <img src="{{ asset('images/newlogo.png') }}?v=2" alt="Crystal ऊर्जा" class="mx-auto h-14 w-auto rounded-xl object-contain">
             <h1 class="mt-4 font-serif text-3xl font-semibold text-celestial">Admin Console</h1>
-            <p class="mt-1 text-sm text-ink-muted">Sign in to manage Divine Aura</p>
+            <p class="mt-1 text-sm text-ink-muted">Sign in to manage Crystal ऊर्जा</p>
         </div>
 
         @if ($errors->any())

@@ -25,15 +25,45 @@ class CmsAndSeoTest extends TestCase
             ->assertSee('A space to reconnect')
             ->assertSee('Our Mission')
             ->assertSee('Our Vision');
-        $this->get('/faq')->assertStatus(200)->assertSee('Frequently Asked Questions');
-        $this->get('/privacy-policy')->assertStatus(200)->assertSee('Privacy Policy');
-        $this->get('/terms-and-conditions')->assertStatus(200)->assertSee('Terms and Conditions');
-        $this->get('/shipping-policy')->assertStatus(200)->assertSee('Shipping Policy');
-        $this->get('/return-and-refund-policy')->assertStatus(200)->assertSee('Return and Refund Policy');
+        $this->get('/faq')
+            ->assertStatus(200)
+            ->assertSee('Frequently Asked Questions')
+            ->assertSee('Are Crystal ऊर्जा crystals and Rudraksha 100% natural and genuine?')
+            ->assertSee('What should I do if I receive a damaged, broken, or incorrect item?')
+            ->assertDontSee('Divine Aura')
+            ->assertDontSee('Section 3:');
+        $this->get('/privacy-policy')
+            ->assertStatus(200)
+            ->assertSee('Privacy Policy')
+            ->assertSee('Grievance Redressal')
+            ->assertSee('Grievance Officer, Crystal ऊर्जा')
+            ->assertDontSee('Divine Aura')
+            ->assertDontSee('Section 2:');
+        $this->get('/terms-and-conditions')
+            ->assertStatus(200)
+            ->assertSee('Terms and Conditions')
+            ->assertSee('Introduction &amp; Acceptance', false)
+            ->assertSee('Spiritual Wellness Disclaimer')
+            ->assertDontSee('Divine Aura')
+            ->assertDontSee('Section 1:');
+        $this->get('/shipping-policy')
+            ->assertStatus(200)
+            ->assertSee('Shipping Policy')
+            ->assertSee('Shipping Charges')
+            ->assertSee('FREE Standard Shipping')
+            ->assertDontSee('Divine Aura')
+            ->assertDontSee('Section 4:');
+        $this->get('/return-and-refund-policy')
+            ->assertStatus(200)
+            ->assertSee('Return and Refund Policy')
+            ->assertSee('Mandatory Reporting Window')
+            ->assertSee('Bracelet Size Exchanges')
+            ->assertDontSee('Divine Aura')
+            ->assertDontSee('Section 5:');
 
         $this->get('/contact-us')
             ->assertStatus(200)
-            ->assertSee('Contact Divine Aura')
+            ->assertSee('Contact Crystal ऊर्जा')
             ->assertSee('Install App Guide (Android &amp; iOS)', false)
             ->assertSee('Add to Home Screen')
             ->assertSee('919575370343')
@@ -110,7 +140,41 @@ class CmsAndSeoTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Disallow: /admin')
             ->assertSee('Disallow: /setup')
+            ->assertSee('User-agent: OAI-SearchBot')
+            ->assertSee('User-agent: GPTBot')
+            ->assertSee('User-agent: Google-Extended')
+            ->assertSee('User-agent: PerplexityBot')
+            ->assertSee('User-agent: ClaudeBot')
+            ->assertSee('User-agent: Bingbot')
             ->assertSee('Sitemap:');
+
+        $this->get('/llms.txt')
+            ->assertStatus(200)
+            ->assertSee('# Crystal ऊर्जा')
+            ->assertSee('Ankita Garg')
+            ->assertSee('Vippul Vasudeva')
+            ->assertSee('/llms-full.txt');
+
+        $this->get('/llms-full.txt')
+            ->assertStatus(200)
+            ->assertSee('## Active Categories')
+            ->assertSee('## Featured Active Products');
+
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertSee('max-image-preview:large', false)
+            ->assertSee('hreflang="en-in"', false)
+            ->assertSee('llms.txt', false)
+            ->assertSee('"@type":"FAQPage"', false);
+
+        $this->get('/faq')
+            ->assertStatus(200)
+            ->assertSee('"@type":"FAQPage"', false)
+            ->assertSee('"@type":"BreadcrumbList"', false);
+
+        $this->get('/about-us')
+            ->assertStatus(200)
+            ->assertSee('"@type":"AboutPage"', false);
     }
 
     public function test_consultation_booking_page_renders_and_saves_request(): void

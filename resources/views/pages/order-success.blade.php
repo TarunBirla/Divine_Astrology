@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Order Confirmed — Divine Aura')
+@section('title', 'Order Confirmed — Crystal ऊर्जा')
 
 @section('content')
     @php $symbol = config('divine.currency_symbol', '₹'); @endphp

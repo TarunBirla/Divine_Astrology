@@ -45,10 +45,10 @@ class ChatbotController extends Controller
             'ok' => true,
             'conversation_token' => $conversation->conversation_token,
             'brand' => [
-                'name' => 'Divine Aura Assistant',
+                'name' => 'Crystal ऊर्जा Assistant',
                 'subtitle' => 'Your Personal Spiritual Shopping Assistant',
             ],
-            'welcome_message' => 'Namaste! Welcome to Divine Aura. Ask me about healing crystals, gifting, order tracking, or booking a consultation.',
+            'welcome_message' => 'Namaste! Welcome to Crystal ऊर्जा. Ask me about healing crystals, gifting, order tracking, or booking a consultation.',
             'quick_actions' => $this->engine->getInitialQuickActions(),
             'messages' => $messages,
             'state' => [

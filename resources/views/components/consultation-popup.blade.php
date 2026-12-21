@@ -86,7 +86,7 @@
                     width="440"
                     height="511"
                     loading="lazy"
-                    alt="Divine Aura — So Many Crystals... Which One is Yours? Book Crystal Consultation at ₹250"
+                    alt="Crystal ऊर्जा — So Many Crystals... Which One is Yours? Book Crystal Consultation at ₹250"
                     class="da-welcome-popup-img"
                 >
             </a>

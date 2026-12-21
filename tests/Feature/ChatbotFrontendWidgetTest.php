@@ -17,7 +17,7 @@ class ChatbotFrontendWidgetTest extends TestCase
 
         $this->get('/')
             ->assertStatus(200)
-            ->assertSee('Divine Aura Assistant')
+            ->assertSee('Crystal ऊर्जा Assistant')
             ->assertSee('Your Personal Spiritual Shopping Assistant')
             ->assertSee('js/chatbot.js')
             ->assertSee('chatbot\/start', false)
@@ -38,7 +38,7 @@ class ChatbotFrontendWidgetTest extends TestCase
         // 1. Start widget session
         $start = $this->postJson('/chatbot/start')
             ->assertStatus(200)
-            ->assertJsonPath('brand.name', 'Divine Aura Assistant')
+            ->assertJsonPath('brand.name', 'Crystal ऊर्जा Assistant')
             ->assertJsonPath('brand.subtitle', 'Your Personal Spiritual Shopping Assistant');
 
         $token = $start->json('conversation_token');
