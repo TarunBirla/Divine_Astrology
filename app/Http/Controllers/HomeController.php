@@ -11,6 +11,7 @@ use App\Models\Meaning;
 use App\Models\Product;
 use App\Models\Review;
 use App\Models\Setting;
+use App\Services\FaqService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
@@ -18,6 +19,10 @@ use Illuminate\View\View;
 
 class HomeController extends Controller
 {
+    public function __construct(private readonly FaqService $faqService)
+    {
+    }
+
     public function index(): View
     {
         if (! Schema::hasTable('products')) {
@@ -32,6 +37,7 @@ class HomeController extends Controller
                 'trendingProducts' => collect(),
                 'testimonials' => collect(),
                 'blogs' => collect(),
+                'homeFaqs' => [],
                 'announcement' => null,
             ]);
         }
@@ -63,6 +69,7 @@ class HomeController extends Controller
 
         $testimonials = Review::with('product')->where('is_approved', true)->latest()->take(3)->get();
         $blogs = Blog::published()->take(3)->get();
+        $homeFaqs = $this->faqService->getTopFaqs(4);
         $announcement = Setting::getValue('announcement_bar');
 
         return view('pages.home', compact(
@@ -76,6 +83,7 @@ class HomeController extends Controller
             'trendingProducts',
             'testimonials',
             'blogs',
+            'homeFaqs',
             'announcement'
         ));
     }

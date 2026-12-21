@@ -326,4 +326,39 @@ class CmsAndSeoTest extends TestCase
             'preferred_time' => 'Morning',
         ]);
     }
+
+    public function test_homepage_shows_top_4_dynamic_faqs_from_faq_cms_page(): void
+    {
+        $faqPage = \App\Models\Page::where('slug', 'faq')->firstOrFail();
+        $faqPage->update([
+            'content' => <<<'HTML'
+<h3>Top Questions</h3>
+<h4>Dynamic Question One?</h4>
+<p>Dynamic Answer One.</p>
+<h4>Dynamic Question Two?</h4>
+<p>Dynamic Answer Two.</p>
+<h4>Dynamic Question Three?</h4>
+<p>Dynamic Answer Three.</p>
+<h4>Dynamic Question Four?</h4>
+<p>Dynamic Answer Four.</p>
+<h3>More Questions</h3>
+<h4>Dynamic Question Five?</h4>
+<p>Dynamic Answer Five should only appear on full FAQ page.</p>
+HTML,
+        ]);
+
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertSee('Dynamic Question One?')
+            ->assertSee('Dynamic Question Two?')
+            ->assertSee('Dynamic Question Three?')
+            ->assertSee('Dynamic Question Four?')
+            ->assertDontSee('Dynamic Question Five?')
+            ->assertSee('View All Questions');
+
+        $this->get('/faq')
+            ->assertStatus(200)
+            ->assertSee('Dynamic Question One?')
+            ->assertSee('Dynamic Question Five?');
+    }
 }

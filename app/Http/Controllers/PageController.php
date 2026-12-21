@@ -5,12 +5,17 @@ namespace App\Http\Controllers;
 use App\Models\Enquiry;
 use App\Models\Page;
 use App\Models\Setting;
+use App\Services\FaqService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class PageController extends Controller
 {
+    public function __construct(private readonly FaqService $faqService)
+    {
+    }
+
     public function show(string $slug): View
     {
         $page = Page::where('slug', $slug)->where('is_active', true)->firstOrFail();
@@ -20,7 +25,9 @@ class PageController extends Controller
         }
 
         if ($slug === 'faq') {
-            return view('pages.cms.faq', compact('page'));
+            $faqGroups = $this->faqService->getFaqGroups($page);
+
+            return view('pages.cms.faq', compact('page', 'faqGroups'));
         }
 
         return view('pages.cms.show', compact('page'));

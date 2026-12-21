@@ -44,31 +44,21 @@
                 'query-input' => 'required name=search_term_string',
             ],
         ];
+        $faqs = !empty($homeFaqs)
+            ? $homeFaqs
+            : app(\App\Services\FaqService::class)->getTopFaqs(4);
+
         $homeFaqLd = [
             '@context' => 'https://schema.org',
             '@type' => 'FAQPage',
-            'mainEntity' => [
-                [
-                    '@type' => 'Question',
-                    'name' => 'Are Crystal ऊर्जा crystals natural and authentic?',
-                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Yes. Every stone and Rudraksha bead is ethically sourced, quality-checked, and left natural without synthetic enhancement.'],
+            'mainEntity' => array_map(fn ($faq) => [
+                '@type' => 'Question',
+                'name' => $faq['q'],
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($faq['a']), ENT_QUOTES, 'UTF-8'))),
                 ],
-                [
-                    '@type' => 'Question',
-                    'name' => 'Can I place an order without creating an account?',
-                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Yes. Both guest checkout and registered customer accounts are supported, and every guest receives a secure order tracking link.'],
-                ],
-                [
-                    '@type' => 'Question',
-                    'name' => 'How are crystals prepared before shipping?',
-                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Each piece is carefully inspected, gently cleansed, and packed in protective keepsake packaging prior to dispatch.'],
-                ],
-                [
-                    '@type' => 'Question',
-                    'name' => 'Do you offer bulk or corporate spiritual gifting?',
-                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => 'Yes, we curate custom hampers for festivals, weddings, and corporate teams through our dedicated Gifting enquiry page.'],
-                ],
-            ],
+            ], $faqs),
         ];
     @endphp
     <script type="application/ld+json">{!! json_encode($orgLd, $jsonFlags) !!}</script>
@@ -526,15 +516,6 @@
                 <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-ink">Let's bring a little clarity</h2>
             </div>
 
-            @php
-                $faqs = [
-                    ['Are Crystal ऊर्जा crystals natural and authentic?', 'Yes. Every stone and Rudraksha bead is ethically sourced, quality-checked, and left natural without synthetic enhancement.'],
-                    ['Can I place an order without creating an account?', 'Yes. Both guest checkout and registered customer accounts are supported, and every guest receives a secure order tracking link.'],
-                    ['How are crystals prepared before shipping?', 'Each piece is carefully inspected, gently cleansed, and packed in protective keepsake packaging prior to dispatch.'],
-                    ['Do you offer bulk or corporate spiritual gifting?', 'Yes, we curate custom hampers for festivals, weddings, and corporate teams through our dedicated Gifting enquiry page.'],
-                ];
-            @endphp
-
             <div class="divide-y divide-[#E3D9EA] border-y border-[#E3D9EA]">
                 @foreach ($faqs as $index => $faq)
                     <div>
@@ -543,11 +524,11 @@
                             @click="openFaq = openFaq === {{ $index }} ? null : {{ $index }}"
                             class="w-full py-5 flex items-center justify-between gap-4 text-left text-sm sm:text-base font-medium text-ink hover:text-[#5B3A62] transition"
                         >
-                            <span>{{ $faq[0] }}</span>
+                            <span>{{ $faq['q'] }}</span>
                             <span class="text-lg text-[#5B3A62]" x-text="openFaq === {{ $index }} ? '−' : '+'"></span>
                         </button>
-                        <div x-show="openFaq === {{ $index }}" x-cloak class="pb-5 text-sm leading-relaxed text-ink-muted">
-                            {{ $faq[1] }}
+                        <div x-show="openFaq === {{ $index }}" x-cloak class="pb-5 text-sm leading-relaxed text-ink-muted space-y-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1">
+                            {!! $faq['a'] !!}
                         </div>
                     </div>
                 @endforeach
