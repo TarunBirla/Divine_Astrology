@@ -39,8 +39,16 @@ class RazorpayService extends BaseService
             }
         }
 
-        $hasRealCredentials = str_starts_with($keyId, 'rzp_live_')
-            || (str_starts_with($keyId, 'rzp_test_') && ! str_contains($keyId, 'Demo') && strlen($keySecret) >= 12);
+        $isPlaceholder = $keyId === ''
+            || $keySecret === ''
+            || str_contains($keyId, 'YOUR_')
+            || str_contains($keySecret, 'YOUR_')
+            || str_contains($keyId, 'Demo')
+            || str_contains($keySecret, 'demo_secret');
+
+        $hasRealCredentials = ! $isPlaceholder
+            && (str_starts_with($keyId, 'rzp_live_') || str_starts_with($keyId, 'rzp_test_'))
+            && strlen($keySecret) >= 12;
 
         if ($mode === 'live' && ! $hasRealCredentials) {
             $mode = 'demo';
@@ -50,6 +58,7 @@ class RazorpayService extends BaseService
             'enabled' => $enabled,
             'mode' => $mode,
             'is_demo' => $mode !== 'live' || ! $hasRealCredentials,
+            'is_placeholder' => $isPlaceholder,
             'key_id' => $keyId !== '' ? $keyId : 'rzp_test_CrystalUrjaDemo',
             'key_secret' => $keySecret !== '' ? $keySecret : 'demo_secret_key_for_local_testing',
         ];
@@ -92,6 +101,9 @@ class RazorpayService extends BaseService
 
         if (! $response->successful()) {
             $errMsg = $response->json('error.description') ?: 'Could not create Razorpay order. Please check your Razorpay API keys.';
+            if ($response->status() === 401 || stripos((string) $errMsg, 'Authentication failed') !== false) {
+                $errMsg = 'Razorpay Authentication failed: Please verify your actual Key ID and Key Secret in Admin → Settings (or .env) and visit /clear-cache.';
+            }
             throw new RuntimeException($errMsg);
         }
 

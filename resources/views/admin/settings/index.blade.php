@@ -32,6 +32,16 @@
                     </label>
                 </div>
 
+                @if (!empty($razorpayStatus['is_demo']))
+                    <div class="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
+                        <strong>Currently in Demo Mode:</strong> {{ !empty($razorpayStatus['is_placeholder']) ? 'Placeholder keys detected (e.g. YOUR_KEY_ID / Demo).' : 'Demo mode selected.' }} Enter your real Key ID (<code>rzp_live_...</code>) &amp; Key Secret from Razorpay Dashboard &rarr; API Keys and select <strong>Live Production Mode</strong>.
+                    </div>
+                @else
+                    <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-800">
+                        <strong>Live Razorpay Active:</strong> Using Key ID <code class="font-mono">{{ substr((string) ($razorpayStatus['key_id'] ?? ''), 0, 14) }}...</code>
+                    </div>
+                @endif
+
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
                         <label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Gateway Mode</label>

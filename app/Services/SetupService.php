@@ -465,6 +465,8 @@ class SetupService extends BaseService
                 }
             }
 
+            Artisan::call('config:clear');
+            Artisan::call('cache:clear');
             Artisan::call('view:clear');
 
             return [
@@ -479,6 +481,26 @@ class SetupService extends BaseService
         } finally {
             optional($lock)->release();
         }
+    }
+
+    public function clearApplicationCaches(): array
+    {
+        Artisan::call('config:clear');
+        Artisan::call('route:clear');
+        Artisan::call('view:clear');
+        Artisan::call('cache:clear');
+
+        $rzp = app(RazorpayService::class)->getConfig();
+        $dlv = app(DelhiveryService::class)->getConfig();
+
+        return [
+            'ok' => true,
+            'message' => 'Config, route, view, and application caches cleared successfully.',
+            'razorpay_mode' => $rzp['mode'],
+            'razorpay_is_demo' => $rzp['is_demo'],
+            'razorpay_key_prefix' => substr((string) $rzp['key_id'], 0, 12) . '...',
+            'delhivery_enabled' => $dlv['enabled'],
+        ];
     }
 
     private function ensureDatabaseExists(): void

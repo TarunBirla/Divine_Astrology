@@ -266,5 +266,16 @@ class GatewayTransactionsAndDelhiveryTest extends TestCase
         $this->actingAs($admin)
             ->get('/admin/payments/export?status=paid')
             ->assertStatus(200);
+
+        // Placeholder rzp_live_YOUR_KEY_ID stays safely in Demo mode instead of hitting Razorpay 401
+        \App\Models\Setting::setValue('razorpay_key_id', 'rzp_live_YOUR_KEY_ID', 'payment');
+        \App\Models\Setting::setValue('razorpay_key_secret', 'YOUR_LIVE_KEY_SECRET', 'payment');
+        $placeholderCfg = app(\App\Services\RazorpayService::class)->getConfig();
+        $this->assertTrue($placeholderCfg['is_demo']);
+        $this->assertTrue($placeholderCfg['is_placeholder']);
+
+        $this->getJson('/clear-cache')
+            ->assertStatus(200)
+            ->assertJsonPath('ok', true);
     }
 }

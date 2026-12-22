@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
+use App\Services\RazorpayService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\View\View;
 
 class SettingController extends Controller
@@ -13,8 +15,9 @@ class SettingController extends Controller
     public function index(): View
     {
         $settings = Setting::all()->pluck('value', 'key');
+        $razorpayStatus = app(RazorpayService::class)->getConfig();
 
-        return view('admin.settings.index', compact('settings'));
+        return view('admin.settings.index', compact('settings', 'razorpayStatus'));
     }
 
     public function update(Request $request): RedirectResponse
@@ -75,6 +78,9 @@ class SettingController extends Controller
             Setting::setValue($key, (string) ($value ?? ''), $groups[$key] ?? 'general');
         }
 
-        return back()->with('success', 'Store settings saved successfully.');
+        Artisan::call('config:clear');
+        Artisan::call('cache:clear');
+
+        return back()->with('success', 'Store settings saved and configuration cache refreshed.');
     }
 }

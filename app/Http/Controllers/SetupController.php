@@ -123,4 +123,15 @@ class SetupController extends Controller
             ]);
         }
     }
+
+    /**
+     * Browser helper route (/clear-cache) for shared hosting without SSH:
+     * clears Laravel config, route, view & application caches after .env edits.
+     */
+    public function clearCache(): \Illuminate\Http\JsonResponse
+    {
+        $result = $this->setupService->clearApplicationCaches();
+
+        return response()->json($result);
+    }
 }
