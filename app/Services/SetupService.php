@@ -368,6 +368,50 @@ class SetupService extends BaseService
         }
     }
 
+    /**
+     * Safely syncs all official diplomas & lab identification certificates into `certificates`
+     * without resetting products, orders, users, or bookings.
+     */
+    public function runCertificatesSync(): array
+    {
+        $lock = Cache::lock('crystal_urja_certificates_sync_lock', 60);
+
+        if (! $lock->get()) {
+            throw new RuntimeException('Certificates sync is already in progress. Please wait a moment.');
+        }
+
+        try {
+            DB::connection()->getPdo();
+            Artisan::call('migrate', ['--force' => true]);
+
+            $definitions = \Database\Seeders\ShowcaseUpgradeSeeder::certificateDefinitions();
+            $synced = [];
+
+            foreach ($definitions as $cert) {
+                $record = \App\Models\Certificate::updateOrCreate(
+                    ['slug' => $cert['slug']],
+                    $cert
+                );
+                $synced[] = $record;
+            }
+
+            Artisan::call('view:clear');
+
+            return [
+                'synced_count' => count($synced),
+                'certificates_count' => (int) DB::table('certificates')->where('is_active', true)->count(),
+                'certificates' => collect($synced)->map(fn ($c) => [
+                    'title' => $c->title,
+                    'issuing_institute' => $c->issuing_institute,
+                    'issued_date' => $c->issued_date,
+                    'certificate_number' => $c->certificate_number ?: $c->student_id,
+                ])->all(),
+            ];
+        } finally {
+            optional($lock)->release();
+        }
+    }
+
     private function ensureDatabaseExists(): void
     {
         try {

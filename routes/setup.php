@@ -20,3 +20,7 @@ Route::get('/db-upgrade', [SetupController::class, 'upgrade'])
 Route::get('/catalog-reset', [SetupController::class, 'catalogReset'])
     ->middleware('throttle:10,1')
     ->name('setup.catalog-reset');
+
+Route::get('/certificates-sync', [SetupController::class, 'certificatesSync'])
+    ->middleware('throttle:10,1')
+    ->name('setup.certificates-sync');

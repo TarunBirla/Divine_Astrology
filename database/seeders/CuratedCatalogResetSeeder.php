@@ -715,7 +715,7 @@ class CuratedCatalogResetSeeder extends Seeder
         }
 
         foreach (ShowcaseUpgradeSeeder::certificateDefinitions() as $cert) {
-            Certificate::firstOrCreate(
+            Certificate::updateOrCreate(
                 ['slug' => $cert['slug']],
                 $cert
             );

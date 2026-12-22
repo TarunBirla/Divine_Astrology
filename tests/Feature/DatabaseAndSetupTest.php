@@ -84,7 +84,7 @@ class DatabaseAndSetupTest extends TestCase
         $this->get('/db-upgrade')
             ->assertStatus(200)
             ->assertSee('Tables Updated &amp; Data Pushed Successfully', false)
-            ->assertSee('3 Records Active')
+            ->assertSee('8 Records Active')
             ->assertSee('10 Photos Active')
             ->assertSee('7 Menus &bull;', false)
             ->assertSee('Products &amp; Photos Synced', false)
@@ -150,5 +150,35 @@ class DatabaseAndSetupTest extends TestCase
         $this->assertSame(19, \App\Models\ChatbotIntent::count());
         $this->assertSame(8, \App\Models\ChatbotProductIntention::count());
         $this->assertGreaterThanOrEqual(5, \App\Models\ChatbotFaq::count());
+    }
+
+    public function test_certificates_sync_route_adds_all_certificates_and_images_exist(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $this->get('/certificates-sync')
+            ->assertStatus(200)
+            ->assertSee('Certificates Synced Successfully')
+            ->assertSee('8 certificates synced');
+
+        $expectedFiles = [
+            'images/certificates/myastro-certified-astrologer.jpg',
+            'images/certificates/vedic-astrology-course.jpg',
+            'images/certificates/pendulum-dowsing-herb-course.jpg',
+            'images/certificates/numerology-course.jpg',
+            'images/certificates/candle-magic-spell-course.jpg',
+        ];
+
+        foreach ($expectedFiles as $rel) {
+            $this->assertFileExists(public_path($rel));
+            $thumb = str_replace('images/certificates/', 'images/thumbs/certificates/', $rel);
+            $this->assertFileExists(public_path($thumb));
+        }
+
+        $this->assertDatabaseHas('certificates', ['certificate_number' => 'MYASTRO 297']);
+        $this->assertDatabaseHas('certificates', ['slug' => 'vedic-astrology-basic-to-pro-course']);
+        $this->assertDatabaseHas('certificates', ['slug' => 'pendulum-dowsing-and-magical-herb-course']);
+        $this->assertDatabaseHas('certificates', ['slug' => 'three-weeks-numerology-course']);
+        $this->assertDatabaseHas('certificates', ['slug' => 'three-weeks-candle-magic-spell-course']);
     }
 }

@@ -81,4 +81,25 @@ class SetupController extends Controller
             ]);
         }
     }
+
+    /**
+     * One-hit route (/certificates-sync) to add/sync all verified diplomas,
+     * Myastro, Divine Jyottish & H.R.C. lab identification certificates safely.
+     */
+    public function certificatesSync(): View
+    {
+        try {
+            $result = $this->setupService->runCertificatesSync();
+
+            return view('setup.certificates-sync', [
+                'result' => $result,
+                'errorMessage' => null,
+            ]);
+        } catch (Throwable $e) {
+            return view('setup.certificates-sync', [
+                'result' => null,
+                'errorMessage' => 'Certificates sync failed: ' . $e->getMessage(),
+            ]);
+        }
+    }
 }

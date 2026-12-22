@@ -280,7 +280,12 @@ class CmsAndSeoTest extends TestCase
             ->assertSee('AVV_CH_1576')
             ->assertSee('Selenite Bracelet Identification Certificate')
             ->assertSee('H.R.C. Research Center')
-            ->assertSee('HRCB0330552');
+            ->assertSee('HRCB0330552')
+            ->assertSee('MYASTRO 297')
+            ->assertSee('Vedic Astrology Basic to Pro Weekend Course')
+            ->assertSee('Five Weekends Pendulum Dowsing &amp; Magical Herb Course', false)
+            ->assertSee('Three Weeks Numerology Course')
+            ->assertSee('Three Weeks Candle Magic Spell Course');
 
         $this->get('/gallery')
             ->assertStatus(200)
