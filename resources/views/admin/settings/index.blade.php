@@ -33,12 +33,13 @@
                 </div>
 
                 @if (!empty($razorpayStatus['is_demo']))
-                    <div class="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
-                        <strong>Currently in Demo Mode:</strong> {{ !empty($razorpayStatus['is_placeholder']) ? 'Placeholder keys detected (e.g. YOUR_KEY_ID / Demo).' : 'Demo mode selected.' }} Enter your real Key ID (<code>rzp_live_...</code>) &amp; Key Secret from Razorpay Dashboard &rarr; API Keys and select <strong>Live Production Mode</strong>.
+                    <div class="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900 space-y-1">
+                        <p><strong>Currently in Demo Mode:</strong> {{ $razorpayStatus['fallback_reason'] ?? 'Demo mode selected.' }}</p>
+                        <p>Enter your real Key ID (<code>rzp_live_...</code>) &amp; Key Secret from Razorpay Dashboard &rarr; Account &amp; Settings &rarr; API Keys, select <strong>Live Production Mode</strong>, and click <strong>Save Settings</strong>.</p>
                     </div>
                 @else
                     <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-800">
-                        <strong>Live Razorpay Active:</strong> Using Key ID <code class="font-mono">{{ substr((string) ($razorpayStatus['key_id'] ?? ''), 0, 14) }}...</code>
+                        <strong>Live Razorpay Active ({{ strtoupper($razorpayStatus['source'] ?? 'env') }}):</strong> Using Key ID <code class="font-mono">{{ substr((string) ($razorpayStatus['key_id'] ?? ''), 0, 14) }}...</code>
                     </div>
                 @endif
 
@@ -53,7 +54,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Razorpay Key ID</label>
-                        <input type="text" name="razorpay_key_id" value="{{ old('razorpay_key_id', $settings['razorpay_key_id'] ?? config('divine.razorpay.key_id')) }}" placeholder="rzp_live_..." class="input-luxury">
+                        <input type="text" name="razorpay_key_id" value="{{ old('razorpay_key_id', $settings['razorpay_key_id'] ?? '') }}" placeholder="rzp_live_... (or leave blank to use .env)" class="input-luxury">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Razorpay Key Secret</label>

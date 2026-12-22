@@ -13,9 +13,14 @@ class RazorpayService extends BaseService
     public function getConfig(): array
     {
         $enabled = (bool) config('divine.razorpay.enabled', true);
-        $mode = (string) config('divine.razorpay.mode', 'demo');
-        $keyId = (string) config('divine.razorpay.key_id', 'rzp_test_CrystalUrjaDemo');
-        $keySecret = (string) config('divine.razorpay.key_secret', 'demo_secret_key_for_local_testing');
+        $envMode = trim((string) config('divine.razorpay.mode', 'demo'));
+        $envKeyId = trim((string) config('divine.razorpay.key_id', 'rzp_test_CrystalUrjaDemo'));
+        $envKeySecret = trim((string) config('divine.razorpay.key_secret', 'demo_secret_key_for_local_testing'));
+
+        $mode = in_array($envMode, ['demo', 'live'], true) ? $envMode : 'demo';
+        $keyId = $envKeyId;
+        $keySecret = $envKeySecret;
+        $source = $this->isPlaceholderPair($envKeyId, $envKeySecret) ? 'placeholder' : 'env';
 
         if (Schema::hasTable('settings')) {
             $dbEnabled = Setting::getValue('razorpay_enabled', '');
@@ -23,32 +28,45 @@ class RazorpayService extends BaseService
                 $enabled = in_array(strtolower($dbEnabled), ['1', 'true', 'yes', 'on'], true);
             }
 
+            $dbKey = trim((string) Setting::getValue('razorpay_key_id', ''));
+            $dbSecret = trim((string) Setting::getValue('razorpay_key_secret', ''));
+            $dbHasRealKey = $dbKey !== '' && ! $this->isPlaceholderKey($dbKey);
+
+            // Never let old DB placeholder keys override real .env credentials
+            if ($dbHasRealKey) {
+                $keyId = $dbKey;
+                if ($dbSecret !== '' && ! $this->isPlaceholderSecret($dbSecret)) {
+                    $keySecret = $dbSecret;
+                }
+                $source = 'database';
+            } elseif ($dbKey === '' && $dbSecret !== '' && ! $this->isPlaceholderSecret($dbSecret) && ! $this->isPlaceholderKey($envKeyId)) {
+                $keySecret = $dbSecret;
+                $source = 'database';
+            }
+
             $dbMode = trim((string) Setting::getValue('razorpay_mode', ''));
             if (in_array($dbMode, ['demo', 'live'], true)) {
-                $mode = $dbMode;
-            }
-
-            $dbKey = trim((string) Setting::getValue('razorpay_key_id', ''));
-            if ($dbKey !== '') {
-                $keyId = $dbKey;
-            }
-
-            $dbSecret = trim((string) Setting::getValue('razorpay_key_secret', ''));
-            if ($dbSecret !== '') {
-                $keySecret = $dbSecret;
+                // If admin hasn't saved custom DB keys and .env explicitly configures live real keys, honour .env
+                if (! $dbHasRealKey && $dbMode === 'demo' && $envMode === 'live' && ! $this->isPlaceholderPair($envKeyId, $envKeySecret)) {
+                    $mode = 'live';
+                } else {
+                    $mode = $dbMode;
+                }
             }
         }
 
-        $isPlaceholder = $keyId === ''
-            || $keySecret === ''
-            || str_contains($keyId, 'YOUR_')
-            || str_contains($keySecret, 'YOUR_')
-            || str_contains($keyId, 'Demo')
-            || str_contains($keySecret, 'demo_secret');
+        $isPlaceholder = $this->isPlaceholderPair($keyId, $keySecret);
+        $hasValidPrefix = str_starts_with($keyId, 'rzp_live_') || str_starts_with($keyId, 'rzp_test_');
+        $hasRealCredentials = ! $isPlaceholder && $hasValidPrefix && strlen($keySecret) >= 12;
 
-        $hasRealCredentials = ! $isPlaceholder
-            && (str_starts_with($keyId, 'rzp_live_') || str_starts_with($keyId, 'rzp_test_'))
-            && strlen($keySecret) >= 12;
+        $fallbackReason = null;
+        if ($mode !== 'live') {
+            $fallbackReason = 'Gateway mode is currently set to demo.';
+        } elseif ($isPlaceholder) {
+            $fallbackReason = 'Placeholder Razorpay credentials detected (e.g. rzp_live_YOUR_KEY_ID / YOUR_LIVE_KEY_SECRET / Demo). Set actual keys from dashboard.razorpay.com.';
+        } elseif (! $hasValidPrefix || strlen($keySecret) < 12) {
+            $fallbackReason = 'Razorpay Key ID must start with rzp_live_ or rzp_test_ and Key Secret must be valid.';
+        }
 
         if ($mode === 'live' && ! $hasRealCredentials) {
             $mode = 'demo';
@@ -59,9 +77,32 @@ class RazorpayService extends BaseService
             'mode' => $mode,
             'is_demo' => $mode !== 'live' || ! $hasRealCredentials,
             'is_placeholder' => $isPlaceholder,
+            'source' => $source,
+            'fallback_reason' => $fallbackReason,
             'key_id' => $keyId !== '' ? $keyId : 'rzp_test_CrystalUrjaDemo',
             'key_secret' => $keySecret !== '' ? $keySecret : 'demo_secret_key_for_local_testing',
         ];
+    }
+
+    private function isPlaceholderKey(string $keyId): bool
+    {
+        return $keyId === ''
+            || stripos($keyId, 'YOUR_') !== false
+            || stripos($keyId, 'CrystalUrjaDemo') !== false
+            || stripos($keyId, 'placeholder') !== false;
+    }
+
+    private function isPlaceholderSecret(string $keySecret): bool
+    {
+        return $keySecret === ''
+            || stripos($keySecret, 'YOUR_') !== false
+            || stripos($keySecret, 'demo_secret') !== false
+            || stripos($keySecret, 'placeholder') !== false;
+    }
+
+    private function isPlaceholderPair(string $keyId, string $keySecret): bool
+    {
+        return $this->isPlaceholderKey($keyId) || $this->isPlaceholderSecret($keySecret);
     }
 
     public function createOrder(float $amountInr, string $receipt, array $notes = []): array

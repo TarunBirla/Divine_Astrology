@@ -498,6 +498,9 @@ class SetupService extends BaseService
             'message' => 'Config, route, view, and application caches cleared successfully.',
             'razorpay_mode' => $rzp['mode'],
             'razorpay_is_demo' => $rzp['is_demo'],
+            'razorpay_is_placeholder' => $rzp['is_placeholder'],
+            'razorpay_source' => $rzp['source'],
+            'razorpay_fallback_reason' => $rzp['fallback_reason'],
             'razorpay_key_prefix' => substr((string) $rzp['key_id'], 0, 12) . '...',
             'delhivery_enabled' => $dlv['enabled'],
         ];

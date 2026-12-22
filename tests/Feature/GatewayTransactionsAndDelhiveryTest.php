@@ -277,5 +277,19 @@ class GatewayTransactionsAndDelhiveryTest extends TestCase
         $this->getJson('/clear-cache')
             ->assertStatus(200)
             ->assertJsonPath('ok', true);
+
+        // Old DB placeholder keys never block real .env live credentials
+        \App\Models\Setting::setValue('razorpay_mode', 'demo', 'payment');
+        \App\Models\Setting::setValue('razorpay_key_id', 'rzp_test_CrystalUrjaDemo', 'payment');
+        \App\Models\Setting::setValue('razorpay_key_secret', 'demo_secret_key_for_local_testing', 'payment');
+        config([
+            'divine.razorpay.mode' => 'live',
+            'divine.razorpay.key_id' => 'rzp_live_RealEnvKey999',
+            'divine.razorpay.key_secret' => 'real_env_secret_999',
+        ]);
+        $envLiveCfg = app(\App\Services\RazorpayService::class)->getConfig();
+        $this->assertFalse($envLiveCfg['is_demo']);
+        $this->assertSame('live', $envLiveCfg['mode']);
+        $this->assertSame('env', $envLiveCfg['source']);
     }
 }
