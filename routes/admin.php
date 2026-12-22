@@ -123,5 +123,7 @@ Route::middleware('admin.auth')->group(function () {
 
     Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
     Route::put('settings', [SettingController::class, 'update'])->name('settings.update');
+    Route::post('settings/test-razorpay', [SettingController::class, 'testRazorpay'])->name('settings.test-razorpay');
+    Route::post('settings/test-delhivery', [SettingController::class, 'testDelhivery'])->name('settings.test-delhivery');
     Route::resource('shipping', ShippingMethodController::class)->except(['show']);
 });

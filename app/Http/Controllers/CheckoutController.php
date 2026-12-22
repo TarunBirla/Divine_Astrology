@@ -171,6 +171,9 @@ class CheckoutController extends Controller
             $order = Order::with(['items', 'payment'])
                 ->where('tracking_token', $token)
                 ->first();
+            if ($order) {
+                $this->delhiveryService->refreshTrackingIfStale($order);
+            }
         }
 
         return view('pages.track-order', compact('order', 'searched'));
@@ -191,6 +194,10 @@ class CheckoutController extends Controller
                     ->orWhere('customer_phone', $contact);
             })
             ->first();
+
+        if ($order) {
+            $this->delhiveryService->refreshTrackingIfStale($order);
+        }
 
         return view('pages.track-order', [
             'order' => $order,

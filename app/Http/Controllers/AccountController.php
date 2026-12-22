@@ -96,6 +96,8 @@ class AccountController extends Controller
             ->where('order_number', $orderNumber)
             ->firstOrFail();
 
+        app(\App\Services\DelhiveryService::class)->refreshTrackingIfStale($order);
+
         return view('pages.account.order-detail', compact('order'));
     }
 

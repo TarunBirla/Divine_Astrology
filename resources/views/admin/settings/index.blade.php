@@ -75,6 +75,21 @@
                     </label>
                 </div>
 
+                @if (!empty($delhiveryStatus['enabled']))
+                    <div class="rounded-xl border {{ !empty($delhiveryStatus['is_placeholder_pickup']) ? 'border-amber-200 bg-amber-50 text-amber-900' : 'border-emerald-200 bg-emerald-50 text-emerald-800' }} px-3.5 py-2.5 text-xs">
+                        <strong>Delhivery {{ strtoupper($delhiveryStatus['mode'] ?? 'production') }} API Token Active</strong>
+                        @if (!empty($delhiveryStatus['is_placeholder_pickup']))
+                            &bull; Set your exact registered <strong>Pickup Warehouse Name</strong> (currently placeholder <code>{{ $delhiveryStatus['pickup_location'] }}</code>) before creating shipments.
+                        @else
+                            &bull; Warehouse: <strong>{{ $delhiveryStatus['pickup_location'] }}</strong> (PIN {{ $delhiveryStatus['origin_pincode'] }})
+                        @endif
+                    </div>
+                @else
+                    <div class="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
+                        <strong>Delhivery Inactive:</strong> Enter your Delhivery API token from Delhivery One Portal &rarr; API Setup and enable it.
+                    </div>
+                @endif
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-semibold uppercase text-ink-muted mb-1">API Environment</label>
@@ -86,7 +101,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Delhivery API Token</label>
-                        <input type="password" name="delhivery_api_token" value="" placeholder="{{ !empty($settings['delhivery_api_token']) ? '•••••••• (Saved — leave blank to keep)' : 'Enter Delhivery Token' }}" class="input-luxury">
+                        <input type="password" name="delhivery_api_token" value="" placeholder="{{ !empty($settings['delhivery_api_token']) || !empty($delhiveryStatus['api_token']) ? '•••••••• (Configured — leave blank to keep)' : 'Enter Delhivery Token' }}" class="input-luxury">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Pickup Warehouse Name</label>
@@ -97,9 +112,54 @@
                         <input type="text" name="delhivery_origin_pincode" value="{{ old('delhivery_origin_pincode', $settings['delhivery_origin_pincode'] ?? config('divine.delhivery.origin_pincode', '302001')) }}" placeholder="302001" class="input-luxury">
                     </div>
                 </div>
+
+                <label class="inline-flex items-center gap-2 text-xs text-ink-muted cursor-pointer">
+                    <input type="checkbox" name="delhivery_auto_manifest" value="1" @checked(old('delhivery_auto_manifest', ($settings['delhivery_auto_manifest'] ?? '0') === '1')) class="rounded border-ivory-deep text-celestial">
+                    <span>Auto-manifest Delhivery shipment &amp; generate AWB automatically when a Razorpay order is paid</span>
+                </label>
             </div>
 
-            <button type="submit" class="btn-primary">Save Settings</button>
+            <div class="flex flex-wrap items-center gap-3 pt-2" x-data="gatewayTester()">
+                <button type="submit" class="btn-primary">Save Settings</button>
+                <button type="button" @click="runTest(@js(route('admin.settings.test-razorpay')), 'razorpay')" :disabled="testing" class="btn-secondary !py-2.5 !px-4 text-xs">
+                    Test Razorpay Connection
+                </button>
+                <button type="button" @click="runTest(@js(route('admin.settings.test-delhivery')), 'delhivery')" :disabled="testing" class="btn-secondary !py-2.5 !px-4 text-xs">
+                    Test Delhivery API
+                </button>
+                <p x-show="msg" x-cloak class="w-full text-xs mt-1 px-3 py-2 rounded-xl border" :class="ok ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-red-50 border-red-200 text-red-700'" x-text="msg"></p>
+            </div>
         </form>
     </div>
+
+    <script>
+        function gatewayTester() {
+            return {
+                testing: false,
+                ok: false,
+                msg: '',
+                async runTest(url) {
+                    this.testing = true;
+                    this.msg = 'Testing connection...';
+                    try {
+                        const res = await fetch(url, {
+                            method: 'POST',
+                            headers: {
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '',
+                            },
+                        });
+                        const data = await res.json();
+                        this.ok = Boolean(data.ok);
+                        this.msg = data.message || 'Check completed.';
+                    } catch (e) {
+                        this.ok = false;
+                        this.msg = 'Network error while testing API connection.';
+                    } finally {
+                        this.testing = false;
+                    }
+                },
+            };
+        }
+    </script>
 @endsection

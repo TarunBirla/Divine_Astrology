@@ -110,6 +110,24 @@
                 @else
                     <p class="text-xs text-ink-muted">No Delhivery waybill assigned yet. Click <strong>Manifest via Delhivery</strong> once the package is ready for pickup.</p>
                 @endif
+
+                @if ($order->delhiveryLogs && $order->delhiveryLogs->isNotEmpty())
+                    <div class="pt-3 border-t border-ivory-deep">
+                        <p class="text-[11px] font-semibold uppercase text-ink-muted mb-2">Recent Delhivery API Logs</p>
+                        <div class="space-y-1.5 text-xs">
+                            @foreach ($order->delhiveryLogs->take(5) as $log)
+                                <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-ivory-deep/70 bg-ivory-soft/50 px-3 py-2">
+                                    <span>
+                                        <strong class="uppercase text-celestial">{{ $log->action }}</strong>
+                                        @if ($log->waybill) &bull; <span class="font-mono">{{ $log->waybill }}</span> @endif
+                                        @if ($log->error_message) &bull; <span class="text-red-700">{{ $log->error_message }}</span> @endif
+                                    </span>
+                                    <span class="text-[11px] text-ink-subtle">{{ $log->is_success ? 'Success' : 'Failed' }} &bull; {{ $log->created_at?->format('d M, h:i A') }}</span>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
             </div>
         </div>
 

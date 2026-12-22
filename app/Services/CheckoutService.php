@@ -232,7 +232,21 @@ class CheckoutService extends BaseService
 
             $loadedOrder = $order->load(['items', 'payment']);
 
-            DB::afterCommit(function () use ($loadedOrder, $stockReport) {
+            DB::afterCommit(function () use ($loadedOrder, $stockReport, $isRazorpayPaid) {
+                if ($isRazorpayPaid) {
+                    try {
+                        $delhivery = app(DelhiveryService::class);
+                        $dlvCfg = $delhivery->getConfig();
+                        if (! empty($dlvCfg['enabled']) && ! empty($dlvCfg['auto_manifest']) && empty($dlvCfg['is_placeholder_pickup'])) {
+                            $delhivery->createShipment($loadedOrder);
+                        }
+                    } catch (Throwable $e) {
+                        Log::warning('Delhivery auto-manifest skipped: ' . $e->getMessage(), [
+                            'order_number' => $loadedOrder->order_number,
+                        ]);
+                    }
+                }
+
                 $adminEmail = trim((string) config('divine.admin_mail', 'infoharry@nimadtech.in'));
 
                 try {

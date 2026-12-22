@@ -123,7 +123,7 @@
                         <div>
                             <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">PIN Code *</label>
                             <div class="flex gap-1.5">
-                                <input type="text" name="shipping_postal_code" x-model="form.postal_code" value="{{ old('shipping_postal_code', $defaultAddress?->postal_code) }}" required class="input-luxury !py-2 text-xs flex-1">
+                                <input type="text" name="shipping_postal_code" x-model="form.postal_code" @input="if (String(form.postal_code || '').replace(/\D/g, '').length === 6) checkPincode()" value="{{ old('shipping_postal_code', $defaultAddress?->postal_code) }}" required class="input-luxury !py-2 text-xs flex-1">
                                 <button type="button" x-show="delhiveryEnabled" @click="checkPincode()" :disabled="checkingPin" class="btn-secondary !py-2 !px-3 text-[11px] shrink-0">
                                     <span x-text="checkingPin ? '...' : 'Verify PIN'"></span>
                                 </button>

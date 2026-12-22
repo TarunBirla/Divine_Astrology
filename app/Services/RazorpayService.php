@@ -215,4 +215,45 @@ class RazorpayService extends BaseService
 
         return ['id' => $razorpayPaymentId, 'mode' => $cfg['mode']];
     }
+
+    public function testConnection(): array
+    {
+        $cfg = $this->getConfig();
+        if (! $cfg['enabled']) {
+            return ['ok' => false, 'message' => 'Razorpay gateway is disabled in Settings.'];
+        }
+
+        if (! empty($cfg['is_placeholder'])) {
+            return [
+                'ok' => false,
+                'message' => 'Placeholder Razorpay keys detected. Enter your real Key ID (rzp_live_... or rzp_test_...) & Key Secret from dashboard.razorpay.com and save first.',
+            ];
+        }
+
+        try {
+            $response = Http::withBasicAuth($cfg['key_id'], $cfg['key_secret'])
+                ->acceptJson()
+                ->timeout(12)
+                ->get('https://api.razorpay.com/v1/orders', ['count' => 1]);
+
+            if ($response->successful()) {
+                return [
+                    'ok' => true,
+                    'message' => 'Connected cleanly to Razorpay API (' . strtoupper($cfg['mode']) . ' mode, Key: ' . substr($cfg['key_id'], 0, 14) . '...).',
+                ];
+            }
+
+            $err = $response->json('error.description') ?: ('HTTP ' . $response->status());
+
+            return [
+                'ok' => false,
+                'message' => 'Razorpay authentication failed: ' . $err . '. Verify your Key ID & Key Secret match the same Razorpay mode.',
+            ];
+        } catch (\Throwable $e) {
+            return [
+                'ok' => false,
+                'message' => 'Razorpay API connection error: ' . $e->getMessage(),
+            ];
+        }
+    }
 }

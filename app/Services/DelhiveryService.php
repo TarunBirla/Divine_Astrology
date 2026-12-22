@@ -23,6 +23,7 @@ class DelhiveryService extends BaseService
         $token = trim((string) config('divine.delhivery.api_token', ''));
         $pickupLocation = trim((string) config('divine.delhivery.pickup_location', 'Crystal Urja'));
         $originPincode = trim((string) config('divine.delhivery.origin_pincode', '302001'));
+        $autoManifest = false;
 
         if (Schema::hasTable('settings')) {
             $dbEnabled = Setting::getValue('delhivery_enabled', '');
@@ -41,7 +42,9 @@ class DelhiveryService extends BaseService
             }
 
             $dbPickup = trim((string) Setting::getValue('delhivery_pickup_location', ''));
-            if ($dbPickup !== '') {
+            if ($dbPickup !== '' && ! $this->isPlaceholderPickup($dbPickup)) {
+                $pickupLocation = $dbPickup;
+            } elseif ($dbPickup !== '' && $this->isPlaceholderPickup($pickupLocation)) {
                 $pickupLocation = $dbPickup;
             }
 
@@ -49,9 +52,15 @@ class DelhiveryService extends BaseService
             if ($dbOrigin !== '') {
                 $originPincode = $dbOrigin;
             }
+
+            $dbAuto = Setting::getValue('delhivery_auto_manifest', '');
+            if ($dbAuto !== '') {
+                $autoManifest = in_array(strtolower($dbAuto), ['1', 'true', 'yes', 'on'], true);
+            }
         }
 
         $baseUrl = $mode === 'staging' ? self::STAGING_BASE_URL : self::PRODUCTION_BASE_URL;
+        $isPlaceholderPickup = $this->isPlaceholderPickup($pickupLocation);
 
         return [
             'enabled' => $enabled && $token !== '',
@@ -60,8 +69,15 @@ class DelhiveryService extends BaseService
             'base_url' => $baseUrl,
             'api_token' => $token,
             'pickup_location' => $pickupLocation !== '' ? $pickupLocation : 'Crystal Urja',
+            'is_placeholder_pickup' => $isPlaceholderPickup,
             'origin_pincode' => $originPincode !== '' ? $originPincode : '302001',
+            'auto_manifest' => $autoManifest,
         ];
+    }
+
+    private function isPlaceholderPickup(string $pickup): bool
+    {
+        return trim($pickup) === '' || stripos($pickup, 'YourRegisteredWarehouseName') !== false;
     }
 
     public function checkPincodeServiceability(string $pincode): array
@@ -168,6 +184,10 @@ class DelhiveryService extends BaseService
         $cfg = $this->getConfig();
         if (! $cfg['enabled']) {
             throw new RuntimeException('Delhivery API token is not configured in Settings.');
+        }
+
+        if (! empty($cfg['is_placeholder_pickup'])) {
+            throw new RuntimeException('Please enter your exact registered Delhivery Warehouse / Pickup Location Name in Admin → Settings or .env (DELHIVERY_PICKUP_LOCATION) before manifesting shipments.');
         }
 
         $order->loadMissing(['items', 'payment']);
@@ -376,5 +396,56 @@ class DelhiveryService extends BaseService
             'is_success' => $isSuccess,
             'error_message' => $errorMessage,
         ]);
+    }
+
+    public function testConnection(): array
+    {
+        $cfg = $this->getConfig();
+        if (! $cfg['enabled']) {
+            return [
+                'ok' => false,
+                'message' => 'Delhivery API is disabled or API token is missing.',
+            ];
+        }
+
+        $pinCheck = $this->checkPincodeServiceability($cfg['origin_pincode']);
+        if (empty($pinCheck['ok'])) {
+            return [
+                'ok' => false,
+                'message' => $pinCheck['message'] ?? 'Unable to connect to Delhivery API.',
+            ];
+        }
+
+        $pickupNote = ! empty($cfg['is_placeholder_pickup'])
+            ? ' Warning: Pickup Warehouse is still placeholder ("YourRegisteredWarehouseName") — set your exact warehouse name before manifesting orders.'
+            : ' Pickup Warehouse: ' . $cfg['pickup_location'] . '.';
+
+        return [
+            'ok' => true,
+            'message' => 'Delhivery ' . strtoupper($cfg['mode']) . ' API connected! Origin PIN ' . $cfg['origin_pincode'] . ' verified.' . $pickupNote,
+        ];
+    }
+
+    public function refreshTrackingIfStale(Order $order, int $minutes = 15): void
+    {
+        if (empty($order->delhivery_waybill) && empty($order->tracking_number)) {
+            return;
+        }
+
+        $cfg = $this->getConfig();
+        if (! $cfg['enabled']) {
+            return;
+        }
+
+        if ($order->delhivery_tracked_at && $order->delhivery_tracked_at->gt(now()->subMinutes($minutes))) {
+            return;
+        }
+
+        try {
+            $this->trackShipment($order);
+            $order->refresh();
+        } catch (Throwable $e) {
+            // Non-blocking refresh for customer/public views
+        }
     }
 }

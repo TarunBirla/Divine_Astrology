@@ -291,5 +291,25 @@ class GatewayTransactionsAndDelhiveryTest extends TestCase
         $this->assertFalse($envLiveCfg['is_demo']);
         $this->assertSame('live', $envLiveCfg['mode']);
         $this->assertSame('env', $envLiveCfg['source']);
+
+        // Admin Settings Connection Tester endpoints
+        Http::fake([
+            'https://api.razorpay.com/v1/orders*' => Http::response(['entity' => 'collection', 'items' => []], 200),
+            'https://track.delhivery.com/c/api/pin-codes/json/*' => Http::response([
+                'delivery_codes' => [
+                    ['postal_code' => ['pin' => 302001, 'city' => 'Jaipur', 'state_code' => 'RJ', 'pre_paid' => 'Y']],
+                ],
+            ], 200),
+        ]);
+
+        $this->actingAs($admin)
+            ->postJson('/admin/settings/test-razorpay')
+            ->assertStatus(200)
+            ->assertJsonPath('ok', true);
+
+        $this->actingAs($admin)
+            ->postJson('/admin/settings/test-delhivery')
+            ->assertStatus(200)
+            ->assertJsonPath('ok', true);
     }
 }

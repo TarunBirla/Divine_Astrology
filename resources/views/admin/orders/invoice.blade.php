@@ -18,6 +18,9 @@
             <p class="font-semibold text-celestial text-base">{{ $order->order_number }}</p>
             <p class="text-ink-muted">Date: {{ $order->created_at->format('d M Y') }}</p>
             <p class="text-ink-muted">Payment: {{ ucfirst($order->payment?->status ?? 'pending') }}</p>
+            @if ($order->delhivery_waybill || $order->tracking_number)
+                <p class="text-ink-muted">Courier: {{ $order->courier_name ?: 'Delhivery' }} &bull; AWB: <span class="font-mono font-semibold">{{ $order->delhivery_waybill ?: $order->tracking_number }}</span></p>
+            @endif
         </div>
     </div>
 
