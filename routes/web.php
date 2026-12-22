@@ -67,6 +67,7 @@ Route::get('/checkout/stock-check', [CheckoutController::class, 'stockCheck'])->
 Route::post('/checkout', [CheckoutController::class, 'store'])->middleware('throttle:15,1')->name('checkout.store');
 Route::post('/checkout/razorpay/order', [CheckoutController::class, 'createRazorpayOrder'])->middleware('throttle:20,1')->name('checkout.razorpay.order');
 Route::post('/checkout/razorpay/verify', [CheckoutController::class, 'verifyRazorpayPayment'])->middleware('throttle:20,1')->name('checkout.razorpay.verify');
+Route::get('/shipping/check-pincode', [CheckoutController::class, 'checkPincode'])->middleware('throttle:30,1')->name('shipping.check-pincode');
 Route::get('/order-success/{token}', [CheckoutController::class, 'success'])->name('order.success');
 Route::get('/track-order', [CheckoutController::class, 'trackForm'])->name('order.track');
 Route::post('/track-order', [CheckoutController::class, 'trackSearch'])->middleware('throttle:15,1')->name('order.track.search');
@@ -93,6 +94,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/my-account', [AccountController::class, 'dashboard'])->name('account.dashboard');
     Route::post('/my-account/profile', [AccountController::class, 'updateProfile'])->name('account.profile.update');
     Route::get('/my-orders', [AccountController::class, 'orders'])->name('account.orders');
+    Route::get('/my-transactions', [AccountController::class, 'transactions'])->name('account.transactions');
     Route::get('/my-orders/{orderNumber}', [AccountController::class, 'showOrder'])->name('account.orders.show');
     Route::post('/my-orders/{orderNumber}/cancel', [AccountController::class, 'cancelOrder'])->name('account.orders.cancel');
     Route::get('/my-addresses', [AccountController::class, 'addresses'])->name('account.addresses');

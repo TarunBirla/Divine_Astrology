@@ -412,6 +412,75 @@ class SetupService extends BaseService
         }
     }
 
+    /**
+     * Runs pending migrations for Razorpay gateway + Delhivery shipping integration
+     * and initializes Delhivery & Razorpay settings safely without overwriting custom live keys.
+     */
+    public function runGatewayShippingSync(): array
+    {
+        $lock = Cache::lock('crystal_urja_gateway_shipping_sync_lock', 60);
+
+        if (! $lock->get()) {
+            throw new RuntimeException('Gateway & shipping sync is already in progress. Please wait a moment.');
+        }
+
+        try {
+            DB::connection()->getPdo();
+
+            Artisan::call('migrate', ['--force' => true]);
+            $migrationOutput = trim(Artisan::output());
+
+            if (Schema::hasTable('settings')) {
+                $defaults = [
+                    'delhivery_enabled' => ['1', 'shipping'],
+                    'delhivery_mode' => ['production', 'shipping'],
+                    'delhivery_api_token' => ['fbaa767886731b5a848c15460eb4a421718c1ccf', 'shipping'],
+                    'delhivery_pickup_location' => ['Crystal Urja', 'shipping'],
+                    'delhivery_origin_pincode' => ['302001', 'shipping'],
+                    'razorpay_enabled' => ['1', 'payment'],
+                ];
+
+                foreach ($defaults as $key => [$val, $group]) {
+                    if (trim((string) \App\Models\Setting::getValue($key, '')) === '') {
+                        \App\Models\Setting::setValue($key, $val, $group);
+                    }
+                }
+            }
+
+            foreach (['orders', 'payments', 'payment_transactions', 'delhivery_logs'] as $table) {
+                if (! Schema::hasTable($table)) {
+                    throw new RuntimeException("Required table missing after migration: {$table}");
+                }
+            }
+
+            foreach (['delhivery_waybill', 'delhivery_status', 'manifested_at'] as $col) {
+                if (! Schema::hasColumn('orders', $col)) {
+                    throw new RuntimeException("Missing column orders.{$col}");
+                }
+            }
+
+            foreach (['gateway_name', 'gateway_mode', 'gateway_order_id', 'gateway_payment_id'] as $col) {
+                if (! Schema::hasColumn('payments', $col)) {
+                    throw new RuntimeException("Missing column payments.{$col}");
+                }
+            }
+
+            Artisan::call('view:clear');
+
+            return [
+                'migration_output' => $migrationOutput !== '' ? $migrationOutput : 'Gateway & Delhivery schema synced.',
+                'delhivery_enabled' => trim((string) \App\Models\Setting::getValue('delhivery_api_token', '')) !== '',
+                'delhivery_mode' => \App\Models\Setting::getValue('delhivery_mode', 'production'),
+                'razorpay_mode' => app(RazorpayService::class)->getConfig()['mode'],
+                'payments_count' => (int) DB::table('payments')->count(),
+                'transactions_count' => (int) DB::table('payment_transactions')->count(),
+                'delhivery_logs_count' => (int) DB::table('delhivery_logs')->count(),
+            ];
+        } finally {
+            optional($lock)->release();
+        }
+    }
+
     private function ensureDatabaseExists(): void
     {
         try {

@@ -102,4 +102,25 @@ class SetupController extends Controller
             ]);
         }
     }
+
+    /**
+     * One-hit route (/gateway-shipping-sync) to run pending migrations for
+     * Delhivery shipping logs/fields & Razorpay transaction tracking columns on live.
+     */
+    public function gatewayShippingSync(): View
+    {
+        try {
+            $result = $this->setupService->runGatewayShippingSync();
+
+            return view('setup.gateway-shipping-sync', [
+                'result' => $result,
+                'errorMessage' => null,
+            ]);
+        } catch (Throwable $e) {
+            return view('setup.gateway-shipping-sync', [
+                'result' => null,
+                'errorMessage' => 'Gateway & shipping sync failed: ' . $e->getMessage(),
+            ]);
+        }
+    }
 }

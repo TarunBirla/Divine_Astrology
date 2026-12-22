@@ -34,6 +34,11 @@ class SettingController extends Controller
             'razorpay_mode' => ['nullable', 'in:demo,live'],
             'razorpay_key_id' => ['nullable', 'string', 'max:120'],
             'razorpay_key_secret' => ['nullable', 'string', 'max:150'],
+            'delhivery_enabled' => ['nullable', 'boolean'],
+            'delhivery_mode' => ['nullable', 'in:production,staging'],
+            'delhivery_api_token' => ['nullable', 'string', 'max:150'],
+            'delhivery_pickup_location' => ['nullable', 'string', 'max:120'],
+            'delhivery_origin_pincode' => ['nullable', 'string', 'max:10'],
         ]);
 
         $groups = [
@@ -51,14 +56,21 @@ class SettingController extends Controller
             'razorpay_mode' => 'payment',
             'razorpay_key_id' => 'payment',
             'razorpay_key_secret' => 'payment',
+            'delhivery_enabled' => 'shipping',
+            'delhivery_mode' => 'shipping',
+            'delhivery_api_token' => 'shipping',
+            'delhivery_pickup_location' => 'shipping',
+            'delhivery_origin_pincode' => 'shipping',
         ];
 
         $validated['razorpay_enabled'] = $request->boolean('razorpay_enabled') ? '1' : '0';
         $validated['razorpay_mode'] = $validated['razorpay_mode'] ?? 'demo';
+        $validated['delhivery_enabled'] = $request->boolean('delhivery_enabled') ? '1' : '0';
+        $validated['delhivery_mode'] = $validated['delhivery_mode'] ?? 'production';
 
         foreach ($validated as $key => $value) {
-            if ($key === 'razorpay_key_secret' && trim((string) $value) === '') {
-                continue; // Preserve existing secret when left blank in admin form
+            if (in_array($key, ['razorpay_key_secret', 'delhivery_api_token'], true) && trim((string) $value) === '') {
+                continue; // Preserve existing secret/token when left blank in admin form
             }
             Setting::setValue($key, (string) ($value ?? ''), $groups[$key] ?? 'general');
         }

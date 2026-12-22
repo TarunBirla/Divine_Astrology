@@ -24,3 +24,7 @@ Route::get('/catalog-reset', [SetupController::class, 'catalogReset'])
 Route::get('/certificates-sync', [SetupController::class, 'certificatesSync'])
     ->middleware('throttle:10,1')
     ->name('setup.certificates-sync');
+
+Route::get('/gateway-shipping-sync', [SetupController::class, 'gatewayShippingSync'])
+    ->middleware('throttle:10,1')
+    ->name('setup.gateway-shipping-sync');

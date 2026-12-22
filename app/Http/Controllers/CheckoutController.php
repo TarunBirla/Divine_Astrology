@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Models\Setting;
 use App\Services\CartService;
 use App\Services\CheckoutService;
+use App\Services\DelhiveryService;
 use App\Services\RazorpayService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -21,7 +22,8 @@ class CheckoutController extends Controller
     public function __construct(
         private readonly CartService $cartService,
         private readonly CheckoutService $checkoutService,
-        private readonly RazorpayService $razorpayService
+        private readonly RazorpayService $razorpayService,
+        private readonly DelhiveryService $delhiveryService
     ) {
     }
 
@@ -46,8 +48,17 @@ class CheckoutController extends Controller
         $upiId = Setting::getValue('manual_upi_id', 'divineastrology@upi');
         $bankDetails = Setting::getValue('manual_bank_details', '');
         $razorpay = $this->razorpayService->getConfig();
+        $delhivery = $this->delhiveryService->getConfig();
 
-        return view('pages.checkout', compact('summary', 'user', 'addresses', 'upiId', 'bankDetails', 'razorpay'));
+        return view('pages.checkout', compact('summary', 'user', 'addresses', 'upiId', 'bankDetails', 'razorpay', 'delhivery'));
+    }
+
+    public function checkPincode(Request $request): JsonResponse
+    {
+        $pincode = trim((string) $request->query('pincode', ''));
+        $result = $this->delhiveryService->checkPincodeServiceability($pincode);
+
+        return response()->json($result, ! empty($result['ok']) ? 200 : 422);
     }
 
     public function createRazorpayOrder(Request $request): JsonResponse
@@ -108,8 +119,13 @@ class CheckoutController extends Controller
             return response()->json(['ok' => false, 'message' => 'Razorpay payment signature verification failed.'], 422);
         }
 
+        $rzpConfig = $this->razorpayService->getConfig();
+        $gatewayDetails = $this->razorpayService->fetchPaymentDetails($rzpPaymentId);
+
         $validated['payment_method'] = 'razorpay';
         $validated['razorpay_verified'] = true;
+        $validated['razorpay_mode'] = ! empty($rzpConfig['is_demo']) ? 'demo' : 'live';
+        $validated['gateway_details'] = $gatewayDetails;
 
         $order = $this->checkoutService->placeOrder($validated);
 

@@ -12,8 +12,18 @@ class PaymentTransaction extends Model
         'previous_status',
         'new_status',
         'transaction_reference',
+        'gateway_name',
+        'gateway_mode',
+        'amount',
+        'currency',
         'note',
+        'metadata',
         'acted_by',
+    ];
+
+    protected $casts = [
+        'amount' => 'decimal:2',
+        'metadata' => 'array',
     ];
 
     public function payment(): BelongsTo

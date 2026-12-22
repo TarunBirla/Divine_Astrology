@@ -59,14 +59,58 @@
                     <div>
                         <h3 class="font-serif text-xl font-semibold text-celestial">Payment Record</h3>
                         <p class="text-xs text-ink-muted mt-1">
-                            Method: <strong class="uppercase">{{ $order->payment->payment_method }}</strong> &bull;
+                            Method: <strong class="uppercase">{{ $order->payment->payment_method }}</strong>
+                            @if ($order->payment->gateway_mode) ({{ strtoupper($order->payment->gateway_mode) }}) @endif
+                            &bull;
                             Status: <strong class="capitalize">{{ $order->payment->status }}</strong>
-                            @if ($order->payment->transaction_reference) &bull; Ref: {{ $order->payment->transaction_reference }} @endif
+                            @if ($order->payment->transaction_reference) &bull; Ref: <span class="font-mono">{{ $order->payment->transaction_reference }}</span> @endif
                         </p>
                     </div>
                     <a href="{{ route('admin.payments.show', $order->payment) }}" class="btn-secondary !py-2 text-xs">Verify / Manage Payment</a>
                 </div>
             @endif
+
+            {{-- Delhivery Express Shipping & Live Tracking Card --}}
+            <div class="card-luxury p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ivory-deep pb-3">
+                    <div>
+                        <h3 class="font-serif text-xl font-semibold text-celestial">Delhivery Express Shipping</h3>
+                        <p class="text-xs text-ink-muted">Generate Delhivery Waybill (AWB) or fetch live parcel scans directly via Delhivery API.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        @if (empty($order->delhivery_waybill))
+                            <form method="POST" action="{{ route('admin.orders.delhivery.manifest', $order) }}">
+                                @csrf
+                                <button type="submit" class="btn-primary !py-2 !px-4 text-xs">Manifest via Delhivery</button>
+                            </form>
+                        @endif
+                        <form method="POST" action="{{ route('admin.orders.delhivery.track', $order) }}">
+                            @csrf
+                            <button type="submit" class="btn-secondary !py-2 !px-4 text-xs">Refresh Live Tracking</button>
+                        </form>
+                    </div>
+                </div>
+
+                @if ($order->delhivery_waybill || $order->tracking_number)
+                    @php $awb = $order->delhivery_waybill ?: $order->tracking_number; @endphp
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div class="rounded-xl border border-ivory-deep bg-ivory-soft p-3">
+                            <span class="block text-ink-subtle uppercase text-[10px] font-semibold">Waybill / AWB</span>
+                            <span class="font-mono font-semibold text-celestial">{{ $awb }}</span>
+                        </div>
+                        <div class="rounded-xl border border-ivory-deep bg-ivory-soft p-3">
+                            <span class="block text-ink-subtle uppercase text-[10px] font-semibold">Delhivery Status</span>
+                            <span class="font-semibold text-celestial">{{ $order->delhivery_status ?: 'Manifested' }}</span>
+                        </div>
+                        <div class="rounded-xl border border-ivory-deep bg-ivory-soft p-3">
+                            <span class="block text-ink-subtle uppercase text-[10px] font-semibold">Last Location</span>
+                            <span class="font-semibold text-celestial">{{ $order->delhivery_last_location ?: 'Awaiting Scan' }}</span>
+                        </div>
+                    </div>
+                @else
+                    <p class="text-xs text-ink-muted">No Delhivery waybill assigned yet. Click <strong>Manifest via Delhivery</strong> once the package is ready for pickup.</p>
+                @endif
+            </div>
         </div>
 
         <div class="lg:col-span-4 card-luxury p-6">

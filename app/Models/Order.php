@@ -39,6 +39,12 @@ class Order extends Model
         'status',
         'courier_name',
         'tracking_number',
+        'delhivery_waybill',
+        'delhivery_status',
+        'delhivery_last_location',
+        'delhivery_tracked_at',
+        'delhivery_tracking_data',
+        'manifested_at',
         'customer_notes',
         'admin_notes',
         'shipped_at',
@@ -56,6 +62,9 @@ class Order extends Model
         'shipped_at' => 'datetime',
         'delivered_at' => 'datetime',
         'cancelled_at' => 'datetime',
+        'delhivery_tracked_at' => 'datetime',
+        'manifested_at' => 'datetime',
+        'delhivery_tracking_data' => 'array',
     ];
 
     public function user(): BelongsTo
@@ -81,5 +90,10 @@ class Order extends Model
     public function payment(): HasOne
     {
         return $this->hasOne(Payment::class);
+    }
+
+    public function delhiveryLogs(): HasMany
+    {
+        return $this->hasMany(DelhiveryLog::class)->latest();
     }
 }

@@ -46,6 +46,10 @@ class PaymentService extends BaseService
                 'previous_status' => $previousStatus,
                 'new_status' => $newStatus,
                 'transaction_reference' => $payment->transaction_reference,
+                'gateway_name' => $payment->gateway_name ?: ($payment->payment_method === 'razorpay' ? 'razorpay' : 'manual'),
+                'gateway_mode' => $payment->gateway_mode,
+                'amount' => $payment->amount,
+                'currency' => $payment->currency,
                 'note' => $note ?: "Status updated from {$previousStatus} to {$newStatus}.",
                 'acted_by' => $actedBy,
             ]);

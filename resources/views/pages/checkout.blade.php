@@ -36,6 +36,8 @@
         razorpayIsDemo: {{ !empty($razorpay['is_demo']) ? 'true' : 'false' }},
         razorpayOrderUrl: @js(route('checkout.razorpay.order')),
         razorpayVerifyUrl: @js(route('checkout.razorpay.verify')),
+        pincodeCheckUrl: @js(route('shipping.check-pincode')),
+        delhiveryEnabled: {{ !empty($delhivery['enabled']) ? 'true' : 'false' }},
         paymentMethod: 'razorpay',
         createAccount: {{ old('create_account') ? 'true' : 'false' }},
         addresses: @js($addresses),
@@ -120,7 +122,13 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">PIN Code *</label>
-                            <input type="text" name="shipping_postal_code" x-model="form.postal_code" value="{{ old('shipping_postal_code', $defaultAddress?->postal_code) }}" required class="input-luxury !py-2 text-xs">
+                            <div class="flex gap-1.5">
+                                <input type="text" name="shipping_postal_code" x-model="form.postal_code" value="{{ old('shipping_postal_code', $defaultAddress?->postal_code) }}" required class="input-luxury !py-2 text-xs flex-1">
+                                <button type="button" x-show="delhiveryEnabled" @click="checkPincode()" :disabled="checkingPin" class="btn-secondary !py-2 !px-3 text-[11px] shrink-0">
+                                    <span x-text="checkingPin ? '...' : 'Verify PIN'"></span>
+                                </button>
+                            </div>
+                            <p x-show="pincodeMsg" x-cloak class="mt-1 text-[11px]" :class="pincodeOk ? 'text-emerald-700' : 'text-amber-700'" x-text="pincodeMsg"></p>
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1">Country *</label>
@@ -276,6 +284,10 @@
                 razorpayIsDemo: cfg.razorpayIsDemo,
                 createAccount: cfg.createAccount,
                 submitting: false,
+                checkingPin: false,
+                pincodeOk: false,
+                pincodeMsg: '',
+                delhiveryEnabled: cfg.delhiveryEnabled,
                 demoModalOpen: false,
                 demoPayload: null,
                 pendingFormEl: null,
@@ -299,6 +311,30 @@
                     this.form.state = addr.state;
                     this.form.postal_code = addr.postal_code;
                     this.form.country = addr.country || 'India';
+                },
+                async checkPincode() {
+                    const pin = String(this.form.postal_code || '').trim();
+                    if (!pin) {
+                        this.pincodeOk = false;
+                        this.pincodeMsg = 'Enter a 6-digit PIN code first.';
+                        return;
+                    }
+                    this.checkingPin = true;
+                    this.pincodeMsg = '';
+                    try {
+                        const res = await fetch(cfg.pincodeCheckUrl + '?pincode=' + encodeURIComponent(pin), {
+                            headers: { 'Accept': 'application/json' },
+                        });
+                        const data = await res.json();
+                        this.pincodeOk = Boolean(data.serviceable);
+                        this.pincodeMsg = data.message || 'Checked delivery availability.';
+                        if (data.city && !this.form.city) this.form.city = data.city;
+                    } catch (e) {
+                        this.pincodeOk = false;
+                        this.pincodeMsg = 'Could not verify PIN right now.';
+                    } finally {
+                        this.checkingPin = false;
+                    }
                 },
                 csrfToken() {
                     return document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';

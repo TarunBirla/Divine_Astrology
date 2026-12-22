@@ -5,6 +5,9 @@
     <a href="{{ route('account.orders') }}" class="block rounded-xl px-4 py-2.5 font-medium {{ request()->routeIs('account.orders*') ? 'bg-celestial text-white' : 'text-ink-muted hover:bg-ivory-soft hover:text-celestial' }}">
         My Orders
     </a>
+    <a href="{{ route('account.transactions') }}" class="block rounded-xl px-4 py-2.5 font-medium {{ request()->routeIs('account.transactions*') ? 'bg-celestial text-white' : 'text-ink-muted hover:bg-ivory-soft hover:text-celestial' }}">
+        My Transactions
+    </a>
     <a href="{{ route('account.addresses') }}" class="block rounded-xl px-4 py-2.5 font-medium {{ request()->routeIs('account.addresses*') ? 'bg-celestial text-white' : 'text-ink-muted hover:bg-ivory-soft hover:text-celestial' }}">
         Address Book
     </a>

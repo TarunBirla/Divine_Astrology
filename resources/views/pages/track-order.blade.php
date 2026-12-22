@@ -42,10 +42,24 @@
                     </div>
                 </div>
 
-                @if ($order->tracking_number)
-                    <div class="rounded-xl bg-sage/40 border border-sage-muted p-4 text-sm text-celestial">
-                        <strong>Courier:</strong> {{ $order->courier_name ?: 'Standard Courier' }} &bull;
-                        <strong>Tracking ID:</strong> {{ $order->tracking_number }}
+                @if ($order->tracking_number || $order->delhivery_waybill)
+                    @php $awb = $order->delhivery_waybill ?: $order->tracking_number; @endphp
+                    <div class="rounded-xl bg-sage/40 border border-sage-muted p-4 text-sm text-celestial space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <strong>Courier:</strong> {{ $order->courier_name ?: 'Delhivery Express' }} &bull;
+                                <strong>Waybill / Tracking ID:</strong> <span class="font-mono">{{ $awb }}</span>
+                            </div>
+                            <a href="https://www.delhivery.com/track-v2/package/{{ urlencode($awb) }}" target="_blank" rel="noopener" class="text-xs font-semibold underline text-celestial">
+                                Live Delhivery Tracking &rarr;
+                            </a>
+                        </div>
+                        @if ($order->delhivery_status || $order->delhivery_last_location)
+                            <p class="text-xs text-ink-muted">
+                                <strong>Shipment Status:</strong> {{ $order->delhivery_status ?: 'Manifested' }}
+                                @if ($order->delhivery_last_location) &bull; Location: {{ $order->delhivery_last_location }} @endif
+                            </p>
+                        @endif
                     </div>
                 @endif
 

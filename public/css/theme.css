@@ -1584,3 +1584,30 @@ body {
     flex-direction: column;
     gap: 0.5rem;
 }
+
+/* Shop Product Card Add Button (Guaranteed Theme Hover + White Text) */
+.product-card-add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    border-radius: 9999px;
+    background-color: #F4EFF7 !important;
+    border: 1px solid #DFD2EA !important;
+    padding: 0.42rem 0.95rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #5B3A62 !important;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.product-card-add-btn:hover,
+.product-card-add-btn:focus-visible {
+    background-color: #5B3A62 !important;
+    border-color: #5B3A62 !important;
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px -6px rgba(91, 58, 98, 0.55);
+}

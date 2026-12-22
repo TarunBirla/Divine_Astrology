@@ -4,17 +4,21 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Services\DelhiveryService;
 use App\Services\OrderService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use Throwable;
 
 class OrderController extends Controller
 {
-    public function __construct(private readonly OrderService $orderService)
-    {
+    public function __construct(
+        private readonly OrderService $orderService,
+        private readonly DelhiveryService $delhiveryService
+    ) {
     }
 
     public function index(Request $request): View
@@ -44,12 +48,35 @@ class OrderController extends Controller
 
     public function show(Order $order): View
     {
-        $order->load(['items', 'payment.transactions', 'user']);
+        $order->load(['items', 'payment.transactions', 'user', 'delhiveryLogs']);
 
         return view('admin.orders.show', [
             'order' => $order,
             'statuses' => OrderService::STATUSES,
+            'delhiveryEnabled' => ! empty($this->delhiveryService->getConfig()['enabled']),
         ]);
+    }
+
+    public function manifestDelhivery(Order $order): RedirectResponse
+    {
+        try {
+            $result = $this->delhiveryService->createShipment($order);
+
+            return back()->with('success', 'Delhivery shipment manifested! Waybill: ' . $result['waybill']);
+        } catch (Throwable $e) {
+            return back()->with('error', 'Delhivery manifest error: ' . $e->getMessage());
+        }
+    }
+
+    public function trackDelhivery(Order $order): RedirectResponse
+    {
+        try {
+            $result = $this->delhiveryService->trackShipment($order);
+
+            return back()->with('success', 'Delhivery tracking synced: ' . $result['status'] . ($result['location'] !== '' ? ' (' . $result['location'] . ')' : ''));
+        } catch (Throwable $e) {
+            return back()->with('error', 'Delhivery tracking error: ' . $e->getMessage());
+        }
     }
 
     public function update(Request $request, Order $order): RedirectResponse

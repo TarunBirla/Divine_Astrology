@@ -183,6 +183,11 @@ class CheckoutService extends BaseService
             $isRazorpayPaid = ($data['payment_method'] === 'razorpay' && ! empty($data['razorpay_verified']));
             $paymentStatus = $isRazorpayPaid ? 'paid' : 'pending';
             $txnRef = $data['transaction_reference'] ?? null;
+            $gatewayDetails = is_array($data['gateway_details'] ?? null) ? $data['gateway_details'] : [];
+            $gatewayMode = $isRazorpayPaid ? (string) ($data['razorpay_mode'] ?? ($gatewayDetails['mode'] ?? 'live')) : 'manual';
+            $gatewayName = $data['payment_method'] === 'razorpay' ? 'razorpay' : 'manual';
+            $gatewayMethod = $gatewayDetails['method'] ?? ($data['payment_method'] === 'razorpay' ? null : $data['payment_method']);
+
             if ($isRazorpayPaid && ! empty($data['razorpay_payment_id'])) {
                 $txnRef = trim($data['razorpay_payment_id'] . (! empty($data['razorpay_order_id']) ? ' | ' . $data['razorpay_order_id'] : ''));
                 $order->update(['status' => 'confirmed']);
@@ -191,14 +196,20 @@ class CheckoutService extends BaseService
             $payment = Payment::create([
                 'order_id' => $order->id,
                 'payment_method' => $data['payment_method'],
+                'gateway_name' => $gatewayName,
+                'gateway_mode' => $gatewayMode,
                 'transaction_reference' => $txnRef,
+                'gateway_order_id' => $data['razorpay_order_id'] ?? null,
+                'gateway_payment_id' => $data['razorpay_payment_id'] ?? null,
+                'gateway_method' => $gatewayMethod,
                 'amount' => $order->grand_total,
                 'currency' => $order->currency,
                 'status' => $paymentStatus,
                 'paid_at' => $isRazorpayPaid ? now() : null,
                 'notes' => $isRazorpayPaid
-                    ? 'Paid online via Razorpay Checkout.'
+                    ? ('Paid online via Razorpay (' . strtoupper($gatewayMode) . ($gatewayMethod ? ' • ' . strtoupper((string) $gatewayMethod) : '') . ').')
                     : 'Awaiting manual payment verification by admin.',
+                'gateway_payload' => $gatewayDetails !== [] ? $gatewayDetails : null,
             ]);
 
             PaymentTransaction::create([
@@ -206,9 +217,14 @@ class CheckoutService extends BaseService
                 'previous_status' => null,
                 'new_status' => $paymentStatus,
                 'transaction_reference' => $payment->transaction_reference,
+                'gateway_name' => $gatewayName,
+                'gateway_mode' => $gatewayMode,
+                'amount' => $order->grand_total,
+                'currency' => $order->currency,
                 'note' => $isRazorpayPaid
-                    ? 'Razorpay payment verified and captured.'
+                    ? 'Razorpay payment verified and captured (' . strtoupper($gatewayMode) . ').'
                     : 'Order placed; payment initialized as pending.',
+                'metadata' => $gatewayDetails !== [] ? $gatewayDetails : null,
                 'acted_by' => $user?->id,
             ]);
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Address;
+use App\Models\PaymentTransaction;
 use App\Services\OrderService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -42,6 +43,50 @@ class AccountController extends Controller
         $orders = Auth::user()->orders()->with(['payment', 'items'])->latest()->paginate(10);
 
         return view('pages.account.orders', compact('orders'));
+    }
+
+    public function transactions(Request $request): View
+    {
+        $userId = Auth::id();
+
+        $query = PaymentTransaction::with(['payment.order'])
+            ->whereHas('payment.order', fn ($q) => $q->where('user_id', $userId));
+
+        if ($search = trim((string) $request->input('q'))) {
+            $query->where(function ($q) use ($search) {
+                $q->where('transaction_reference', 'like', "%{$search}%")
+                    ->orWhere('note', 'like', "%{$search}%")
+                    ->orWhereHas('payment.order', fn ($oq) => $oq->where('order_number', 'like', "%{$search}%"));
+            });
+        }
+
+        if ($status = $request->input('status')) {
+            $query->where('new_status', $status);
+        }
+
+        if ($method = $request->input('payment_method')) {
+            $query->whereHas('payment', fn ($pq) => $pq->where('payment_method', $method));
+        }
+
+        if ($fromDate = $request->input('from_date')) {
+            $query->whereDate('created_at', '>=', $fromDate);
+        }
+
+        if ($toDate = $request->input('to_date')) {
+            $query->whereDate('created_at', '<=', $toDate);
+        }
+
+        $transactions = $query->latest()->paginate(12)->withQueryString();
+
+        $userPaymentsQuery = \App\Models\Payment::whereHas('order', fn ($q) => $q->where('user_id', $userId));
+        $stats = [
+            'total_transactions' => PaymentTransaction::whereHas('payment.order', fn ($q) => $q->where('user_id', $userId))->count(),
+            'paid_total' => (float) (clone $userPaymentsQuery)->where('status', 'paid')->sum('amount'),
+            'paid_count' => (clone $userPaymentsQuery)->where('status', 'paid')->count(),
+            'pending_count' => (clone $userPaymentsQuery)->where('status', 'pending')->count(),
+        ];
+
+        return view('pages.account.transactions', compact('transactions', 'stats'));
     }
 
     public function showOrder(string $orderNumber): View

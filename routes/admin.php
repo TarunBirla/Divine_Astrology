@@ -62,9 +62,13 @@ Route::middleware('admin.auth')->group(function () {
     Route::get('orders/export', [OrderController::class, 'exportCsv'])->name('orders.export');
     Route::get('orders/{order}', [OrderController::class, 'show'])->name('orders.show');
     Route::patch('orders/{order}', [OrderController::class, 'update'])->name('orders.update');
+    Route::post('orders/{order}/delhivery/manifest', [OrderController::class, 'manifestDelhivery'])->name('orders.delhivery.manifest');
+    Route::post('orders/{order}/delhivery/track', [OrderController::class, 'trackDelhivery'])->name('orders.delhivery.track');
     Route::get('orders/{order}/invoice', [OrderController::class, 'invoice'])->name('orders.invoice');
 
     Route::get('payments', [PaymentController::class, 'index'])->name('payments.index');
+    Route::get('payments/transactions', [PaymentController::class, 'transactions'])->name('payments.transactions');
+    Route::get('payments/export', [PaymentController::class, 'exportCsv'])->name('payments.export');
     Route::get('payments/{payment}', [PaymentController::class, 'show'])->name('payments.show');
     Route::patch('payments/{payment}', [PaymentController::class, 'update'])->name('payments.update');
 

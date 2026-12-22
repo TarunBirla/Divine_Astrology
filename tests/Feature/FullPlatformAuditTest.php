@@ -76,7 +76,7 @@ class FullPlatformAuditTest extends TestCase
             'is_active' => true,
         ]);
 
-        foreach (['/my-account', '/my-orders', '/my-addresses', '/wishlist'] as $uri) {
+        foreach (['/my-account', '/my-orders', '/my-transactions', '/my-addresses', '/wishlist'] as $uri) {
             $this->actingAs($customer)->get($uri)->assertStatus(200);
         }
     }
@@ -118,6 +118,7 @@ class FullPlatformAuditTest extends TestCase
             "/admin/gifting/{$gifting->id}/edit",
             '/admin/orders',
             '/admin/payments',
+            '/admin/payments/transactions',
             '/admin/customers',
             '/admin/coupons',
             '/admin/coupons/create',

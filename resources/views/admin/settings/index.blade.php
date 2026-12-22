@@ -52,6 +52,42 @@
                 </div>
             </div>
 
+            <div class="pt-4 border-t border-ivory-deep space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-serif text-lg font-semibold text-celestial">Delhivery Express Shipping &amp; Tracking API</h2>
+                        <p class="text-xs text-ink-muted">Connect Delhivery One API token for live PIN code serviceability checks, automatic waybill manifestation, and order tracking.</p>
+                    </div>
+                    <label class="inline-flex items-center gap-2 text-xs font-semibold text-celestial cursor-pointer">
+                        <input type="checkbox" name="delhivery_enabled" value="1" @checked(old('delhivery_enabled', ($settings['delhivery_enabled'] ?? '1') === '1')) class="rounded border-ivory-deep text-celestial">
+                        <span>Enable Delhivery API</span>
+                    </label>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-ink-muted mb-1">API Environment</label>
+                        <select name="delhivery_mode" class="input-luxury">
+                            @php $dlvMode = old('delhivery_mode', $settings['delhivery_mode'] ?? config('divine.delhivery.mode', 'production')); @endphp
+                            <option value="production" @selected($dlvMode === 'production')>Production (track.delhivery.com)</option>
+                            <option value="staging" @selected($dlvMode === 'staging')>Staging (staging-express.delhivery.com)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Delhivery API Token</label>
+                        <input type="password" name="delhivery_api_token" value="" placeholder="{{ !empty($settings['delhivery_api_token']) ? '•••••••• (Saved — leave blank to keep)' : 'Enter Delhivery Token' }}" class="input-luxury">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Pickup Warehouse Name</label>
+                        <input type="text" name="delhivery_pickup_location" value="{{ old('delhivery_pickup_location', $settings['delhivery_pickup_location'] ?? config('divine.delhivery.pickup_location', 'Crystal Urja')) }}" placeholder="Exact registered Delhivery pickup name" class="input-luxury">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-ink-muted mb-1">Origin PIN Code</label>
+                        <input type="text" name="delhivery_origin_pincode" value="{{ old('delhivery_origin_pincode', $settings['delhivery_origin_pincode'] ?? config('divine.delhivery.origin_pincode', '302001')) }}" placeholder="302001" class="input-luxury">
+                    </div>
+                </div>
+            </div>
+
             <button type="submit" class="btn-primary">Save Settings</button>
         </form>
     </div>

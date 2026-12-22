@@ -128,12 +128,12 @@
                 <button
                     type="button"
                     @click="$store.cartDrawer.add({{ $product->id }}, null, 1)"
-                    class="rounded-full bg-sage/60 px-3 py-1.5 text-xs font-semibold text-celestial hover:bg-celestial hover:text-white transition"
+                    class="product-card-add-btn"
                 >
                     Add
                 </button>
             @else
-                <a href="{{ $url }}" class="rounded-full bg-sage/60 px-3 py-1.5 text-xs font-semibold text-celestial hover:bg-celestial hover:text-white transition">
+                <a href="{{ $url }}" class="product-card-add-btn">
                     View
                 </a>
             @endif

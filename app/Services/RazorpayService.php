@@ -127,4 +127,39 @@ class RazorpayService extends BaseService
 
         return hash_hmac('sha256', $razorpayOrderId . '|' . $razorpayPaymentId, $cfg['key_secret']);
     }
+
+    /**
+     * Fetches captured payment metadata from Razorpay Payments API in Live/Test mode
+     * so we can store exact payment channel (upi/card/netbanking/wallet), VPA, or bank details.
+     */
+    public function fetchPaymentDetails(string $razorpayPaymentId): array
+    {
+        $cfg = $this->getConfig();
+
+        if ($cfg['is_demo'] || str_starts_with($razorpayPaymentId, 'pay_demo_')) {
+            return [
+                'id' => $razorpayPaymentId,
+                'method' => 'demo_upi',
+                'status' => 'captured',
+                'mode' => 'demo',
+            ];
+        }
+
+        try {
+            $response = Http::withBasicAuth($cfg['key_id'], $cfg['key_secret'])
+                ->acceptJson()
+                ->timeout(10)
+                ->get('https://api.razorpay.com/v1/payments/' . urlencode($razorpayPaymentId));
+
+            if ($response->successful()) {
+                $json = $response->json();
+
+                return is_array($json) ? ($json + ['mode' => 'live']) : ['mode' => 'live'];
+            }
+        } catch (\Throwable $e) {
+            // Signature verification already succeeded; gracefully degrade metadata fetch.
+        }
+
+        return ['id' => $razorpayPaymentId, 'mode' => $cfg['mode']];
+    }
 }

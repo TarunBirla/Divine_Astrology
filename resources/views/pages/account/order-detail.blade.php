@@ -25,10 +25,24 @@
                     </div>
                 </div>
 
-                @if ($order->tracking_number)
-                    <div class="rounded-xl border border-sage-muted bg-sage/35 px-4 py-3 text-xs text-celestial">
-                        <strong>Courier:</strong> {{ $order->courier_name ?: 'Standard Courier' }} &bull;
-                        <strong>Tracking ID:</strong> {{ $order->tracking_number }}
+                @if ($order->tracking_number || $order->delhivery_waybill)
+                    @php $awb = $order->delhivery_waybill ?: $order->tracking_number; @endphp
+                    <div class="rounded-xl border border-sage-muted bg-sage/35 px-4 py-3 text-xs text-celestial space-y-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <strong>Courier:</strong> {{ $order->courier_name ?: 'Delhivery Express' }} &bull;
+                                <strong>Waybill / Tracking ID:</strong> <span class="font-mono font-semibold">{{ $awb }}</span>
+                            </div>
+                            <a href="https://www.delhivery.com/track-v2/package/{{ urlencode($awb) }}" target="_blank" rel="noopener" class="underline font-semibold text-celestial">
+                                Track on Delhivery &rarr;
+                            </a>
+                        </div>
+                        @if ($order->delhivery_status || $order->delhivery_last_location)
+                            <p class="text-[11px] text-ink-muted">
+                                <strong>Live Status:</strong> {{ $order->delhivery_status ?: 'Manifested' }}
+                                @if ($order->delhivery_last_location) &bull; {{ $order->delhivery_last_location }} @endif
+                            </p>
+                        @endif
                     </div>
                 @endif
 
@@ -53,6 +67,27 @@
                         <span>₹{{ number_format((float) $order->grand_total, 2) }}</span>
                     </div>
                 </div>
+
+                @if ($order->payment && $order->payment->transactions->isNotEmpty())
+                    <div class="pt-4 border-t border-ivory-deep">
+                        <h2 class="font-serif text-lg font-semibold text-celestial mb-3">Payment Transactions</h2>
+                        <div class="space-y-2 text-xs">
+                            @foreach ($order->payment->transactions as $tx)
+                                <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-ivory-deep bg-ivory-soft/60 px-3.5 py-2.5">
+                                    <div>
+                                        <p class="font-semibold text-celestial">
+                                            {{ strtoupper($tx->gateway_name ?: $order->payment->payment_method) }}
+                                            @if ($tx->gateway_mode) ({{ strtoupper($tx->gateway_mode) }}) @endif
+                                            &bull; {{ ucfirst($tx->new_status) }}
+                                        </p>
+                                        <p class="text-ink-muted mt-0.5">{{ $tx->note }} @if($tx->transaction_reference) &bull; Ref: <span class="font-mono">{{ $tx->transaction_reference }}</span> @endif</p>
+                                    </div>
+                                    <span class="text-ink-subtle">{{ $tx->created_at?->format('d M Y, h:i A') }}</span>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
 
                 @if ($order->status === 'pending')
                     <div class="pt-4 border-t border-ivory-deep flex justify-end">
