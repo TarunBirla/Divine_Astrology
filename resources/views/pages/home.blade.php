@@ -79,8 +79,9 @@
             ],
         ]);
     @endphp
+    {{-- 1.  (Just Below Header) --}}
 
-    {{-- 1. Full-Width Dynamic Admin Banner Auto-Slider (Just Below Header) --}}
+
     <section
         class="hero-banner"
         x-data="heroBannerSlider({{ $heroSlides->count() }})"
@@ -183,7 +184,6 @@
             </button>
         @endif
 
-        {{-- Active Banner Dots --}}
         <div class="hero-dots" aria-label="Banner slide indicators">
             @foreach ($heroSlides as $idx => $slide)
                 <button
