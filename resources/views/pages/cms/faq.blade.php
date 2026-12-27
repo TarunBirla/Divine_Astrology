@@ -87,7 +87,7 @@
             <div class="rounded-3xl border border-ivory-deep bg-white p-8 text-center shadow-card">
                 <h3 class="font-serif text-2xl font-medium text-celestial">Still have a question?</h3>
                 <p class="mt-2 text-sm text-ink-muted">
-                    Our team is available Monday to Saturday, 10:00 AM – 6:00 PM IST.
+                    Our team is available Monday to Friday, 10:00 AM – 6:00 PM IST.
                 </p>
                 <div class="mt-6 flex flex-col sm:flex-row justify-center gap-3">
                     <a href="{{ route('contact') }}" class="btn-gold px-6 py-3 text-sm inline-flex items-center justify-center">

@@ -44,6 +44,7 @@ class CmsAndSeoTest extends TestCase
             ->assertSee('Terms and Conditions')
             ->assertSee('Introduction &amp; Acceptance', false)
             ->assertSee('Spiritual Wellness Disclaimer')
+            ->assertSee('support@crystalurja.in')
             ->assertDontSee('Divine Aura')
             ->assertDontSee('Section 1:');
         $this->get('/shipping-policy')
@@ -51,13 +52,14 @@ class CmsAndSeoTest extends TestCase
             ->assertSee('Shipping Policy')
             ->assertSee('Shipping Charges')
             ->assertSee('FREE Standard Shipping')
+            ->assertSee('1,499')
             ->assertDontSee('Divine Aura')
             ->assertDontSee('Section 4:');
         $this->get('/return-and-refund-policy')
             ->assertStatus(200)
             ->assertSee('Return and Refund Policy')
             ->assertSee('Mandatory Reporting Window')
-            ->assertSee('Bracelet Size Exchanges')
+            ->assertSee('support@crystalurja.in')
             ->assertDontSee('Divine Aura')
             ->assertDontSee('Section 5:');
 
@@ -66,7 +68,8 @@ class CmsAndSeoTest extends TestCase
             ->assertSee('Contact Crystal ऊर्जा')
             ->assertSee('Install App Guide (Android &amp; iOS)', false)
             ->assertSee('Add to Home Screen')
-            ->assertSee('919575370343')
+            ->assertSee('919315695557')
+            ->assertSee('support@crystalurja.in')
             ->assertSee('da-page-loader')
             ->assertSee('da-scroll-top-btn')
             ->assertSee('floating-right-dock')

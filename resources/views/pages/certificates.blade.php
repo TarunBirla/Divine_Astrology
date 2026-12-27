@@ -58,8 +58,8 @@
                 {{-- Landscape ID Certificate Card --}}
                 <div class="relative overflow-hidden bg-white border-2 border-[#C8A46B]/70 shadow-xl">
                     {{-- Diagonal Subtle Watermark --}}
-                    <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center opacity-[0.045] -rotate-12">
-                        <span class="font-serif text-5xl sm:text-7xl font-bold tracking-[0.2em] uppercase text-[#4A2852]">CRYSTAL ऊर्जा</span>
+                    <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center -rotate-12" style="opacity: 0.05;">
+                        <span class="font-serif text-4xl sm:text-7xl font-bold tracking-[0.2em] uppercase text-[#4A2852]">CRYSTAL ऊर्जा</span>
                     </div>
 
                     {{-- Card Header --}}
@@ -76,7 +76,7 @@
                             >
                             <div>
                                 <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#4A2852]">Crystal ऊर्जा Quality &amp; Gemological Desk</p>
-                                <p class="text-[11px] text-ink-muted">Jaipur &amp; Mumbai, India &bull; www.divineaura.in</p>
+                                <p class="text-[11px] text-ink-muted">New Delhi, India &bull; crystalurja.in</p>
                             </div>
                         </div>
                         <div class="text-right">

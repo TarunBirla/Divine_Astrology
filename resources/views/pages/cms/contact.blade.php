@@ -4,8 +4,8 @@
 
 @section('content')
     @php
-        $whatsappDigits = config('divine.whatsapp_number', '919575370343');
-        $whatsappDisplay = config('divine.whatsapp_display', '+91 95753 70343');
+        $whatsappDigits = config('divine.whatsapp_number', '919315695557');
+        $whatsappDisplay = config('divine.whatsapp_display', '+91 9315695557');
     @endphp
 
     <div

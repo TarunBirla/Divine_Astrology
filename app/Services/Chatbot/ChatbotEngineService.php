@@ -1064,9 +1064,9 @@ class ChatbotEngineService
 
     private function handleContactSupport(): array
     {
-        $phone = Setting::getValue('support_phone', config('divine.whatsapp_display', '+91 95753 70343'));
-        $email = Setting::getValue('support_email', 'care@divineastrology.com');
-        $waDigits = config('divine.whatsapp_number', '919575370343');
+        $phone = Setting::getValue('support_phone', config('divine.whatsapp_display', '+91 9315695557'));
+        $email = Setting::getValue('support_email', 'support@crystalurja.in');
+        $waDigits = config('divine.whatsapp_number', '919315695557');
 
         return [
             'text' => "Our Crystal ऊर्जा support team is happy to assist you directly:\n• WhatsApp / Phone: {$phone}\n• Email: {$email}",

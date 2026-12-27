@@ -698,8 +698,8 @@
     </nav>
 
     @php
-        $waDigits = config('divine.whatsapp_number', '919575370343');
-        $waDisplay = config('divine.whatsapp_display', '+91 95753 70343');
+        $waDigits = config('divine.whatsapp_number', '919315695557');
+        $waDisplay = config('divine.whatsapp_display', '+91 9315695557');
         $waHref = 'https://wa.me/' . $waDigits . '?text=' . urlencode('Namaste Crystal ऊर्जा, I would like to connect with you.');
     @endphp
 

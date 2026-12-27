@@ -102,9 +102,9 @@ class SeoController extends Controller
 
     public function llms(): Response
     {
-        $email = Setting::getValue('support_email', 'care@divineastrology.com');
-        $phone = Setting::getValue('support_phone', '+91 95753 70343');
-        $address = Setting::getValue('store_address', 'Jaipur & Mumbai, India');
+        $email = Setting::getValue('support_email', 'support@crystalurja.in');
+        $phone = Setting::getValue('support_phone', '+91 9315695557');
+        $address = Setting::getValue('store_address', 'Mohan Garden, Uttam Nagar, 110059, New Delhi');
 
         $lines = [
             '# Crystal ऊर्जा',
@@ -115,7 +115,7 @@ class SeoController extends Controller
             '- **Brand Name:** Crystal ऊर्जा (A Brand of Divine Blessing)',
             '- **Founders:** Ankita Garg (Co-Founder & CEO, Certified Crystal Healer & Lal Kitab Astrologer) & Vippul Vasudeva (Founder & Crystal Wellness Specialist)',
             '- **Location:** ' . $address,
-            '- **Support Hours:** Monday – Saturday, 10:00 AM – 6:00 PM IST',
+            '- **Support Hours:** Monday – Friday, 10:00 AM – 6:00 PM IST',
             '- **Support Email:** ' . $email,
             '- **WhatsApp / Phone:** ' . $phone,
             '',
@@ -126,8 +126,8 @@ class SeoController extends Controller
             '- **Crystal Consultation:** 10–15 minute focused crystal selection session (₹250).',
             '',
             '## Shipping, Payments & Returns (India)',
-            '- **Prepaid Shipping:** Free standard shipping across India on orders ₹999 and above (flat ₹70 below ₹999); 1–3 business days dispatch, 2–7 business days delivery.',
-            '- **Payments:** UPI, Credit/Debit Cards, Net Banking, Digital Wallets, and COD on eligible pin codes up to ₹7,000 (₹80 COD fee).',
+            '- **Prepaid Shipping:** Free standard shipping across India on orders ₹1,499 and above (flat ₹70 below ₹1,499); 1–3 business days dispatch, 5–7 business days metro / 7–10 business days rest of India.',
+            '- **Payments:** UPI (Google Pay, PhonePe, Paytm, BHIM) and Razorpay. Cash on Delivery (COD) is not available.',
             '- **Returns & Replacements:** Approved for transit damage, manufacturing defects, or incorrect/missing items reported within 24–48 hours with an unedited 360-degree unboxing video.',
             '',
             '## Key Pages',

@@ -30,7 +30,9 @@ class DivineAuraCatalogUpgradeSeeder extends Seeder
     {
         if (Schema::hasTable('settings')) {
             Setting::where('key', 'site_name')->whereIn('value', ['Divine Astrology', 'Divine Aura'])->update(['value' => 'Crystal ऊर्जा']);
-            Setting::where('key', 'support_phone')->update(['value' => '+91 95753 70343']);
+            Setting::where('key', 'support_email')->update(['value' => 'support@crystalurja.in']);
+            Setting::where('key', 'support_phone')->update(['value' => '+91 9315695557']);
+            Setting::where('key', 'store_address')->update(['value' => 'Mohan Garden, Uttam Nagar, 110059, New Delhi']);
         }
 
         if (Schema::hasTable('pages')) {
