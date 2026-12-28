@@ -538,7 +538,7 @@ class CuratedCatalogResetSeeder extends Seeder
             'group_key' => 'meaning',
             'columns' => 2,
             'sort_order' => 2,
-            'is_active' => true,
+            'is_active' => false,
         ]);
 
         foreach (array_values($meanings) as $idx => $meaning) {
@@ -550,7 +550,7 @@ class CuratedCatalogResetSeeder extends Seeder
                 'group_key' => 'meaning',
                 'columns' => 1,
                 'sort_order' => $idx + 1,
-                'is_active' => true,
+                'is_active' => false,
             ]);
         }
 
@@ -561,7 +561,7 @@ class CuratedCatalogResetSeeder extends Seeder
             'group_key' => 'crystal',
             'columns' => 5,
             'sort_order' => 3,
-            'is_active' => true,
+            'is_active' => false,
         ]);
 
         foreach (array_values($crystals) as $idx => $crystal) {
@@ -573,7 +573,7 @@ class CuratedCatalogResetSeeder extends Seeder
                 'group_key' => 'crystal',
                 'columns' => 1,
                 'sort_order' => $idx + 1,
-                'is_active' => true,
+                'is_active' => false,
             ]);
         }
 

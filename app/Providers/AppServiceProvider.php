@@ -34,7 +34,7 @@ class AppServiceProvider extends ServiceProvider
                 if (Schema::hasTable('navigation_items')) {
                     $headerMenus = NavigationItem::active()
                         ->roots()
-                        ->whereNotIn('group_key', ['color', 'decor', 'jewellery'])
+                        ->whereNotIn('group_key', ['color', 'decor', 'jewellery', 'meaning', 'crystal'])
                         ->with(['children' => fn ($q) => $q->active()->orderBy('sort_order')->orderBy('id')])
                         ->orderBy('sort_order')
                         ->orderBy('id')

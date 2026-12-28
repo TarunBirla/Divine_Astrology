@@ -276,8 +276,6 @@
                         @endforeach
                     @else
                         <a href="{{ route('categories.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('categories.*') ? 'text-celestial font-semibold is-active' : '' }}">Categories</a>
-                        <!-- <a href="{{ route('meanings.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('meanings.*') ? 'text-celestial font-semibold is-active' : '' }}">Meanings</a> -->
-                        <!-- <a href="{{ route('crystals.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('crystals.*') ? 'text-celestial font-semibold is-active' : '' }}">Crystals</a> -->
                         <a href="{{ route('gifting.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('gifting.*') ? 'text-celestial font-semibold is-active' : '' }}">Gifting</a>
                     @endif
 
@@ -464,12 +462,6 @@
                         <a href="{{ route('categories.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
                             <i data-lucide="gem" class="w-4 h-4 text-[#C8A46B]"></i> Categories
                         </a>
-                        <!-- <a href="{{ route('meanings.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
-                            <i data-lucide="sparkles" class="w-4 h-4 text-[#C8A46B]"></i> Shop by Meaning
-                        </a>
-                        <a href="{{ route('crystals.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
-                            <i data-lucide="hexagon" class="w-4 h-4 text-[#C8A46B]"></i> Crystals
-                        </a> -->
                         <a href="{{ route('gifting.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
                             <i data-lucide="gift" class="w-4 h-4 text-[#C8A46B]"></i> Gifting
                         </a>
@@ -623,8 +615,6 @@
                     <ul class="mt-4 space-y-2.5 text-sm">
                         <li><a href="{{ route('shop') }}" class="transition">Shop All</a></li>
                         <li><a href="{{ route('categories.index') }}" class="transition">Shop by Category</a></li>
-                        <li><a href="{{ route('meanings.index') }}" class="transition">Shop by Meaning</a></li>
-                        <li><a href="{{ route('crystals.index') }}" class="transition">Crystal Collection</a></li>
                         <li><a href="{{ route('gifting.index') }}" class="transition">Gifting &amp; Corporate</a></li>
                         <li><a href="{{ route('gallery.index') }}" class="transition">Sanctuary Gallery</a></li>
                     </ul>
@@ -674,9 +664,9 @@
             <i data-lucide="gem" class="w-5 h-5"></i>
             <span>Shop</span>
         </a>
-        <a href="{{ route('crystals.index') }}" class="mobile-app-tab {{ request()->routeIs('crystals.*') ? 'mobile-app-tab-active' : '' }}">
-            <i data-lucide="hexagon" class="w-5 h-5"></i>
-            <span>Crystals</span>
+        <a href="{{ route('booking.create') }}" class="mobile-app-tab {{ request()->routeIs('booking.*') ? 'mobile-app-tab-active' : '' }}">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+            <span>Book</span>
         </a>
         <button type="button" @click="$store.cartDrawer.toggle()" class="mobile-app-tab">
             <span class="relative">

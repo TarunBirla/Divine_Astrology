@@ -180,7 +180,11 @@ class PhaseNineEnhancementsTest extends TestCase
             ->assertSee('Founder &amp; Crystal Wellness Specialist', false)
             ->assertDontSee('>By Color<', false)
             ->assertDontSee('>Decor<', false)
-            ->assertDontSee('>Jewellery<', false);
+            ->assertDontSee('>Jewellery<', false)
+            ->assertDontSee('>By Meaning<', false)
+            ->assertDontSee('>By Crystals<', false)
+            ->assertDontSee('>Crystal Collection<', false)
+            ->assertDontSee('class="transition">Shop by Meaning</a>', false);
 
         $this->get('/about-us')
             ->assertStatus(200)
