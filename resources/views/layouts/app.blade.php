@@ -276,13 +276,13 @@
                         @endforeach
                     @else
                         <a href="{{ route('categories.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('categories.*') ? 'text-celestial font-semibold is-active' : '' }}">Categories</a>
-                        <a href="{{ route('meanings.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('meanings.*') ? 'text-celestial font-semibold is-active' : '' }}">Meanings</a>
-                        <a href="{{ route('crystals.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('crystals.*') ? 'text-celestial font-semibold is-active' : '' }}">Crystals</a>
+                        <!-- <a href="{{ route('meanings.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('meanings.*') ? 'text-celestial font-semibold is-active' : '' }}">Meanings</a> -->
+                        <!-- <a href="{{ route('crystals.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('crystals.*') ? 'text-celestial font-semibold is-active' : '' }}">Crystals</a> -->
                         <a href="{{ route('gifting.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('gifting.*') ? 'text-celestial font-semibold is-active' : '' }}">Gifting</a>
                     @endif
 
                     <a href="{{ route('booking.create') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('booking.*') ? 'text-celestial font-semibold is-active' : '' }}">Book</a>
-                    <a href="{{ route('blog.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('blog.*') ? 'text-celestial font-semibold is-active' : '' }}">Journal</a>
+                    <!-- <a href="{{ route('blog.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('blog.*') ? 'text-celestial font-semibold is-active' : '' }}">Journal</a> -->
                 </nav>
 
                 {{-- Action Icons --}}
@@ -464,12 +464,12 @@
                         <a href="{{ route('categories.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
                             <i data-lucide="gem" class="w-4 h-4 text-[#C8A46B]"></i> Categories
                         </a>
-                        <a href="{{ route('meanings.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
+                        <!-- <a href="{{ route('meanings.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
                             <i data-lucide="sparkles" class="w-4 h-4 text-[#C8A46B]"></i> Shop by Meaning
                         </a>
                         <a href="{{ route('crystals.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
                             <i data-lucide="hexagon" class="w-4 h-4 text-[#C8A46B]"></i> Crystals
-                        </a>
+                        </a> -->
                         <a href="{{ route('gifting.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
                             <i data-lucide="gift" class="w-4 h-4 text-[#C8A46B]"></i> Gifting
                         </a>
@@ -490,9 +490,9 @@
                             <a href="{{ route('pages.faq') }}" class="block rounded-lg px-3 py-2 hover:bg-lavender-band">FAQ</a>
                         </div>
                     </div>
-                    <a href="{{ route('blog.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
+                    <!-- <a href="{{ route('blog.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
                         <i data-lucide="file-text" class="w-4 h-4 text-[#C8A46B]"></i> Journal
-                    </a>
+                    </a> -->
                     <a href="{{ route('order.track') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
                         <i data-lucide="shield-check" class="w-4 h-4 text-[#C8A46B]"></i> Track Order
                     </a>
