@@ -448,6 +448,7 @@
                             name: 'Crystal ऊर्जा',
                             description: 'Crystal & Sacred Wellness Order',
                             order_id: orderData.order_id,
+                            remember_customer: false,
                             prefill: {
                                 name: payload.customer_name || '',
                                 email: payload.customer_email || '',

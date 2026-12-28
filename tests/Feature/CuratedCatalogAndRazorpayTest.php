@@ -112,6 +112,11 @@ class CuratedCatalogAndRazorpayTest extends TestCase
 
         $this->get('/shop?q=Crystal+Tree')
             ->assertStatus(200)
+            ->assertSee('Showing 25 ethically curated pieces')
+            ->assertSee('1,399');
+
+        $this->get('/shop?q=7+Chakra+Crystal+Tree')
+            ->assertStatus(200)
             ->assertSee('7 Chakra Crystal Tree')
             ->assertSee('1,399');
 
@@ -162,6 +167,7 @@ class CuratedCatalogAndRazorpayTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Razorpay Instant Checkout')
             ->assertSee('Demo Mode')
+            ->assertSee('remember_customer: false')
             ->assertDontSee('Manual UPI Transfer')
             ->assertDontSee('Manual Bank Transfer')
             ->assertDontSee('UTR / Transaction Reference');
