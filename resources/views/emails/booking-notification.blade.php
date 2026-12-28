@@ -55,7 +55,7 @@
                 </tr>
                 @if ($booking->payment_reference)
                     <tr>
-                        <td style="padding:10px 14px;border-bottom:1px solid #E6DCEB;color:#6E5A75;font-size:12px;">Payment / UTR Ref</td>
+                        <td style="padding:10px 14px;border-bottom:1px solid #E6DCEB;color:#6E5A75;font-size:12px;">Payment Reference</td>
                         <td style="padding:10px 14px;border-bottom:1px solid #E6DCEB;font-family:monospace;">{{ $booking->payment_reference }}</td>
                     </tr>
                 @endif

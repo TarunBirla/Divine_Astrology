@@ -87,8 +87,6 @@ class FullPlatformAuditTest extends TestCase
 
         $product = Product::firstOrFail();
         $category = Category::firstOrFail();
-        $meaning = Meaning::firstOrFail();
-        $crystal = Crystal::firstOrFail();
         $gifting = GiftingCategory::firstOrFail();
         $coupon = Coupon::firstOrFail();
         $banner = Banner::firstOrFail();
@@ -107,12 +105,6 @@ class FullPlatformAuditTest extends TestCase
             '/admin/categories',
             '/admin/categories/create',
             "/admin/categories/{$category->id}/edit",
-            '/admin/meanings',
-            '/admin/meanings/create',
-            "/admin/meanings/{$meaning->id}/edit",
-            '/admin/crystals',
-            '/admin/crystals/create',
-            "/admin/crystals/{$crystal->id}/edit",
             '/admin/gifting',
             '/admin/gifting/create',
             "/admin/gifting/{$gifting->id}/edit",

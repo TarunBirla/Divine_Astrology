@@ -9,14 +9,12 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CertificateController;
 use App\Http\Controllers\Admin\ConsultationSlotController;
 use App\Http\Controllers\Admin\CouponController;
-use App\Http\Controllers\Admin\CrystalController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EnquiryController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\GiftingCategoryController;
 use App\Http\Controllers\Admin\InventoryController;
-use App\Http\Controllers\Admin\MeaningController;
 use App\Http\Controllers\Admin\NavigationMenuController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PageController;
@@ -55,8 +53,6 @@ Route::middleware('admin.auth')->group(function () {
 
     Route::resource('categories', CategoryController::class)->except(['show']);
     Route::resource('product-types', ProductTypeController::class)->except(['show']);
-    Route::resource('meanings', MeaningController::class)->except(['show']);
-    Route::resource('crystals', CrystalController::class)->except(['show']);
     Route::resource('gifting', GiftingCategoryController::class)->except(['show']);
 
     // Orders & DB-Only Payments

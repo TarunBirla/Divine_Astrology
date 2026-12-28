@@ -126,9 +126,20 @@ class PhaseNineEnhancementsTest extends TestCase
 
         // Enquiries removed from Admin sidebar + Gallery & Bookings & Products render proper tables + icon actions
         $admin = User::where('email', config('divine.installation.default_admin_email'))->firstOrFail();
+        // Removed /admin/enquiries, /admin/meanings, and /admin/crystals from Admin sidebar & routes
         $this->actingAs($admin)->get('/admin')
             ->assertStatus(200)
-            ->assertDontSee('/admin/enquiries', false);
+            ->assertDontSee('/admin/enquiries', false)
+            ->assertDontSee('/admin/meanings', false)
+            ->assertDontSee('/admin/crystals', false);
+
+        $this->actingAs($admin)->get('/admin/meanings')->assertStatus(404);
+        $this->actingAs($admin)->get('/admin/crystals')->assertStatus(404);
+
+        $this->actingAs($admin)->get('/admin/products/create')
+            ->assertStatus(200)
+            ->assertDontSee('name="meanings[]"', false)
+            ->assertDontSee('name="crystals[]"', false);
 
         // Submit a consultation booking so /admin/bookings has at least one row
         $this->post('/book', [
@@ -147,16 +158,16 @@ class PhaseNineEnhancementsTest extends TestCase
                 ->assertSee('<table', false);
         }
 
-        foreach (['/admin/bookings', '/admin/products', '/admin/categories', '/admin/crystals'] as $adminUrlWithRows) {
+        foreach (['/admin/bookings', '/admin/products', '/admin/categories'] as $adminUrlWithRows) {
             $this->actingAs($admin)->get($adminUrlWithRows)
                 ->assertStatus(200)
                 ->assertSee('admin-icon-btn', false);
         }
 
-        // Categories, meanings, crystals & gifting render linked product names instead of numeric IDs/counts only
+        // Categories & gifting render linked product names instead of numeric IDs/counts only
         $pyrite = Product::where('sku', 'DA-BRC-PYR-001')->firstOrFail();
         $limitedPyriteName = \Illuminate\Support\Str::limit($pyrite->name, 28);
-        foreach (['/admin/categories', '/admin/meanings', '/admin/crystals', '/admin/gifting'] as $catalogAdminUrl) {
+        foreach (['/admin/categories', '/admin/gifting'] as $catalogAdminUrl) {
             $this->actingAs($admin)->get($catalogAdminUrl)
                 ->assertStatus(200)
                 ->assertSee($limitedPyriteName);

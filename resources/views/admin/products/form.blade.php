@@ -93,26 +93,6 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">Meanings</label>
-                        <div class="max-h-36 overflow-y-auto space-y-1.5 text-xs border border-ivory-deep rounded-xl p-3">
-                            @php $selectedMeanings = $product->exists ? $product->meanings->pluck('id')->all() : []; @endphp
-                            @foreach ($meanings as $m)
-                                <label class="flex items-center gap-2"><input type="checkbox" name="meanings[]" value="{{ $m->id }}" @checked(in_array($m->id, old('meanings', $selectedMeanings)))>{{ $m->name }}</label>
-                            @endforeach
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">Crystals</label>
-                        <div class="max-h-36 overflow-y-auto space-y-1.5 text-xs border border-ivory-deep rounded-xl p-3">
-                            @php $selectedCrystals = $product->exists ? $product->crystals->pluck('id')->all() : []; @endphp
-                            @foreach ($crystals as $c)
-                                <label class="flex items-center gap-2"><input type="checkbox" name="crystals[]" value="{{ $c->id }}" @checked(in_array($c->id, old('crystals', $selectedCrystals)))>{{ $c->name }}</label>
-                            @endforeach
-                        </div>
-                    </div>
-
-                    <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">Gifting Collections</label>
                         <div class="max-h-36 overflow-y-auto space-y-1.5 text-xs border border-ivory-deep rounded-xl p-3">
                             @php $selectedGifts = $product->exists ? $product->giftingCategories->pluck('id')->all() : []; @endphp

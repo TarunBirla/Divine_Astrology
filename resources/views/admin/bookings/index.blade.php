@@ -55,6 +55,8 @@
                                 ['label' => 'Email', 'value' => $booking->email],
                                 ['label' => 'Preferred Date', 'value' => $booking->resolved_date ?? 'Flexible'],
                                 ['label' => 'Time Preference (IST)', 'value' => $booking->resolved_time ?? 'Flexible'],
+                                ['label' => 'Fee & Payment', 'value' => '₹' . number_format((float) ($booking->consultation_price ?? 1100), 0) . ' • ' . ucfirst($booking->payment_status ?: 'pending')],
+                                ['label' => 'Payment Reference', 'value' => $booking->payment_reference ?: '—'],
                             ],
                             'body' => collect([
                                 $booking->resolved_notes ? "Client Notes:\n" . $booking->resolved_notes : null,
@@ -72,11 +74,17 @@
                         </td>
                         <td class="px-5 py-3.5 whitespace-nowrap">
                             <x-badge variant="gold">{{ $booking->resolved_practice ?? 'Consultation' }}</x-badge>
-                            <div class="mt-1.5">
+                            <div class="mt-1.5 flex flex-wrap gap-1.5">
                                 <x-badge variant="{{ $booking->status === 'resolved' ? 'sage' : ($booking->status === 'in_review' ? 'gold' : 'celestial') }}">
                                     {{ $booking->status === 'resolved' ? 'Confirmed / Resolved' : ucfirst(str_replace('_', ' ', $booking->status)) }}
                                 </x-badge>
+                                @if ($booking->payment_status === 'paid')
+                                    <x-badge variant="sage">Paid ₹{{ number_format((float) ($booking->consultation_price ?? 1100), 0) }}</x-badge>
+                                @endif
                             </div>
+                            @if ($booking->payment_reference)
+                                <p class="mt-1 text-[10px] font-mono text-ink-muted">{{ $booking->payment_reference }}</p>
+                            @endif
                         </td>
                         <td class="px-5 py-3.5 text-xs whitespace-nowrap">
                             <span class="font-semibold text-celestial block">{{ $booking->resolved_date ?? 'Flexible' }}</span>

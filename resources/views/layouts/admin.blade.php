@@ -46,8 +46,6 @@
                         ['label' => 'Products', 'icon' => 'gem', 'route' => route('admin.products.index'), 'active' => request()->routeIs('admin.products.*')],
                         ['label' => 'Product Types', 'icon' => 'boxes', 'route' => route('admin.product-types.index'), 'active' => request()->routeIs('admin.product-types.*')],
                         ['label' => 'Categories', 'icon' => 'folder-tree', 'route' => route('admin.categories.index'), 'active' => request()->routeIs('admin.categories.*')],
-                        ['label' => 'Shop by Meaning', 'icon' => 'sparkles', 'route' => route('admin.meanings.index'), 'active' => request()->routeIs('admin.meanings.*')],
-                        ['label' => 'Crystals', 'icon' => 'hexagon', 'route' => route('admin.crystals.index'), 'active' => request()->routeIs('admin.crystals.*')],
                         ['label' => 'Gifting', 'icon' => 'gift', 'route' => route('admin.gifting.index'), 'active' => request()->routeIs('admin.gifting.*')],
                         ['label' => 'Orders', 'icon' => 'shopping-bag', 'route' => route('admin.orders.index'), 'active' => request()->routeIs('admin.orders.*')],
                         ['label' => 'Payments', 'icon' => 'wallet', 'route' => route('admin.payments.index'), 'active' => request()->routeIs('admin.payments.index') || request()->routeIs('admin.payments.show')],

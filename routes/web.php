@@ -121,6 +121,8 @@ Route::get('/gallery', [ShowcaseController::class, 'gallery'])->name('gallery.in
 Route::get('/consultation-slots', [BookingController::class, 'slotsByDate'])->name('booking.slots');
 Route::get('/book', [BookingController::class, 'create'])->name('booking.create');
 Route::post('/book', [BookingController::class, 'store'])->middleware('throttle:10,1')->name('booking.store');
+Route::post('/book/razorpay/order', [BookingController::class, 'createRazorpayOrder'])->middleware('throttle:20,1')->name('booking.razorpay.order');
+Route::post('/book/razorpay/verify', [BookingController::class, 'verifyRazorpayPayment'])->middleware('throttle:20,1')->name('booking.razorpay.verify');
 Route::post('/ai-assistant/book', [BookingController::class, 'storeFromAssistant'])->middleware('throttle:10,1')->name('assistant.book');
 
 Route::get('/contact-us', [PageController::class, 'contact'])->name('contact');

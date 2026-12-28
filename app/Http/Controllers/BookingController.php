@@ -6,6 +6,7 @@ use App\Mail\BookingNotificationMail;
 use App\Models\ConsultationSlot;
 use App\Models\Enquiry;
 use App\Models\Setting;
+use App\Services\RazorpayService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -13,12 +14,16 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Throwable;
 
 class BookingController extends Controller
 {
+    public function __construct(private readonly RazorpayService $razorpayService)
+    {
+    }
     public const PLANS = [
         'personal_40' => [
             'key' => 'personal_40',
@@ -114,6 +119,124 @@ class BookingController extends Controller
             'crystalDuration' => $crystalDuration,
             'upiId' => $upiId,
             'bankDetails' => $bankDetails,
+            'razorpay' => $this->razorpayService->getConfig(),
+        ]);
+    }
+
+    public function createRazorpayOrder(Request $request): JsonResponse
+    {
+        $practiceNames = array_column(self::PRACTICES, 'key');
+
+        $validated = $request->validate([
+            'consultation_plan' => ['nullable', 'string', 'in:personal_40,crystal_10'],
+            'practice' => ['nullable', 'string', 'in:' . implode(',', $practiceNames)],
+            'slot_id' => ['nullable', 'integer', 'exists:consultation_slots,id'],
+        ]);
+
+        $requestedPlan = $validated['consultation_plan'] ?? null;
+        $practice = $validated['practice']
+            ?? ($requestedPlan === 'crystal_10' ? 'Crystal Consultation' : 'Personal Consultation');
+        $isCrystalPlan = $requestedPlan === 'crystal_10' || ($requestedPlan === null && $practice === 'Crystal Consultation');
+
+        $fee = $isCrystalPlan
+            ? (float) config('divine.crystal_consultation_price', 250)
+            : (float) config('divine.consultation_price', 1100);
+
+        if (Schema::hasTable('consultation_slots') && ! empty($validated['slot_id'])) {
+            $slot = ConsultationSlot::find((int) $validated['slot_id']);
+            if (! $slot || $slot->is_booked || ! $slot->is_active) {
+                return response()->json([
+                    'ok' => false,
+                    'message' => 'This time slot is already booked. Please select another available slot.',
+                ], 422);
+            }
+            if (! $isCrystalPlan) {
+                $fee = (float) $slot->price;
+            }
+        }
+
+        try {
+            $rzpOrder = $this->razorpayService->createOrder(
+                $fee,
+                'CON-' . now()->format('YmdHis') . '-' . Str::upper(Str::random(4)),
+                [
+                    'type' => 'consultation',
+                    'plan' => $requestedPlan ?: ($isCrystalPlan ? 'crystal_10' : 'personal_40'),
+                    'brand' => 'Crystal Urja',
+                ]
+            );
+
+            $demoPaymentId = null;
+            $demoSignature = null;
+            if (! empty($rzpOrder['is_demo'])) {
+                $demoPaymentId = 'pay_demo_' . strtoupper(Str::random(14));
+                $demoSignature = $this->razorpayService->signDemoPayment($rzpOrder['order_id'], $demoPaymentId);
+            }
+
+            return response()->json([
+                'ok' => true,
+                'order_id' => $rzpOrder['order_id'],
+                'amount' => $rzpOrder['amount_paise'],
+                'currency' => $rzpOrder['currency'],
+                'key_id' => $rzpOrder['key_id'],
+                'is_demo' => (bool) $rzpOrder['is_demo'],
+                'demo_payment_id' => $demoPaymentId,
+                'demo_signature' => $demoSignature,
+            ]);
+        } catch (Throwable $e) {
+            return response()->json(['ok' => false, 'message' => $e->getMessage()], 422);
+        }
+    }
+
+    public function verifyRazorpayPayment(Request $request): JsonResponse
+    {
+        $practiceNames = array_column(self::PRACTICES, 'key');
+
+        $validated = $request->validate([
+            'consultation_plan' => ['nullable', 'string', 'in:personal_40,crystal_10'],
+            'practice' => ['nullable', 'string', 'in:' . implode(',', $practiceNames)],
+            'preferred_date' => ['nullable', 'date', 'after_or_equal:today'],
+            'slot_id' => ['nullable', 'integer', 'exists:consultation_slots,id'],
+            'preferred_time' => ['nullable', 'string', 'max:60'],
+            'name' => ['required', 'string', 'min:2', 'max:120'],
+            'email' => ['required', 'email', 'max:150'],
+            'phone' => ['required', 'string', 'min:7', 'max:25'],
+            'message' => ['nullable', 'string', 'max:4000'],
+            'consent' => ['accepted'],
+            'razorpay_order_id' => ['required', 'string', 'max:120'],
+            'razorpay_payment_id' => ['required', 'string', 'max:120'],
+            'razorpay_signature' => ['required', 'string', 'max:255'],
+        ]);
+
+        $rzpOrderId = trim((string) $validated['razorpay_order_id']);
+        $rzpPaymentId = trim((string) $validated['razorpay_payment_id']);
+        $rzpSignature = trim((string) $validated['razorpay_signature']);
+
+        if (! $this->razorpayService->verifySignature($rzpOrderId, $rzpPaymentId, $rzpSignature)) {
+            return response()->json(['ok' => false, 'message' => 'Razorpay payment signature verification failed.'], 422);
+        }
+
+        $rzpConfig = $this->razorpayService->getConfig();
+        $gatewayDetails = $this->razorpayService->fetchPaymentDetails($rzpPaymentId);
+
+        $validated['payment_reference'] = $rzpPaymentId;
+        $validated['payment_status'] = 'paid';
+        $validated['booking_status'] = 'confirmed';
+        $validated['razorpay_order_id'] = $rzpOrderId;
+        $validated['razorpay_mode'] = ! empty($rzpConfig['is_demo']) ? 'demo' : 'live';
+        $validated['gateway_method'] = $gatewayDetails['method'] ?? null;
+
+        [$booking, $slot] = $this->createBookingRecord($validated, 'Website /book (Razorpay)');
+
+        $this->dispatchBookingEmails($booking, $slot);
+
+        session()->flash('success', "Your consultation booking & Razorpay payment ({$rzpPaymentId}) are confirmed! Confirmation email has been sent to you and our team.");
+
+        return response()->json([
+            'ok' => true,
+            'redirect_url' => route('booking.create'),
+            'booking_id' => $booking->id,
+            'payment_reference' => $rzpPaymentId,
         ]);
     }
 
@@ -261,7 +384,10 @@ class BookingController extends Controller
                 $preferredDate ? "Preferred Date: {$preferredDate}" : null,
                 ! empty($validated['preferred_time']) ? "Slot / Time (IST): {$preferredTime}" : null,
                 'Fee: ₹' . number_format($fee, 2),
-                ! empty($validated['payment_reference']) ? "Payment Ref / UTR: {$validated['payment_reference']}" : null,
+                ! empty($validated['razorpay_order_id']) ? "Razorpay Order ID: {$validated['razorpay_order_id']}" : null,
+                ! empty($validated['payment_reference']) ? "Payment Ref / ID: {$validated['payment_reference']}" : null,
+                ! empty($validated['gateway_method']) ? 'Payment Channel: ' . strtoupper((string) $validated['gateway_method']) : null,
+                ! empty($validated['razorpay_mode']) ? 'Gateway Mode: ' . strtoupper((string) $validated['razorpay_mode']) : null,
                 ! empty($validated['message']) ? "\nClient Notes:\n{$validated['message']}" : null,
             ]));
 
@@ -277,9 +403,9 @@ class BookingController extends Controller
                 'consultation_slot_id' => $slot?->id,
                 'consultation_price' => $fee,
                 'payment_reference' => $validated['payment_reference'] ?? null,
-                'payment_status' => ! empty($validated['payment_reference']) ? 'submitted' : 'pending',
+                'payment_status' => $validated['payment_status'] ?? (! empty($validated['payment_reference']) ? 'submitted' : 'pending'),
                 'message' => $formattedMessage,
-                'status' => $slot ? 'confirmed' : 'new',
+                'status' => $validated['booking_status'] ?? ($slot ? 'confirmed' : 'new'),
             ]);
 
             if ($slot) {

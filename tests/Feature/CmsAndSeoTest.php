@@ -271,6 +271,70 @@ class CmsAndSeoTest extends TestCase
             'status' => 'resolved',
             'admin_notes' => 'Confirmed for 6:00 PM IST.',
         ]);
+
+        // Razorpay consultation order & signature verification on /book
+        config([
+            'divine.razorpay.enabled' => true,
+            'divine.razorpay.mode' => 'demo',
+            'divine.razorpay.key_id' => 'rzp_test_CrystalUrjaDemo',
+            'divine.razorpay.key_secret' => 'demo_secret_key_for_local_testing',
+        ]);
+
+        $orderRes = $this->postJson('/book/razorpay/order', [
+            'consultation_plan' => 'crystal_10',
+        ])->assertStatus(200)->assertJson([
+            'ok' => true,
+            'amount' => 25000,
+            'currency' => 'INR',
+            'is_demo' => true,
+        ]);
+
+        $orderJson = $orderRes->json();
+
+        // Invalid signature rejected
+        $this->postJson('/book/razorpay/verify', [
+            'consultation_plan' => 'crystal_10',
+            'name' => 'Kavya Sharma',
+            'email' => 'kavya@example.com',
+            'phone' => '9876541230',
+            'consent' => '1',
+            'razorpay_order_id' => $orderJson['order_id'],
+            'razorpay_payment_id' => $orderJson['demo_payment_id'],
+            'razorpay_signature' => 'invalid_signature',
+        ])->assertStatus(422)->assertJson(['ok' => false]);
+
+        // Valid signature creates paid & confirmed consultation booking
+        $this->postJson('/book/razorpay/verify', [
+            'consultation_plan' => 'crystal_10',
+            'practice' => 'Crystal Consultation',
+            'name' => 'Kavya Sharma',
+            'email' => 'kavya@example.com',
+            'phone' => '9876541230',
+            'message' => 'Looking for wealth crystal advice.',
+            'consent' => '1',
+            'razorpay_order_id' => $orderJson['order_id'],
+            'razorpay_payment_id' => $orderJson['demo_payment_id'],
+            'razorpay_signature' => $orderJson['demo_signature'],
+        ])->assertStatus(200)->assertJson([
+            'ok' => true,
+            'payment_reference' => $orderJson['demo_payment_id'],
+        ]);
+
+        $this->assertDatabaseHas('enquiries', [
+            'type' => 'booking',
+            'email' => 'kavya@example.com',
+            'practice' => 'Crystal Consultation',
+            'consultation_price' => 250.00,
+            'payment_reference' => $orderJson['demo_payment_id'],
+            'payment_status' => 'paid',
+            'status' => 'confirmed',
+        ]);
+
+        $this->actingAs($admin)->get('/admin/bookings')
+            ->assertStatus(200)
+            ->assertSee('Kavya Sharma')
+            ->assertSee($orderJson['demo_payment_id'])
+            ->assertSee('Paid ₹250');
     }
 
     public function test_certificates_and_gallery_pages_and_admin_management_work(): void
