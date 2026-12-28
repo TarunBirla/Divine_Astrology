@@ -140,6 +140,13 @@ class CuratedCatalogAndRazorpayTest extends TestCase
 
     public function test_razorpay_demo_checkout_flow_and_admin_settings_work(): void
     {
+        config([
+            'divine.razorpay.enabled' => true,
+            'divine.razorpay.mode' => 'demo',
+            'divine.razorpay.key_id' => 'rzp_test_CrystalUrjaDemo',
+            'divine.razorpay.key_secret' => 'demo_secret_key_for_local_testing',
+        ]);
+
         $this->get('/catalog-reset')->assertStatus(200);
 
         $stone = Product::where('slug', 'rose-quartz-crystal-stone')->firstOrFail();

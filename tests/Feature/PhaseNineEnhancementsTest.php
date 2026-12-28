@@ -296,6 +296,8 @@ class PhaseNineEnhancementsTest extends TestCase
             ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
             ->assertHeader('Cross-Origin-Opener-Policy', 'same-origin')
             ->assertHeader('Content-Security-Policy');
+        $this->assertStringContainsString('https://checkout.razorpay.com', (string) $home->headers->get('Content-Security-Policy'));
+        $this->assertStringContainsString('https://api.razorpay.com', (string) $home->headers->get('Content-Security-Policy'));
 
         // 2. Astrology & Crystals SEO Metadata & JSON-LD Schemas
         $home->assertSee('application/ld+json', false)

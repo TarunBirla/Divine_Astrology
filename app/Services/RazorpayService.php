@@ -20,7 +20,10 @@ class RazorpayService extends BaseService
         $mode = in_array($envMode, ['demo', 'live'], true) ? $envMode : 'demo';
         $keyId = $envKeyId;
         $keySecret = $envKeySecret;
-        $source = $this->isPlaceholderPair($envKeyId, $envKeySecret) ? 'placeholder' : 'env';
+        $envHasRealPair = ! $this->isPlaceholderPair($envKeyId, $envKeySecret)
+            && (str_starts_with($envKeyId, 'rzp_live_') || str_starts_with($envKeyId, 'rzp_test_'))
+            && strlen($envKeySecret) >= 12;
+        $source = $envHasRealPair ? 'env' : 'placeholder';
 
         if (Schema::hasTable('settings')) {
             $dbEnabled = Setting::getValue('razorpay_enabled', '');
@@ -30,24 +33,21 @@ class RazorpayService extends BaseService
 
             $dbKey = trim((string) Setting::getValue('razorpay_key_id', ''));
             $dbSecret = trim((string) Setting::getValue('razorpay_key_secret', ''));
-            $dbHasRealKey = $dbKey !== '' && ! $this->isPlaceholderKey($dbKey);
+            $dbHasRealKey = $dbKey !== '' && ! $this->isPlaceholderKey($dbKey) && (str_starts_with($dbKey, 'rzp_live_') || str_starts_with($dbKey, 'rzp_test_'));
+            $dbHasRealSecret = $dbSecret !== '' && ! $this->isPlaceholderSecret($dbSecret) && strlen($dbSecret) >= 12;
+            $dbHasRealPair = $dbHasRealKey && $dbHasRealSecret;
 
-            // Never let old DB placeholder keys override real .env credentials
-            if ($dbHasRealKey) {
+            // Only override .env credentials when Database holds a complete valid Key + Secret pair
+            if ($dbHasRealPair) {
                 $keyId = $dbKey;
-                if ($dbSecret !== '' && ! $this->isPlaceholderSecret($dbSecret)) {
-                    $keySecret = $dbSecret;
-                }
-                $source = 'database';
-            } elseif ($dbKey === '' && $dbSecret !== '' && ! $this->isPlaceholderSecret($dbSecret) && ! $this->isPlaceholderKey($envKeyId)) {
                 $keySecret = $dbSecret;
                 $source = 'database';
             }
 
             $dbMode = trim((string) Setting::getValue('razorpay_mode', ''));
             if (in_array($dbMode, ['demo', 'live'], true)) {
-                // If admin hasn't saved custom DB keys and .env explicitly configures live real keys, honour .env
-                if (! $dbHasRealKey && $dbMode === 'demo' && $envMode === 'live' && ! $this->isPlaceholderPair($envKeyId, $envKeySecret)) {
+                if (! $dbHasRealPair && $envHasRealPair && $envMode === 'live') {
+                    // Never allow a stale DB 'demo' flag to block real .env Razorpay credentials
                     $mode = 'live';
                 } else {
                     $mode = $dbMode;
@@ -76,6 +76,7 @@ class RazorpayService extends BaseService
             'enabled' => $enabled,
             'mode' => $mode,
             'is_demo' => $mode !== 'live' || ! $hasRealCredentials,
+            'is_test_key' => str_starts_with($keyId, 'rzp_test_') && ! $isPlaceholder,
             'is_placeholder' => $isPlaceholder,
             'source' => $source,
             'fallback_reason' => $fallbackReason,

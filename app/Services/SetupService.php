@@ -490,6 +490,35 @@ class SetupService extends BaseService
         Artisan::call('view:clear');
         Artisan::call('cache:clear');
 
+        // Re-read .env in the current process so diagnostics & DB sync reflect newly edited .env values immediately
+        if (! app()->environment('testing') && file_exists(base_path('.env'))) {
+            \Dotenv\Dotenv::createMutable(base_path())->safeLoad();
+            config(['divine' => require config_path('divine.php')]);
+        }
+
+        // If .env specifies active Razorpay keys in live mode, clear stale placeholder/demo DB lockouts
+        $envMode = trim((string) config('divine.razorpay.mode', 'demo'));
+        $envKey = trim((string) config('divine.razorpay.key_id', ''));
+        $envSecret = trim((string) config('divine.razorpay.key_secret', ''));
+        $envHasRealKeys = $envMode === 'live'
+            && (str_starts_with($envKey, 'rzp_live_') || str_starts_with($envKey, 'rzp_test_'))
+            && stripos($envKey, 'YOUR_') === false
+            && stripos($envKey, 'CrystalUrjaDemo') === false
+            && strlen($envSecret) >= 12
+            && stripos($envSecret, 'YOUR_') === false
+            && stripos($envSecret, 'demo_secret') === false;
+
+        if ($envHasRealKeys && Schema::hasTable('settings')) {
+            \App\Models\Setting::setValue('razorpay_enabled', '1', 'payment');
+            \App\Models\Setting::setValue('razorpay_mode', 'live', 'payment');
+
+            $dbKey = trim((string) \App\Models\Setting::getValue('razorpay_key_id', ''));
+            if ($dbKey !== '' && (stripos($dbKey, 'YOUR_') !== false || stripos($dbKey, 'CrystalUrjaDemo') !== false)) {
+                \App\Models\Setting::setValue('razorpay_key_id', '', 'payment');
+                \App\Models\Setting::setValue('razorpay_key_secret', '', 'payment');
+            }
+        }
+
         $rzp = app(RazorpayService::class)->getConfig();
         $dlv = app(DelhiveryService::class)->getConfig();
 
@@ -498,6 +527,7 @@ class SetupService extends BaseService
             'message' => 'Config, route, view, and application caches cleared successfully.',
             'razorpay_mode' => $rzp['mode'],
             'razorpay_is_demo' => $rzp['is_demo'],
+            'razorpay_is_test_key' => (bool) ($rzp['is_test_key'] ?? false),
             'razorpay_is_placeholder' => $rzp['is_placeholder'],
             'razorpay_source' => $rzp['source'],
             'razorpay_fallback_reason' => $rzp['fallback_reason'],

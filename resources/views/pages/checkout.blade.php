@@ -166,7 +166,15 @@
                 <div class="rounded-2xl border border-ivory-deep bg-white p-5 sm:p-6 shadow-card space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h2 class="font-serif text-xl font-semibold text-celestial">Payment Method</h2>
-                        <span class="text-[11px] text-ink-muted" x-text="razorpayIsDemo ? 'Razorpay Demo / Test Mode Ready' : 'Secured by Razorpay'"></span>
+                        <span class="text-[11px] text-ink-muted">
+                            @if (! empty($razorpay['is_demo']))
+                                Razorpay Demo Simulator Ready
+                            @elseif (! empty($razorpay['is_test_key']))
+                                Razorpay Test Gateway Active
+                            @else
+                                Secured by Razorpay
+                            @endif
+                        </span>
                     </div>
 
                     <label class="flex items-start justify-between gap-3 rounded-xl border-2 border-celestial bg-lavender-band/60 p-3.5 cursor-pointer transition">
@@ -177,8 +185,8 @@
                                 <span class="text-ink-muted">Pay instantly with GPay, PhonePe, Paytm, Visa/Mastercard, or NetBanking.</span>
                             </div>
                         </div>
-                        <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider {{ !empty($razorpay['is_demo']) ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-emerald-100 text-emerald-800 border border-emerald-200' }}">
-                            {{ !empty($razorpay['is_demo']) ? 'Demo Mode' : 'Live Razorpay' }}
+                        <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider {{ !empty($razorpay['is_demo']) ? 'bg-amber-100 text-amber-800 border border-amber-200' : (!empty($razorpay['is_test_key']) ? 'bg-[#F3EBF7] text-[#4A2852] border border-[#C8A46B]/60' : 'bg-emerald-100 text-emerald-800 border border-emerald-200') }}">
+                            {{ !empty($razorpay['is_demo']) ? 'Demo Mode' : (!empty($razorpay['is_test_key']) ? 'Razorpay Test' : 'Live Razorpay') }}
                         </span>
                     </label>
                 </div>
@@ -432,29 +440,38 @@
 
                     const payload = this.collectFormObject(formEl);
                     const self = this;
-                    const rzp = new window.Razorpay({
-                        key: orderData.key_id,
-                        amount: orderData.amount,
-                        currency: orderData.currency || 'INR',
-                        name: 'Crystal ऊर्जा',
-                        description: 'Crystal & Sacred Wellness Order',
-                        order_id: orderData.order_id,
-                        prefill: {
-                            name: payload.customer_name || '',
-                            email: payload.customer_email || '',
-                            contact: payload.customer_phone || '',
-                        },
-                        theme: { color: '#5B3A62' },
-                        modal: {
-                            ondismiss: () => {
-                                self.submitting = false;
+                    try {
+                        const rzp = new window.Razorpay({
+                            key: orderData.key_id,
+                            amount: orderData.amount,
+                            currency: orderData.currency || 'INR',
+                            name: 'Crystal ऊर्जा',
+                            description: 'Crystal & Sacred Wellness Order',
+                            order_id: orderData.order_id,
+                            prefill: {
+                                name: payload.customer_name || '',
+                                email: payload.customer_email || '',
+                                contact: payload.customer_phone || '',
                             },
-                        },
-                        handler: async (response) => {
-                            await self.verifyRazorpaySignature(response);
-                        },
-                    });
-                    rzp.open();
+                            theme: { color: '#5B3A62' },
+                            modal: {
+                                ondismiss: () => {
+                                    self.submitting = false;
+                                },
+                            },
+                            handler: async (response) => {
+                                await self.verifyRazorpaySignature(response);
+                            },
+                        });
+                        rzp.on('payment.failed', (resp) => {
+                            self.stockAlert = resp?.error?.description || 'Razorpay payment failed or was cancelled.';
+                            self.submitting = false;
+                        });
+                        rzp.open();
+                    } catch (sdkErr) {
+                        this.stockAlert = sdkErr?.message || 'Unable to launch Razorpay checkout popup.';
+                        this.submitting = false;
+                    }
                 },
                 async verifyRazorpaySignature(rzpResponse) {
                     const formObj = this.collectFormObject(this.pendingFormEl);
