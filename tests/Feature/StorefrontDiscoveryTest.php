@@ -93,7 +93,7 @@ class StorefrontDiscoveryTest extends TestCase
             'is_active' => true,
         ]);
         $otherCategory = \App\Models\Category::where('slug', '!=', 'child-crystals')->firstOrFail();
-        $inCategoryProduct = Product::create([
+        $inCategoryProduct = \App\Models\Product::create([
             'category_id' => $childCategory->id,
             'name' => 'Sodalite Child Bracelet',
             'slug' => 'sodalite-child-bracelet',
@@ -102,7 +102,7 @@ class StorefrontDiscoveryTest extends TestCase
             'stock_quantity' => 10,
             'is_active' => true,
         ]);
-        $meaningOnlyProduct = Product::create([
+        $meaningOnlyProduct = \App\Models\Product::create([
             'category_id' => $otherCategory->id,
             'name' => 'Sodalite Tumble Other Category',
             'slug' => 'sodalite-tumble-other-category',
