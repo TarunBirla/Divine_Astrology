@@ -78,7 +78,7 @@ class CmsAndSeoTest extends TestCase
             ->assertSee('40 Min Astrology')
             ->assertSee('10 Min Crystal')
             ->assertDontSee('Book Consultation (50 Min)')
-            ->assertSee('Step 1 of 2 &bull; Date &amp; Slot', false)
+            ->assertDontSee('Step 1 of 2 &bull; Date &amp; Slot', false)
             ->assertDontSee('Find Right Crystal')
             ->assertSee('manifest.webmanifest');
 

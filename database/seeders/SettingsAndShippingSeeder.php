@@ -31,10 +31,10 @@ class SettingsAndShippingSeeder extends Seeder
 
         $shippingMethods = [
             [
-                'name' => 'Standard Spiritual Delivery',
+                'name' => 'Standard Prepaid Shipping',
                 'code' => 'standard',
-                'description' => 'Tracked surface & air courier across India (4–7 business days). Free above ₹1,499.',
-                'cost' => 99.00,
+                'description' => 'Domestic prepaid shipping across India — FREE for orders ₹1,499 and above; flat ₹70 below ₹1,499.',
+                'cost' => 70.00,
                 'free_above_amount' => 1499.00,
                 'estimated_days' => '4–7 business days',
                 'is_active' => true,
@@ -47,7 +47,7 @@ class SettingsAndShippingSeeder extends Seeder
                 'cost' => 199.00,
                 'free_above_amount' => null,
                 'estimated_days' => '2–3 business days',
-                'is_active' => true,
+                'is_active' => false,
                 'sort_order' => 2,
             ],
         ];

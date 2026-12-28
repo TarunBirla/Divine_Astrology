@@ -146,13 +146,9 @@ function divineAssistant(config) {
         openBookingFlow() {
             this.bookingError = '';
             this.form.practice = 'Personal Consultation';
-            this.bookingCardStep = 'schedule';
-            if (!this.form.preferred_date) {
-                this.form.preferred_date = config.minDate || '';
-            }
-            this.fetchDateSlots();
+            this.bookingCardStep = 'details';
             this.pushUser('Book Consultation');
-            this.pushBot('Select your preferred date and available slot (40-min ₹1,100 or 10-min Crystal ₹250):', {
+            this.pushBot('Share your contact details and session preference (40-min ₹1,100 or 10-min Crystal ₹250):', {
                 showBookingWidget: true,
             });
         },
@@ -160,8 +156,7 @@ function divineAssistant(config) {
         selectBookingPractice(practiceKey) {
             this.form.practice = practiceKey;
             this.bookingError = '';
-            this.bookingCardStep = 'schedule';
-            this.fetchDateSlots();
+            this.bookingCardStep = 'details';
             this.scrollToBottom();
         },
 
@@ -327,11 +322,10 @@ function divineAssistant(config) {
                 return;
             }
 
-            this.pushBot('Select your preferred date and available consultation slot below:', {
+            this.pushBot('Choose your session plan and share your contact details below:', {
                 showBookingWidget: true,
             });
-            this.bookingCardStep = 'schedule';
-            this.fetchDateSlots();
+            this.bookingCardStep = 'details';
         },
 
         async submitBookingForm() {
@@ -339,11 +333,6 @@ function divineAssistant(config) {
 
             if (!this.form.practice) {
                 this.form.practice = 'Personal Consultation';
-            }
-            if (!this.form.preferred_date) {
-                this.bookingError = 'Please select your preferred date.';
-                this.bookingCardStep = 'schedule';
-                return;
             }
             if (!this.form.name || this.form.name.trim().length < 2) {
                 this.bookingError = 'Please enter your Full Name.';

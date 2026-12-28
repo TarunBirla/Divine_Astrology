@@ -35,12 +35,14 @@
                     <td style="padding:10px 14px;border-bottom:1px solid #E6DCEB;color:#6E5A75;font-size:12px;">Session Type</td>
                     <td style="padding:10px 14px;border-bottom:1px solid #E6DCEB;font-weight:600;">{{ $booking->resolved_practice ?? 'Personal Consultation' }}</td>
                 </tr>
+                @if ($booking->resolved_date)
+                    <tr>
+                        <td style="padding:10px 14px;border-bottom:1px solid #E6DCEB;color:#6E5A75;font-size:12px;">Date</td>
+                        <td style="padding:10px 14px;border-bottom:1px solid #E6DCEB;font-weight:600;">{{ $booking->resolved_date }}</td>
+                    </tr>
+                @endif
                 <tr>
-                    <td style="padding:10px 14px;border-bottom:1px solid #E6DCEB;color:#6E5A75;font-size:12px;">Date</td>
-                    <td style="padding:10px 14px;border-bottom:1px solid #E6DCEB;font-weight:600;">{{ $booking->resolved_date ?? 'Flexible' }}</td>
-                </tr>
-                <tr>
-                    <td style="padding:10px 14px;border-bottom:1px solid #E6DCEB;color:#6E5A75;font-size:12px;">Slot &amp; Duration</td>
+                    <td style="padding:10px 14px;border-bottom:1px solid #E6DCEB;color:#6E5A75;font-size:12px;">Session Duration</td>
                     <td style="padding:10px 14px;border-bottom:1px solid #E6DCEB;font-weight:600;">
                         {{ $booking->resolved_time ?: ($slot ? ($slot->time_range . ' (' . $slot->duration_minutes . ' min)') : ((((float) ($booking->consultation_price ?? 1100) <= 250) ? '10' : '40') . ' min session')) }}
                     </td>

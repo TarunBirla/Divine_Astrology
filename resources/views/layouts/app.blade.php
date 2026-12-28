@@ -55,7 +55,7 @@
     <script src="{{ asset('js/lucide.min.js') }}" defer></script>
     <script src="{{ asset('js/app.js') }}" defer></script>
     <script src="{{ asset('js/pwa.js') }}?v=1" defer></script>
-    <script src="{{ asset('js/chatbot.js') }}?v=2" defer></script>
+    <script src="{{ asset('js/chatbot.js') }}?v=3" defer></script>
     <script src="{{ asset('js/animations.js') }}?v=3" defer></script>
     <script src="{{ asset('js/alpine.min.js') }}" defer></script>
     @stack('styles')

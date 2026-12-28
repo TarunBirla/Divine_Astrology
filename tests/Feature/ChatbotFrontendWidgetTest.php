@@ -28,7 +28,8 @@ class ChatbotFrontendWidgetTest extends TestCase
             ->assertSee('40 Min Astrology')
             ->assertSee('10 Min Crystal')
             ->assertDontSee('Book Consultation (50 Min)')
-            ->assertSee('Step 1 of 2 &bull; Date &amp; Slot', false);
+            ->assertDontSee('Step 1 of 2 &bull; Date &amp; Slot', false)
+            ->assertDontSee('UPI / Transaction Ref (Optional)');
     }
 
     public function test_widget_interactive_quick_actions_add_to_bag_history_and_clear(): void

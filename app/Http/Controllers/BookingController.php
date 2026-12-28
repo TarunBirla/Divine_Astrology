@@ -134,7 +134,7 @@ class BookingController extends Controller
         $validated = $request->validate([
             'consultation_plan' => ['nullable', 'string', 'in:personal_40,crystal_10'],
             'practice' => ['nullable', 'string', 'in:' . implode(',', $practiceNames)],
-            'preferred_date' => ['required', 'date', 'after_or_equal:today'],
+            'preferred_date' => ['nullable', 'date', 'after_or_equal:today'],
             'slot_id' => ['nullable', 'integer', 'exists:consultation_slots,id'],
             'preferred_time' => ['nullable', 'string', 'max:60'],
             'payment_reference' => ['nullable', 'string', 'max:150'],
@@ -150,7 +150,7 @@ class BookingController extends Controller
         $this->dispatchBookingEmails($booking, $slot);
 
         return redirect()->route('booking.create')
-            ->with('success', 'Your consultation slot is booked! Confirmation email has been sent to you and our team.');
+            ->with('success', 'Your consultation request is confirmed! Confirmation email has been sent to you and our team.');
     }
 
     public function storeFromAssistant(Request $request): JsonResponse
@@ -160,7 +160,7 @@ class BookingController extends Controller
         $validated = $request->validate([
             'consultation_plan' => ['nullable', 'string', 'in:personal_40,crystal_10'],
             'practice' => ['nullable', 'string', 'in:' . implode(',', $practiceNames)],
-            'preferred_date' => ['required', 'date', 'after_or_equal:today'],
+            'preferred_date' => ['nullable', 'date', 'after_or_equal:today'],
             'slot_id' => ['nullable', 'integer', 'exists:consultation_slots,id'],
             'preferred_time' => ['nullable', 'string', 'max:60'],
             'payment_reference' => ['nullable', 'string', 'max:150'],
@@ -176,7 +176,7 @@ class BookingController extends Controller
 
         return response()->json([
             'ok' => true,
-            'message' => 'Your consultation slot has been confirmed! Email confirmation has been sent to you and our team.',
+            'message' => 'Your consultation booking has been confirmed! Email confirmation has been sent to you and our team.',
             'booking' => [
                 'id' => $booking->id,
                 'practice' => $booking->practice,
@@ -220,45 +220,37 @@ class BookingController extends Controller
 
         return DB::transaction(function () use ($validated, $practice, $source, $isCrystalPlan) {
             $slot = null;
-            $preferredDate = $validated['preferred_date'];
-            $preferredTime = $validated['preferred_time'] ?? 'Flexible';
+            $preferredDate = ! empty($validated['preferred_date']) ? $validated['preferred_date'] : null;
             $duration = $isCrystalPlan
                 ? (int) config('divine.crystal_consultation_duration', 10)
                 : (int) config('divine.consultation_duration', 40);
             $fee = $isCrystalPlan
                 ? (float) config('divine.crystal_consultation_price', 250)
                 : (float) config('divine.consultation_price', 1100);
+            $preferredTime = ! empty($validated['preferred_time'])
+                ? $validated['preferred_time']
+                : ($duration . ' min consultation');
 
-            if (Schema::hasTable('consultation_slots')) {
-                $dateHasAdminSlots = ConsultationSlot::active()
-                    ->whereDate('slot_date', $preferredDate)
-                    ->exists();
+            if (Schema::hasTable('consultation_slots') && ! empty($validated['slot_id'])) {
+                $slot = ConsultationSlot::where('id', (int) $validated['slot_id'])
+                    ->lockForUpdate()
+                    ->firstOrFail();
 
-                if (! empty($validated['slot_id'])) {
-                    $slot = ConsultationSlot::where('id', (int) $validated['slot_id'])
-                        ->lockForUpdate()
-                        ->firstOrFail();
-
-                    if ($slot->is_booked || ! $slot->is_active) {
-                        throw ValidationException::withMessages([
-                            'slot_id' => 'This time slot is already booked. Please select another available slot.',
-                        ]);
-                    }
-
-                    $preferredDate = $slot->slot_date->format('Y-m-d');
-                    if ($isCrystalPlan) {
-                        $duration = (int) config('divine.crystal_consultation_duration', 10);
-                        $fee = (float) config('divine.crystal_consultation_price', 250);
-                        $preferredTime = $slot->start_time . " ({$duration} min)";
-                    } else {
-                        $duration = (int) $slot->duration_minutes;
-                        $fee = (float) $slot->price;
-                        $preferredTime = $slot->time_range . " ({$duration} min)";
-                    }
-                } elseif ($dateHasAdminSlots) {
+                if ($slot->is_booked || ! $slot->is_active) {
                     throw ValidationException::withMessages([
-                        'slot_id' => 'Please select an available time slot for the chosen date.',
+                        'slot_id' => 'This time slot is already booked. Please select another available slot.',
                     ]);
+                }
+
+                $preferredDate = $slot->slot_date->format('Y-m-d');
+                if ($isCrystalPlan) {
+                    $duration = (int) config('divine.crystal_consultation_duration', 10);
+                    $fee = (float) config('divine.crystal_consultation_price', 250);
+                    $preferredTime = $slot->start_time . " ({$duration} min)";
+                } else {
+                    $duration = (int) $slot->duration_minutes;
+                    $fee = (float) $slot->price;
+                    $preferredTime = $slot->time_range . " ({$duration} min)";
                 }
             }
 
@@ -266,8 +258,8 @@ class BookingController extends Controller
                 "Source: {$source}",
                 "Practice: {$practice}",
                 "Mode: Online Consultation ({$duration} Min)",
-                "Preferred Date: {$preferredDate}",
-                "Slot / Time (IST): {$preferredTime}",
+                $preferredDate ? "Preferred Date: {$preferredDate}" : null,
+                ! empty($validated['preferred_time']) ? "Slot / Time (IST): {$preferredTime}" : null,
                 'Fee: ₹' . number_format($fee, 2),
                 ! empty($validated['payment_reference']) ? "Payment Ref / UTR: {$validated['payment_reference']}" : null,
                 ! empty($validated['message']) ? "\nClient Notes:\n{$validated['message']}" : null,

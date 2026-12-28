@@ -173,7 +173,8 @@ class PhaseNineEnhancementsTest extends TestCase
             ->assertSee('Crystal ऊर्जा')
             ->assertSee('newlogo.png')
             ->assertSee('logo-icon.png')
-            ->assertSee('Step 1 of 2 &bull; Date &amp; Slot', false)
+            ->assertDontSee('Step 1 of 2 &bull; Date &amp; Slot', false)
+            ->assertDontSee('UPI / Transaction Ref (Optional)')
             ->assertDontSee('Find Right Crystal')
             ->assertSee('Vippul Vasudeva')
             ->assertSee('Founder &amp; Crystal Wellness Specialist', false)
@@ -209,44 +210,28 @@ class PhaseNineEnhancementsTest extends TestCase
             'password_confirmation' => 'Password@123',
         ])->assertRedirect('/my-account');
 
-        // 3. Date-wise Consultation Slot booking locks slot & mails both Customer and Admin
-        $slotDate = now()->addDays(5)->format('Y-m-d');
-        $slot = \App\Models\ConsultationSlot::create([
-            'slot_date' => $slotDate,
-            'start_time' => '11:00 AM',
-            'duration_minutes' => 40,
-            'price' => 1100.00,
-            'is_booked' => false,
-            'is_active' => true,
-        ]);
-
-        $this->getJson('/consultation-slots?date=' . $slotDate)
+        // 3. Consultation Booking works cleanly without Date, Slot, or Manual UPI section
+        $this->get('/book')
             ->assertStatus(200)
-            ->assertJsonPath('slots.0.id', $slot->id)
-            ->assertJsonPath('slots.0.is_booked', false);
+            ->assertDontSee('Preferred Date')
+            ->assertDontSee('Available Time Slots (IST)')
+            ->assertDontSee('Manual UPI / Bank Payment')
+            ->assertDontSee('UPI / Transaction Reference (Optional)');
 
         $this->post('/book', [
-            'preferred_date' => $slotDate,
-            'slot_id' => $slot->id,
+            'consultation_plan' => 'personal_40',
             'name' => 'Ananya Mehta',
             'email' => 'ananya@example.com',
             'phone' => '9811122233',
-            'payment_reference' => 'UTRSLOT1100',
             'consent' => '1',
         ])->assertRedirect('/book');
 
-        $this->assertTrue($slot->fresh()->is_booked);
+        $this->assertDatabaseHas('enquiries', [
+            'type' => 'booking',
+            'email' => 'ananya@example.com',
+            'consultation_price' => 1100.00,
+        ]);
         \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\BookingNotificationMail::class, 2);
-
-        // Second attempt to book same slot fails validation
-        $this->post('/book', [
-            'preferred_date' => $slotDate,
-            'slot_id' => $slot->id,
-            'name' => 'Second Client',
-            'email' => 'second@example.com',
-            'phone' => '9811122244',
-            'consent' => '1',
-        ])->assertSessionHasErrors('slot_id');
 
         // 4. Footer Newsletter shows in Admin /admin/subscribers
         $this->post('/newsletter/subscribe', ['email' => 'circle@example.com'])->assertRedirect();

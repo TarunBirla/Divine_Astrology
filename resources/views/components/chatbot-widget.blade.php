@@ -134,13 +134,8 @@
                                     <span class="text-[10px] font-semibold text-[#A68249]" x-text="(form.consultation_plan === 'crystal_10' ? '10 Min' : '40 Min') + ' • ₹' + (form.consultation_plan === 'crystal_10' ? '250' : '1,100')"></span>
                                 </div>
 
-                                {{-- Step 1: Plan, Date & Time Slot --}}
-                                <div x-show="bookingCardStep === 'schedule'" class="space-y-3">
-                                    <div class="flex items-center justify-between">
-                                        <p class="text-[11px] font-semibold uppercase tracking-wider text-[#A68249]">Step 1 of 2 &bull; Date &amp; Slot</p>
-                                        <span class="text-[11px] font-semibold text-[#5B3A62]" x-text="(form.consultation_plan === 'crystal_10' ? '10 Min' : '40 Min') + ' • ₹' + (form.consultation_plan === 'crystal_10' ? '250' : '1,100')"></span>
-                                    </div>
-
+                                {{-- Single-Step Consultation Plan & Contact Details --}}
+                                <div x-show="bookingCardStep !== 'done'" class="space-y-2.5">
                                     <div class="grid grid-cols-2 gap-1.5">
                                         <button
                                             type="button"
@@ -162,75 +157,10 @@
                                         </button>
                                     </div>
 
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-ink-muted mb-1">Preferred Date *</label>
-                                        <input type="date" x-model="form.preferred_date" @change="fetchDateSlots()" min="{{ now()->format('Y-m-d') }}" class="input-luxury !py-2 !text-xs w-full">
-                                    </div>
-
-                                    <div>
-                                        <div class="flex items-center justify-between mb-1.5">
-                                            <label class="block text-[11px] font-semibold text-ink-muted" x-text="'Available Slots (' + (form.consultation_plan === 'crystal_10' ? '10 Min • ₹250' : '40 Min • ₹1,100') + ')'"></label>
-                                            <span x-show="loadingDateSlots" class="text-[10px] text-[#A68249]">Loading...</span>
-                                        </div>
-
-                                        <template x-if="dateSlots.length > 0">
-                                            <div class="grid grid-cols-2 gap-1.5">
-                                                <template x-for="slot in dateSlots" :key="slot.id">
-                                                    <button
-                                                        type="button"
-                                                        :disabled="slot.is_booked"
-                                                        @click="selectDateSlot(slot)"
-                                                        :class="slot.is_booked
-                                                            ? 'ai-slot-pill !bg-red-50 !text-red-400 !border-red-200 cursor-not-allowed opacity-75'
-                                                            : (form.slot_id === slot.id ? 'ai-slot-pill is-selected' : 'ai-slot-pill')"
-                                                        class="flex items-center justify-between gap-1 text-left"
-                                                    >
-                                                        <span x-text="slot.start_time"></span>
-                                                        <span class="text-[10px]" x-text="slot.is_booked ? 'Booked' : ('₹' + Number(form.consultation_plan === 'crystal_10' ? 250 : slot.price).toLocaleString('en-IN'))"></span>
-                                                    </button>
-                                                </template>
-                                            </div>
-                                        </template>
-
-                                        <template x-if="!loadingDateSlots && dateSlots.length === 0">
-                                            <div class="grid grid-cols-2 gap-1.5">
-                                                <template x-for="slot in timeSlots" :key="slot">
-                                                    <button
-                                                        type="button"
-                                                        @click="form.slot_id = null; form.preferred_time = slot"
-                                                        :class="form.preferred_time === slot ? 'ai-slot-pill is-selected' : 'ai-slot-pill'"
-                                                        x-text="slot"
-                                                    ></button>
-                                                </template>
-                                            </div>
-                                        </template>
-                                    </div>
-
-                                    <template x-if="bookingError">
-                                        <p class="text-[11px] text-red-600 font-medium" x-text="bookingError"></p>
-                                    </template>
-
-                                    <button type="button" @click="goToDetailsStep()" class="btn-primary w-full justify-center !py-2 text-xs">
-                                        Next: Your Details &rarr;
-                                    </button>
-                                </div>
-
-                                {{-- Step 2: Contact Details & Confirm --}}
-                                <div x-show="bookingCardStep === 'details'" class="space-y-2.5">
-                                    <div class="flex items-center justify-between">
-                                        <p class="text-[11px] font-semibold uppercase tracking-wider text-[#A68249]">Step 2 of 2 &bull; Contact Info</p>
-                                        <button type="button" @click="bookingCardStep = 'schedule'" class="text-[11px] text-[#5B3A62] underline">&larr; Change Date/Slot</button>
-                                    </div>
-
-                                    <div class="rounded-lg bg-lavender-band/70 px-3 py-2 text-[11px] text-[#5B3A62] font-medium">
-                                        <span x-text="form.preferred_date"></span> &bull; <span x-text="form.preferred_time"></span> &bull; ₹<span x-text="form.consultation_plan === 'crystal_10' ? '250' : '1,100'"></span>
-                                    </div>
-
                                     <input type="text" x-model="form.name" placeholder="Full Name *" class="input-luxury !py-1.5 !text-xs w-full">
                                     <input type="text" x-model="form.phone" placeholder="Mobile / WhatsApp Number *" class="input-luxury !py-1.5 !text-xs w-full">
                                     <input type="email" x-model="form.email" placeholder="Email Address *" class="input-luxury !py-1.5 !text-xs w-full">
-                                    <input type="text" x-model="form.payment_reference" placeholder="UPI / Transaction Ref (Optional)" class="input-luxury !py-1.5 !text-xs w-full">
-                                    <textarea x-model="form.message" rows="2" placeholder="Birth details or question..." class="input-luxury !py-1.5 !text-xs w-full"></textarea>
+                                    <textarea x-model="form.message" rows="2" placeholder="Birth details or question (optional)..." class="input-luxury !py-1.5 !text-xs w-full"></textarea>
 
                                     <template x-if="bookingError">
                                         <p class="text-[11px] text-red-600 font-medium" x-text="bookingError"></p>
@@ -242,22 +172,21 @@
                                         :disabled="bookingSubmitting"
                                         class="btn-primary w-full justify-center !py-2 text-xs"
                                     >
-                                        <span x-text="bookingSubmitting ? 'Booking Slot...' : ('Confirm & Book Consultation (₹' + (form.consultation_plan === 'crystal_10' ? '250' : '1,100') + ') ✓')"></span>
+                                        <span x-text="bookingSubmitting ? 'Submitting...' : ('Confirm & Book Consultation (₹' + (form.consultation_plan === 'crystal_10' ? '250' : '1,100') + ') ✓')"></span>
                                     </button>
                                 </div>
 
-                                {{-- Step 3: Confirmed Summary --}}
+                                {{-- Confirmed Summary --}}
                                 <div x-show="bookingCardStep === 'done' && lastBooking" class="space-y-2.5 rounded-xl bg-emerald-100/70 border border-emerald-200 p-3 text-xs">
-                                    <p class="font-semibold text-emerald-800 text-sm">Consultation Slot Confirmed!</p>
+                                    <p class="font-semibold text-emerald-800 text-sm">Consultation Confirmed!</p>
                                     <p class="text-ink">Thank you, <strong x-text="lastBooking?.name"></strong>. Confirmation emails have been sent.</p>
                                     <div class="rounded-lg bg-white p-2 text-[11px] space-y-1 text-ink-muted border border-emerald-200">
-                                        <div><strong>Date:</strong> <span x-text="lastBooking?.preferred_date"></span></div>
-                                        <div><strong>Slot:</strong> <span x-text="lastBooking?.preferred_time"></span></div>
+                                        <div><strong>Plan:</strong> <span x-text="lastBooking?.practice"></span> (<span x-text="lastBooking?.preferred_time"></span>)</div>
                                         <div><strong>Fee:</strong> ₹<span x-text="Number(lastBooking?.price || 1100).toLocaleString('en-IN')"></span></div>
                                     </div>
                                     <div class="flex flex-wrap gap-2">
                                         <a href="{{ $waHref }}" target="_blank" rel="noopener" class="btn-primary !py-1.5 !px-3 text-[11px]">Chat on WhatsApp</a>
-                                        <button type="button" @click="bookingCardStep = 'schedule'; fetchDateSlots()" class="btn-secondary !py-1.5 !px-3 text-[11px]">Book Another</button>
+                                        <button type="button" @click="bookingCardStep = 'form'" class="btn-secondary !py-1.5 !px-3 text-[11px]">Book Another</button>
                                     </div>
                                 </div>
                             </div>

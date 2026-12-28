@@ -17,6 +17,7 @@ use App\Models\Product;
 use App\Models\ProductAttribute;
 use App\Models\ProductImage;
 use App\Models\ProductVariant;
+use App\Models\ShippingMethod;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -45,6 +46,7 @@ class CuratedCatalogResetSeeder extends Seeder
             $seededProducts = $this->seedCuratedProducts($categories, $meanings, $crystals, $giftingCategories);
             $this->seedHeaderNavigation($categories, $meanings, $crystals, $giftingCategories);
             $this->seedThemeBanners();
+            $this->syncShippingRates();
             $this->syncChatbotMappings($seededProducts);
             $this->ensureConsultationSlots();
             $this->ensureCertificates();
@@ -117,18 +119,12 @@ class CuratedCatalogResetSeeder extends Seeder
     private function seedCategories(): array
     {
         $defs = [
-            // Product Types (1-4)
-            ['name' => 'Crystals Bracelets', 'slug' => 'crystals-bracelets', 'description' => 'Handcrafted natural crystal stretch bracelets for everyday healing & energy alignment.', 'image' => 'images/products/bracelets/amethyst.jpg', 'sort_order' => 1, 'is_featured' => true],
-            ['name' => 'Crystal Trees', 'slug' => 'crystal-trees', 'description' => 'Hand-wired natural gemstone trees for prosperity, space harmony, and positivity.', 'image' => 'images/products/trees/chakra-tree.jpg', 'sort_order' => 2, 'is_featured' => true],
-            ['name' => 'Rudraksh / Rudraksh Bracelets', 'slug' => 'rudraksh-bracelets', 'description' => 'Authentic natural Nepalese Rudraksha beads and sacred Rudraksha bracelets.', 'image' => 'images/products/bracelets/7-mukhi.jpg', 'sort_order' => 3, 'is_featured' => true],
-            ['name' => 'Crystal Stones', 'slug' => 'crystal-stones', 'description' => 'Polished natural crystal tumbles & energy stones available in 50gm and 100gm packs.', 'image' => 'images/products/stones/rose-quartz.jpg', 'sort_order' => 4, 'is_featured' => true],
-            // By Category (Wellness & Intentions 5-10)
-            ['name' => 'Health and Wellness Crystals', 'slug' => 'health-and-wellness-crystals', 'description' => 'Natural crystals supporting vitality, emotional balance, and everyday wellbeing.', 'image' => 'images/products/bracelets/blood-stone.jpg', 'sort_order' => 5, 'is_featured' => true],
-            ['name' => 'Child Crystals', 'slug' => 'child-crystals', 'description' => 'Gentle high-clarity stones for focus, joyful study, calm sleep, and tender protection.', 'image' => 'images/products/bracelets/multi-fluorite.jpg', 'sort_order' => 6, 'is_featured' => true],
-            ['name' => 'Career Growth Crystals', 'slug' => 'career-growth-crystals', 'description' => 'Grounding & confidence stones aligned for leadership, momentum, and opportunity.', 'image' => 'images/products/bracelets/tiger-eye.jpg', 'sort_order' => 7, 'is_featured' => true],
-            ['name' => 'Financial Growth Crystals', 'slug' => 'financial-growth-crystals', 'description' => 'Abundance crystals prized for wealth attraction, wise action, and prosperity.', 'image' => 'images/products/bracelets/pyrite.jpg', 'sort_order' => 8, 'is_featured' => true],
-            ['name' => 'Protection Crystals', 'slug' => 'protection-crystals', 'description' => 'Shielding auric stones to ground negativity and guard your personal space.', 'image' => 'images/products/bracelets/black-tourmaline.jpg', 'sort_order' => 9, 'is_featured' => true],
-            ['name' => 'Love and Harmony Crystals', 'slug' => 'love-and-harmony-crystals', 'description' => 'Heart-centered crystals inviting compassion, calm communication, and peaceful bonds.', 'image' => 'images/products/bracelets/rose-quartz.jpg', 'sort_order' => 10, 'is_featured' => true],
+            ['name' => 'Health and Wellness Crystals', 'slug' => 'health-and-wellness-crystals', 'description' => 'Natural crystals supporting vitality, emotional balance, and everyday wellbeing.', 'image' => 'images/products/bracelets/blood-stone.jpg', 'sort_order' => 1, 'is_featured' => true],
+            ['name' => 'Child Crystals', 'slug' => 'child-crystals', 'description' => 'Gentle high-clarity stones for focus, joyful study, calm sleep, and tender protection.', 'image' => 'images/products/bracelets/multi-fluorite.jpg', 'sort_order' => 2, 'is_featured' => true],
+            ['name' => 'Career Growth Crystals', 'slug' => 'career-growth-crystals', 'description' => 'Grounding & confidence stones aligned for leadership, momentum, and opportunity.', 'image' => 'images/products/bracelets/tiger-eye.jpg', 'sort_order' => 3, 'is_featured' => true],
+            ['name' => 'Financial Growth Crystals', 'slug' => 'financial-growth-crystals', 'description' => 'Abundance crystals prized for wealth attraction, wise action, and prosperity.', 'image' => 'images/products/bracelets/pyrite.jpg', 'sort_order' => 4, 'is_featured' => true],
+            ['name' => 'Protection Crystals', 'slug' => 'protection-crystals', 'description' => 'Shielding auric stones to ground negativity and guard your personal space.', 'image' => 'images/products/bracelets/black-tourmaline.jpg', 'sort_order' => 5, 'is_featured' => true],
+            ['name' => 'Love and Harmony Crystals', 'slug' => 'love-and-harmony-crystals', 'description' => 'Heart-centered crystals inviting compassion, calm communication, and peaceful bonds.', 'image' => 'images/products/bracelets/rose-quartz.jpg', 'sort_order' => 6, 'is_featured' => true],
         ];
 
         $map = [];
@@ -191,6 +187,9 @@ class CuratedCatalogResetSeeder extends Seeder
             ['Howlite', 'howlite', 'Porcelain White', 'Crown', 'Air', 'Canada'],
             ['Moss Agate', 'moss-agate', 'Botanical Green', 'Heart', 'Earth', 'India'],
             ['Selenite', 'selenite', 'Pearlescent White', 'Crown', 'Air / Ether', 'Morocco'],
+            ['Feroza (Turquoise)', 'feroza', 'Sky Turquoise', 'Throat & Heart', 'Air / Water', 'Iran & Tibet'],
+            ['Sulemani Hakik', 'sulemani-hakik', 'Banded Onyx', 'Root', 'Earth', 'India'],
+            ['7 Chakra Blend', '7-chakra', 'Seven Chakra Colors', 'All 7 Chakras', 'All Elements', 'India & Brazil'],
         ];
 
         $map = [];
@@ -236,10 +235,11 @@ class CuratedCatalogResetSeeder extends Seeder
 
     private function seedCuratedProducts(array $categories, array $meanings, array $crystals, array $giftingCategories): array
     {
-        $braceletCat = $categories['crystals-bracelets'];
-        $treeCat = $categories['crystal-trees'];
-        $rudrakshaCat = $categories['rudraksh-bracelets'];
-        $stonesCat = $categories['crystal-stones'];
+        $resolveCategoryId = function (array $meaningSlugs) use ($categories): int {
+            $primary = $meaningSlugs[0] ?? 'health-and-wellness-crystals';
+
+            return ($categories[$primary] ?? reset($categories))->id;
+        };
 
         $allGiftingIds = collect($giftingCategories)->pluck('id')->all();
         $seeded = [];
@@ -286,7 +286,7 @@ class CuratedCatalogResetSeeder extends Seeder
         foreach ($bracelets as $idx => $item) {
             $sku = 'CU-BRC-' . strtoupper(str_replace('-', '', Str::limit($item['slug'], 10, ''))) . '-' . str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
             $product = Product::create([
-                'category_id' => $braceletCat->id,
+                'category_id' => $resolveCategoryId($item['meanings']),
                 'name' => $item['name'],
                 'slug' => $item['slug'],
                 'sku' => $sku,
@@ -325,26 +325,47 @@ class CuratedCatalogResetSeeder extends Seeder
             $seeded[] = $product;
         }
 
-        // 2. Crystal Trees (4)
+        // 2. All 25 Handcrafted Crystal Trees (Uniform Rate: ₹1,399)
         $trees = [
-            ['name' => '7 Chakra Crystal Tree', 'slug' => '7-chakra-crystal-tree', 'price' => 1499, 'img' => 'images/products/trees/chakra-tree.jpg', 'color' => 'Multicolor', 'meanings' => ['health-and-wellness-crystals', 'love-and-harmony-crystals'], 'crystals' => ['amethyst', 'rose-quartz', 'citrine']],
-            ['name' => 'Rose Quartz Love Crystal Tree', 'slug' => 'rose-quartz-crystal-tree', 'price' => 1399, 'img' => 'images/products/trees/rose-quartz-tree.jpg', 'color' => 'Pink', 'meanings' => ['love-and-harmony-crystals', 'child-crystals'], 'crystals' => ['rose-quartz']],
-            ['name' => 'Pyrite & Citrine Abundance Crystal Tree', 'slug' => 'pyrite-citrine-crystal-tree', 'price' => 1599, 'img' => 'images/products/trees/citrine-pyrite-tree.jpg', 'color' => 'Yellow', 'meanings' => ['financial-growth-crystals', 'career-growth-crystals'], 'crystals' => ['pyrite', 'citrine']],
-            ['name' => 'Amethyst Serenity Crystal Tree', 'slug' => 'amethyst-serenity-crystal-tree', 'price' => 1449, 'img' => 'images/products/trees/amethyst-tree.jpg', 'color' => 'Purple', 'meanings' => ['protection-crystals', 'health-and-wellness-crystals'], 'crystals' => ['amethyst']],
+            ['name' => '7 Chakra Crystal Tree', 'slug' => '7-chakra-crystal-tree', 'img' => 'images/products/trees/7-chakra-crystal-tree.jpg', 'color' => 'Multicolor', 'meanings' => ['health-and-wellness-crystals', 'love-and-harmony-crystals'], 'crystals' => ['7-chakra', 'amethyst', 'rose-quartz', 'citrine']],
+            ['name' => 'Tiger Eye Crystal Tree', 'slug' => 'tiger-eye-crystal-tree', 'img' => 'images/products/trees/tiger-eye-crystal-tree.jpg', 'color' => 'Golden Brown', 'meanings' => ['career-growth-crystals'], 'crystals' => ['tiger-eye']],
+            ['name' => 'Green Aventurine Crystal Tree', 'slug' => 'green-aventurine-crystal-tree', 'img' => 'images/products/trees/green-aventurine-crystal-tree.jpg', 'color' => 'Green', 'meanings' => ['financial-growth-crystals', 'health-and-wellness-crystals'], 'crystals' => ['green-aventurine']],
+            ['name' => 'Rose Quartz Crystal Tree', 'slug' => 'rose-quartz-crystal-tree', 'img' => 'images/products/trees/rose-quartz-crystal-tree.jpg', 'color' => 'Pink', 'meanings' => ['love-and-harmony-crystals'], 'crystals' => ['rose-quartz']],
+            ['name' => 'Amethyst Serenity Crystal Tree', 'slug' => 'amethyst-serenity-crystal-tree', 'img' => 'images/products/trees/amethyst-serenity-crystal-tree.jpg', 'color' => 'Purple', 'meanings' => ['financial-growth-crystals', 'health-and-wellness-crystals', 'protection-crystals'], 'crystals' => ['amethyst']],
+            ['name' => 'Black Tourmaline Crystal Tree', 'slug' => 'black-tourmaline-crystal-tree', 'img' => 'images/products/trees/black-tourmaline-crystal-tree.jpg', 'color' => 'Black', 'meanings' => ['protection-crystals'], 'crystals' => ['black-tourmaline']],
+            ['name' => 'Smoky Quartz Crystal Tree', 'slug' => 'smoky-quartz-crystal-tree', 'img' => 'images/products/trees/smoky-quartz-crystal-tree.jpg', 'color' => 'Grey', 'meanings' => ['protection-crystals'], 'crystals' => ['smoky-quartz']],
+            ['name' => 'Citrine Crystal Tree', 'slug' => 'citrine-crystal-tree', 'img' => 'images/products/trees/citrine-crystal-tree.jpg', 'color' => 'Yellow', 'meanings' => ['financial-growth-crystals'], 'crystals' => ['citrine']],
+            ['name' => 'Carnelian Crystal Tree', 'slug' => 'carnelian-crystal-tree', 'img' => 'images/products/trees/carnelian-crystal-tree.jpg', 'color' => 'Orange', 'meanings' => ['health-and-wellness-crystals', 'child-crystals', 'financial-growth-crystals'], 'crystals' => ['carnelian']],
+            ['name' => 'Sulemani Hakik Crystal Tree', 'slug' => 'sulemani-hakik-crystal-tree', 'img' => 'images/products/trees/sulemani-hakik-crystal-tree.jpg', 'color' => 'Black & White', 'meanings' => ['protection-crystals'], 'crystals' => ['sulemani-hakik']],
+            ['name' => 'Unakite Crystal Tree', 'slug' => 'unakite-crystal-tree', 'img' => 'images/products/trees/unakite-crystal-tree.jpg', 'color' => 'Green', 'meanings' => ['career-growth-crystals'], 'crystals' => ['unakite']],
+            ['name' => 'Red Jasper Crystal Tree', 'slug' => 'red-jasper-crystal-tree', 'img' => 'images/products/trees/red-jasper-crystal-tree.jpg', 'color' => 'Red', 'meanings' => ['health-and-wellness-crystals', 'child-crystals'], 'crystals' => ['red-jasper']],
+            ['name' => 'Feroza Crystal Tree', 'slug' => 'feroza-crystal-tree', 'img' => 'images/products/trees/feroza-crystal-tree.jpg', 'color' => 'Turquoise', 'meanings' => ['health-and-wellness-crystals', 'love-and-harmony-crystals'], 'crystals' => ['feroza']],
+            ['name' => 'Labradorite Crystal Tree', 'slug' => 'labradorite-crystal-tree', 'img' => 'images/products/trees/labradorite-crystal-tree.jpg', 'color' => 'Grey', 'meanings' => ['protection-crystals'], 'crystals' => ['labradorite']],
+            ['name' => 'Lapis Lazuli Crystal Tree', 'slug' => 'lapis-lazuli-crystal-tree', 'img' => 'images/products/trees/lapis-lazuli-crystal-tree.jpg', 'color' => 'Blue', 'meanings' => ['love-and-harmony-crystals'], 'crystals' => ['lapis-lazuli']],
+            ['name' => 'Black Obsidian Crystal Tree', 'slug' => 'black-obsidian-crystal-tree', 'img' => 'images/products/trees/black-obsidian-crystal-tree.jpg', 'color' => 'Black', 'meanings' => ['protection-crystals'], 'crystals' => ['black-obsidian']],
+            ['name' => 'Bloodstone Crystal Tree', 'slug' => 'bloodstone-crystal-tree', 'img' => 'images/products/trees/bloodstone-crystal-tree.jpg', 'color' => 'Green', 'meanings' => ['health-and-wellness-crystals'], 'crystals' => ['bloodstone']],
+            ['name' => 'Sodalite Crystal Tree', 'slug' => 'sodalite-crystal-tree', 'img' => 'images/products/trees/sodalite-crystal-tree.jpg', 'color' => 'Blue', 'meanings' => ['child-crystals'], 'crystals' => ['sodalite']],
+            ['name' => 'Rainbow Moonstone Crystal Tree', 'slug' => 'rainbow-moonstone-crystal-tree', 'img' => 'images/products/trees/rainbow-moonstone-crystal-tree.jpg', 'color' => 'White', 'meanings' => ['protection-crystals'], 'crystals' => ['rainbow-moonstone']],
+            ['name' => 'Howlite Crystal Tree', 'slug' => 'howlite-crystal-tree', 'img' => 'images/products/trees/howlite-crystal-tree.jpg', 'color' => 'White', 'meanings' => ['love-and-harmony-crystals'], 'crystals' => ['howlite']],
+            ['name' => 'Pyrite Crystal Tree', 'slug' => 'pyrite-crystal-tree', 'img' => 'images/products/trees/pyrite-crystal-tree.jpg', 'color' => 'Gold', 'meanings' => ['financial-growth-crystals'], 'crystals' => ['pyrite']],
+            ['name' => 'Clear Quartz Crystal Tree', 'slug' => 'clear-quartz-crystal-tree', 'img' => 'images/products/trees/clear-quartz-crystal-tree.jpg', 'color' => 'Clear', 'meanings' => ['child-crystals', 'love-and-harmony-crystals'], 'crystals' => ['clear-quartz']],
+            ['name' => 'Kunzite Crystal Tree', 'slug' => 'kunzite-crystal-tree', 'img' => 'images/products/trees/kunzite-crystal-tree.jpg', 'color' => 'Pink', 'meanings' => ['child-crystals'], 'crystals' => ['kunzite']],
+            ['name' => 'Raw Pyrite Cluster Crystal Tree', 'slug' => 'raw-pyrite-cluster-crystal-tree', 'img' => 'images/products/trees/raw-pyrite-cluster-crystal-tree.jpg', 'color' => 'Metallic Gold', 'meanings' => ['financial-growth-crystals', 'career-growth-crystals'], 'crystals' => ['pyrite']],
+            ['name' => 'Moss Agate Crystal Tree', 'slug' => 'moss-agate-crystal-tree', 'img' => 'images/products/trees/moss-agate-crystal-tree.jpg', 'color' => 'Green', 'meanings' => ['love-and-harmony-crystals'], 'crystals' => ['moss-agate']],
         ];
 
         foreach ($trees as $idx => $item) {
             $product = Product::create([
-                'category_id' => $treeCat->id,
+                'category_id' => $resolveCategoryId($item['meanings']),
                 'name' => $item['name'],
                 'slug' => $item['slug'],
-                'sku' => 'CU-TRE-0' . ($idx + 1),
-                'short_description' => "Artisanal copper-wire {$item['name']} crafted with genuine crystal tumble leaves.",
-                'description' => "Designed for meditation tables, office desks, and living spaces to radiate continuous harmony and prosperity.",
+                'sku' => 'CU-TRE-' . str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT),
+                'short_description' => "Artisanal wire-wrapped {$item['name']} crafted with genuine crystal tumble leaves.",
+                'description' => "Designed for meditation tables, office desks, and living spaces to radiate continuous harmony, clarity, and prosperity.",
                 'color' => $item['color'],
-                'material' => 'Natural Gemstone Tumbles & Copper Wire',
-                'price' => (float) $item['price'],
-                'compare_at_price' => (float) $item['price'] + 400,
+                'material' => 'Natural Gemstone Tumbles & Craft Wire',
+                'price' => 1399.00,
+                'compare_at_price' => 1799.00,
                 'stock_quantity' => 20,
                 'low_stock_threshold' => 3,
                 'track_inventory' => true,
@@ -382,7 +403,7 @@ class CuratedCatalogResetSeeder extends Seeder
 
         foreach ($rudrakshaItems as $idx => $item) {
             $product = Product::create([
-                'category_id' => $rudrakshaCat->id,
+                'category_id' => $resolveCategoryId($item['meanings']),
                 'name' => $item['name'],
                 'slug' => $item['slug'],
                 'sku' => 'CU-RUD-0' . ($idx + 1),
@@ -432,7 +453,7 @@ class CuratedCatalogResetSeeder extends Seeder
         foreach ($stones as $idx => $pack) {
             $skuBase = 'CU-STN-0' . ($idx + 1);
             $product = Product::create([
-                'category_id' => $stonesCat->id,
+                'category_id' => $resolveCategoryId($pack['meanings']),
                 'name' => $pack['name'],
                 'slug' => $pack['slug'],
                 'sku' => $skuBase,
@@ -594,7 +615,7 @@ class CuratedCatalogResetSeeder extends Seeder
                 'subtitle' => 'Shop ethically sourced crystal bracelets, energized stones, and sacred Rudraksha curated for everyday calm and clarity.',
                 'badge_text' => 'New Sacred Collection',
                 'button_text' => 'Shop Bracelets',
-                'button_url' => '/category/crystals-bracelets',
+                'button_url' => '/shop?q=Bracelet',
                 'image_path' => 'images/banners/hero-1.jpg',
                 'placement' => 'hero',
                 'sort_order' => 1,
@@ -605,7 +626,7 @@ class CuratedCatalogResetSeeder extends Seeder
                 'subtitle' => 'Choose natural 50gm and 100gm crystal stones — Rose Quartz, Pyrite, Amethyst, Selenite & Carnelian for your personal space.',
                 'badge_text' => 'Crystal Stones • 50gm & 100gm',
                 'button_text' => 'Shop Crystal Stones',
-                'button_url' => '/category/crystal-stones',
+                'button_url' => '/shop?q=Crystal+Stone',
                 'image_path' => 'images/banners/hero-2.jpg',
                 'placement' => 'hero',
                 'sort_order' => 2,
@@ -614,9 +635,9 @@ class CuratedCatalogResetSeeder extends Seeder
             [
                 'title' => 'Handcrafted Crystal Trees for Prosperity',
                 'subtitle' => 'Invite abundance, peace, and balanced energy into your home and workspace with 7 Chakra, Citrine & Rose Quartz crystal trees.',
-                'badge_text' => 'Crystal Trees Edit',
+                'badge_text' => 'Crystal Trees • ₹1,399',
                 'button_text' => 'Explore Crystal Trees',
-                'button_url' => '/category/crystal-trees',
+                'button_url' => '/shop?q=Crystal+Tree',
                 'image_path' => 'images/banners/hero-3.jpg',
                 'placement' => 'hero',
                 'sort_order' => 3,
@@ -627,7 +648,7 @@ class CuratedCatalogResetSeeder extends Seeder
                 'subtitle' => 'Connect with certified Do, Panch, and Saat Mukhi Rudraksha beads or schedule a personal crystal consultation with Ankita Garg.',
                 'badge_text' => 'Rudraksha & Consultations',
                 'button_text' => 'Shop Rudraksha',
-                'button_url' => '/category/rudraksh-bracelets',
+                'button_url' => '/shop?q=Rudraksha',
                 'image_path' => 'images/banners/hero-4.jpg',
                 'placement' => 'hero',
                 'sort_order' => 4,
@@ -638,6 +659,28 @@ class CuratedCatalogResetSeeder extends Seeder
         foreach ($banners as $b) {
             Banner::create($b);
         }
+    }
+
+    private function syncShippingRates(): void
+    {
+        if (! Schema::hasTable('shipping_methods')) {
+            return;
+        }
+
+        ShippingMethod::updateOrCreate(
+            ['code' => 'standard'],
+            [
+                'name' => 'Standard Prepaid Shipping',
+                'description' => 'Domestic prepaid shipping across India — FREE for orders ₹1,499 and above; flat ₹70 below ₹1,499.',
+                'cost' => 70.00,
+                'free_above_amount' => 1499.00,
+                'estimated_days' => '4–7 business days',
+                'is_active' => true,
+                'sort_order' => 1,
+            ]
+        );
+
+        ShippingMethod::where('code', 'express')->update(['is_active' => false]);
     }
 
     private function syncChatbotMappings(array $products): void

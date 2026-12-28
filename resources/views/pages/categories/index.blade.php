@@ -8,7 +8,7 @@
             <x-breadcrumb :items="[['label' => 'Shop by Category']]" />
             <h1 class="mt-4 font-serif text-4xl sm:text-5xl font-semibold text-celestial">Shop by Category</h1>
             <p class="mt-3 max-w-2xl text-sm sm:text-base text-ink-muted">
-                Browse Crystals Bracelets, Crystal Trees, Rudraksh Bracelets, Crystal Stones, and dedicated Wellness Categories.
+                Browse our 6 dedicated wellness categories — featuring crystal bracelets, crystal trees, Rudraksha beads, and natural weight-based stones.
             </p>
         </div>
     </div>

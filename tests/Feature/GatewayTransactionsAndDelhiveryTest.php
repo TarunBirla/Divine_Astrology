@@ -268,6 +268,11 @@ class GatewayTransactionsAndDelhiveryTest extends TestCase
             ->assertStatus(200);
 
         // Placeholder rzp_live_YOUR_KEY_ID stays safely in Demo mode instead of hitting Razorpay 401
+        config([
+            'divine.razorpay.mode' => 'live',
+            'divine.razorpay.key_id' => 'rzp_live_YOUR_KEY_ID',
+            'divine.razorpay.key_secret' => 'YOUR_LIVE_KEY_SECRET',
+        ]);
         \App\Models\Setting::setValue('razorpay_key_id', 'rzp_live_YOUR_KEY_ID', 'payment');
         \App\Models\Setting::setValue('razorpay_key_secret', 'YOUR_LIVE_KEY_SECRET', 'payment');
         $placeholderCfg = app(\App\Services\RazorpayService::class)->getConfig();

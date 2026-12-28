@@ -246,23 +246,13 @@ class ChatbotBackendFoundationTest extends TestCase
         $this->assertLessThanOrEqual(2000.0, (float) $firstCard['price']);
         $this->assertSame($dbProduct->name, $firstCard['name']);
 
-        // 3. Consultation slot availability lookup by natural date
-        $targetDate = now()->addDays(5)->format('Y-m-d');
-        ConsultationSlot::create([
-            'slot_date' => $targetDate,
-            'start_time' => '11:00 AM',
-            'duration_minutes' => 50,
-            'price' => 1100.00,
-            'is_booked' => false,
-            'is_active' => true,
-        ]);
-
+        // 3. Consultation booking responds directly with inline booking card without requiring date/slot
         $slotRes = $this->postJson('/chatbot/message', [
             'conversation_token' => $token,
-            'message' => 'Book consultation for ' . $targetDate,
+            'message' => 'Book consultation for me',
         ])->assertStatus(200);
-        $this->assertCount(1, $slotRes->json('slots'));
-        $this->assertSame('11:00 AM', $slotRes->json('slots.0.start_time'));
+        $this->assertTrue((bool) $slotRes->json('open_booking_widget'));
+        $this->assertSame('consultation_booking', $slotRes->json('intent'));
 
         // 4. Order tracking MUST NOT expose order details by order_number alone
         $order = Order::create([

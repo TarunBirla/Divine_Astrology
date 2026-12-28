@@ -15,19 +15,13 @@ function divineChatbot(config) {
         nextLocalId: 1,
 
         // Embedded Consultation Booking Widget state (preserves /ai-assistant/book flow)
-        bookingCardStep: 'schedule', // 'schedule' | 'details' | 'done'
+        bookingCardStep: 'form', // 'form' | 'done'
         bookingError: '',
         lastBooking: null,
-        dateSlots: [],
-        loadingDateSlots: false,
-        timeSlots: ['Flexible', 'Morning', 'Afternoon', 'Evening'],
         form: {
             consultation_plan: 'personal_40',
             practice: 'Personal Consultation',
-            preferred_date: config.minDate || '',
-            preferred_time: 'Flexible',
-            slot_id: null,
-            payment_reference: '',
+            preferred_time: '40 min consultation',
             name: config.userName || '',
             email: config.userEmail || '',
             phone: config.userPhone || '',
@@ -316,13 +310,10 @@ function divineChatbot(config) {
                 window.Alpine.store('cartDrawer').refresh();
             }
 
-            const showWidget = data.intent === 'consultation_booking' && Array.isArray(data.slots) && data.slots.length > 0;
+            const showWidget = data.intent === 'consultation_booking' || Boolean(data.open_booking_widget);
             if (showWidget) {
-                this.dateSlots = data.slots;
-                if (data.slots[0]?.slot_date) {
-                    this.form.preferred_date = data.slots[0].slot_date;
-                }
-                this.bookingCardStep = 'schedule';
+                this.bookingError = '';
+                this.bookingCardStep = 'form';
             }
 
             this.pushLocalMessage({
@@ -389,22 +380,18 @@ function divineChatbot(config) {
             }
         },
 
-        // Embedded 2-step Consultation Booking Slot Picker (preserves existing /ai-assistant/book endpoint)
+        // Embedded Consultation Booking Card (preserves existing /ai-assistant/book endpoint)
         openBookingWidget(userLabel) {
             this.bookingError = '';
-            this.bookingCardStep = 'schedule';
-            if (!this.form.preferred_date) {
-                this.form.preferred_date = config.minDate || '';
-            }
+            this.bookingCardStep = 'form';
             if (userLabel) {
                 this.pushLocalMessage({ sender: 'user', text: userLabel });
             }
             this.pushLocalMessage({
                 sender: 'bot',
-                text: 'Choose your session plan (40-min Astrology ₹1,100 or 10-min Crystal Consultation ₹250), date, and available slot below:',
+                text: 'Choose your session plan (40-min Astrology ₹1,100 or 10-min Crystal Consultation ₹250) and enter your contact details below:',
                 showBookingWidget: true,
             });
-            this.fetchDateSlots();
         },
 
         selectPlan(plan) {
@@ -412,63 +399,13 @@ function divineChatbot(config) {
             this.form.practice = this.form.consultation_plan === 'crystal_10'
                 ? 'Crystal Consultation'
                 : 'Personal Consultation';
-            if (this.form.slot_id && this.dateSlots.length > 0) {
-                const slot = this.dateSlots.find((s) => s.id === this.form.slot_id);
-                if (slot) this.selectDateSlot(slot);
-            }
-        },
-
-        async fetchDateSlots() {
-            if (!this.form.preferred_date || !config.urls.slotsEndpoint) {
-                this.dateSlots = [];
-                return;
-            }
-            this.loadingDateSlots = true;
-            this.form.slot_id = null;
-            try {
-                const res = await fetch(config.urls.slotsEndpoint + '?date=' + encodeURIComponent(this.form.preferred_date));
-                const data = await res.json();
-                this.dateSlots = Array.isArray(data.slots) ? data.slots : [];
-                const firstOpen = this.dateSlots.find((s) => !s.is_booked);
-                if (firstOpen) {
-                    this.selectDateSlot(firstOpen);
-                }
-            } catch (e) {
-                this.dateSlots = [];
-            } finally {
-                this.loadingDateSlots = false;
-            }
-        },
-
-        selectDateSlot(slot) {
-            if (!slot || slot.is_booked) return;
-            this.form.slot_id = slot.id;
-            const mins = this.form.consultation_plan === 'crystal_10' ? 10 : (slot.duration_minutes || 40);
-            this.form.preferred_time = (this.form.consultation_plan === 'crystal_10' ? slot.start_time : slot.time_range) + ' (' + mins + ' min)';
-            this.bookingError = '';
-        },
-
-        goToDetailsStep() {
-            this.bookingError = '';
-            if (!this.form.preferred_date) {
-                this.bookingError = 'Please choose your preferred date.';
-                return;
-            }
-            if (this.dateSlots.length > 0 && !this.form.slot_id) {
-                this.bookingError = 'Please choose an available (unbooked) slot.';
-                return;
-            }
-            this.bookingCardStep = 'details';
-            this.scrollToBottom();
+            this.form.preferred_time = this.form.consultation_plan === 'crystal_10'
+                ? '10 min consultation'
+                : '40 min consultation';
         },
 
         async submitBookingForm() {
             this.bookingError = '';
-            if (!this.form.preferred_date) {
-                this.bookingError = 'Please select your preferred date.';
-                this.bookingCardStep = 'schedule';
-                return;
-            }
             if (!this.form.name || this.form.name.trim().length < 2) {
                 this.bookingError = 'Please enter your Full Name.';
                 return;

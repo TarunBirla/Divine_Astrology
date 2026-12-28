@@ -331,12 +331,6 @@ class ChatbotEngineService
             }
         }
 
-        if ($step === 'booking.awaiting_date') {
-            if (! empty($entities['date'])) {
-                return $this->buildSlotsResponseForDate($conversation, $entities['date']);
-            }
-        }
-
         if ($step === 'crystal_finder.awaiting_intention') {
             $intention = $this->matchIntentionFromText($normalized, $parsed['tokens']);
             if ($intention !== null) {
@@ -786,8 +780,9 @@ class ChatbotEngineService
 
         return [
             'text' => "One-on-one consultations are {$duration} minutes (₹" . number_format($price, 0) . "), and quick Crystal Consultations are {$crystalDuration} minutes (₹" . number_format($crystalPrice, 0) . "). Practices covered: {$practices}.",
+            'open_booking_widget' => true,
             'quick_replies' => [
-                ['label' => 'Check Available Slots', 'action' => 'quick_action', 'params' => ['key' => 'book_consultation'], 'primary' => true],
+                ['label' => 'Book Consultation', 'action' => 'quick_action', 'params' => ['key' => 'book_consultation'], 'primary' => true],
                 ['label' => 'Open Booking Page', 'url' => route('booking.create')],
             ],
         ];
@@ -795,40 +790,22 @@ class ChatbotEngineService
 
     private function startBookingFlow(ChatbotConversation $conversation): array
     {
-        $this->stateService->setStep($conversation, 'consultation_booking', 'booking.awaiting_date', $conversation->state ?? []);
+        $this->stateService->clearFlowState($conversation);
 
-        $dates = Schema::hasTable('consultation_slots')
-            ? ConsultationSlot::available()
-                ->whereDate('slot_date', '>=', now()->format('Y-m-d'))
-                ->select('slot_date')
-                ->distinct()
-                ->orderBy('slot_date')
-                ->take(4)
-                ->pluck('slot_date')
-                ->map(fn ($d) => \Carbon\Carbon::parse($d))
-            : collect();
-
-        $buttons = $dates->map(fn ($d) => [
-            'label' => $d->format('d M Y'),
-            'action' => 'select_date',
-            'params' => ['date' => $d->format('Y-m-d')],
-        ])->values()->all();
-
-        $buttons[] = ['label' => 'Open Full Booking Page', 'url' => route('booking.create'), 'primary' => true];
+        $price = number_format((float) config('divine.consultation_price', 1100), 0);
+        $crystalPrice = number_format((float) config('divine.crystal_consultation_price', 250), 0);
 
         return [
-            'text' => 'Select an available date (e.g. "15 December" or tap a date below) to view open slots — 40-min Consultation (₹' . number_format((float) config('divine.consultation_price', 1100), 0) . ') or 10-min Crystal Consultation (₹' . number_format((float) config('divine.crystal_consultation_price', 250), 0) . '):',
-            'message_type' => 'slot_picker',
-            'quick_replies' => $buttons,
+            'text' => "Choose your consultation plan — 40-min Astrology (₹{$price}) or 10-min Crystal Consultation (₹{$crystalPrice}) — and fill in your contact details below:",
+            'open_booking_widget' => true,
+            'quick_replies' => [
+                ['label' => 'Open Full Booking Page', 'url' => route('booking.create'), 'primary' => true],
+            ],
         ];
     }
 
     private function handleConsultationBooking(ChatbotConversation $conversation, array $parsed): array
     {
-        if (! empty($parsed['entities']['date'])) {
-            return $this->buildSlotsResponseForDate($conversation, $parsed['entities']['date']);
-        }
-
         return $this->startBookingFlow($conversation);
     }
 
@@ -1241,6 +1218,7 @@ class ChatbotEngineService
             'slots' => $reply['slots'] ?? null,
             'order' => $reply['order'] ?? null,
             'cart_updated' => $reply['cart_updated'] ?? null,
+            'open_booking_widget' => $reply['open_booking_widget'] ?? null,
         ], fn ($v) => $v !== null);
 
         $botMessage = ChatbotMessage::create([
@@ -1267,6 +1245,7 @@ class ChatbotEngineService
             'order' => $reply['order'] ?? null,
             'quick_replies' => $reply['quick_replies'] ?? [],
             'cart_updated' => (bool) ($reply['cart_updated'] ?? false),
+            'open_booking_widget' => (bool) ($reply['open_booking_widget'] ?? false),
             'state' => [
                 'current_intent' => $conversation->fresh()->current_intent,
                 'current_step' => $conversation->fresh()->current_step,

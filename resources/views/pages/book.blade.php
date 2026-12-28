@@ -62,10 +62,9 @@
                 @csrf
                 <input type="hidden" name="consultation_plan" :value="selectedPlan">
                 <input type="hidden" name="practice" :value="selectedPlan === 'crystal_10' ? 'Crystal Consultation' : 'Personal Consultation'">
-                <input type="hidden" name="slot_id" :value="selectedSlot ? selectedSlot.id : ''">
-                <input type="hidden" name="preferred_time" :value="selectedSlot ? ((selectedPlan === 'crystal_10' ? selectedSlot.start_time : selectedSlot.time_range) + ' (' + activeDuration + ' min)') : ('Flexible (' + activeDuration + ' min)')">
+                <input type="hidden" name="preferred_time" :value="activeDuration + ' min consultation'">
 
-                {{-- Left Column: Session Plan, Date, Slots & Payment --}}
+                {{-- Left Column: Session Plan & Consultation Details --}}
                 <div class="lg:col-span-7 space-y-5">
                     <div class="da-book-card space-y-5">
                         <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-[#EFE8F5]">
@@ -74,7 +73,7 @@
                                     Book Your Consultation
                                 </h1>
                                 <p class="text-xs text-ink-muted mt-1">
-                                    Choose Session Plan, Date &amp; Available Slot
+                                    Choose Your Session Plan &amp; Share Your Contact Details
                                 </p>
                             </div>
                             <span class="inline-flex items-center gap-1.5 rounded-full bg-[#F4EFF7] border border-[#C8A46B]/60 px-4 py-1.5 text-xs font-bold text-[#4A2852]">
@@ -118,103 +117,13 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
-                            <div class="sm:col-span-5">
-                                <label for="preferred_date" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
-                                    Preferred Date *
-                                </label>
-                                <input
-                                    id="preferred_date"
-                                    name="preferred_date"
-                                    type="date"
-                                    min="{{ $minDate }}"
-                                    x-model="selectedDate"
-                                    @change="loadSlots()"
-                                    required
-                                    class="input-luxury !py-2.5 text-sm"
-                                >
-                            </div>
-
-                            @if ($upcomingDates->isNotEmpty())
-                                <div class="sm:col-span-7">
-                                    <span class="block text-[10px] font-semibold uppercase tracking-wider text-ink-subtle mb-1.5">Quick Dates</span>
-                                    <div class="flex flex-wrap gap-1.5">
-                                        @foreach ($upcomingDates->take(5) as $dStr)
-                                            <button
-                                                type="button"
-                                                @click="selectedDate = @js($dStr); loadSlots()"
-                                                :class="selectedDate === @js($dStr) ? 'bg-[#5B3A62] text-white border-[#5B3A62]' : 'bg-ivory-soft text-ink border-[#E6DCEB] hover:border-[#C8A46B]'"
-                                                class="rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition cursor-pointer"
-                                            >
-                                                {{ \Carbon\Carbon::parse($dStr)->format('d M') }}
-                                            </button>
-                                        @endforeach
-                                    </div>
-                                </div>
-                            @endif
-                        </div>
-
-                        {{-- Date-Wise Time Slots Grid --}}
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                                    Available Time Slots (IST) *
-                                </label>
-                                <span x-show="loadingSlots" class="text-[11px] text-champagne-dark font-medium">Checking slots...</span>
-                            </div>
-
-                            <template x-if="slots.length > 0">
-                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                                    <template x-for="slot in slots" :key="slot.id">
-                                        <button
-                                            type="button"
-                                            :disabled="slot.is_booked"
-                                            @click="if (!slot.is_booked) selectedSlot = slot"
-                                            :class="slot.is_booked
-                                                ? 'da-slot-card is-booked'
-                                                : (selectedSlot && selectedSlot.id === slot.id ? 'da-slot-card is-selected' : 'da-slot-card')"
-                                        >
-                                            <div class="flex items-center justify-between gap-1 w-full">
-                                                <span class="text-xs font-bold" x-text="slot.start_time"></span>
-                                                <template x-if="slot.is_booked">
-                                                    <span class="rounded-full bg-red-100 text-red-700 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider">Booked</span>
-                                                </template>
-                                                <template x-if="!slot.is_booked">
-                                                    <span class="text-[10px] font-semibold opacity-80" x-text="(selectedPlan === 'crystal_10' ? crystalDuration : slot.duration_minutes) + 'm'"></span>
-                                                </template>
-                                            </div>
-                                            <span class="text-[11px] font-semibold" :class="slot.is_booked ? 'line-through' : ''" x-text="'₹' + Number(selectedPlan === 'crystal_10' ? crystalFee : slot.price).toLocaleString('en-IN')"></span>
-                                        </button>
-                                    </template>
-                                </div>
-                            </template>
-
-                            <template x-if="!loadingSlots && slots.length === 0">
-                                <div class="rounded-xl border border-dashed border-[#C8A46B]/60 bg-ivory-soft/70 p-4 text-xs text-ink-muted">
-                                    No pre-scheduled slots are set for this date yet — submit your request and our team will confirm your preferred <span x-text="activeDuration"></span>-minute session (₹<span x-text="activeFee.toLocaleString('en-IN')"></span>) via email &amp; WhatsApp.
-                                </div>
-                            </template>
-                        </div>
-                    </div>
-
-                    {{-- Payment Box (₹1,100 or ₹250 Consultation Fee) --}}
-                    <div class="da-book-card">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-                            <h2 class="font-serif text-xl font-semibold text-celestial">Consultation Payment (₹<span x-text="activeFee.toLocaleString('en-IN')"></span>)</h2>
-                            <span class="text-[11px] font-medium text-champagne-dark">Confirmation sent to Customer &amp; Admin Email</span>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center text-xs">
-                            <div class="da-upi-box">
-                                <p class="font-semibold text-celestial text-xs">Manual UPI / Bank Payment</p>
-                                <p class="text-ink-muted">UPI ID: <strong class="text-celestial select-all">{{ $upiId }}</strong></p>
-                                <p class="text-[11px] text-ink-subtle">Pay ₹<span x-text="activeFee.toLocaleString('en-IN')"></span> for the <span x-text="activeDuration"></span>-min slot &amp; share UTR reference (optional).</p>
-                            </div>
-                            <div>
-                                <label for="payment_reference" class="block text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-1.5">
-                                    UPI / Transaction Reference (Optional)
-                                </label>
-                                <input id="payment_reference" name="payment_reference" type="text" value="{{ old('payment_reference') }}" placeholder="Enter UTR / Transaction ID" class="input-luxury !py-2.5 text-xs">
-                            </div>
+                        <div class="rounded-xl border border-[#EFE8F5] bg-ivory-soft/70 p-4 space-y-2 text-xs text-ink-muted">
+                            <p class="font-semibold text-celestial">How Your Consultation Works</p>
+                            <ul class="space-y-1.5 list-disc pl-4">
+                                <li>Submit your preferred plan and contact details on this page.</li>
+                                <li>Receive instant confirmation by email for both you and our team.</li>
+                                <li>Ankita Garg&apos;s team coordinates with you directly on WhatsApp/phone for your personal session.</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -250,14 +159,6 @@
                                 <span class="text-ink-muted">Session Plan:</span>
                                 <strong class="text-celestial text-right" x-text="selectedPlan === 'crystal_10' ? 'Crystal Consultation (10 Min)' : 'Astrology & Personal (40 Min)'"></strong>
                             </div>
-                            <div class="flex justify-between gap-2">
-                                <span class="text-ink-muted">Selected Date:</span>
-                                <strong class="text-celestial" x-text="selectedDate || '—'"></strong>
-                            </div>
-                            <div class="flex justify-between gap-2">
-                                <span class="text-ink-muted">Selected Slot:</span>
-                                <strong class="text-celestial text-right" x-text="selectedSlot ? (selectedPlan === 'crystal_10' ? (selectedSlot.start_time + ' (10 min)') : selectedSlot.time_range) : (slots.length > 0 ? 'Choose a slot' : ('Flexible (' + activeDuration + ' min)'))"></strong>
-                            </div>
                             <div class="flex justify-between gap-2 pt-2 border-t border-[#E6DCEB]">
                                 <span class="text-ink-muted font-medium">Consultation Fee:</span>
                                 <strong class="text-celestial text-sm">₹<span x-text="activeFee.toLocaleString('en-IN')"></span></strong>
@@ -272,10 +173,9 @@
 
                     <button
                         type="submit"
-                        :disabled="slots.length > 0 && !selectedSlot"
                         class="btn-primary btn-shimmer w-full justify-center py-3 text-sm"
                     >
-                        <span x-text="(slots.length > 0 && !selectedSlot) ? 'Select an Available Time Slot First' : 'Confirm & Book Consultation (₹' + activeFee.toLocaleString('en-IN') + ')'"></span>
+                        <span x-text="'Confirm & Book Consultation (₹' + activeFee.toLocaleString('en-IN') + ')'"></span>
                     </button>
                 </div>
             </form>
@@ -284,47 +184,17 @@
 
     <script>
         function consultationSlotBooking(cfg) {
-            const initialSlots = Array.isArray(cfg.initialSlots) ? cfg.initialSlots : [];
-            const preselected = cfg.initialSlotId
-                ? initialSlots.find(s => s.id === cfg.initialSlotId && !s.is_booked)
-                : (initialSlots.find(s => !s.is_booked) || null);
-
             return {
                 selectedPlan: cfg.initialPlan === 'crystal_10' ? 'crystal_10' : 'personal_40',
-                selectedDate: cfg.initialDate || cfg.minDate,
-                slots: initialSlots,
-                selectedSlot: preselected,
-                loadingSlots: false,
                 defaultFee: Number(cfg.defaultFee || 1100),
                 defaultDuration: Number(cfg.defaultDuration || 40),
                 crystalFee: Number(cfg.crystalFee || 250),
                 crystalDuration: Number(cfg.crystalDuration || 10),
                 get activeFee() {
-                    if (this.selectedPlan === 'crystal_10') {
-                        return this.crystalFee;
-                    }
-                    return this.selectedSlot ? Number(this.selectedSlot.price) : this.defaultFee;
+                    return this.selectedPlan === 'crystal_10' ? this.crystalFee : this.defaultFee;
                 },
                 get activeDuration() {
-                    if (this.selectedPlan === 'crystal_10') {
-                        return this.crystalDuration;
-                    }
-                    return this.selectedSlot ? Number(this.selectedSlot.duration_minutes) : this.defaultDuration;
-                },
-                async loadSlots() {
-                    if (!this.selectedDate) return;
-                    this.loadingSlots = true;
-                    this.selectedSlot = null;
-                    try {
-                        const res = await fetch(`${cfg.slotsEndpoint}?date=${encodeURIComponent(this.selectedDate)}`);
-                        const data = await res.json();
-                        this.slots = Array.isArray(data.slots) ? data.slots : [];
-                        this.selectedSlot = this.slots.find(s => !s.is_booked) || null;
-                    } catch (e) {
-                        this.slots = [];
-                    } finally {
-                        this.loadingSlots = false;
-                    }
+                    return this.selectedPlan === 'crystal_10' ? this.crystalDuration : this.defaultDuration;
                 },
             };
         }
