@@ -435,7 +435,7 @@
     </section>
 
     {{-- 9. The Divine Journal --}}
-    <section class="bg-lavender-band section-band">
+    <!-- <section class="bg-lavender-band section-band">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto section-heading-gap">
                 <span class="eyebrow-label justify-center">
@@ -495,7 +495,7 @@
                 </a>
             </div>
         </div>
-    </section>
+    </section> -->
 
     {{-- 10. FAQ Accordion --}}
     <section class="bg-cream-band py-20" x-data="{ openFaq: 0 }">
