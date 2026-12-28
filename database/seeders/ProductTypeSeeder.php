@@ -29,6 +29,7 @@ class ProductTypeSeeder extends Seeder
         $types = $this->seedProductTypes();
         $this->seedAdditionalPdfProducts($types);
         $this->attachExistingProducts($types);
+        $this->reconcileSixCuratedCategories();
     }
 
     public function seedTypesAndAttachExisting(): void
@@ -50,10 +51,10 @@ class ProductTypeSeeder extends Seeder
         $existingMeanings = Schema::hasTable('meanings') ? Meaning::pluck('id', 'slug')->all() : [];
         $existingCrystals = Schema::hasTable('crystals') ? Crystal::pluck('id', 'slug')->all() : [];
 
-        // 1. Additional PDF Bracelets (Sulemani Hakik & Feroza) if missing
+        // 1. Additional PDF Bracelets (Sulemani Hakik & Feroza) if missing — strictly under Product Types, not the 6 categories
         $extraBracelets = [
-            ['Sulemani Hakik Bracelet', 'sulemani-hakik-bracelet', 950, 'images/products/bracelets/sulemani-hakik.jpg', 'sulemani-hakik', 'Black & White', ['protection-crystals']],
-            ['Feroza Bracelet', 'feroza-bracelet', 950, 'images/products/bracelets/feroza.jpg', 'feroza', 'Turquoise', ['health-and-wellness-crystals', 'love-and-harmony-crystals']],
+            ['Sulemani Hakik Bracelet', 'sulemani-hakik-bracelet', 950, 'images/products/bracelets/sulemani-hakik.jpg', 'sulemani-hakik', 'Black & White', []],
+            ['Feroza Bracelet', 'feroza-bracelet', 950, 'images/products/bracelets/feroza.jpg', 'feroza', 'Turquoise', []],
         ];
 
         foreach ($extraBracelets as $idx => [$name, $slug, $price, $img, $crystalSlug, $color, $mSlugs]) {
@@ -88,21 +89,21 @@ class ProductTypeSeeder extends Seeder
             $types['crystals-bracelets']->products()->syncWithoutDetaching([$product->id]);
         }
 
-        // 2. 21 Tumbled Stones from PDF Catalogue -> Crystal Stones
+        // 2. 21 Tumbled Stones from PDF Catalogue -> Crystal Stones (matching exact 6-category crystal matrix only)
         $tumbles = [
-            ['Green Aventurine Tumble', 'green-aventurine-tumble', 'images/products/tumbles/green-aventurine-tumble.jpg', 'green-aventurine', 'Green', ['financial-growth-crystals', 'health-and-wellness-crystals']],
+            ['Green Aventurine Tumble', 'green-aventurine-tumble', 'images/products/tumbles/green-aventurine-tumble.jpg', 'green-aventurine', 'Green', ['financial-growth-crystals']],
             ['Tiger Eye Tumble', 'tiger-eye-tumble', 'images/products/tumbles/tiger-eye-tumble.jpg', 'tiger-eye', 'Golden Brown', ['career-growth-crystals']],
-            ['Amethyst Tumble', 'amethyst-tumble', 'images/products/tumbles/amethyst-tumble.jpg', 'amethyst', 'Purple', ['financial-growth-crystals', 'protection-crystals']],
+            ['Amethyst Tumble', 'amethyst-tumble', 'images/products/tumbles/amethyst-tumble.jpg', 'amethyst', 'Purple', ['financial-growth-crystals']],
             ['Rose Quartz Tumble', 'rose-quartz-tumble', 'images/products/tumbles/rose-quartz-tumble.jpg', 'rose-quartz', 'Pink', ['love-and-harmony-crystals']],
             ['Citrine Tumble', 'citrine-tumble', 'images/products/tumbles/citrine-tumble.jpg', 'citrine', 'Yellow', ['financial-growth-crystals']],
             ['Clear Quartz Tumble', 'clear-quartz-tumble', 'images/products/tumbles/clear-quartz-tumble.jpg', 'clear-quartz', 'Clear', ['child-crystals', 'love-and-harmony-crystals']],
             ['Multi Fluorite Tumble', 'multi-fluorite-tumble', 'images/products/tumbles/multi-fluorite-tumble.jpg', 'multi-fluorite', 'Multicolor', ['health-and-wellness-crystals', 'child-crystals']],
-            ['Sulemani Hakik Tumble', 'sulemani-hakik-tumble', 'images/products/tumbles/sulemani-hakik-tumble.jpg', 'sulemani-hakik', 'Black & White', ['protection-crystals']],
+            ['Sulemani Hakik Tumble', 'sulemani-hakik-tumble', 'images/products/tumbles/sulemani-hakik-tumble.jpg', 'sulemani-hakik', 'Black & White', []],
             ['Carnelian Tumble', 'carnelian-tumble', 'images/products/tumbles/carnelian-tumble.jpg', 'carnelian', 'Orange', ['health-and-wellness-crystals', 'child-crystals', 'financial-growth-crystals']],
             ['Red Jasper Tumble', 'red-jasper-tumble', 'images/products/tumbles/red-jasper-tumble.jpg', 'red-jasper', 'Red', ['health-and-wellness-crystals', 'child-crystals']],
             ['Unakite Tumble', 'unakite-tumble', 'images/products/tumbles/unakite-tumble.jpg', 'unakite', 'Green', ['career-growth-crystals']],
             ['Labradorite Tumble', 'labradorite-tumble', 'images/products/tumbles/labradorite-tumble.jpg', 'labradorite', 'Grey', ['protection-crystals']],
-            ['Feroza Tumble', 'feroza-tumble', 'images/products/tumbles/feroza-tumble.jpg', 'feroza', 'Turquoise', ['health-and-wellness-crystals']],
+            ['Feroza Tumble', 'feroza-tumble', 'images/products/tumbles/feroza-tumble.jpg', 'feroza', 'Turquoise', []],
             ['Lapis Lazuli Tumble', 'lapis-lazuli-tumble', 'images/products/tumbles/lapis-lazuli-tumble.jpg', 'lapis-lazuli', 'Blue', ['love-and-harmony-crystals']],
             ['Black Obsidian Tumble', 'black-obsidian-tumble', 'images/products/tumbles/black-obsidian-tumble.jpg', 'black-obsidian', 'Black', ['protection-crystals']],
             ['Sodalite Tumble', 'sodalite-tumble', 'images/products/tumbles/sodalite-tumble.jpg', 'sodalite', 'Blue', ['child-crystals']],
@@ -147,20 +148,20 @@ class ProductTypeSeeder extends Seeder
 
         // 3. 11 Raw Natural Crystals & Clusters + 4 Healing Wands & Selenite -> Crystal Stones
         $rawAndWands = [
-            ['Amethyst Cluster', 'amethyst-cluster', 1199, 'images/products/raw/amethyst-cluster.jpg', 'amethyst', 'Purple', ['health-and-wellness-crystals', 'protection-crystals']],
+            ['Amethyst Cluster', 'amethyst-cluster', 1199, 'images/products/raw/amethyst-cluster.jpg', 'amethyst', 'Purple', ['financial-growth-crystals']],
             ['Rose Quartz Raw', 'rose-quartz-raw', 599, 'images/products/raw/rose-quartz-raw.jpg', 'rose-quartz', 'Pink', ['love-and-harmony-crystals']],
             ['Clear Quartz Point', 'clear-quartz-point', 699, 'images/products/raw/clear-quartz-point.jpg', 'clear-quartz', 'Clear', ['child-crystals', 'love-and-harmony-crystals']],
             ['Black Tourmaline Raw', 'black-tourmaline-raw', 649, 'images/products/raw/black-tourmaline-raw.jpg', 'black-tourmaline', 'Black', ['protection-crystals']],
             ['Smoky Quartz Point', 'smoky-quartz-point', 699, 'images/products/raw/smoky-quartz-point.jpg', 'smoky-quartz', 'Grey', ['protection-crystals']],
             ['Citrine Point', 'citrine-point', 799, 'images/products/raw/citrine-point.jpg', 'citrine', 'Yellow', ['financial-growth-crystals']],
-            ['Pyrite Cubic Cluster', 'pyrite-cubic-cluster', 899, 'images/products/raw/pyrite-cubic-cluster.jpg', 'pyrite', 'Gold', ['financial-growth-crystals', 'career-growth-crystals']],
+            ['Pyrite Cubic Cluster', 'pyrite-cubic-cluster', 899, 'images/products/raw/pyrite-cubic-cluster.jpg', 'pyrite', 'Gold', ['financial-growth-crystals']],
             ['Kunzite Raw', 'kunzite-raw', 849, 'images/products/raw/kunzite-raw.jpg', 'kunzite', 'Pink', ['child-crystals']],
             ['Green Aventurine Raw', 'green-aventurine-raw', 549, 'images/products/raw/green-aventurine-raw.jpg', 'green-aventurine', 'Green', ['financial-growth-crystals']],
             ['Tiger Eye Raw', 'tiger-eye-raw', 599, 'images/products/raw/tiger-eye-raw.jpg', 'tiger-eye', 'Golden Brown', ['career-growth-crystals']],
             ['Lapis Lazuli Raw', 'lapis-lazuli-raw', 649, 'images/products/raw/lapis-lazuli-raw.jpg', 'lapis-lazuli', 'Blue', ['love-and-harmony-crystals']],
-            ['Selenite Charging Plate', 'selenite-charging-plate', 799, 'images/products/wands/selenite-charging-plate.jpg', 'selenite', 'White', ['protection-crystals', 'health-and-wellness-crystals']],
-            ['Selenite Tower Wand', 'selenite-tower-wand', 899, 'images/products/wands/selenite-tower-wand.jpg', 'selenite', 'White', ['protection-crystals', 'health-and-wellness-crystals']],
-            ['Amethyst Healing Wand', 'amethyst-healing-wand', 999, 'images/products/wands/amethyst-healing-wand.jpg', 'amethyst', 'Purple', ['health-and-wellness-crystals']],
+            ['Selenite Charging Plate', 'selenite-charging-plate', 799, 'images/products/wands/selenite-charging-plate.jpg', 'selenite', 'White', []],
+            ['Selenite Tower Wand', 'selenite-tower-wand', 899, 'images/products/wands/selenite-tower-wand.jpg', 'selenite', 'White', []],
+            ['Amethyst Healing Wand', 'amethyst-healing-wand', 999, 'images/products/wands/amethyst-healing-wand.jpg', 'amethyst', 'Purple', ['financial-growth-crystals']],
             ['Rose Quartz Healing Wand', 'rose-quartz-healing-wand', 999, 'images/products/wands/rose-quartz-healing-wand.jpg', 'rose-quartz', 'Pink', ['love-and-harmony-crystals']],
         ];
 
@@ -229,6 +230,135 @@ class ProductTypeSeeder extends Seeder
         });
     }
 
+    /**
+     * Reconcile every product strictly against the 6 curated By Category crystal lists
+     * so products from other crystals (7 Chakra, Selenite, Rudraksha, Feroza, Sulemani Hakik)
+     * or mismatched categories stay cleanly separated under Product Types only.
+     */
+    private function reconcileSixCuratedCategories(): void
+    {
+        if (! Schema::hasTable('categories') || ! Schema::hasTable('meanings')) {
+            return;
+        }
+
+        $categories = Category::pluck('id', 'slug')->all();
+        $meanings = Meaning::pluck('id', 'slug')->all();
+
+        if (! isset($categories['health-and-wellness-crystals']) || ! isset($meanings['health-and-wellness-crystals'])) {
+            return;
+        }
+
+        $crystalToMeanings = [
+            'bloodstone' => ['health-and-wellness-crystals'],
+            'amazonite' => ['health-and-wellness-crystals'],
+            'blue-apatite' => ['health-and-wellness-crystals'],
+            'petrified-wood' => ['health-and-wellness-crystals'],
+            'red-jasper' => ['health-and-wellness-crystals', 'child-crystals'],
+            'multi-fluorite' => ['health-and-wellness-crystals', 'child-crystals'],
+            'carnelian' => ['health-and-wellness-crystals', 'child-crystals', 'financial-growth-crystals'],
+            'sodalite' => ['child-crystals'],
+            'clear-quartz' => ['child-crystals', 'love-and-harmony-crystals'],
+            'kunzite' => ['child-crystals'],
+            'tree-agate' => ['career-growth-crystals'],
+            'tiger-eye' => ['career-growth-crystals'],
+            'lepidolite' => ['career-growth-crystals'],
+            'unakite' => ['career-growth-crystals'],
+            'vasonite' => ['career-growth-crystals', 'love-and-harmony-crystals'],
+            'prehnite' => ['career-growth-crystals'],
+            'pyrite' => ['financial-growth-crystals'],
+            'amethyst' => ['financial-growth-crystals'],
+            'green-aventurine' => ['financial-growth-crystals'],
+            'citrine' => ['financial-growth-crystals'],
+            'black-tourmaline' => ['protection-crystals'],
+            'labradorite' => ['protection-crystals'],
+            'smoky-quartz' => ['protection-crystals'],
+            'rainbow-moonstone' => ['protection-crystals'],
+            'black-obsidian' => ['protection-crystals'],
+            'rose-quartz' => ['love-and-harmony-crystals'],
+            'lapis-lazuli' => ['love-and-harmony-crystals'],
+            'howlite' => ['love-and-harmony-crystals'],
+            'moss-agate' => ['love-and-harmony-crystals'],
+        ];
+
+        $nameAliases = [
+            'bloodstone' => ['bloodstone', 'blood stone'],
+            'amazonite' => ['amazonite'],
+            'blue-apatite' => ['blue apatite'],
+            'petrified-wood' => ['petrified wood'],
+            'red-jasper' => ['red jasper'],
+            'multi-fluorite' => ['multi fluorite', 'multifluorite', 'multi-fluorite'],
+            'carnelian' => ['carnelian'],
+            'sodalite' => ['sodalite'],
+            'clear-quartz' => ['clear quartz'],
+            'kunzite' => ['kunzite'],
+            'tree-agate' => ['tree agate'],
+            'tiger-eye' => ['tiger eye'],
+            'lepidolite' => ['lepidolite', 'lapidolite'],
+            'unakite' => ['unakite'],
+            'vasonite' => ['vasonite'],
+            'prehnite' => ['prehnite'],
+            'pyrite' => ['pyrite'],
+            'amethyst' => ['amethyst', 'amathest'],
+            'green-aventurine' => ['green aventurine', 'green avent'],
+            'citrine' => ['citrine'],
+            'black-tourmaline' => ['black tourmaline'],
+            'labradorite' => ['labradorite'],
+            'smoky-quartz' => ['smoky quartz'],
+            'rainbow-moonstone' => ['rainbow moonstone', 'moonstone'],
+            'black-obsidian' => ['black obsidian'],
+            'rose-quartz' => ['rose quartz'],
+            'lapis-lazuli' => ['lapis lazuli'],
+            'howlite' => ['howlite'],
+            'moss-agate' => ['moss agate'],
+        ];
+
+        Product::withTrashed()->with('crystals')->chunkById(100, function ($products) use ($crystalToMeanings, $nameAliases, $categories, $meanings) {
+            foreach ($products as $product) {
+                $allowedMeaningSlugs = [];
+
+                foreach ($product->crystals as $crystal) {
+                    if (isset($crystalToMeanings[$crystal->slug])) {
+                        $allowedMeaningSlugs = array_merge($allowedMeaningSlugs, $crystalToMeanings[$crystal->slug]);
+                    }
+                }
+
+                if ($allowedMeaningSlugs === []) {
+                    $haystack = Str::lower($product->name . ' ' . str_replace('-', ' ', $product->slug));
+                    foreach ($nameAliases as $crystalSlug => $needles) {
+                        foreach ($needles as $needle) {
+                            if (str_contains($haystack, $needle)) {
+                                $allowedMeaningSlugs = array_merge($allowedMeaningSlugs, $crystalToMeanings[$crystalSlug]);
+                                break;
+                            }
+                        }
+                    }
+                }
+
+                $allowedMeaningSlugs = array_values(array_unique($allowedMeaningSlugs));
+
+                $primaryCategoryId = null;
+                foreach ($allowedMeaningSlugs as $slug) {
+                    if (isset($categories[$slug])) {
+                        $primaryCategoryId = (int) $categories[$slug];
+                        break;
+                    }
+                }
+
+                if ($product->category_id !== $primaryCategoryId) {
+                    $product->forceFill(['category_id' => $primaryCategoryId])->save();
+                }
+
+                $meaningIds = collect($allowedMeaningSlugs)
+                    ->map(fn ($s) => $meanings[$s] ?? null)
+                    ->filter()
+                    ->values()
+                    ->all();
+
+                $product->meanings()->sync($meaningIds);
+            }
+        });
+    }
+
     private function seedProductTypes(): array
     {
         $defs = [
@@ -279,6 +409,10 @@ class ProductTypeSeeder extends Seeder
 
     private function resolveExistingCategoryId(array $meaningSlugs, array $existingCats, ?int $fallbackCatId): ?int
     {
+        if ($meaningSlugs === []) {
+            return null;
+        }
+
         foreach ($meaningSlugs as $slug) {
             if (isset($existingCats[$slug])) {
                 return (int) $existingCats[$slug];

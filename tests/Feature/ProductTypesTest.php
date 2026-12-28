@@ -75,6 +75,57 @@ class ProductTypesTest extends TestCase
             ->assertSee('Bracelet');
     }
 
+    public function test_product_types_sync_after_catalog_reset_keeps_6_categories_strict(): void
+    {
+        $this->get('/catalog-reset')->assertStatus(200);
+        $this->get('/product-types-sync')->assertStatus(200);
+
+        $this->assertSame(6, Category::count());
+        $this->assertSame(4, ProductType::count());
+
+        // Off-category items live under Product Types only (null category & zero curated meanings)
+        foreach ([
+            '7-chakra-crystal-tree',
+            'sulemani-hakik-bracelet',
+            'feroza-bracelet',
+            'selenite-charging-plate',
+            'selenite-crystal-stone',
+            'panch-mukhi-rudraksha-bracelet',
+            'panch-mukhi-natural-rudraksha',
+        ] as $slug) {
+            $product = Product::with('meanings')->where('slug', $slug)->firstOrFail();
+            $this->assertNull($product->category_id, "{$slug} must not belong to a category");
+            $this->assertCount(0, $product->meanings, "{$slug} must not have category meanings");
+        }
+
+        $braceletsType = ProductType::where('slug', 'crystals-bracelets')->firstOrFail();
+        $stonesType = ProductType::where('slug', 'crystal-stones')->firstOrFail();
+
+        $this->assertTrue($braceletsType->products()->where('slug', 'sulemani-hakik-bracelet')->exists());
+        $this->assertTrue($braceletsType->products()->where('slug', 'feroza-bracelet')->exists());
+        $this->assertTrue($stonesType->products()->where('slug', 'selenite-charging-plate')->exists());
+
+        $this->get('/shop?product_type=crystals-bracelets&q=Sulemani')
+            ->assertStatus(200)
+            ->assertSee('Sulemani Hakik Bracelet');
+
+        $this->get('/shop?product_type=crystal-stones&q=Selenite')
+            ->assertStatus(200)
+            ->assertSee('Selenite Charging Plate');
+
+        $this->get('/category/health-and-wellness-crystals')
+            ->assertStatus(200)
+            ->assertDontSee('Sulemani Hakik Bracelet')
+            ->assertDontSee('Feroza Bracelet')
+            ->assertDontSee('Selenite');
+
+        $this->get('/category/protection-crystals')
+            ->assertStatus(200)
+            ->assertDontSee('Amethyst Bracelet')
+            ->assertDontSee('Selenite')
+            ->assertDontSee('7 Chakra');
+    }
+
     public function test_admin_can_add_edit_assign_products_and_delete_product_types(): void
     {
         $this->seed(DatabaseSeeder::class);

@@ -96,19 +96,65 @@ class CuratedCatalogAndRazorpayTest extends TestCase
             $this->assertFileExists(public_path($product->primaryImage->image_path), "Missing physical image file for {$product->name}");
         }
 
-        // Wellness categories show all matching crystals cleanly
+        // All 6 curated By Category collections match strictly their specified crystal lists (zero leakage)
+        $expectedCategoryCrystals = [
+            'health-and-wellness-crystals' => ['bloodstone', 'amazonite', 'blue-apatite', 'petrified-wood', 'red-jasper', 'multi-fluorite', 'carnelian'],
+            'child-crystals' => ['multi-fluorite', 'red-jasper', 'sodalite', 'clear-quartz', 'kunzite', 'carnelian'],
+            'career-growth-crystals' => ['tree-agate', 'tiger-eye', 'lepidolite', 'unakite', 'vasonite', 'prehnite'],
+            'financial-growth-crystals' => ['pyrite', 'carnelian', 'amethyst', 'green-aventurine', 'citrine'],
+            'protection-crystals' => ['black-tourmaline', 'labradorite', 'smoky-quartz', 'rainbow-moonstone', 'black-obsidian'],
+            'love-and-harmony-crystals' => ['rose-quartz', 'lapis-lazuli', 'howlite', 'clear-quartz', 'vasonite', 'moss-agate'],
+        ];
+
+        foreach ($expectedCategoryCrystals as $categorySlug => $allowedCrystalSlugs) {
+            $category = \App\Models\Category::where('slug', $categorySlug)->firstOrFail();
+            $productsInCategory = Product::active()
+                ->with('crystals')
+                ->where(function ($q) use ($category) {
+                    $q->where('category_id', $category->id)
+                        ->orWhereHas('meanings', fn ($mq) => $mq->where('slug', $category->slug));
+                })
+                ->get();
+
+            $this->assertNotEmpty($productsInCategory, "Expected products in category {$categorySlug}");
+
+            foreach ($productsInCategory as $product) {
+                $productCrystals = $product->crystals->pluck('slug')->all();
+                $this->assertNotEmpty($productCrystals, "Product {$product->slug} in {$categorySlug} has no crystal mapped");
+                $this->assertEmpty(
+                    array_diff($productCrystals, $allowedCrystalSlugs),
+                    "Unexpected crystal(s) [" . implode(',', $productCrystals) . "] found in {$categorySlug} via {$product->slug}"
+                );
+            }
+        }
+
+        // Wellness & Protection categories verify exact crystals and exclude off-category items
         $this->get('/category/health-and-wellness-crystals')
             ->assertStatus(200)
             ->assertSee('Bloodstone Bracelet')
             ->assertSee('Blue Apatite Bracelet')
-            ->assertSee('Petrified Wood Bracelet');
+            ->assertSee('Petrified Wood Bracelet')
+            ->assertDontSee('Pyrite Bracelet')
+            ->assertDontSee('7 Chakra')
+            ->assertDontSee('Selenite')
+            ->assertDontSee('Sulemani Hakik Bracelet')
+            ->assertDontSee('Feroza Bracelet');
 
         $this->get('/category/career-growth-crystals')
             ->assertStatus(200)
             ->assertSee('Tree Agate Bracelet')
             ->assertSee('Lepidolite Bracelet')
             ->assertSee('Vasonite Bracelet')
-            ->assertSee('Prehnite Bracelet');
+            ->assertSee('Prehnite Bracelet')
+            ->assertDontSee('Pyrite Bracelet');
+
+        $this->get('/category/protection-crystals')
+            ->assertStatus(200)
+            ->assertSee('Black Tourmaline Bracelet')
+            ->assertDontSee('Amethyst Bracelet')
+            ->assertDontSee('Panch Mukhi')
+            ->assertDontSee('7 Chakra')
+            ->assertDontSee('Selenite');
 
         $this->get('/shop?q=Crystal+Tree')
             ->assertStatus(200)

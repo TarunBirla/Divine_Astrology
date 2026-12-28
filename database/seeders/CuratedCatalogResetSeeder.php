@@ -239,10 +239,13 @@ class CuratedCatalogResetSeeder extends Seeder
 
     private function seedCuratedProducts(array $categories, array $meanings, array $crystals, array $giftingCategories): array
     {
-        $resolveCategoryId = function (array $meaningSlugs) use ($categories): int {
-            $primary = $meaningSlugs[0] ?? 'health-and-wellness-crystals';
+        $resolveCategoryId = function (array $meaningSlugs) use ($categories): ?int {
+            if ($meaningSlugs === []) {
+                return null;
+            }
+            $primary = $meaningSlugs[0];
 
-            return ($categories[$primary] ?? reset($categories))->id;
+            return isset($categories[$primary]) ? $categories[$primary]->id : null;
         };
 
         $allGiftingIds = collect($giftingCategories)->pluck('id')->all();
@@ -331,19 +334,19 @@ class CuratedCatalogResetSeeder extends Seeder
 
         // 2. All 25 Handcrafted Crystal Trees (Uniform Rate: ₹1,399)
         $trees = [
-            ['name' => '7 Chakra Crystal Tree', 'slug' => '7-chakra-crystal-tree', 'img' => 'images/products/trees/7-chakra-crystal-tree.jpg', 'color' => 'Multicolor', 'meanings' => ['health-and-wellness-crystals', 'love-and-harmony-crystals'], 'crystals' => ['7-chakra', 'amethyst', 'rose-quartz', 'citrine']],
+            ['name' => '7 Chakra Crystal Tree', 'slug' => '7-chakra-crystal-tree', 'img' => 'images/products/trees/7-chakra-crystal-tree.jpg', 'color' => 'Multicolor', 'meanings' => [], 'crystals' => ['7-chakra']],
             ['name' => 'Tiger Eye Crystal Tree', 'slug' => 'tiger-eye-crystal-tree', 'img' => 'images/products/trees/tiger-eye-crystal-tree.jpg', 'color' => 'Golden Brown', 'meanings' => ['career-growth-crystals'], 'crystals' => ['tiger-eye']],
-            ['name' => 'Green Aventurine Crystal Tree', 'slug' => 'green-aventurine-crystal-tree', 'img' => 'images/products/trees/green-aventurine-crystal-tree.jpg', 'color' => 'Green', 'meanings' => ['financial-growth-crystals', 'health-and-wellness-crystals'], 'crystals' => ['green-aventurine']],
+            ['name' => 'Green Aventurine Crystal Tree', 'slug' => 'green-aventurine-crystal-tree', 'img' => 'images/products/trees/green-aventurine-crystal-tree.jpg', 'color' => 'Green', 'meanings' => ['financial-growth-crystals'], 'crystals' => ['green-aventurine']],
             ['name' => 'Rose Quartz Crystal Tree', 'slug' => 'rose-quartz-crystal-tree', 'img' => 'images/products/trees/rose-quartz-crystal-tree.jpg', 'color' => 'Pink', 'meanings' => ['love-and-harmony-crystals'], 'crystals' => ['rose-quartz']],
-            ['name' => 'Amethyst Serenity Crystal Tree', 'slug' => 'amethyst-serenity-crystal-tree', 'img' => 'images/products/trees/amethyst-serenity-crystal-tree.jpg', 'color' => 'Purple', 'meanings' => ['financial-growth-crystals', 'health-and-wellness-crystals', 'protection-crystals'], 'crystals' => ['amethyst']],
+            ['name' => 'Amethyst Serenity Crystal Tree', 'slug' => 'amethyst-serenity-crystal-tree', 'img' => 'images/products/trees/amethyst-serenity-crystal-tree.jpg', 'color' => 'Purple', 'meanings' => ['financial-growth-crystals'], 'crystals' => ['amethyst']],
             ['name' => 'Black Tourmaline Crystal Tree', 'slug' => 'black-tourmaline-crystal-tree', 'img' => 'images/products/trees/black-tourmaline-crystal-tree.jpg', 'color' => 'Black', 'meanings' => ['protection-crystals'], 'crystals' => ['black-tourmaline']],
             ['name' => 'Smoky Quartz Crystal Tree', 'slug' => 'smoky-quartz-crystal-tree', 'img' => 'images/products/trees/smoky-quartz-crystal-tree.jpg', 'color' => 'Grey', 'meanings' => ['protection-crystals'], 'crystals' => ['smoky-quartz']],
             ['name' => 'Citrine Crystal Tree', 'slug' => 'citrine-crystal-tree', 'img' => 'images/products/trees/citrine-crystal-tree.jpg', 'color' => 'Yellow', 'meanings' => ['financial-growth-crystals'], 'crystals' => ['citrine']],
             ['name' => 'Carnelian Crystal Tree', 'slug' => 'carnelian-crystal-tree', 'img' => 'images/products/trees/carnelian-crystal-tree.jpg', 'color' => 'Orange', 'meanings' => ['health-and-wellness-crystals', 'child-crystals', 'financial-growth-crystals'], 'crystals' => ['carnelian']],
-            ['name' => 'Sulemani Hakik Crystal Tree', 'slug' => 'sulemani-hakik-crystal-tree', 'img' => 'images/products/trees/sulemani-hakik-crystal-tree.jpg', 'color' => 'Black & White', 'meanings' => ['protection-crystals'], 'crystals' => ['sulemani-hakik']],
+            ['name' => 'Sulemani Hakik Crystal Tree', 'slug' => 'sulemani-hakik-crystal-tree', 'img' => 'images/products/trees/sulemani-hakik-crystal-tree.jpg', 'color' => 'Black & White', 'meanings' => [], 'crystals' => ['sulemani-hakik']],
             ['name' => 'Unakite Crystal Tree', 'slug' => 'unakite-crystal-tree', 'img' => 'images/products/trees/unakite-crystal-tree.jpg', 'color' => 'Green', 'meanings' => ['career-growth-crystals'], 'crystals' => ['unakite']],
             ['name' => 'Red Jasper Crystal Tree', 'slug' => 'red-jasper-crystal-tree', 'img' => 'images/products/trees/red-jasper-crystal-tree.jpg', 'color' => 'Red', 'meanings' => ['health-and-wellness-crystals', 'child-crystals'], 'crystals' => ['red-jasper']],
-            ['name' => 'Feroza Crystal Tree', 'slug' => 'feroza-crystal-tree', 'img' => 'images/products/trees/feroza-crystal-tree.jpg', 'color' => 'Turquoise', 'meanings' => ['health-and-wellness-crystals', 'love-and-harmony-crystals'], 'crystals' => ['feroza']],
+            ['name' => 'Feroza Crystal Tree', 'slug' => 'feroza-crystal-tree', 'img' => 'images/products/trees/feroza-crystal-tree.jpg', 'color' => 'Turquoise', 'meanings' => [], 'crystals' => ['feroza']],
             ['name' => 'Labradorite Crystal Tree', 'slug' => 'labradorite-crystal-tree', 'img' => 'images/products/trees/labradorite-crystal-tree.jpg', 'color' => 'Grey', 'meanings' => ['protection-crystals'], 'crystals' => ['labradorite']],
             ['name' => 'Lapis Lazuli Crystal Tree', 'slug' => 'lapis-lazuli-crystal-tree', 'img' => 'images/products/trees/lapis-lazuli-crystal-tree.jpg', 'color' => 'Blue', 'meanings' => ['love-and-harmony-crystals'], 'crystals' => ['lapis-lazuli']],
             ['name' => 'Black Obsidian Crystal Tree', 'slug' => 'black-obsidian-crystal-tree', 'img' => 'images/products/trees/black-obsidian-crystal-tree.jpg', 'color' => 'Black', 'meanings' => ['protection-crystals'], 'crystals' => ['black-obsidian']],
@@ -354,7 +357,7 @@ class CuratedCatalogResetSeeder extends Seeder
             ['name' => 'Pyrite Crystal Tree', 'slug' => 'pyrite-crystal-tree', 'img' => 'images/products/trees/pyrite-crystal-tree.jpg', 'color' => 'Gold', 'meanings' => ['financial-growth-crystals'], 'crystals' => ['pyrite']],
             ['name' => 'Clear Quartz Crystal Tree', 'slug' => 'clear-quartz-crystal-tree', 'img' => 'images/products/trees/clear-quartz-crystal-tree.jpg', 'color' => 'Clear', 'meanings' => ['child-crystals', 'love-and-harmony-crystals'], 'crystals' => ['clear-quartz']],
             ['name' => 'Kunzite Crystal Tree', 'slug' => 'kunzite-crystal-tree', 'img' => 'images/products/trees/kunzite-crystal-tree.jpg', 'color' => 'Pink', 'meanings' => ['child-crystals'], 'crystals' => ['kunzite']],
-            ['name' => 'Raw Pyrite Cluster Crystal Tree', 'slug' => 'raw-pyrite-cluster-crystal-tree', 'img' => 'images/products/trees/raw-pyrite-cluster-crystal-tree.jpg', 'color' => 'Metallic Gold', 'meanings' => ['financial-growth-crystals', 'career-growth-crystals'], 'crystals' => ['pyrite']],
+            ['name' => 'Raw Pyrite Cluster Crystal Tree', 'slug' => 'raw-pyrite-cluster-crystal-tree', 'img' => 'images/products/trees/raw-pyrite-cluster-crystal-tree.jpg', 'color' => 'Metallic Gold', 'meanings' => ['financial-growth-crystals'], 'crystals' => ['pyrite']],
             ['name' => 'Moss Agate Crystal Tree', 'slug' => 'moss-agate-crystal-tree', 'img' => 'images/products/trees/moss-agate-crystal-tree.jpg', 'color' => 'Green', 'meanings' => ['love-and-harmony-crystals'], 'crystals' => ['moss-agate']],
         ];
 
@@ -395,14 +398,14 @@ class CuratedCatalogResetSeeder extends Seeder
             $seeded[] = $product;
         }
 
-        // 3. Rudraksh / Rudraksh Bracelets (6)
+        // 3. Rudraksh / Rudraksh Bracelets (6) — belong strictly to Rudraksh Product Type (not the 6 crystal categories)
         $rudrakshaItems = [
-            ['name' => 'Saat Mukhi Rudraksha Bracelet', 'slug' => 'saat-mukhi-rudraksha-bracelet', 'price' => 950, 'img' => 'images/products/bracelets/7-mukhi.jpg', 'meanings' => ['financial-growth-crystals', 'protection-crystals']],
-            ['name' => 'Panch Mukhi Rudraksha Bracelet', 'slug' => 'panch-mukhi-rudraksha-bracelet', 'price' => 850, 'img' => 'images/products/bracelets/5-mukhi.jpg', 'meanings' => ['health-and-wellness-crystals', 'child-crystals']],
-            ['name' => 'Do Mukhi Rudraksha Bracelet', 'slug' => 'do-mukhi-rudraksha-bracelet', 'price' => 850, 'img' => 'images/products/bracelets/2-mukhi.jpg', 'meanings' => ['love-and-harmony-crystals']],
-            ['name' => 'Panch Mukhi Natural Rudraksha Bead', 'slug' => 'panch-mukhi-natural-rudraksha', 'price' => 550, 'img' => 'images/products/rudraksha/5-mukhi-bead.jpg', 'meanings' => ['health-and-wellness-crystals', 'protection-crystals']],
-            ['name' => 'Saat Mukhi Natural Rudraksha Bead', 'slug' => 'saat-mukhi-natural-rudraksha', 'price' => 750, 'img' => 'images/products/rudraksha/7-mukhi-bead.jpg', 'meanings' => ['financial-growth-crystals', 'career-growth-crystals']],
-            ['name' => 'Do Mukhi Natural Rudraksha Bead', 'slug' => 'do-mukhi-natural-rudraksha', 'price' => 650, 'img' => 'images/products/rudraksha/2-mukhi-bead.jpg', 'meanings' => ['love-and-harmony-crystals']],
+            ['name' => 'Saat Mukhi Rudraksha Bracelet', 'slug' => 'saat-mukhi-rudraksha-bracelet', 'price' => 950, 'img' => 'images/products/bracelets/7-mukhi.jpg', 'meanings' => []],
+            ['name' => 'Panch Mukhi Rudraksha Bracelet', 'slug' => 'panch-mukhi-rudraksha-bracelet', 'price' => 850, 'img' => 'images/products/bracelets/5-mukhi.jpg', 'meanings' => []],
+            ['name' => 'Do Mukhi Rudraksha Bracelet', 'slug' => 'do-mukhi-rudraksha-bracelet', 'price' => 850, 'img' => 'images/products/bracelets/2-mukhi.jpg', 'meanings' => []],
+            ['name' => 'Panch Mukhi Natural Rudraksha Bead', 'slug' => 'panch-mukhi-natural-rudraksha', 'price' => 550, 'img' => 'images/products/rudraksha/5-mukhi-bead.jpg', 'meanings' => []],
+            ['name' => 'Saat Mukhi Natural Rudraksha Bead', 'slug' => 'saat-mukhi-natural-rudraksha', 'price' => 750, 'img' => 'images/products/rudraksha/7-mukhi-bead.jpg', 'meanings' => []],
+            ['name' => 'Do Mukhi Natural Rudraksha Bead', 'slug' => 'do-mukhi-natural-rudraksha', 'price' => 650, 'img' => 'images/products/rudraksha/2-mukhi-bead.jpg', 'meanings' => []],
         ];
 
         foreach ($rudrakshaItems as $idx => $item) {
@@ -447,11 +450,11 @@ class CuratedCatalogResetSeeder extends Seeder
         $stones = [
             ['name' => 'Rose Quartz Crystal Stone', 'slug' => 'rose-quartz-crystal-stone', 'p50' => 399, 'p100' => 699, 'img' => 'images/products/stones/rose-quartz.jpg', 'crystal' => 'rose-quartz', 'color' => 'Pink', 'meanings' => ['love-and-harmony-crystals']],
             ['name' => 'Carnelian Crystal Stone', 'slug' => 'carnelian-crystal-stone', 'p50' => 349, 'p100' => 649, 'img' => 'images/products/stones/carnelian.jpg', 'crystal' => 'carnelian', 'color' => 'Orange', 'meanings' => ['health-and-wellness-crystals', 'child-crystals', 'financial-growth-crystals']],
-            ['name' => 'Green Aventurine Crystal Stone', 'slug' => 'green-aventurine-crystal-stone', 'p50' => 399, 'p100' => 699, 'img' => 'images/products/stones/green-aventurine.jpg', 'crystal' => 'green-aventurine', 'color' => 'Green', 'meanings' => ['financial-growth-crystals', 'health-and-wellness-crystals']],
-            ['name' => 'Pyrite Crystal Stone', 'slug' => 'pyrite-crystal-stone', 'p50' => 449, 'p100' => 849, 'img' => 'images/products/stones/pyrite.jpg', 'crystal' => 'pyrite', 'color' => 'Yellow', 'meanings' => ['financial-growth-crystals', 'career-growth-crystals']],
+            ['name' => 'Green Aventurine Crystal Stone', 'slug' => 'green-aventurine-crystal-stone', 'p50' => 399, 'p100' => 699, 'img' => 'images/products/stones/green-aventurine.jpg', 'crystal' => 'green-aventurine', 'color' => 'Green', 'meanings' => ['financial-growth-crystals']],
+            ['name' => 'Pyrite Crystal Stone', 'slug' => 'pyrite-crystal-stone', 'p50' => 449, 'p100' => 849, 'img' => 'images/products/stones/pyrite.jpg', 'crystal' => 'pyrite', 'color' => 'Yellow', 'meanings' => ['financial-growth-crystals']],
             ['name' => 'Clear Quartz Crystal Stone', 'slug' => 'clear-quartz-crystal-stone', 'p50' => 349, 'p100' => 649, 'img' => 'images/products/stones/clear-quartz.jpg', 'crystal' => 'clear-quartz', 'color' => 'Clear', 'meanings' => ['child-crystals', 'love-and-harmony-crystals']],
-            ['name' => 'Selenite Crystal Stone', 'slug' => 'selenite-crystal-stone', 'p50' => 299, 'p100' => 549, 'img' => 'images/products/stones/selenite.jpg', 'crystal' => 'selenite', 'color' => 'White', 'meanings' => ['protection-crystals', 'health-and-wellness-crystals']],
-            ['name' => 'Amethyst Crystal Stone', 'slug' => 'amethyst-crystal-stone', 'p50' => 399, 'p100' => 699, 'img' => 'images/products/stones/amethyst.jpg', 'crystal' => 'amethyst', 'color' => 'Purple', 'meanings' => ['financial-growth-crystals', 'protection-crystals']],
+            ['name' => 'Selenite Crystal Stone', 'slug' => 'selenite-crystal-stone', 'p50' => 299, 'p100' => 549, 'img' => 'images/products/stones/selenite.jpg', 'crystal' => 'selenite', 'color' => 'White', 'meanings' => []],
+            ['name' => 'Amethyst Crystal Stone', 'slug' => 'amethyst-crystal-stone', 'p50' => 399, 'p100' => 699, 'img' => 'images/products/stones/amethyst.jpg', 'crystal' => 'amethyst', 'color' => 'Purple', 'meanings' => ['financial-growth-crystals']],
         ];
 
         foreach ($stones as $idx => $pack) {
