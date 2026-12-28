@@ -36,9 +36,9 @@ class PageController extends Controller
     public function contact(): View
     {
         return view('pages.cms.contact', [
-            'supportEmail' => Setting::getValue('support_email', 'care@divineastrology.com'),
-            'supportPhone' => Setting::getValue('support_phone', '+91 95753 70343'),
-            'storeAddress' => Setting::getValue('store_address', 'Jaipur & Mumbai, India'),
+            'supportEmail' => Setting::getValue('support_email', 'support@crystalurja.in'),
+            'supportPhone' => Setting::getValue('support_phone', '+91 9315695557'),
+            'storeAddress' => Setting::getValue('store_address', 'Mohan Garden, Uttam Nagar, 110059, New Delhi'),
         ]);
     }
 

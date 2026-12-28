@@ -16,8 +16,8 @@
             'description' => 'Ethically sourced earth-mined healing crystals, authentic Rudraksha beads, intentional gifting, and Lal Kitab / crystal consultations in India.',
             'url' => route('home'),
             'logo' => asset('images/newlogo.png'),
-            'email' => rescue(fn () => \App\Models\Setting::getValue('support_email', 'care@divineastrology.com'), 'care@divineastrology.com', false),
-            'telephone' => '+91-95753-70343',
+            'email' => rescue(fn () => \App\Models\Setting::getValue('support_email', 'support@crystalurja.in'), 'support@crystalurja.in', false),
+            'telephone' => '+91-93156-95557',
             'priceRange' => '₹₹',
             'founder' => [
                 ['@type' => 'Person', 'name' => 'Ankita Garg', 'jobTitle' => 'Co-Founder & CEO, Certified Crystal Healer & Lal Kitab Astrologer'],
@@ -25,11 +25,11 @@
             ],
             'openingHoursSpecification' => [
                 '@type' => 'OpeningHoursSpecification',
-                'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
                 'opens' => '10:00',
                 'closes' => '18:00',
             ],
-            'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Jaipur & Mumbai', 'addressCountry' => 'IN'],
+            'address' => ['@type' => 'PostalAddress', 'streetAddress' => 'Mohan Garden, Uttam Nagar', 'postalCode' => '110059', 'addressLocality' => 'New Delhi', 'addressCountry' => 'IN'],
         ];
         $siteLd = [
             '@context' => 'https://schema.org',
@@ -397,7 +397,7 @@
                 <p class="mt-2 text-sm text-ink-muted">Guided by transparent sourcing, traditional craftsmanship, and ethical presentation.</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-reveal-stagger>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-reveal-stagger>
                 <div class="da-card-hover reveal border border-[#EAE0F0] bg-cream-band p-6 text-center">
                     <div class="icon-hover-pop mx-auto h-12 w-12 rounded-full bg-white border border-[#C8A46B]/40 flex items-center justify-center text-[#5B3A62]">
                         <i data-lucide="gem" class="w-5 h-5"></i>
@@ -412,14 +412,6 @@
                     </div>
                     <h3 class="mt-4 font-serif text-xl font-medium text-ink">Origin Verified</h3>
                     <p class="mt-2 text-xs leading-relaxed text-ink-muted">Traceable Nepalese Rudraksha &amp; ethically mined global mineral origins.</p>
-                </div>
-
-                <div class="da-card-hover reveal border border-[#EAE0F0] bg-cream-band p-6 text-center">
-                    <div class="icon-hover-pop mx-auto h-12 w-12 rounded-full bg-white border border-[#C8A46B]/40 flex items-center justify-center text-[#5B3A62]">
-                        <i data-lucide="sparkles" class="w-5 h-5"></i>
-                    </div>
-                    <h3 class="mt-4 font-serif text-xl font-medium text-ink">Ritually Cleansed</h3>
-                    <p class="mt-2 text-xs leading-relaxed text-ink-muted">Every bracelet, cluster, and pendant is gently cleansed prior to sealing.</p>
                 </div>
 
                 <div class="da-card-hover reveal border border-[#EAE0F0] bg-cream-band p-6 text-center">

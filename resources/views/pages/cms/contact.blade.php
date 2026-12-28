@@ -4,8 +4,8 @@
 
 @section('content')
     @php
-        $whatsappDigits = config('divine.whatsapp_number', '919575370343');
-        $whatsappDisplay = config('divine.whatsapp_display', '+91 95753 70343');
+        $whatsappDigits = config('divine.whatsapp_number', '919315695557');
+        $whatsappDisplay = config('divine.whatsapp_display', '+91 9315695557');
     @endphp
 
     <div
@@ -208,7 +208,7 @@
                     <ol class="space-y-3 text-xs sm:text-sm text-ink">
                         <li class="flex items-start gap-3 rounded-xl border border-ivory-deep/80 p-3 bg-white">
                             <span class="h-6 w-6 rounded-full bg-[#5B3A62] text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
-                            <span>Open <strong>https://astrology.nimadtech.in</strong> in <strong>Google Chrome</strong> on your Android phone.</span>
+                            <span>Open <strong>https://crystalurja.in</strong> in <strong>Google Chrome</strong> on your Android phone.</span>
                         </li>
                         <li class="flex items-start gap-3 rounded-xl border border-ivory-deep/80 p-3 bg-white">
                             <span class="h-6 w-6 rounded-full bg-[#5B3A62] text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
@@ -230,7 +230,7 @@
                     <ol class="space-y-3 text-xs sm:text-sm text-ink">
                         <li class="flex items-start gap-3 rounded-xl border border-ivory-deep/80 p-3 bg-white">
                             <span class="h-6 w-6 rounded-full bg-[#5B3A62] text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
-                            <span>Open <strong>https://astrology.nimadtech.in</strong> in <strong>Safari</strong> on your iPhone or iPad.</span>
+                            <span>Open <strong>https://crystalurja.in</strong> in <strong>Safari</strong> on your iPhone or iPad.</span>
                         </li>
                         <li class="flex items-start gap-3 rounded-xl border border-ivory-deep/80 p-3 bg-white">
                             <span class="h-6 w-6 rounded-full bg-[#5B3A62] text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>

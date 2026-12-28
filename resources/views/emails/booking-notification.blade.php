@@ -66,7 +66,7 @@
             </table>
 
             <p style="font-size:12px;color:#6E5A75;margin-bottom:0;">
-                With warm blessings,<br><strong>Crystal ऊर्जा Team</strong> &bull; WhatsApp: {{ config('divine.whatsapp_display', '+91 95753 70343') }}
+                With warm blessings,<br><strong>Crystal ऊर्जा Team</strong> &bull; WhatsApp: {{ config('divine.whatsapp_display', '+91 9315695557') }}
             </p>
         </div>
     </div>

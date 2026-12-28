@@ -46,7 +46,7 @@
 
             <p style="font-size:12px;color:#6E5A75;margin-bottom:0;">
                 Track anytime at: <a href="{{ route('order.track') }}" style="color:#4A2852;">Track Order</a><br>
-                Crystal ऊर्जा &bull; WhatsApp: {{ config('divine.whatsapp_display', '+91 95753 70343') }}
+                Crystal ऊर्जा &bull; WhatsApp: {{ config('divine.whatsapp_display', '+91 9315695557') }}
             </p>
         </div>
     </div>

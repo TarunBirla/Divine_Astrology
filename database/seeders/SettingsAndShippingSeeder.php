@@ -15,9 +15,9 @@ class SettingsAndShippingSeeder extends Seeder
         $settings = [
             ['key' => 'site_name', 'value' => 'Crystal ऊर्जा', 'group' => 'general', 'type' => 'string'],
             ['key' => 'announcement_bar', 'value' => 'Complimentary Pan-India Shipping on Orders Above ₹1,499 • Energized & Ethically Sourced Crystals', 'group' => 'general', 'type' => 'string'],
-            ['key' => 'support_email', 'value' => 'care@divineastrology.com', 'group' => 'contact', 'type' => 'string'],
-            ['key' => 'support_phone', 'value' => '+91 95753 70343', 'group' => 'contact', 'type' => 'string'],
-            ['key' => 'store_address', 'value' => 'Jaipur & Mumbai, India', 'group' => 'contact', 'type' => 'string'],
+            ['key' => 'support_email', 'value' => 'support@crystalurja.in', 'group' => 'contact', 'type' => 'string'],
+            ['key' => 'support_phone', 'value' => '+91 9315695557', 'group' => 'contact', 'type' => 'string'],
+            ['key' => 'store_address', 'value' => 'Mohan Garden, Uttam Nagar, 110059, New Delhi', 'group' => 'contact', 'type' => 'string'],
             ['key' => 'currency_code', 'value' => 'INR', 'group' => 'commerce', 'type' => 'string'],
             ['key' => 'currency_symbol', 'value' => '₹', 'group' => 'commerce', 'type' => 'string'],
             ['key' => 'gst_percentage', 'value' => '0', 'group' => 'commerce', 'type' => 'string'],
