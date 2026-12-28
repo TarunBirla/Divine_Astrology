@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\NavigationItem;
+use App\Models\ProductType;
 use App\Models\Setting;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Schema;
@@ -25,6 +26,7 @@ class AppServiceProvider extends ServiceProvider
             $announcement = 'Complimentary Pan-India Shipping on Orders Above ₹1,499 • Energized & Ethically Sourced Crystals';
             $siteName = 'Crystal ऊर्जा';
             $headerMenus = collect();
+            $headerProductTypes = collect();
 
             try {
                 if (Schema::hasTable('settings')) {
@@ -40,6 +42,12 @@ class AppServiceProvider extends ServiceProvider
                         ->orderBy('id')
                         ->get();
                 }
+                if (Schema::hasTable('product_types')) {
+                    $headerProductTypes = ProductType::active()
+                        ->orderBy('sort_order')
+                        ->orderBy('id')
+                        ->get();
+                }
             } catch (Throwable $e) {
                 // Database may not be initialized yet prior to /setup
             }
@@ -48,6 +56,7 @@ class AppServiceProvider extends ServiceProvider
                 'announcement' => $announcement,
                 'siteName' => $siteName,
                 'headerMenus' => $headerMenus,
+                'headerProductTypes' => $headerProductTypes,
             ]);
         });
     }

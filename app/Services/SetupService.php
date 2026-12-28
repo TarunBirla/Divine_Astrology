@@ -483,6 +483,40 @@ class SetupService extends BaseService
         }
     }
 
+    public function runProductTypesSync(): array
+    {
+        $lock = Cache::lock('crystal_urja_product_types_sync_lock', 90);
+
+        if (! $lock->get()) {
+            throw new RuntimeException('Product types sync is already in progress. Please wait a moment.');
+        }
+
+        try {
+            DB::connection()->getPdo();
+            Artisan::call('migrate', ['--force' => true]);
+
+            Artisan::call('db:seed', [
+                '--class' => 'Database\\Seeders\\ProductTypeSeeder',
+                '--force' => true,
+            ]);
+
+            Artisan::call('view:clear');
+            Artisan::call('cache:clear');
+
+            return [
+                'product_types_count' => Schema::hasTable('product_types') ? (int) DB::table('product_types')->whereNull('deleted_at')->count() : 0,
+                'links_count' => Schema::hasTable('product_type_product') ? (int) DB::table('product_type_product')->count() : 0,
+                'products_count' => (int) DB::table('products')->whereNull('deleted_at')->count(),
+                'categories_count' => (int) DB::table('categories')->whereNull('deleted_at')->count(),
+                'product_types' => Schema::hasTable('product_types')
+                    ? \App\Models\ProductType::withCount('products')->orderBy('sort_order')->get()
+                    : collect(),
+            ];
+        } finally {
+            optional($lock)->release();
+        }
+    }
+
     public function clearApplicationCaches(): array
     {
         Artisan::call('config:clear');

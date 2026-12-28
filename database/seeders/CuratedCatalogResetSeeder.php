@@ -50,11 +50,15 @@ class CuratedCatalogResetSeeder extends Seeder
             $this->syncChatbotMappings($seededProducts);
             $this->ensureConsultationSlots();
             $this->ensureCertificates();
+            $this->call(ProductTypeSeeder::class);
         });
     }
 
     private function purgeOldCatalog(): void
     {
+        if (Schema::hasTable('product_type_product')) {
+            DB::table('product_type_product')->delete();
+        }
         if (Schema::hasTable('chatbot_product_mappings')) {
             ChatbotProductMapping::query()->delete();
         }

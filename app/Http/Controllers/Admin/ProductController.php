@@ -10,6 +10,7 @@ use App\Models\InventoryTransaction;
 use App\Models\Meaning;
 use App\Models\Product;
 use App\Models\ProductImage;
+use App\Models\ProductType;
 use App\Models\ProductVariant;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -43,6 +44,7 @@ class ProductController extends Controller
         return view('admin.products.form', [
             'product' => new Product(),
             'categories' => Category::orderBy('name')->get(),
+            'productTypes' => ProductType::orderBy('sort_order')->orderBy('name')->get(),
             'meanings' => Meaning::orderBy('name')->get(),
             'crystals' => Crystal::orderBy('name')->get(),
             'giftingCategories' => GiftingCategory::orderBy('name')->get(),
@@ -63,6 +65,7 @@ class ProductController extends Controller
 
         $product = Product::create($validated);
 
+        $product->productTypes()->sync($request->input('product_types', []));
         $product->meanings()->sync($request->input('meanings', []));
         $product->crystals()->sync($request->input('crystals', []));
         $product->giftingCategories()->sync($request->input('gifting_categories', []));
@@ -83,11 +86,12 @@ class ProductController extends Controller
 
     public function edit(Product $product): View
     {
-        $product->load(['images', 'variants', 'meanings', 'crystals', 'giftingCategories']);
+        $product->load(['images', 'variants', 'productTypes', 'meanings', 'crystals', 'giftingCategories']);
 
         return view('admin.products.form', [
             'product' => $product,
             'categories' => Category::orderBy('name')->get(),
+            'productTypes' => ProductType::orderBy('sort_order')->orderBy('name')->get(),
             'meanings' => Meaning::orderBy('name')->get(),
             'crystals' => Crystal::orderBy('name')->get(),
             'giftingCategories' => GiftingCategory::orderBy('name')->get(),
@@ -120,6 +124,7 @@ class ProductController extends Controller
             ]);
         }
 
+        $product->productTypes()->sync($request->input('product_types', []));
         $product->meanings()->sync($request->input('meanings', []));
         $product->crystals()->sync($request->input('crystals', []));
         $product->giftingCategories()->sync($request->input('gifting_categories', []));

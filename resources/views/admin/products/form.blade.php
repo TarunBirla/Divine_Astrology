@@ -83,6 +83,16 @@
                     </div>
 
                     <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">Product Types</label>
+                        <div class="max-h-36 overflow-y-auto space-y-1.5 text-xs border border-ivory-deep rounded-xl p-3">
+                            @php $selectedTypes = $product->exists ? $product->productTypes->pluck('id')->all() : []; @endphp
+                            @foreach ($productTypes ?? [] as $pt)
+                                <label class="flex items-center gap-2"><input type="checkbox" name="product_types[]" value="{{ $pt->id }}" @checked(in_array($pt->id, old('product_types', $selectedTypes)))>{{ $pt->name }}</label>
+                            @endforeach
+                        </div>
+                    </div>
+
+                    <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">Meanings</label>
                         <div class="max-h-36 overflow-y-auto space-y-1.5 text-xs border border-ivory-deep rounded-xl p-3">
                             @php $selectedMeanings = $product->exists ? $product->meanings->pluck('id')->all() : []; @endphp

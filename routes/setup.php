@@ -29,6 +29,10 @@ Route::get('/gateway-shipping-sync', [SetupController::class, 'gatewayShippingSy
     ->middleware('throttle:10,1')
     ->name('setup.gateway-shipping-sync');
 
+Route::get('/product-types-sync', [SetupController::class, 'productTypesSync'])
+    ->middleware('throttle:10,1')
+    ->name('setup.product-types-sync');
+
 Route::get('/clear-cache', [SetupController::class, 'clearCache'])
     ->middleware('throttle:10,1')
     ->name('setup.clear-cache');

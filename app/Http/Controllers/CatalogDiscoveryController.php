@@ -7,6 +7,7 @@ use App\Models\Crystal;
 use App\Models\Enquiry;
 use App\Models\GiftingCategory;
 use App\Models\Meaning;
+use App\Models\ProductType;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -53,6 +54,30 @@ class CatalogDiscoveryController extends Controller
             ->paginate(24);
 
         return view('pages.categories.show', compact('category', 'products'));
+    }
+
+    public function productTypes(): View
+    {
+        $productTypes = ProductType::withCount(['products' => fn ($q) => $q->active()])
+            ->active()
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return view('pages.product-types.index', compact('productTypes'));
+    }
+
+    public function showProductType(string $slug): View
+    {
+        $productType = ProductType::active()->where('slug', $slug)->firstOrFail();
+
+        $products = $productType->products()
+            ->with(['primaryImage', 'category', 'variants'])
+            ->active()
+            ->orderBy('products.id')
+            ->paginate(24);
+
+        return view('pages.product-types.show', compact('productType', 'products'));
     }
 
     public function meanings(): View

@@ -15,5 +15,7 @@ class DatabaseSeeder extends Seeder
             ShowcaseUpgradeSeeder::class,
             ChatbotSeeder::class,
         ]);
+
+        (new ProductTypeSeeder())->seedTypesAndAttachExisting();
     }
 }

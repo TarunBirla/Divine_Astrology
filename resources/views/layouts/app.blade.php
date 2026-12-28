@@ -195,6 +195,49 @@
 
                     <a href="{{ route('shop') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('shop') ? 'text-celestial font-semibold is-active' : '' }}">Shop</a>
 
+                    @if (($headerProductTypes ?? collect())->isNotEmpty())
+                        <div
+                            class="nav-dropdown-wrap"
+                            x-data="{ open: false }"
+                            @mouseenter="open = true"
+                            @mouseleave="open = false"
+                            @keydown.escape.window="open = false"
+                        >
+                            <a
+                                href="{{ route('product-types.index') }}"
+                                @focus="open = true"
+                                class="nav-link-underline inline-flex items-center gap-0.5 hover:text-celestial transition {{ request()->routeIs('product-types.*') ? 'text-celestial font-semibold is-active' : '' }}"
+                                aria-haspopup="true"
+                                :aria-expanded="open.toString()"
+                            >
+                                <span>Product Types</span>
+                                <button type="button" @click.prevent.stop="open = !open" class="nav-trigger-btn opacity-70" aria-label="Toggle Product Types menu">
+                                    <svg class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
+                                </button>
+                            </a>
+
+                            <div
+                                x-show="open"
+                                x-cloak
+                                x-transition:enter="transition ease-out duration-150"
+                                x-transition:enter-start="opacity-0 translate-y-1"
+                                x-transition:enter-end="opacity-100 translate-y-0"
+                                x-transition:leave="transition ease-in duration-100"
+                                x-transition:leave-start="opacity-100 translate-y-0"
+                                x-transition:leave-end="opacity-0 translate-y-1"
+                                class="nav-dropdown-panel"
+                            >
+                                <div class="nav-dropdown-card">
+                                    @foreach ($headerProductTypes as $pt)
+                                        <a href="{{ route('product-types.show', $pt->slug) }}" class="nav-dropdown-item">
+                                            <span>{{ $pt->name }}</span>
+                                        </a>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+
                     @if ($dynamicMenus->isNotEmpty())
                         @foreach ($dynamicMenus as $menu)
                             @php
@@ -436,6 +479,23 @@
                         <i data-lucide="shopping-bag" class="w-4 h-4 text-[#C8A46B]"></i> Shop All
                     </a>
 
+                    @if (($headerProductTypes ?? collect())->isNotEmpty())
+                        <div x-data="{ ptOpen: false }" class="rounded-xl">
+                            <button type="button" @click="ptOpen = !ptOpen" class="w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band text-left">
+                                <span class="flex items-center gap-3"><i data-lucide="gem" class="w-4 h-4 text-[#C8A46B]"></i> Product Types</span>
+                                <span class="text-xs text-[#5B3A62]" x-text="ptOpen ? '−' : '+'"></span>
+                            </button>
+                            <div x-show="ptOpen" x-cloak class="pl-8 pr-2 pb-2 space-y-1 text-xs max-h-60 overflow-y-auto">
+                                <a href="{{ route('product-types.index') }}" class="block rounded-lg px-3 py-1.5 font-semibold text-[#5B3A62] hover:bg-lavender-band">View All Product Types</a>
+                                @foreach ($headerProductTypes as $pt)
+                                    <a href="{{ route('product-types.show', $pt->slug) }}" class="flex items-center gap-2 rounded-lg px-3 py-1.5 hover:bg-lavender-band">
+                                        <span>{{ $pt->name }}</span>
+                                    </a>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+
                     @if ($dynamicMenus->isNotEmpty())
                         @foreach ($dynamicMenus as $menu)
                             <div x-data="{ subOpen: false }" class="rounded-xl">
@@ -614,6 +674,7 @@
                     <p class="text-xs font-semibold uppercase tracking-[0.18em]" style="color: #C8A46B;">Explore</p>
                     <ul class="mt-4 space-y-2.5 text-sm">
                         <li><a href="{{ route('shop') }}" class="transition">Shop All</a></li>
+                        <li><a href="{{ route('product-types.index') }}" class="transition">Product Types</a></li>
                         <li><a href="{{ route('categories.index') }}" class="transition">Shop by Category</a></li>
                         <li><a href="{{ route('gifting.index') }}" class="transition">Gifting &amp; Corporate</a></li>
                         <li><a href="{{ route('gallery.index') }}" class="transition">Sanctuary Gallery</a></li>

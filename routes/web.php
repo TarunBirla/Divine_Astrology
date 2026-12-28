@@ -35,6 +35,10 @@ Route::get('/search/suggestions', [ShopController::class, 'suggestions'])->middl
 Route::get('/shop-by-category', [CatalogDiscoveryController::class, 'categories'])->name('categories.index');
 Route::get('/category/{slug}', [CatalogDiscoveryController::class, 'showCategory'])->name('categories.show');
 
+// Product Types Discovery
+Route::get('/product-types', [CatalogDiscoveryController::class, 'productTypes'])->name('product-types.index');
+Route::get('/product-type/{slug}', [CatalogDiscoveryController::class, 'showProductType'])->name('product-types.show');
+
 // Meaning / Intention Discovery
 Route::get('/shop-by-meaning', [CatalogDiscoveryController::class, 'meanings'])->name('meanings.index');
 Route::get('/meaning/{slug}', [CatalogDiscoveryController::class, 'showMeaning'])->name('meanings.show');

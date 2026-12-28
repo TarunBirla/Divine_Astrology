@@ -44,6 +44,7 @@
                     $navItems = [
                         ['label' => 'Dashboard', 'icon' => 'layout-dashboard', 'route' => route('admin.dashboard'), 'active' => request()->routeIs('admin.dashboard')],
                         ['label' => 'Products', 'icon' => 'gem', 'route' => route('admin.products.index'), 'active' => request()->routeIs('admin.products.*')],
+                        ['label' => 'Product Types', 'icon' => 'boxes', 'route' => route('admin.product-types.index'), 'active' => request()->routeIs('admin.product-types.*')],
                         ['label' => 'Categories', 'icon' => 'folder-tree', 'route' => route('admin.categories.index'), 'active' => request()->routeIs('admin.categories.*')],
                         ['label' => 'Shop by Meaning', 'icon' => 'sparkles', 'route' => route('admin.meanings.index'), 'active' => request()->routeIs('admin.meanings.*')],
                         ['label' => 'Crystals', 'icon' => 'hexagon', 'route' => route('admin.crystals.index'), 'active' => request()->routeIs('admin.crystals.*')],

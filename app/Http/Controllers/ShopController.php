@@ -7,6 +7,7 @@ use App\Models\Crystal;
 use App\Models\GiftingCategory;
 use App\Models\Meaning;
 use App\Models\Product;
+use App\Models\ProductType;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -40,6 +41,10 @@ class ShopController extends Controller
 
         if ($meaningSlug = $request->input('meaning')) {
             $query->whereHas('meanings', fn ($q) => $q->where('slug', $meaningSlug));
+        }
+
+        if ($typeSlug = $request->input('product_type')) {
+            $query->whereHas('productTypes', fn ($q) => $q->where('slug', $typeSlug));
         }
 
         if ($crystalSlug = $request->input('crystal')) {
@@ -93,6 +98,7 @@ class ShopController extends Controller
         $products = $query->paginate(12)->withQueryString();
 
         $categories = Category::active()->whereNull('parent_id')->orderBy('sort_order')->get();
+        $productTypes = ProductType::active()->orderBy('sort_order')->orderBy('id')->get();
         $meanings = Meaning::active()->orderBy('sort_order')->get();
         $crystals = Crystal::active()->orderBy('sort_order')->get();
         $giftingCategories = GiftingCategory::active()->orderBy('sort_order')->get();
@@ -101,6 +107,7 @@ class ShopController extends Controller
         return view('pages.shop', compact(
             'products',
             'categories',
+            'productTypes',
             'meanings',
             'crystals',
             'giftingCategories',

@@ -22,6 +22,7 @@ use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ProductTypeController;
 use App\Http\Controllers\Admin\QrCodeController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\ReviewController;
@@ -53,6 +54,7 @@ Route::middleware('admin.auth')->group(function () {
     Route::delete('products/{product}/variants/{variant}', [ProductController::class, 'destroyVariant'])->name('products.variants.destroy');
 
     Route::resource('categories', CategoryController::class)->except(['show']);
+    Route::resource('product-types', ProductTypeController::class)->except(['show']);
     Route::resource('meanings', MeaningController::class)->except(['show']);
     Route::resource('crystals', CrystalController::class)->except(['show']);
     Route::resource('gifting', GiftingCategoryController::class)->except(['show']);

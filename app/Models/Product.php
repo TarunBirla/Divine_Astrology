@@ -92,6 +92,11 @@ class Product extends Model
         return $this->belongsToMany(GiftingCategory::class, 'gifting_category_product');
     }
 
+    public function productTypes(): BelongsToMany
+    {
+        return $this->belongsToMany(ProductType::class, 'product_type_product');
+    }
+
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class);

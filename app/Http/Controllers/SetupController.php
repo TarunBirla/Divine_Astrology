@@ -125,6 +125,27 @@ class SetupController extends Controller
     }
 
     /**
+     * One-hit route (/product-types-sync) to create product_types + product_type_product tables,
+     * seed the 4 Product Types & PDF catalogue products with images (zero categories touched).
+     */
+    public function productTypesSync(): View
+    {
+        try {
+            $result = $this->setupService->runProductTypesSync();
+
+            return view('setup.product-types-sync', [
+                'result' => $result,
+                'errorMessage' => null,
+            ]);
+        } catch (Throwable $e) {
+            return view('setup.product-types-sync', [
+                'result' => null,
+                'errorMessage' => 'Product types sync failed: ' . $e->getMessage(),
+            ]);
+        }
+    }
+
+    /**
      * Browser helper route (/clear-cache) for shared hosting without SSH:
      * clears Laravel config, route, view & application caches after .env edits.
      */

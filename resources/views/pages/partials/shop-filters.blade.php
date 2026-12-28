@@ -9,6 +9,16 @@
     </div>
 
     <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-champagne-dark mb-2">Product Type</label>
+        <select name="product_type" class="input-luxury !py-2">
+            <option value="">All Product Types</option>
+            @foreach ($productTypes ?? [] as $pt)
+                <option value="{{ $pt->slug }}" @selected(request('product_type') === $pt->slug)>{{ $pt->name }}</option>
+            @endforeach
+        </select>
+    </div>
+
+    <div>
         <label class="block text-xs font-semibold uppercase tracking-wider text-champagne-dark mb-2">Category</label>
         <select name="category" class="input-luxury !py-2">
             <option value="">All Categories</option>
