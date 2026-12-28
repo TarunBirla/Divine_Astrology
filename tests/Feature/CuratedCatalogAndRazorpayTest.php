@@ -110,10 +110,7 @@ class CuratedCatalogAndRazorpayTest extends TestCase
             $category = \App\Models\Category::where('slug', $categorySlug)->firstOrFail();
             $productsInCategory = Product::active()
                 ->with('crystals')
-                ->where(function ($q) use ($category) {
-                    $q->where('category_id', $category->id)
-                        ->orWhereHas('meanings', fn ($mq) => $mq->where('slug', $category->slug));
-                })
+                ->where('category_id', $category->id)
                 ->get();
 
             $this->assertNotEmpty($productsInCategory, "Expected products in category {$categorySlug}");

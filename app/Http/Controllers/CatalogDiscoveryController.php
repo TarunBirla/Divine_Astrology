@@ -23,10 +23,7 @@ class CatalogDiscoveryController extends Controller
             ->get()
             ->map(function (Category $cat) {
                 $cat->products_count = \App\Models\Product::active()
-                    ->where(function ($q) use ($cat) {
-                        $q->where('category_id', $cat->id)
-                            ->orWhereHas('meanings', fn ($mq) => $mq->where('slug', $cat->slug));
-                    })
+                    ->where('category_id', $cat->id)
                     ->count();
 
                 return $cat;
@@ -46,10 +43,7 @@ class CatalogDiscoveryController extends Controller
 
         $products = \App\Models\Product::with(['primaryImage', 'category', 'variants'])
             ->active()
-            ->where(function ($q) use ($categoryIds, $category) {
-                $q->whereIn('category_id', $categoryIds)
-                    ->orWhereHas('meanings', fn ($mq) => $mq->where('slug', $category->slug));
-            })
+            ->whereIn('category_id', $categoryIds)
             ->orderBy('id')
             ->paginate(24);
 

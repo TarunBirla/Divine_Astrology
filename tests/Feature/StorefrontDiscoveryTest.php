@@ -81,6 +81,43 @@ class StorefrontDiscoveryTest extends TestCase
         $this->get('/shop-by-category')->assertStatus(200)->assertSee('Crystal Bracelets');
         $this->get('/category/bracelets')->assertStatus(200)->assertSee('Natural Pyrite Abundance Bracelet');
 
+        // Category page must strictly show products assigned to that category (not via matching meaning slug)
+        $childCategory = \App\Models\Category::create([
+            'name' => 'Child Crystals',
+            'slug' => 'child-crystals',
+            'is_active' => true,
+        ]);
+        $childMeaning = \App\Models\Meaning::create([
+            'name' => 'Child Crystals',
+            'slug' => 'child-crystals',
+            'is_active' => true,
+        ]);
+        $otherCategory = \App\Models\Category::where('slug', '!=', 'child-crystals')->firstOrFail();
+        $inCategoryProduct = Product::create([
+            'category_id' => $childCategory->id,
+            'name' => 'Sodalite Child Bracelet',
+            'slug' => 'sodalite-child-bracelet',
+            'sku' => 'TEST-CHILD-1',
+            'price' => 900,
+            'stock_quantity' => 10,
+            'is_active' => true,
+        ]);
+        $meaningOnlyProduct = Product::create([
+            'category_id' => $otherCategory->id,
+            'name' => 'Sodalite Tumble Other Category',
+            'slug' => 'sodalite-tumble-other-category',
+            'sku' => 'TEST-OTHER-1',
+            'price' => 399,
+            'stock_quantity' => 10,
+            'is_active' => true,
+        ]);
+        $meaningOnlyProduct->meanings()->attach($childMeaning->id);
+
+        $this->get('/category/child-crystals')
+            ->assertStatus(200)
+            ->assertSee($inCategoryProduct->name)
+            ->assertDontSee($meaningOnlyProduct->name);
+
         $this->get('/shop-by-meaning')->assertStatus(200)->assertSee('Wealth &amp; Abundance', false);
         $this->get('/meaning/wealth-abundance')->assertStatus(200)->assertSee('Natural Pyrite Abundance Bracelet');
 

@@ -312,11 +312,11 @@
                         <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                         Sanctuary Standards
                     </span>
-                    <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-ink">4 Pillars of Purity &amp; Integrity</h2>
+                    <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-ink">3 Pillars of Purity &amp; Integrity</h2>
                     <p class="mt-2 text-sm text-ink-muted">Mine-direct mineral sourcing paired with formal practitioner guidance.</p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" data-reveal-stagger>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-reveal-stagger>
                     <div class="da-card-hover reveal border border-[#EAE0F0] bg-cream-band p-6 text-center">
                         <div class="icon-hover-pop mx-auto h-12 w-12 rounded-full bg-white border border-[#C8A46B]/40 flex items-center justify-center text-[#5B3A62]">
                             <i data-lucide="shield-check" class="w-5 h-5"></i>
@@ -330,13 +330,6 @@
                         </div>
                         <h3 class="mt-4 font-serif text-xl font-medium text-ink">ISO &amp; Recognized Study</h3>
                         <p class="mt-2 text-xs leading-relaxed text-ink-muted">ISO 9001:2015 QMS certified &amp; #startupindia accredited academy training.</p>
-                    </div>
-                    <div class="da-card-hover reveal border border-[#EAE0F0] bg-cream-band p-6 text-center">
-                        <div class="icon-hover-pop mx-auto h-12 w-12 rounded-full bg-white border border-[#C8A46B]/40 flex items-center justify-center text-[#5B3A62]">
-                            <i data-lucide="sparkles" class="w-5 h-5"></i>
-                        </div>
-                        <h3 class="mt-4 font-serif text-xl font-medium text-ink">Energised Before Dispatch</h3>
-                        <p class="mt-2 text-xs leading-relaxed text-ink-muted">Every bracelet, cluster, and pendant is mindfully cleansed prior to sealing.</p>
                     </div>
                     <div class="da-card-hover reveal border border-[#EAE0F0] bg-cream-band p-6 text-center">
                         <div class="icon-hover-pop mx-auto h-12 w-12 rounded-full bg-white border border-[#C8A46B]/40 flex items-center justify-center text-[#5B3A62]">
