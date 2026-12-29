@@ -9,6 +9,7 @@ use App\Models\GiftingCategory;
 use App\Models\Meaning;
 use App\Models\Page;
 use App\Models\Product;
+use App\Models\ProductType;
 use App\Models\Setting;
 use Illuminate\Http\Response;
 
@@ -21,11 +22,11 @@ class SeoController extends Controller
             ['loc' => route('shop'), 'priority' => '0.9'],
             ['loc' => route('booking.create'), 'priority' => '0.9'],
             ['loc' => route('categories.index'), 'priority' => '0.8'],
+            ['loc' => route('product-types.index'), 'priority' => '0.8'],
             ['loc' => route('meanings.index'), 'priority' => '0.8'],
             ['loc' => route('crystals.index'), 'priority' => '0.8'],
-            ['loc' => route('gifting.index'), 'priority' => '0.8'],
             ['loc' => route('certificates.index'), 'priority' => '0.7'],
-            ['loc' => route('gallery.index'), 'priority' => '0.7'],
+            ['loc' => route('pages.ritual'), 'priority' => '0.7'],
             ['loc' => route('blog.index'), 'priority' => '0.7'],
             ['loc' => route('contact'), 'priority' => '0.6'],
         ]);
@@ -33,6 +34,11 @@ class SeoController extends Controller
         Category::active()->get(['slug', 'updated_at'])->each(function ($c) use ($urls) {
             $urls->push(['loc' => route('categories.show', $c->slug), 'lastmod' => $c->updated_at->toAtomString(), 'priority' => '0.7']);
         });
+        if (\Illuminate\Support\Facades\Schema::hasTable('product_types')) {
+            ProductType::active()->get(['slug', 'updated_at'])->each(function ($pt) use ($urls) {
+                $urls->push(['loc' => route('product-types.show', $pt->slug), 'lastmod' => $pt->updated_at->toAtomString(), 'priority' => '0.8']);
+            });
+        }
         Meaning::active()->get(['slug', 'updated_at'])->each(function ($m) use ($urls) {
             $urls->push(['loc' => route('meanings.show', $m->slug), 'lastmod' => $m->updated_at->toAtomString(), 'priority' => '0.7']);
         });

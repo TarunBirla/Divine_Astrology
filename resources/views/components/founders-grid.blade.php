@@ -2,6 +2,33 @@
     'variant' => 'home',
 ])
 
+@php
+    $founderJsonFlags = JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
+    $foundersPersonLd = [
+        [
+            '@context' => 'https://schema.org',
+            '@type' => 'Person',
+            'name' => 'Ankita Garg',
+            'jobTitle' => 'Co-Founder & CEO, Certified Crystal Healer & Lal Kitab Astrologer',
+            'image' => asset('images/thumbs/founders/ankita-600.jpg'),
+            'url' => url('/about-us'),
+            'worksFor' => ['@type' => 'Organization', 'name' => 'Crystal ऊर्जा', 'url' => route('home')],
+            'knowsAbout' => ['Crystal Healing', 'Lal Kitab Astrology', 'Rudraksha', 'Tarot & Numerology'],
+        ],
+        [
+            '@context' => 'https://schema.org',
+            '@type' => 'Person',
+            'name' => 'Vippul Vasudeva',
+            'jobTitle' => 'Founder & Crystal Wellness Specialist',
+            'image' => asset('images/thumbs/founders/vippul-600.jpg'),
+            'url' => url('/about-us'),
+            'worksFor' => ['@type' => 'Organization', 'name' => 'Crystal ऊर्जा', 'url' => route('home')],
+            'knowsAbout' => ['Natural Healing Crystals', 'Mineral Authenticity', 'Spiritual Wellness'],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($foundersPersonLd, $founderJsonFlags) !!}</script>
+
 <section class="{{ $variant === 'about' ? 'bg-cream-band' : 'bg-white' }} section-band">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
         <div class="text-center max-w-2xl mx-auto mb-12">

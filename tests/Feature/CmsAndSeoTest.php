@@ -146,6 +146,8 @@ class CmsAndSeoTest extends TestCase
             ->assertStatus(200)
             ->assertHeader('Content-Type', 'application/xml')
             ->assertSee('<urlset', false)
+            ->assertSee('/product-types')
+            ->assertSee('/ritual')
             ->assertSee('natural-pyrite-abundance-bracelet');
 
         $this->get('/robots.txt')
@@ -177,6 +179,7 @@ class CmsAndSeoTest extends TestCase
             ->assertSee('max-image-preview:large', false)
             ->assertSee('hreflang="en-in"', false)
             ->assertSee('llms.txt', false)
+            ->assertSee('"@type":"Person"', false)
             ->assertSee('"@type":"FAQPage"', false);
 
         $this->get('/ritual')
