@@ -105,6 +105,19 @@ class ProductTypesTest extends TestCase
         $this->assertTrue($braceletsType->products()->where('slug', 'feroza-bracelet')->exists());
         $this->assertTrue($stonesType->products()->where('slug', 'selenite-charging-plate')->exists());
 
+        foreach ([
+            'pink-kunzite-tumble',
+            'blue-apatite-tumble',
+            'petrified-wood-tumble',
+            'lepidolite-tumble',
+            'vasonite-tumble',
+            'prehnite-tumble',
+            'black-tourmaline-tumble',
+            'smoky-quartz-tumble',
+        ] as $tumbleSlug) {
+            $this->assertTrue($stonesType->products()->where('slug', $tumbleSlug)->exists(), "{$tumbleSlug} missing from crystal-stones");
+        }
+
         $this->get('/shop?product_type=crystals-bracelets&q=Sulemani')
             ->assertStatus(200)
             ->assertSee('Sulemani Hakik Bracelet');
