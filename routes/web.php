@@ -133,6 +133,7 @@ Route::get('/faq', [PageController::class, 'show'])->defaults('slug', 'faq')->na
 Route::get('/privacy-policy', [PageController::class, 'show'])->defaults('slug', 'privacy-policy')->name('pages.privacy');
 Route::get('/terms-and-conditions', [PageController::class, 'show'])->defaults('slug', 'terms-and-conditions')->name('pages.terms');
 Route::get('/shipping-policy', [PageController::class, 'show'])->defaults('slug', 'shipping-policy')->name('pages.shipping');
+Route::get('/ritual', [PageController::class, 'show'])->defaults('slug', 'ritual')->name('pages.ritual');
 Route::get('/return-and-refund-policy', [PageController::class, 'show'])->defaults('slug', 'return-and-refund-policy')->name('pages.returns');
 
 // SEO

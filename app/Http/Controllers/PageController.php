@@ -18,6 +18,12 @@ class PageController extends Controller
 
     public function show(string $slug): View
     {
+        if ($slug === 'ritual') {
+            $page = Page::where('slug', 'ritual')->where('is_active', true)->first();
+
+            return view('pages.cms.ritual', compact('page'));
+        }
+
         $page = Page::where('slug', $slug)->where('is_active', true)->firstOrFail();
 
         if ($slug === 'about-us') {

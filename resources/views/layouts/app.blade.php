@@ -685,6 +685,7 @@
                         <li><a href="{{ route('pages.about') }}" class="transition">About Us</a></li>
                         <li><a href="{{ route('contact') }}" class="transition">Contact Us</a></li>
                         <li><a href="{{ route('pages.faq') }}" class="transition">FAQ</a></li>
+                        <li><a href="{{ route('pages.ritual') }}" class="transition">Ritual</a></li>
                         <li><a href="{{ route('pages.shipping') }}" class="transition">Shipping Policy</a></li>
                         <li><a href="{{ route('pages.returns') }}" class="transition">Returns &amp; Refunds</a></li>
                     </ul>

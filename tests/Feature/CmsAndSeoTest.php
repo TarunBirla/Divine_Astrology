@@ -25,6 +25,16 @@ class CmsAndSeoTest extends TestCase
             ->assertSee('A space to reconnect')
             ->assertSee('Our Mission')
             ->assertSee('Our Vision');
+        $this->get('/ritual')
+            ->assertStatus(200)
+            ->assertSee('How to Wear Your Bracelet')
+            ->assertSee('Follow this simple ritual to cleanse, energize, and set your intention before wearing your bracelet.')
+            ->assertSee('Cleanse')
+            ->assertSee('Purify')
+            ->assertSee('Set Your Intention')
+            ->assertSee('Wear &amp; Commit', false)
+            ->assertSee('Keep Your Note Safe');
+
         $this->get('/faq')
             ->assertStatus(200)
             ->assertSee('Frequently Asked Questions')
@@ -168,6 +178,16 @@ class CmsAndSeoTest extends TestCase
             ->assertSee('hreflang="en-in"', false)
             ->assertSee('llms.txt', false)
             ->assertSee('"@type":"FAQPage"', false);
+
+        $this->get('/ritual')
+            ->assertStatus(200)
+            ->assertSee('How to Wear Your Bracelet')
+            ->assertSee('Follow this simple ritual to cleanse, energize, and set your intention before wearing your bracelet.')
+            ->assertSee('Cleanse')
+            ->assertSee('Purify')
+            ->assertSee('Set Your Intention')
+            ->assertSee('Wear &amp; Commit', false)
+            ->assertSee('Keep Your Note Safe');
 
         $this->get('/faq')
             ->assertStatus(200)
@@ -426,6 +446,16 @@ HTML,
             ->assertSee('Dynamic Question Four?')
             ->assertDontSee('Dynamic Question Five?')
             ->assertSee('View All Questions');
+
+        $this->get('/ritual')
+            ->assertStatus(200)
+            ->assertSee('How to Wear Your Bracelet')
+            ->assertSee('Follow this simple ritual to cleanse, energize, and set your intention before wearing your bracelet.')
+            ->assertSee('Cleanse')
+            ->assertSee('Purify')
+            ->assertSee('Set Your Intention')
+            ->assertSee('Wear &amp; Commit', false)
+            ->assertSee('Keep Your Note Safe');
 
         $this->get('/faq')
             ->assertStatus(200)
