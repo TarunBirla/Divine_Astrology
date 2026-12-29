@@ -466,7 +466,17 @@
         <div class="fixed inset-y-0 left-0 w-80 max-w-[85vw] bg-ivory p-6 shadow-2xl flex flex-col justify-between overflow-y-auto">
             <div>
                 <div class="flex items-center justify-between pb-5 border-b border-ivory-deep">
-                    <span class="font-serif text-xl font-semibold text-celestial">Crystal ऊर्जा</span>
+                    <a href="{{ route('home') }}" class="flex items-center shrink-0">
+                        <img
+                            src="{{ asset('images/newlogo-sm.png') }}?v=2"
+                            srcset="{{ asset('images/newlogo-sm.png') }}?v=2 360w, {{ asset('images/newlogo.png') }}?v=2 1024w"
+                            sizes="150px"
+                            width="150"
+                            height="48"
+                            alt="Crystal ऊर्जा — Shop Positive • Wear Positive"
+                            class="h-11 w-auto rounded-xl object-contain"
+                        >
+                    </a>
                     <button type="button" @click="mobileMenuOpen = false" class="p-2 rounded-lg hover:bg-ivory-soft">
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
