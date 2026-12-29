@@ -112,14 +112,14 @@ class ProductTypeSeeder extends Seeder
             ['Howlite Tumble', 'howlite-tumble', 'images/products/tumbles/howlite-tumble.jpg', 'howlite', 'White', ['love-and-harmony-crystals']],
             ['Moss Agate Tumble', 'moss-agate-tumble', 'images/products/tumbles/moss-agate-tumble.jpg', 'moss-agate', 'Green', ['love-and-harmony-crystals']],
             ['Amazonite Tumble', 'amazonite-tumble', 'images/products/tumbles/amazonite-tumble.jpg', 'amazonite', 'Aqua Teal', ['health-and-wellness-crystals']],
-            ['Pink Kunzite Tumble', 'pink-kunzite-tumble', 'images/products/tumbles/pink-kunzite-tumble.jpg', 'kunzite', 'Pink', []],
-            ['Blue Apatite Tumble', 'blue-apatite-tumble', 'images/products/tumbles/blue-apatite-tumble.jpg', 'blue-apatite', 'Blue', []],
-            ['Petrified Wood Tumble', 'petrified-wood-tumble', 'images/products/tumbles/petrified-wood-tumble.jpg', 'petrified-wood', 'Brown', []],
-            ['Lepidolite Tumble', 'lepidolite-tumble', 'images/products/tumbles/lepidolite-tumble.jpg', 'lepidolite', 'Purple', []],
-            ['Vasonite Tumble', 'vasonite-tumble', 'images/products/tumbles/vasonite-tumble.jpg', 'vasonite', 'Green', []],
-            ['Prehnite Tumble', 'prehnite-tumble', 'images/products/tumbles/prehnite-tumble.jpg', 'prehnite', 'Green', []],
-            ['Black Tourmaline Tumble', 'black-tourmaline-tumble', 'images/products/tumbles/black-tourmaline-tumble.jpg', 'black-tourmaline', 'Black', []],
-            ['Smoky Quartz Tumble', 'smoky-quartz-tumble', 'images/products/tumbles/smoky-quartz-tumble.jpg', 'smoky-quartz', 'Brown', []],
+            ['Pink Kunzite Stone', 'pink-kunzite-tumble', 'images/products/tumbles/pink-kunzite-tumble.jpg', 'kunzite', 'Pink', []],
+            ['Blue Apatite Stone', 'blue-apatite-tumble', 'images/products/tumbles/blue-apatite-tumble.jpg', 'blue-apatite', 'Blue', []],
+            ['Petrified Wood Stone', 'petrified-wood-tumble', 'images/products/tumbles/petrified-wood-tumble.jpg', 'petrified-wood', 'Brown', []],
+            ['Lepidolite Stone', 'lepidolite-tumble', 'images/products/tumbles/lepidolite-tumble.jpg', 'lepidolite', 'Purple', []],
+            ['Vasonite Stone', 'vasonite-tumble', 'images/products/tumbles/vasonite-tumble.jpg', 'vasonite', 'Green', []],
+            ['Prehnite Stone', 'prehnite-tumble', 'images/products/tumbles/prehnite-tumble.jpg', 'prehnite', 'Green', []],
+            ['Black Tourmaline Stone', 'black-tourmaline-tumble', 'images/products/tumbles/black-tourmaline-tumble.jpg', 'black-tourmaline', 'Black', []],
+            ['Smoky Quartz Stone', 'smoky-quartz-tumble', 'images/products/tumbles/smoky-quartz-tumble.jpg', 'smoky-quartz', 'Brown', []],
         ];
 
         foreach ($tumbles as $idx => [$name, $slug, $img, $crystalSlug, $color, $mSlugs]) {

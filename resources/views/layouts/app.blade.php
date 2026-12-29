@@ -169,14 +169,14 @@
                             class="nav-dropdown-panel"
                         >
                             <div class="nav-dropdown-card">
-                                <a href="{{ route('pages.about') }}" class="nav-dropdown-item {{ request()->routeIs('pages.about') ? 'is-active' : '' }}">
+                                {{-- <a href="{{ route('pages.about') }}" class="nav-dropdown-item {{ request()->routeIs('pages.about') ? 'is-active' : '' }}">
                                     <i data-lucide="sparkles" class="w-4 h-4 text-[#C8A46B]"></i>
                                     <span>About US</span>
                                 </a>
                                 <a href="{{ route('gallery.index') }}" class="nav-dropdown-item {{ request()->routeIs('gallery.*') ? 'is-active' : '' }}">
                                     <i data-lucide="image" class="w-4 h-4 text-[#C8A46B]"></i>
                                     <span>Gallery</span>
-                                </a>
+                                </a> --}}
                                 <a href="{{ route('certificates.index') }}" class="nav-dropdown-item {{ request()->routeIs('certificates.*') ? 'is-active' : '' }}">
                                     <i data-lucide="shield-check" class="w-4 h-4 text-[#C8A46B]"></i>
                                     <span>Certificates</span>
@@ -543,8 +543,8 @@
                             <span class="text-xs text-[#5B3A62]" x-text="aboutMobileOpen ? '−' : '+'"></span>
                         </button>
                         <div x-show="aboutMobileOpen" x-cloak class="pl-8 pr-2 pb-1 space-y-1 text-xs">
-                            <a href="{{ route('pages.about') }}" class="block rounded-lg px-3 py-2 hover:bg-lavender-band">About Ankita &amp; Sanctuary</a>
-                            <a href="{{ route('gallery.index') }}" class="block rounded-lg px-3 py-2 hover:bg-lavender-band">Gallery</a>
+                            {{-- <a href="{{ route('pages.about') }}" class="block rounded-lg px-3 py-2 hover:bg-lavender-band">About Ankita &amp; Sanctuary</a>
+                            <a href="{{ route('gallery.index') }}" class="block rounded-lg px-3 py-2 hover:bg-lavender-band">Gallery</a> --}}
                             <a href="{{ route('certificates.index') }}" class="block rounded-lg px-3 py-2 hover:bg-lavender-band">Certificates</a>
                             <a href="{{ route('contact') }}" class="block rounded-lg px-3 py-2 hover:bg-lavender-band">Contact Us</a>
                             <a href="{{ route('pages.faq') }}" class="block rounded-lg px-3 py-2 hover:bg-lavender-band">FAQ</a>
