@@ -333,6 +333,10 @@ code, pre, .font-mono {
         grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 1.25rem;
     }
+    .mobile-snap-row.cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
     .mobile-snap-row.cols-3 {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 1.5rem;
