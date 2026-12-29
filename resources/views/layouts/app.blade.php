@@ -240,9 +240,10 @@
 
                     @if ($dynamicMenus->isNotEmpty())
                         @foreach ($dynamicMenus as $menu)
+                            @continue($menu->group_key === 'gifting')
                             @php
                                 $hasChildren = $menu->children->isNotEmpty();
-                                $isMega = $hasChildren && ($menu->columns >= 3 || $menu->group_key === 'gifting');
+                                $isMega = $hasChildren && $menu->columns >= 3;
                             @endphp
                             <div
                                 class="{{ $isMega ? 'nav-mega-wrap' : 'nav-dropdown-wrap' }}"
@@ -319,7 +320,6 @@
                         @endforeach
                     @else
                         <a href="{{ route('categories.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('categories.*') ? 'text-celestial font-semibold is-active' : '' }}">Categories</a>
-                        <a href="{{ route('gifting.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('gifting.*') ? 'text-celestial font-semibold is-active' : '' }}">Gifting</a>
                     @endif
 
                     <a href="{{ route('booking.create') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('booking.*') ? 'text-celestial font-semibold is-active' : '' }}">Book</a>
@@ -498,6 +498,7 @@
 
                     @if ($dynamicMenus->isNotEmpty())
                         @foreach ($dynamicMenus as $menu)
+                            @continue($menu->group_key === 'gifting')
                             <div x-data="{ subOpen: false }" class="rounded-xl">
                                 <button type="button" @click="subOpen = !subOpen" class="w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band text-left">
                                     <span class="flex items-center gap-3"><i data-lucide="gem" class="w-4 h-4 text-[#C8A46B]"></i> {{ $menu->title }}</span>
@@ -521,9 +522,6 @@
                     @else
                         <a href="{{ route('categories.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
                             <i data-lucide="gem" class="w-4 h-4 text-[#C8A46B]"></i> Categories
-                        </a>
-                        <a href="{{ route('gifting.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
-                            <i data-lucide="gift" class="w-4 h-4 text-[#C8A46B]"></i> Gifting
                         </a>
                     @endif
                     <a href="{{ route('booking.create') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
@@ -676,8 +674,6 @@
                         <li><a href="{{ route('shop') }}" class="transition">Shop All</a></li>
                         <li><a href="{{ route('product-types.index') }}" class="transition">Product Types</a></li>
                         <li><a href="{{ route('categories.index') }}" class="transition">Shop by Category</a></li>
-                        <li><a href="{{ route('gifting.index') }}" class="transition">Gifting &amp; Corporate</a></li>
-                        <li><a href="{{ route('gallery.index') }}" class="transition">Sanctuary Gallery</a></li>
                     </ul>
                 </div>
                 <div>

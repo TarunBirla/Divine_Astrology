@@ -41,7 +41,7 @@ class DivineAuraCatalogUpgradeSeeder extends Seeder
 
         if (Schema::hasTable('navigation_items')) {
             NavigationItem::whereNull('parent_id')
-                ->whereIn('group_key', ['color', 'decor', 'jewellery'])
+                ->whereIn('group_key', ['color', 'decor', 'jewellery', 'gifting'])
                 ->update(['is_active' => false]);
         }
 

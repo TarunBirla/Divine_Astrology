@@ -41,7 +41,7 @@ class StorefrontDiscoveryTest extends TestCase
             ->assertDontSee('>By Color<', false)
             ->assertDontSee('>Decor<', false)
             ->assertDontSee('>Jewellery<', false)
-            ->assertSee('Gifting')
+            ->assertDontSee('>Gifting<', false)
             ->assertSee('hero-dots')
             ->assertSee('Meet Our Founders')
             ->assertSee('Vippul Vasudeva')

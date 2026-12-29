@@ -221,7 +221,7 @@
                     Paths to Clarity &amp; Harmony
                 </span>
                 <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-medium text-ink">Find the guidance that calls to you</h2>
-                <p class="mt-2 text-sm text-ink-muted">Five thoughtful ways to explore crystals, intentions, and sacred gifts.</p>
+                <p class="mt-2 text-sm text-ink-muted">Four thoughtful ways to explore crystals, intentions, and sacred forms.</p>
             </div>
 
             @php
@@ -229,12 +229,11 @@
                     ['title' => 'Crystal Wisdom', 'desc' => 'Explore raw stones, amethyst clusters, rose quartz, and pyrite profiles.', 'url' => route('crystals.index'), 'icon' => 'hexagon', 'thumb' => asset('images/thumbs/hero-crystals-480.jpg'), 'img' => asset('images/hero-crystals.jpg'), 'w' => 480, 'h' => 268],
                     ['title' => 'Shop by Meaning', 'desc' => 'Choose intentions centered on calm, confidence, love, wealth, or protection.', 'url' => route('meanings.index'), 'icon' => 'sparkles', 'thumb' => asset('images/thumbs/sanctuary-ritual-480.jpg'), 'img' => asset('images/sanctuary-ritual.jpg'), 'w' => 480, 'h' => 358],
                     ['title' => 'Sacred Forms', 'desc' => 'Discover hand-strung bracelets, authentic Rudraksha, pendants, and altar art.', 'url' => route('categories.index'), 'icon' => 'gem', 'thumb' => asset('images/thumbs/hero-crystals-480.jpg'), 'img' => asset('images/hero-crystals.jpg'), 'w' => 480, 'h' => 268],
-                    ['title' => 'Mindful Gifting', 'desc' => 'Curated keepsakes and bespoke hampers for celebrations and corporate teams.', 'url' => route('gifting.index'), 'icon' => 'gift', 'thumb' => asset('images/thumbs/sanctuary-ritual-480.jpg'), 'img' => asset('images/sanctuary-ritual.jpg'), 'w' => 480, 'h' => 358],
                     ['title' => 'Full Sanctuary Shop', 'desc' => 'Filter our entire ethically sourced catalog by crystal, color, or intention.', 'url' => route('shop'), 'icon' => 'shopping-bag', 'thumb' => asset('images/thumbs/sanctuary-ritual-480.jpg'), 'img' => asset('images/sanctuary-ritual.jpg'), 'w' => 480, 'h' => 358],
                 ];
             @endphp
 
-            <div class="mobile-snap-row cols-5" data-reveal-stagger>
+            <div class="mobile-snap-row cols-4" data-reveal-stagger>
                 @foreach ($paths as $path)
                     <a href="{{ $path['url'] }}" class="mobile-snap-card da-card-hover reveal group bg-cream-band border border-[#E6DCEB] flex flex-col justify-between overflow-hidden transition">
                         <div>
@@ -426,9 +425,6 @@
             <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
                 <a href="{{ route('certificates.index') }}" class="btn-secondary btn-shimmer px-6 py-2.5 text-xs font-semibold">
                     View Official Certificates &rarr;
-                </a>
-                <a href="{{ route('gallery.index') }}" class="btn-secondary btn-shimmer px-6 py-2.5 text-xs font-semibold">
-                    Explore Sanctuary Gallery
                 </a>
             </div>
         </div>

@@ -66,10 +66,10 @@ class ProductController extends Controller
 
         $this->handleImageUploads($request, $product);
 
-        InventoryTransaction::create([
+        $this->recordInventoryTransaction([
             'product_id' => $product->id,
-            'quantity_change' => $product->stock_quantity,
-            'stock_after' => $product->stock_quantity,
+            'quantity_change' => (int) $product->stock_quantity,
+            'stock_after' => (int) $product->stock_quantity,
             'reason' => 'initial',
             'note' => 'Initial stock on product creation',
             'acted_by' => Auth::id(),
@@ -102,14 +102,15 @@ class ProductController extends Controller
         $validated['is_new_arrival'] = $request->boolean('is_new_arrival');
         $validated['is_trending'] = $request->boolean('is_trending');
 
-        $oldStock = $product->stock_quantity;
+        $oldStock = (int) $product->stock_quantity;
         $product->update($validated);
+        $newStock = (int) $product->stock_quantity;
 
-        if ($oldStock !== $product->stock_quantity) {
-            InventoryTransaction::create([
+        if ($oldStock !== $newStock) {
+            $this->recordInventoryTransaction([
                 'product_id' => $product->id,
-                'quantity_change' => $product->stock_quantity - $oldStock,
-                'stock_after' => $product->stock_quantity,
+                'quantity_change' => $newStock - $oldStock,
+                'stock_after' => $newStock,
                 'reason' => 'admin_adjustment',
                 'note' => 'Updated via product editor',
                 'acted_by' => Auth::id(),
@@ -241,5 +242,21 @@ class ProductController extends Controller
         }
 
         return $slug;
+    }
+
+    private function recordInventoryTransaction(array $attributes): void
+    {
+        try {
+            InventoryTransaction::create($attributes);
+        } catch (\Illuminate\Database\QueryException $e) {
+            if (($attributes['acted_by'] ?? null) !== null && str_contains($e->getMessage(), 'acted_by')) {
+                $attributes['acted_by'] = null;
+                InventoryTransaction::create($attributes);
+
+                return;
+            }
+
+            throw $e;
+        }
     }
 }

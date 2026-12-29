@@ -84,9 +84,6 @@
                     <a href="{{ route('shop') }}" class="text-xs font-semibold text-[#5B3A62] hover:text-[#A68249] transition">
                         Explore Authentic Collection &rarr;
                     </a>
-                    <a href="{{ route('gallery.index') }}" class="text-xs font-semibold text-[#A68249] hover:text-[#5B3A62] transition">
-                        Sanctuary Gallery &rarr;
-                    </a>
                 </div>
             </article>
         </div>

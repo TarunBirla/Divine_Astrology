@@ -42,7 +42,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <x-breadcrumb :items="[['label' => 'Contact Us']]" />
                 <h1 class="mt-4 font-serif text-4xl sm:text-5xl font-semibold text-celestial">Contact Crystal ऊर्जा</h1>
-                <p class="mt-2 text-sm sm:text-base text-ink-muted">Have a question about crystals, orders, consultations, or installing our mobile app? We are here to assist.</p>
+                <p class="mt-2 text-sm sm:text-base text-ink-muted">Have a question about crystals, orders, or consultations? We are here to assist.</p>
             </div>
         </div>
 
@@ -67,34 +67,6 @@
                                 <p class="text-xs font-semibold uppercase tracking-wider text-champagne-dark">Studios</p>
                                 <p class="mt-0.5 text-celestial font-medium">{{ $storeAddress }}</p>
                             </div>
-                        </div>
-                    </div>
-
-                    {{-- PWA Mobile App Install Card --}}
-                    <div class="rounded-2xl border border-[#C8A46B]/50 bg-lavender-band p-6 shadow-card">
-                        <div class="flex items-start gap-4">
-                            <img src="{{ asset('images/icons/icon-192.png') }}?v=2" width="56" height="56" alt="Crystal ऊर्जा App Icon" class="h-14 w-14 rounded-2xl border border-[#C8A46B]/60 shadow-sm shrink-0 object-cover">
-                            <div>
-                                <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A68249]">App</span>
-                                <h2 class="mt-1 font-serif text-2xl font-semibold text-[#5B3A62]">Install Crystal ऊर्जा App</h2>
-                                <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">
-                                    Use Crystal ऊर्जा like a native mobile app on Android &amp; iPhone with fast one-tap home screen launch.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="mt-5 flex flex-wrap gap-3">
-                            <button
-                                type="button"
-                                @click="pwaModalOpen = true"
-                                class="btn-primary btn-shimmer w-full sm:w-auto justify-center inline-flex items-center gap-2 text-xs px-5 py-2.5"
-                            >
-                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                                    <polyline points="7 10 12 15 17 10"/>
-                                    <line x1="12" y1="15" x2="12" y2="3"/>
-                                </svg>
-                                <span>Install App Guide (Android &amp; iOS)</span>
-                            </button>
                         </div>
                     </div>
                 </div>
