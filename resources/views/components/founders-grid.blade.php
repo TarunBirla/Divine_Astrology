@@ -4,26 +4,30 @@
 
 @php
     $founderJsonFlags = JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
+    $orgId = route('home') . '#organization';
     $foundersPersonLd = [
-        [
-            '@context' => 'https://schema.org',
-            '@type' => 'Person',
-            'name' => 'Ankita Garg',
-            'jobTitle' => 'Co-Founder & CEO, Certified Crystal Healer & Lal Kitab Astrologer',
-            'image' => asset('images/thumbs/founders/ankita-600.jpg'),
-            'url' => url('/about-us'),
-            'worksFor' => ['@type' => 'Organization', 'name' => 'Crystal ऊर्जा', 'url' => route('home')],
-            'knowsAbout' => ['Crystal Healing', 'Lal Kitab Astrology', 'Rudraksha', 'Tarot & Numerology'],
-        ],
-        [
-            '@context' => 'https://schema.org',
-            '@type' => 'Person',
-            'name' => 'Vippul Vasudeva',
-            'jobTitle' => 'Founder & Crystal Wellness Specialist',
-            'image' => asset('images/thumbs/founders/vippul-600.jpg'),
-            'url' => url('/about-us'),
-            'worksFor' => ['@type' => 'Organization', 'name' => 'Crystal ऊर्जा', 'url' => route('home')],
-            'knowsAbout' => ['Natural Healing Crystals', 'Mineral Authenticity', 'Spiritual Wellness'],
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'Person',
+                '@id' => route('home') . '#founder-1',
+                'name' => 'Ankita Garg',
+                'jobTitle' => 'Co-Founder & CEO, Certified Crystal Healer & Lal Kitab Astrologer',
+                'image' => url(asset('images/thumbs/founders/ankita-600.jpg')),
+                'url' => url('/about-us'),
+                'worksFor' => ['@id' => $orgId],
+                'knowsAbout' => ['Crystal Healing', 'Lal Kitab Astrology', 'Rudraksha', 'Tarot & Numerology'],
+            ],
+            [
+                '@type' => 'Person',
+                '@id' => route('home') . '#founder-2',
+                'name' => 'Vippul Vasudeva',
+                'jobTitle' => 'Founder & Crystal Wellness Specialist',
+                'image' => url(asset('images/thumbs/founders/vippul-600.jpg')),
+                'url' => url('/about-us'),
+                'worksFor' => ['@id' => $orgId],
+                'knowsAbout' => ['Natural Healing Crystals', 'Mineral Authenticity', 'Spiritual Wellness'],
+            ],
         ],
     ];
 @endphp

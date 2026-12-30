@@ -20,8 +20,8 @@
             'telephone' => '+91-93156-95557',
             'priceRange' => '₹₹',
             'founder' => [
-                ['@type' => 'Person', 'name' => 'Ankita Garg', 'jobTitle' => 'Co-Founder & CEO, Certified Crystal Healer & Lal Kitab Astrologer'],
-                ['@type' => 'Person', 'name' => 'Vippul Vasudeva', 'jobTitle' => 'Founder & Crystal Wellness Specialist'],
+                ['@id' => route('home') . '#founder-1'],
+                ['@id' => route('home') . '#founder-2'],
             ],
             'openingHoursSpecification' => [
                 '@type' => 'OpeningHoursSpecification',
