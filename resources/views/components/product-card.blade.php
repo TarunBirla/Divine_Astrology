@@ -106,12 +106,6 @@
 
     <div class="p-4 flex-1 flex flex-col justify-between gap-3">
         <div>
-            @if ($rating)
-                <div class="flex items-center gap-1 text-xs text-champagne-dark mb-1">
-                    <i data-lucide="star" class="w-3.5 h-3.5 fill-champagne stroke-champagne"></i>
-                    <span>{{ number_format((float) $rating, 1) }}</span>
-                </div>
-            @endif
             <h3 class="font-serif text-lg font-semibold text-celestial line-clamp-2">
                 <a href="{{ $url }}" class="hover:text-champagne-dark transition">{{ $title }}</a>
             </h3>

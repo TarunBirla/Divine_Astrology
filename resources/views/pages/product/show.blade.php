@@ -151,12 +151,6 @@
 
                 <div class="mt-3 flex flex-wrap items-center gap-4 text-xs text-ink-muted">
                     <span>SKU: <strong class="text-ink" x-text="currentSku"></strong></span>
-                    @if ($product->rating_average > 0)
-                        <span class="inline-flex items-center gap-1 text-champagne-dark font-semibold">
-                            <i data-lucide="star" class="w-3.5 h-3.5 fill-champagne stroke-champagne"></i>
-                            {{ number_format((float) $product->rating_average, 1) }} ({{ $product->reviews_count }} reviews)
-                        </span>
-                    @endif
                     <span x-show="currentStock > 0" class="inline-flex items-center gap-1 text-celestial font-semibold">
                         In Stock (<span x-text="currentStock"></span>)
                     </span>
