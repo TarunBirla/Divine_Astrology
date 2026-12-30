@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Crystal ऊर्जा (CrystalUrja) — Healing Crystals, Stones, Trees & Bracelets')
-@section('meta_description', 'Shop 100% natural healing crystals, crystal stones, crystal trees, bracelets & Rudraksha or book consultations at CrystalUrja (Crystal ऊर्जा — crystalurja.in).')
+@section('meta_description', 'Shop 100% natural healing crystals, stones, crystal trees, bracelets & Rudraksha at CrystalUrja (Crystal ऊर्जा — crystalurja.in).')
 @section('meta_keywords', 'CrystalUrja, Crystal Urja, Crystal ऊर्जा, crystalurja.in, crystalurja founder, Ankita Garg, Vippul Vasudeva, healing crystal stones, crystal trees, crystal bracelets, Rudraksha mala, Lal Kitab astrology')
 
 @push('meta')

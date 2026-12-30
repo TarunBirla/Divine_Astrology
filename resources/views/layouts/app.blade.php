@@ -12,8 +12,8 @@
             : $rawSeoTitle;
 
         $rawSeoDesc = trim(html_entity_decode(strip_tags($__env->yieldContent('meta_description', 'Shop ethically sourced healing crystals, natural crystal bracelets, Rudraksha & gifting or book astrology consultations at Crystal ऊर्जा.')), ENT_QUOTES, 'UTF-8'));
-        $seoDesc = mb_strlen($rawSeoDesc, 'UTF-8') > 150
-            ? rtrim(mb_substr($rawSeoDesc, 0, 147, 'UTF-8')) . '...'
+        $seoDesc = mb_strlen($rawSeoDesc, 'UTF-8') > 140
+            ? rtrim(mb_substr($rawSeoDesc, 0, 137, 'UTF-8')) . '...'
             : $rawSeoDesc;
     @endphp
     <title>{{ $seoTitle }}</title>
