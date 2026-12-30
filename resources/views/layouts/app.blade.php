@@ -234,9 +234,54 @@
                         </div>
                     @endif
 
+                    @if (($headerCategories ?? collect())->isNotEmpty())
+                        <div
+                            class="nav-dropdown-wrap"
+                            x-data="{ open: false }"
+                            @mouseenter="open = true"
+                            @mouseleave="open = false"
+                            @keydown.escape.window="open = false"
+                        >
+                            <a
+                                href="{{ route('categories.index') }}"
+                                @focus="open = true"
+                                class="nav-link-underline inline-flex items-center gap-0.5 hover:text-celestial transition {{ request()->routeIs('categories.*') ? 'text-celestial font-semibold is-active' : '' }}"
+                                aria-haspopup="true"
+                                :aria-expanded="open.toString()"
+                            >
+                                <span>By Category</span>
+                                <button type="button" @click.prevent.stop="open = !open" class="nav-trigger-btn opacity-70" aria-label="Toggle By Category menu">
+                                    <svg class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
+                                </button>
+                            </a>
+
+                            <div
+                                x-show="open"
+                                x-cloak
+                                x-transition:enter="transition ease-out duration-150"
+                                x-transition:enter-start="opacity-0 translate-y-1"
+                                x-transition:enter-end="opacity-100 translate-y-0"
+                                x-transition:leave="transition ease-in duration-100"
+                                x-transition:leave-start="opacity-100 translate-y-0"
+                                x-transition:leave-end="opacity-0 translate-y-1"
+                                class="nav-dropdown-panel"
+                            >
+                                <div class="nav-dropdown-card nav-dropdown-scroll">
+                                    @foreach ($headerCategories as $cat)
+                                        <a href="{{ route('categories.show', $cat->slug) }}" class="nav-dropdown-item {{ request()->routeIs('categories.show') && request()->route('slug') === $cat->slug ? 'is-active' : '' }}">
+                                            <span>{{ $cat->name }}</span>
+                                        </a>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                    @else
+                        <a href="{{ route('categories.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('categories.*') ? 'text-celestial font-semibold is-active' : '' }}">By Category</a>
+                    @endif
+
                     @if ($dynamicMenus->isNotEmpty())
                         @foreach ($dynamicMenus as $menu)
-                            @continue($menu->group_key === 'gifting')
+                            @continue(in_array($menu->group_key, ['gifting', 'category'], true))
                             @php
                                 $hasChildren = $menu->children->isNotEmpty();
                                 $isMega = $hasChildren && $menu->columns >= 3;
@@ -314,8 +359,6 @@
                                 @endif
                             </div>
                         @endforeach
-                    @else
-                        <a href="{{ route('categories.index') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('categories.*') ? 'text-celestial font-semibold is-active' : '' }}">Categories</a>
                     @endif
 
                     <a href="{{ route('booking.create') }}" class="nav-link-underline hover:text-celestial transition {{ request()->routeIs('booking.*') ? 'text-celestial font-semibold is-active' : '' }}">Book</a>
@@ -502,9 +545,30 @@
                         </div>
                     @endif
 
+                    @if (($headerCategories ?? collect())->isNotEmpty())
+                        <div x-data="{ catOpen: false }" class="rounded-xl">
+                            <button type="button" @click="catOpen = !catOpen" class="w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band text-left">
+                                <span class="flex items-center gap-3"><i data-lucide="gem" class="w-4 h-4 text-[#C8A46B]"></i> By Category</span>
+                                <span class="text-xs text-[#5B3A62]" x-text="catOpen ? '−' : '+'"></span>
+                            </button>
+                            <div x-show="catOpen" x-cloak class="pl-8 pr-2 pb-2 space-y-1 text-xs max-h-60 overflow-y-auto">
+                                <a href="{{ route('categories.index') }}" class="block rounded-lg px-3 py-1.5 font-semibold text-[#5B3A62] hover:bg-lavender-band">View All Categories</a>
+                                @foreach ($headerCategories as $cat)
+                                    <a href="{{ route('categories.show', $cat->slug) }}" class="flex items-center gap-2 rounded-lg px-3 py-1.5 hover:bg-lavender-band">
+                                        <span>{{ $cat->name }}</span>
+                                    </a>
+                                @endforeach
+                            </div>
+                        </div>
+                    @else
+                        <a href="{{ route('categories.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
+                            <i data-lucide="gem" class="w-4 h-4 text-[#C8A46B]"></i> By Category
+                        </a>
+                    @endif
+
                     @if ($dynamicMenus->isNotEmpty())
                         @foreach ($dynamicMenus as $menu)
-                            @continue($menu->group_key === 'gifting')
+                            @continue(in_array($menu->group_key, ['gifting', 'category'], true))
                             <div x-data="{ subOpen: false }" class="rounded-xl">
                                 <button type="button" @click="subOpen = !subOpen" class="w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band text-left">
                                     <span class="flex items-center gap-3"><i data-lucide="gem" class="w-4 h-4 text-[#C8A46B]"></i> {{ $menu->title }}</span>
@@ -525,10 +589,6 @@
                                 </div>
                             </div>
                         @endforeach
-                    @else
-                        <a href="{{ route('categories.index') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
-                            <i data-lucide="gem" class="w-4 h-4 text-[#C8A46B]"></i> Categories
-                        </a>
                     @endif
                     <a href="{{ route('booking.create') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-lavender-band">
                         <i data-lucide="sparkles" class="w-4 h-4 text-[#C8A46B]"></i> Book Consultation

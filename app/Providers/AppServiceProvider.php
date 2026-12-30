@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Category;
 use App\Models\NavigationItem;
 use App\Models\ProductType;
 use App\Models\Setting;
@@ -26,6 +27,7 @@ class AppServiceProvider extends ServiceProvider
             $announcement = 'Complimentary Pan-India Shipping on Orders Above ₹1,499 • Energized & Ethically Sourced Crystals';
             $siteName = 'Crystal ऊर्जा';
             $headerMenus = collect();
+            $headerCategories = collect();
             $headerProductTypes = collect();
 
             try {
@@ -33,10 +35,17 @@ class AppServiceProvider extends ServiceProvider
                     $announcement = Setting::getValue('announcement_bar', $announcement);
                     $siteName = Setting::getValue('site_name', $siteName);
                 }
+                if (Schema::hasTable('categories')) {
+                    $headerCategories = Category::active()
+                        ->whereNull('parent_id')
+                        ->orderBy('sort_order')
+                        ->orderBy('id')
+                        ->get();
+                }
                 if (Schema::hasTable('navigation_items')) {
                     $headerMenus = NavigationItem::active()
                         ->roots()
-                        ->whereNotIn('group_key', ['color', 'decor', 'jewellery', 'meaning', 'crystal'])
+                        ->whereNotIn('group_key', ['color', 'decor', 'jewellery', 'meaning', 'crystal', 'category'])
                         ->with(['children' => fn ($q) => $q->active()->orderBy('sort_order')->orderBy('id')])
                         ->orderBy('sort_order')
                         ->orderBy('id')
@@ -56,6 +65,7 @@ class AppServiceProvider extends ServiceProvider
                 'announcement' => $announcement,
                 'siteName' => $siteName,
                 'headerMenus' => $headerMenus,
+                'headerCategories' => $headerCategories,
                 'headerProductTypes' => $headerProductTypes,
             ]);
         });

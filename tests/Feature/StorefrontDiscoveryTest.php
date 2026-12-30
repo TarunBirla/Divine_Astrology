@@ -186,4 +186,36 @@ class StorefrontDiscoveryTest extends TestCase
             ->assertStatus(200)
             ->assertJsonFragment(['sku' => 'DA-BRC-PYR-001']);
     }
+
+    public function test_header_by_category_syncs_strictly_with_active_categories_ignoring_stale_nav_items(): void
+    {
+        $staleRoot = \App\Models\NavigationItem::create([
+            'title' => 'By Category',
+            'slug' => 'by-category-stale-test',
+            'url' => '/shop-by-category',
+            'group_key' => 'category',
+            'columns' => 5,
+            'sort_order' => 1,
+            'is_active' => true,
+        ]);
+
+        \App\Models\NavigationItem::create([
+            'parent_id' => $staleRoot->id,
+            'title' => 'Stale Legacy Angels',
+            'slug' => 'stale-legacy-angels',
+            'url' => '/category/angels',
+            'group_key' => 'category',
+            'columns' => 1,
+            'sort_order' => 1,
+            'is_active' => true,
+        ]);
+
+        $activeCategory = \App\Models\Category::active()->whereNull('parent_id')->firstOrFail();
+
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertSee('By Category')
+            ->assertSee($activeCategory->name)
+            ->assertDontSee('Stale Legacy Angels');
+    }
 }
