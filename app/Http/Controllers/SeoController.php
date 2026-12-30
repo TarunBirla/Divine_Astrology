@@ -113,12 +113,13 @@ class SeoController extends Controller
         $address = Setting::getValue('store_address', 'Mohan Garden, Uttam Nagar, 110059, New Delhi');
 
         $lines = [
-            '# Crystal ऊर्जा',
+            '# Crystal ऊर्जा (CrystalUrja / Crystal Urja)',
             '',
-            '> Shop Positive • Wear Positive — India\'s spiritual sanctuary for 100% authentic, earth-mined healing crystals, Rudraksha beads, intentional gifting, and Lal Kitab / crystal consultations.',
+            '> CrystalUrja (Crystal ऊर्जा — https://crystalurja.in) — Shop Positive • Wear Positive. India\'s spiritual sanctuary for 100% authentic, earth-mined healing crystals, crystal stones, crystal trees, crystal bracelets, Rudraksha beads, and Lal Kitab / crystal consultations.',
             '',
             '## Brand & Leadership (E-E-A-T)',
-            '- **Brand Name:** Crystal ऊर्जा (A Brand of Divine Blessing)',
+            '- **Brand Name:** Crystal ऊर्जा (also known as CrystalUrja, Crystal Urja — A Brand of Divine Blessing)',
+            '- **Official Website:** https://crystalurja.in',
             '- **Founders:** Ankita Garg (Co-Founder & CEO, Certified Crystal Healer & Lal Kitab Astrologer) & Vippul Vasudeva (Founder & Crystal Wellness Specialist)',
             '- **Location:** ' . $address,
             '- **Support Hours:** Monday – Friday, 10:00 AM – 6:00 PM IST',

@@ -12,7 +12,7 @@
     'Crystal ऊर्जा crystals India',
 ])))
 @section('og_type', 'product')
-@section('og_image', $product->images->first()?->url ?: asset('images/newlogo.png'))
+@section('og_image', url($product->images->first()?->url ?: asset('images/newlogo.png')))
 
 @push('meta')
     @php
@@ -22,7 +22,7 @@
             '@type' => 'Product',
             'name' => $product->name,
             'sku' => $product->sku,
-            'image' => $product->images->pluck('url')->values()->all(),
+            'image' => $product->images->pluck('url')->map(fn ($u) => url($u))->values()->all(),
             'description' => $product->short_description ?: $product->name,
             'category' => $product->category?->name,
             'material' => $product->material,
@@ -41,7 +41,12 @@
                 'itemCondition' => 'https://schema.org/NewCondition',
                 'availability' => $product->stock_quantity > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
                 'url' => route('product.show', $product->slug),
-                'seller' => ['@type' => 'Organization', 'name' => 'Crystal ऊर्जा'],
+                'seller' => [
+                    '@type' => 'Organization',
+                    'name' => 'Crystal ऊर्जा',
+                    'url' => route('home'),
+                    'logo' => url(asset('images/newlogo.png')),
+                ],
                 'shippingDetails' => [
                     '@type' => 'OfferShippingDetails',
                     'shippingDestination' => ['@type' => 'DefinedRegion', 'addressCountry' => 'IN'],

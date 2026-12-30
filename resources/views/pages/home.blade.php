@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Crystal ऊर्जा — Healing Crystals, Rudraksha & Astrology')
-@section('meta_description', 'Shop ethically sourced healing crystals, crystal bracelets, Rudraksha & gifting or book Lal Kitab consultations at Crystal ऊर्जा.')
-@section('meta_keywords', 'Crystal ऊर्जा, healing crystals India, crystal bracelets, Pyrite bracelet, Rose Quartz, Amethyst geode, Rudraksha mala, Lal Kitab astrology, crystal wellness consultation, Ankita, Vippul Vasudeva')
+@section('title', 'Crystal ऊर्जा (CrystalUrja) — Healing Crystals, Stones, Trees & Bracelets')
+@section('meta_description', 'Shop 100% natural healing crystals, crystal stones, crystal trees, bracelets & Rudraksha or book consultations at CrystalUrja (Crystal ऊर्जा — crystalurja.in).')
+@section('meta_keywords', 'CrystalUrja, Crystal Urja, Crystal ऊर्जा, crystalurja.in, crystalurja founder, Ankita Garg, Vippul Vasudeva, healing crystal stones, crystal trees, crystal bracelets, Rudraksha mala, Lal Kitab astrology')
 
 @push('meta')
     @php
@@ -12,7 +12,7 @@
             '@type' => 'Store',
             '@id' => route('home') . '#organization',
             'name' => 'Crystal ऊर्जा',
-            'alternateName' => 'Crystal ऊर्जा — Shop Positive • Wear Positive',
+            'alternateName' => ['CrystalUrja', 'Crystal Urja', 'Crystal ऊर्जा — Shop Positive • Wear Positive'],
             'description' => 'Ethically sourced earth-mined healing crystals, authentic Rudraksha beads, intentional gifting, and Lal Kitab / crystal consultations in India.',
             'url' => route('home'),
             'logo' => asset('images/newlogo.png'),
