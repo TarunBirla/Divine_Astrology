@@ -10,6 +10,7 @@ use App\Models\Product;
 use App\Models\ProductImage;
 use App\Models\ProductType;
 use App\Models\ProductVariant;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -125,11 +126,42 @@ class ProductController extends Controller
         return back()->with('success', 'Product updated successfully.');
     }
 
-    public function destroy(Product $product): RedirectResponse
+    public function destroy(Request $request, Product $product): JsonResponse|RedirectResponse
     {
+        $id = $product->id;
         $product->delete();
 
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'deleted_id' => $id,
+                'message' => 'Product deleted.',
+            ]);
+        }
+
         return redirect()->route('admin.products.index')->with('success', 'Product deleted.');
+    }
+
+    public function bulkDestroy(Request $request): JsonResponse|RedirectResponse
+    {
+        $validated = $request->validate([
+            'ids' => ['required', 'array', 'min:1'],
+            'ids.*' => ['integer', 'exists:products,id'],
+        ]);
+
+        $ids = array_values(array_unique(array_map('intval', $validated['ids'])));
+        $deletedCount = Product::whereIn('id', $ids)->delete();
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'deleted_ids' => $ids,
+                'count' => $deletedCount,
+                'message' => "{$deletedCount} product(s) deleted.",
+            ]);
+        }
+
+        return back()->with('success', "{$deletedCount} product(s) deleted.");
     }
 
     public function setPrimaryImage(Product $product, ProductImage $image): RedirectResponse

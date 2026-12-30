@@ -64,6 +64,49 @@ class AdminPanelTest extends TestCase
 
         $this->assertDatabaseHas('product_variants', ['sku' => 'DA-TOW-CIT-900-4IN']);
 
+        // Bulk delete & single AJAX delete without page refresh
+        $extraA = Product::create([
+            'category_id' => $product->category_id,
+            'name' => 'Bulk Delete Item A',
+            'slug' => 'bulk-delete-item-a',
+            'sku' => 'BULK-A-1',
+            'price' => 500,
+            'stock_quantity' => 5,
+            'is_active' => true,
+        ]);
+        $extraB = Product::create([
+            'category_id' => $product->category_id,
+            'name' => 'Bulk Delete Item B',
+            'slug' => 'bulk-delete-item-b',
+            'sku' => 'BULK-B-1',
+            'price' => 600,
+            'stock_quantity' => 5,
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($admin)
+            ->get('/admin/products')
+            ->assertStatus(200)
+            ->assertSee('adminProductsManager')
+            ->assertSee(json_encode(route('admin.products.bulk-destroy')), false);
+
+        $this->actingAs($admin)
+            ->deleteJson(route('admin.products.bulk-destroy'), ['ids' => [$extraA->id, $extraB->id]])
+            ->assertStatus(200)
+            ->assertJsonPath('ok', true)
+            ->assertJsonPath('count', 2);
+
+        $this->assertSoftDeleted('products', ['id' => $extraA->id]);
+        $this->assertSoftDeleted('products', ['id' => $extraB->id]);
+
+        $this->actingAs($admin)
+            ->deleteJson(route('admin.products.destroy', $product))
+            ->assertStatus(200)
+            ->assertJsonPath('ok', true)
+            ->assertJsonPath('deleted_id', $product->id);
+
+        $this->assertSoftDeleted('products', ['id' => $product->id]);
+
         $this->actingAs($admin)->post('/admin/coupons', [
             'code' => 'FESTIVE15',
             'discount_type' => 'percentage',
