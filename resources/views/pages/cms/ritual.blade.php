@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', ($page->seo_title ?? 'How to Wear Your Bracelet — Ritual') . ' — Crystal ऊर्जा')
-@section('meta_description', $page->seo_description ?? 'Follow this simple ritual to cleanse, energize, and set your intention before wearing your crystal bracelet.')
+@section('title', ($page->seo_title ?? 'How to wear or place your Crystals — Ritual') . ' — Crystal ऊर्जा')
+@section('meta_description', $page->seo_description ?? 'Follow this simple ritual to cleanse, energize, and set your intention before wearing or placing your crystal.')
 
 @php
     $ritualSteps = [
@@ -9,13 +9,13 @@
             'step' => '01',
             'icon' => 'droplets',
             'title' => 'Cleanse',
-            'description' => 'Gently rinse your bracelet with clean water and pat it dry with a soft cloth. (Note: Skip water for soft or porous stones such as Selenite, Pyrite, Lapis Lazuli, Turquoise, Fluorite, and Howlite.)',
+            'description' => 'Gently rinse your crystal with clean water and pat it dry with a soft cloth. (Note: Skip water for soft or porous stones such as Selenite, Pyrite, Lapis Lazuli, Turquoise, Fluorite, and Howlite.)',
         ],
         [
             'step' => '02',
             'icon' => 'wind',
             'title' => 'Purify',
-            'description' => 'Pass your bracelet through incense smoke for a few seconds to clear its energy.',
+            'description' => 'Pass your crystal through incense smoke for a few seconds to clear its energy.',
         ],
         [
             'step' => '03',
@@ -27,7 +27,7 @@
             'step' => '04',
             'icon' => 'sparkles',
             'title' => 'Wear & Commit',
-            'description' => 'Put the bracelet on while speaking your intention out loud. State your commitment—whether you plan to wear it for 30, 60, or 90 days.',
+            'description' => 'Put the crystal on or place it in your space while speaking your intention out loud. State your commitment—whether you plan to keep it for 30, 60, or 90 days.',
         ],
         [
             'step' => '05',
@@ -46,9 +46,9 @@
                 <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                 Sacred Wearing Ritual
             </span>
-            <h1 class="mt-2 font-serif text-4xl sm:text-5xl font-semibold text-celestial">How to Wear Your Bracelet</h1>
+            <h1 class="mt-2 font-serif text-4xl sm:text-5xl font-semibold text-celestial">How to wear or place your Crystals</h1>
             <p class="mt-3 text-sm sm:text-base text-ink-muted max-w-2xl">
-                Follow this simple ritual to cleanse, energize, and set your intention before wearing your bracelet.
+                Follow this simple ritual to cleanse, energize, and set your intention before wearing or placing your crystal.
             </p>
         </div>
     </div>

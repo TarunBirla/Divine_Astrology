@@ -730,7 +730,7 @@
                         >
                     </div>
                     <p class="mt-4 text-sm leading-relaxed text-white/80">
-                        Thoughtfully curated crystals, Rudraksha beads, spiritual jewelry, and meaningful gift hampers designed to bring serenity and intention into everyday life.
+                        Thoughtfully curated crystals and Rudraksha beads designed to bring serenity and intention into everyday life.
                     </p>
                 </div>
                 <div>
@@ -757,7 +757,6 @@
                 </div>
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-[0.18em]" style="color: #C8A46B;">Stay Connected</p>
-                    <p class="mt-4 text-sm text-white/80">Receive crystal guides, new arrivals, and festive gifting inspirations.</p>
                     <form method="POST" action="{{ route('newsletter.subscribe') }}" class="mt-4 flex gap-2">
                         @csrf
                         <input type="email" name="email" required placeholder="Your email address" class="input-luxury !py-2 !bg-white/95 !text-ink">

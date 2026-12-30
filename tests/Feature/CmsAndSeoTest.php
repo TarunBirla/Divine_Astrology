@@ -27,8 +27,8 @@ class CmsAndSeoTest extends TestCase
             ->assertSee('Our Vision');
         $this->get('/ritual')
             ->assertStatus(200)
-            ->assertSee('How to Wear Your Bracelet')
-            ->assertSee('Follow this simple ritual to cleanse, energize, and set your intention before wearing your bracelet.')
+            ->assertSee('How to wear or place your Crystals')
+            ->assertSee('Follow this simple ritual to cleanse, energize, and set your intention before wearing or placing your crystal.')
             ->assertSee('Cleanse')
             ->assertSee('Purify')
             ->assertSee('Set Your Intention')
@@ -184,8 +184,8 @@ class CmsAndSeoTest extends TestCase
 
         $this->get('/ritual')
             ->assertStatus(200)
-            ->assertSee('How to Wear Your Bracelet')
-            ->assertSee('Follow this simple ritual to cleanse, energize, and set your intention before wearing your bracelet.')
+            ->assertSee('How to wear or place your Crystals')
+            ->assertSee('Follow this simple ritual to cleanse, energize, and set your intention before wearing or placing your crystal.')
             ->assertSee('Cleanse')
             ->assertSee('Purify')
             ->assertSee('Set Your Intention')
@@ -452,8 +452,8 @@ HTML,
 
         $this->get('/ritual')
             ->assertStatus(200)
-            ->assertSee('How to Wear Your Bracelet')
-            ->assertSee('Follow this simple ritual to cleanse, energize, and set your intention before wearing your bracelet.')
+            ->assertSee('How to wear or place your Crystals')
+            ->assertSee('Follow this simple ritual to cleanse, energize, and set your intention before wearing or placing your crystal.')
             ->assertSee('Cleanse')
             ->assertSee('Purify')
             ->assertSee('Set Your Intention')
