@@ -242,31 +242,7 @@
                     </form>
                 @endauth
 
-                {{-- Meanings & Crystals Linked --}}
-                @if ($product->meanings->isNotEmpty() || $product->crystals->isNotEmpty())
-                    <div class="mt-8 pt-6 border-t border-ivory-deep space-y-3">
-                        @if ($product->meanings->isNotEmpty())
-                            <div class="flex flex-wrap items-center gap-2 text-xs">
-                                <span class="text-ink-muted font-medium">Intentions:</span>
-                                @foreach ($product->meanings as $m)
-                                    <a href="{{ route('meanings.show', $m->slug) }}" class="rounded-full bg-sage/60 px-3 py-1 font-medium text-celestial hover:bg-sage transition">
-                                        {{ $m->name }}
-                                    </a>
-                                @endforeach
-                            </div>
-                        @endif
-                        @if ($product->crystals->isNotEmpty())
-                            <div class="flex flex-wrap items-center gap-2 text-xs">
-                                <span class="text-ink-muted font-medium">Crystals:</span>
-                                @foreach ($product->crystals as $c)
-                                    <a href="{{ route('crystals.show', $c->slug) }}" class="rounded-full bg-champagne/15 px-3 py-1 font-medium text-champagne-dark hover:bg-champagne/25 transition">
-                                        {{ $c->name }}
-                                    </a>
-                                @endforeach
-                            </div>
-                        @endif
-                    </div>
-                @endif
+                {{-- Meanings & Crystals Linked (hidden) --}}
 
                 {{-- Details Tabs --}}
                 <div class="mt-8 pt-6 border-t border-ivory-deep" x-data="{ tab: 'description' }">
