@@ -211,22 +211,34 @@
                                     @if ($item->variant) {{ $item->variant->name }} &bull; @endif
                                     <span class="{{ $itemStock <= 3 ? 'text-amber-700 font-semibold' : 'text-emerald-700' }}">{{ $itemStock }} in stock</span>
                                 </p>
-                                <div class="mt-1.5 inline-flex items-center rounded-full border border-ivory-deep bg-ivory-soft/70 px-1 py-0.5 text-[11px]">
+                                <div class="mt-1.5 flex items-center gap-2">
+                                    <div class="inline-flex items-center rounded-full border border-ivory-deep bg-ivory-soft/70 px-1 py-0.5 text-[11px]">
+                                        <button
+                                            type="button"
+                                            :disabled="updatingQty"
+                                            @click="updateCheckoutQty({{ $item->id }}, getItemQty({{ $item->id }}, {{ (int) $item->quantity }}) - 1, {{ $itemStock }})"
+                                            class="px-2 py-0.5 font-semibold text-celestial hover:bg-white rounded-full transition disabled:opacity-40"
+                                            aria-label="Decrease quantity"
+                                        >&minus;</button>
+                                        <span class="px-2 font-semibold text-celestial" x-text="getItemQty({{ $item->id }}, {{ (int) $item->quantity }})"></span>
+                                        <button
+                                            type="button"
+                                            :disabled="updatingQty || getItemQty({{ $item->id }}, {{ (int) $item->quantity }}) >= {{ $itemStock }}"
+                                            @click="updateCheckoutQty({{ $item->id }}, getItemQty({{ $item->id }}, {{ (int) $item->quantity }}) + 1, {{ $itemStock }})"
+                                            class="px-2 py-0.5 font-semibold text-celestial hover:bg-white rounded-full transition disabled:opacity-40"
+                                            aria-label="Increase quantity"
+                                        >+</button>
+                                    </div>
                                     <button
                                         type="button"
                                         :disabled="updatingQty"
-                                        @click="updateCheckoutQty({{ $item->id }}, getItemQty({{ $item->id }}, {{ (int) $item->quantity }}) - 1, {{ $itemStock }})"
-                                        class="px-2 py-0.5 font-semibold text-celestial hover:bg-white rounded-full transition disabled:opacity-40"
-                                        aria-label="Decrease quantity"
-                                    >&minus;</button>
-                                    <span class="px-2 font-semibold text-celestial" x-text="getItemQty({{ $item->id }}, {{ (int) $item->quantity }})"></span>
-                                    <button
-                                        type="button"
-                                        :disabled="updatingQty || getItemQty({{ $item->id }}, {{ (int) $item->quantity }}) >= {{ $itemStock }}"
-                                        @click="updateCheckoutQty({{ $item->id }}, getItemQty({{ $item->id }}, {{ (int) $item->quantity }}) + 1, {{ $itemStock }})"
-                                        class="px-2 py-0.5 font-semibold text-celestial hover:bg-white rounded-full transition disabled:opacity-40"
-                                        aria-label="Increase quantity"
-                                    >+</button>
+                                        @click="updateCheckoutQty({{ $item->id }}, 0, {{ $itemStock }})"
+                                        class="p-1 text-ink-subtle hover:text-red-600 rounded-full transition disabled:opacity-40"
+                                        title="Remove item"
+                                        aria-label="Remove item"
+                                    >
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    </button>
                                 </div>
                             </div>
                             <span class="font-semibold text-celestial shrink-0" x-text="formatMoney(getItemLineTotal({{ $item->id }}, {{ (float) $item->live_line_total }}))">{{ $symbol }}{{ number_format($item->live_line_total, 2) }}</span>
@@ -324,10 +336,10 @@
                     return this.currencySymbol + num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                 },
                 getItemQty(id, fallback) {
-                    return this.itemMap[id] ? this.itemMap[id].quantity : fallback;
+                    return Object.prototype.hasOwnProperty.call(this.itemMap, id) ? this.itemMap[id].quantity : 0;
                 },
                 getItemLineTotal(id, fallback) {
-                    return this.itemMap[id] ? this.itemMap[id].line_total : fallback;
+                    return Object.prototype.hasOwnProperty.call(this.itemMap, id) ? this.itemMap[id].line_total : 0;
                 },
                 async updateCheckoutQty(itemId, newQty, maxStock) {
                     if (this.updatingQty) return;

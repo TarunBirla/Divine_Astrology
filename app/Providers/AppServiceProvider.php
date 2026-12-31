@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\NavigationItem;
 use App\Models\ProductType;
 use App\Models\Setting;
+use App\Models\ShippingMethod;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
@@ -23,8 +24,23 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useTailwind();
 
-        View::composer('layouts.app', function ($view) {
-            $announcement = 'Complimentary Pan-India Shipping on Orders Above ₹2,000 • Energized & Ethically Sourced Crystals';
+        View::composer(['layouts.app', 'pages.product.show'], function ($view) {
+            $freeShippingThreshold = 2000.0;
+            try {
+                if (Schema::hasTable('shipping_methods')) {
+                    $dbThreshold = ShippingMethod::where('is_active', true)
+                        ->whereNotNull('free_above_amount')
+                        ->orderBy('sort_order')
+                        ->value('free_above_amount');
+                    if ($dbThreshold !== null && (float) $dbThreshold > 0) {
+                        $freeShippingThreshold = (float) $dbThreshold;
+                    }
+                }
+            } catch (Throwable $e) {
+            }
+
+            $formattedThreshold = number_format($freeShippingThreshold, 0);
+            $announcement = "Complimentary Pan-India Shipping on Orders Above ₹{$formattedThreshold} • Energized & Ethically Sourced Crystals";
             $siteName = 'Crystal ऊर्जा';
             $headerMenus = collect();
             $headerCategories = collect();
@@ -32,7 +48,8 @@ class AppServiceProvider extends ServiceProvider
 
             try {
                 if (Schema::hasTable('settings')) {
-                    $announcement = Setting::getValue('announcement_bar', $announcement);
+                    $dbAnnouncement = Setting::getValue('announcement_bar', $announcement);
+                    $announcement = preg_replace('/Orders Above ₹[\d,]+/i', "Orders Above ₹{$formattedThreshold}", (string) $dbAnnouncement) ?? $dbAnnouncement;
                     $siteName = Setting::getValue('site_name', $siteName);
                 }
                 if (Schema::hasTable('categories')) {
@@ -67,6 +84,7 @@ class AppServiceProvider extends ServiceProvider
                 'headerMenus' => $headerMenus,
                 'headerCategories' => $headerCategories,
                 'headerProductTypes' => $headerProductTypes,
+                'freeShippingThreshold' => $freeShippingThreshold,
             ]);
         });
     }

@@ -267,7 +267,7 @@
                             @endif
                         </div>
                         <div x-show="tab === 'shipping'" x-cloak>
-                            <p>Dispatched within 24–48 business hours. Complimentary standard shipping on orders above ₹2,000 across India.</p>
+                            <p>Dispatched within 24–48 business hours. Complimentary standard shipping on orders above ₹{{ number_format((float) ($freeShippingThreshold ?? 2000), 0) }} across India.</p>
                         </div>
                     </div>
                 </div>

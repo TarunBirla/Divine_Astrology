@@ -133,7 +133,12 @@ class SeoController extends Controller
             '- **Crystal Consultation:** 10–15 minute focused crystal selection session (₹250).',
             '',
             '## Shipping, Payments & Returns (India)',
-            '- **Prepaid Shipping:** Free standard shipping across India on orders ₹2,000 and above (flat ₹70 below ₹2,000); 1–3 business days dispatch, 5–7 business days metro / 7–10 business days rest of India.',
+            (function () {
+                $shipping = \App\Models\ShippingMethod::where('is_active', true)->orderBy('sort_order')->first();
+                $freeAbove = number_format((float) ($shipping?->free_above_amount ?? 2000), 0);
+                $flatCost = number_format((float) ($shipping?->cost ?? 70), 0);
+                return "- **Prepaid Shipping:** Free standard shipping across India on orders ₹{$freeAbove} and above (flat ₹{$flatCost} below ₹{$freeAbove}); 1–3 business days dispatch, 5–7 business days metro / 7–10 business days rest of India.";
+            })(),
             '- **Payments:** UPI (Google Pay, PhonePe, Paytm, BHIM) and Razorpay. Cash on Delivery (COD) is not available.',
             '- **Returns & Replacements:** Approved for transit damage, manufacturing defects, or incorrect/missing items reported within 24–48 hours with an unedited 360-degree unboxing video.',
             '',

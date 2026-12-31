@@ -178,7 +178,11 @@ class CartService extends BaseService
 
         $item = CartItem::with('product', 'variant')
             ->where('cart_id', $cart->id)
-            ->findOrFail($cartItemId);
+            ->find($cartItemId);
+
+        if (! $item) {
+            return;
+        }
 
         if ($quantity <= 0) {
             $item->delete();
@@ -334,7 +338,7 @@ class CartService extends BaseService
         if ($netSubtotal > 0) {
             $freeThreshold = 2000.0;
             if ($selectedShipping && $selectedShipping->free_above_amount !== null) {
-                $freeThreshold = max(2000.0, (float) $selectedShipping->free_above_amount);
+                $freeThreshold = (float) $selectedShipping->free_above_amount;
             }
 
             if ($netSubtotal >= $freeThreshold) {
