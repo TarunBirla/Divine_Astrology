@@ -248,7 +248,7 @@ class DelhiveryService extends BaseService
             $errMsg = null;
             if (! $response->successful() || ! $pkgSuccess || $waybill === '') {
                 $remarks = is_array($pkg['remarks'] ?? null) ? implode(' ', $pkg['remarks']) : ($pkg['remarks'] ?? null);
-                $errMsg = (string) ($json['rmk'] ?? $remarks ?? $json['error'] ?? 'Delhivery shipment manifestation failed.');
+                $errMsg = (string) ($remarks ?: ($json['rmk'] ?? $json['error'] ?? 'Delhivery shipment manifestation failed.'));
             }
 
             $this->writeLog(
