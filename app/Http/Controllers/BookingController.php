@@ -421,14 +421,18 @@ class BookingController extends Controller
 
     private function dispatchBookingEmails(Enquiry $booking, ?ConsultationSlot $slot): void
     {
-        $adminEmail = trim((string) config('divine.admin_mail', 'infoharry@nimadtech.in'));
+        $rawAdmins = (string) config('divine.admin_mail', 'vippul.vasudeva@crystalurja.in,ankita.garg@crystalurja.in');
+        $adminEmails = array_values(array_filter(
+            array_map('trim', explode(',', $rawAdmins)),
+            fn (string $email) => filter_var($email, FILTER_VALIDATE_EMAIL) !== false
+        ));
 
         try {
             if (! empty($booking->email)) {
                 Mail::to($booking->email)->send(new BookingNotificationMail($booking, $slot, false));
             }
-            if ($adminEmail !== '') {
-                Mail::to($adminEmail)->send(new BookingNotificationMail($booking, $slot, true));
+            if ($adminEmails !== []) {
+                Mail::to($adminEmails)->send(new BookingNotificationMail($booking, $slot, true));
             }
         } catch (Throwable $e) {
             Log::warning('Booking email dispatch failed: ' . $e->getMessage(), ['booking_id' => $booking->id]);

@@ -247,6 +247,10 @@ class PhaseNineEnhancementsTest extends TestCase
             'consultation_price' => 1100.00,
         ]);
         \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\BookingNotificationMail::class, 2);
+        \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\BookingNotificationMail::class, function ($mail) {
+            return $mail->hasTo('vippul.vasudeva@crystalurja.in')
+                && $mail->hasTo('ankita.garg@crystalurja.in');
+        });
 
         // 4. Footer Newsletter shows in Admin /admin/subscribers
         $this->post('/newsletter/subscribe', ['email' => 'circle@example.com'])->assertRedirect();
@@ -296,7 +300,9 @@ class PhaseNineEnhancementsTest extends TestCase
         $this->assertSame(3, $product->fresh()->stock_quantity);
         \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\OrderCustomerConfirmationMail::class);
         \Illuminate\Support\Facades\Mail::assertSent(\App\Mail\OrderAdminStockAlertMail::class, function ($mail) {
-            return $mail->stockReport[0]['remaining_stock'] === 3;
+            return $mail->stockReport[0]['remaining_stock'] === 3
+                && $mail->hasTo('vippul.vasudeva@crystalurja.in')
+                && $mail->hasTo('ankita.garg@crystalurja.in');
         });
     }
 

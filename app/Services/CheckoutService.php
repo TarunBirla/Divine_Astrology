@@ -247,14 +247,18 @@ class CheckoutService extends BaseService
                     }
                 }
 
-                $adminEmail = trim((string) config('divine.admin_mail', 'infoharry@nimadtech.in'));
+                $rawAdmins = (string) config('divine.admin_mail', 'vippul.vasudeva@crystalurja.in,ankita.garg@crystalurja.in');
+                $adminEmails = array_values(array_filter(
+                    array_map('trim', explode(',', $rawAdmins)),
+                    fn (string $email) => filter_var($email, FILTER_VALIDATE_EMAIL) !== false
+                ));
 
                 try {
                     if (! empty($loadedOrder->customer_email)) {
                         Mail::to($loadedOrder->customer_email)->send(new OrderCustomerConfirmationMail($loadedOrder));
                     }
-                    if ($adminEmail !== '') {
-                        Mail::to($adminEmail)->send(new OrderAdminStockAlertMail($loadedOrder, $stockReport));
+                    if ($adminEmails !== []) {
+                        Mail::to($adminEmails)->send(new OrderAdminStockAlertMail($loadedOrder, $stockReport));
                     }
                 } catch (Throwable $e) {
                     Log::warning('Order notification email failed: ' . $e->getMessage(), [

@@ -7,7 +7,7 @@ return [
     'default_customer_password' => env('DEFAULT_CUSTOMER_PASSWORD', 'Divine@123'),
     'whatsapp_number' => env('WHATSAPP_NUMBER', '919315695557'),
     'whatsapp_display' => env('WHATSAPP_DISPLAY', '+91 9315695557'),
-    'admin_mail' => env('ADMIN_MAIL', 'infoharry@nimadtech.in'),
+    'admin_mail' => env('ADMIN_MAIL', 'vippul.vasudeva@crystalurja.in,ankita.garg@crystalurja.in'),
     'consultation_price' => (float) env('CONSULTATION_PRICE', 1100),
     'consultation_duration' => (int) env('CONSULTATION_DURATION', 40),
     'crystal_consultation_price' => (float) env('CRYSTAL_CONSULTATION_PRICE', 250),
