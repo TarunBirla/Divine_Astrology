@@ -342,9 +342,9 @@ class CartService extends BaseService
             } else {
                 $quote = session('delhivery_shipping_quote');
                 if (is_array($quote) && isset($quote['charge']) && is_numeric($quote['charge']) && (float) $quote['charge'] > 0) {
-                    $shippingTotal = round((float) $quote['charge'], 2);
+                    $shippingTotal = (float) ceil(round((float) $quote['charge'], 2));
                 } elseif ($selectedShipping) {
-                    $shippingTotal = (float) $selectedShipping->cost;
+                    $shippingTotal = (float) ceil(round((float) $selectedShipping->cost, 2));
                 }
             }
         }

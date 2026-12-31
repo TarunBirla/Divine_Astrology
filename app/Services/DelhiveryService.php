@@ -214,7 +214,7 @@ class DelhiveryService extends BaseService
             $first = is_array($json) && isset($json[0]) && is_array($json[0]) ? $json[0] : (is_array($json) ? $json : []);
             $rawAmount = $first['total_amount'] ?? ($first['gross_amount'] ?? null);
             $ok = $response->successful() && is_numeric($rawAmount) && (float) $rawAmount > 0;
-            $charge = $ok ? round((float) $rawAmount, 2) : null;
+            $charge = $ok ? (float) ceil(round((float) $rawAmount, 2)) : null;
 
             $this->writeLog(
                 null,

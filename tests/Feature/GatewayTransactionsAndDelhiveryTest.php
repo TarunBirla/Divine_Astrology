@@ -61,7 +61,7 @@ class GatewayTransactionsAndDelhiveryTest extends TestCase
             ], 200),
             'https://track.delhivery.com/api/kinko/v1/invoice/charges/.json*' => Http::response([
                 [
-                    'total_amount' => 88.50,
+                    'total_amount' => 65.20,
                 ],
             ], 200),
             'https://track.delhivery.com/api/cmu/create.json' => Http::response([
@@ -90,20 +90,20 @@ class GatewayTransactionsAndDelhiveryTest extends TestCase
             ], 200),
         ]);
 
-        // 1. Pincode Serviceability Check + Delhivery Live Rate
+        // 1. Pincode Serviceability Check + Delhivery Live Rate (65.20 -> rounded up to 66)
         $this->getJson('/shipping/check-pincode?pincode=302001')
             ->assertStatus(200)
             ->assertJsonPath('ok', true)
             ->assertJsonPath('serviceable', true)
             ->assertJsonPath('city', 'Jaipur')
-            ->assertJsonPath('delhivery_rate', 88.5);
+            ->assertJsonPath('delhivery_rate', 66);
 
-        // With an item < ₹2,000 in cart, Delhivery rate (₹88.50) applies
+        // With an item < ₹2,000 in cart, rounded-up Delhivery rate (₹66) applies
         $cheapProduct = Product::active()->where('price', '<', 2000)->firstOrFail();
         $this->postJson('/cart/add', ['product_id' => $cheapProduct->id, 'quantity' => 1])->assertStatus(200);
         $this->getJson('/shipping/check-pincode?pincode=302001')
             ->assertStatus(200)
-            ->assertJsonPath('totals.shipping_total', 88.5);
+            ->assertJsonPath('totals.shipping_total', 66);
 
         // Above ₹2,000, shipping becomes free (₹0)
         $this->postJson('/cart/add', ['product_id' => $cheapProduct->id, 'quantity' => 3])->assertStatus(200);
