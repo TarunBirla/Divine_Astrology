@@ -59,6 +59,11 @@ class GatewayTransactionsAndDelhiveryTest extends TestCase
                     ],
                 ],
             ], 200),
+            'https://track.delhivery.com/api/kinko/v1/invoice/charges/.json*' => Http::response([
+                [
+                    'total_amount' => 88.50,
+                ],
+            ], 200),
             'https://track.delhivery.com/api/cmu/create.json' => Http::response([
                 'success' => true,
                 'packages' => [
@@ -85,12 +90,29 @@ class GatewayTransactionsAndDelhiveryTest extends TestCase
             ], 200),
         ]);
 
-        // 1. Pincode Serviceability Check
+        // 1. Pincode Serviceability Check + Delhivery Live Rate
         $this->getJson('/shipping/check-pincode?pincode=302001')
             ->assertStatus(200)
             ->assertJsonPath('ok', true)
             ->assertJsonPath('serviceable', true)
-            ->assertJsonPath('city', 'Jaipur');
+            ->assertJsonPath('city', 'Jaipur')
+            ->assertJsonPath('delhivery_rate', 88.5);
+
+        // With an item < ₹2,000 in cart, Delhivery rate (₹88.50) applies
+        $cheapProduct = Product::active()->where('price', '<', 2000)->firstOrFail();
+        $this->postJson('/cart/add', ['product_id' => $cheapProduct->id, 'quantity' => 1])->assertStatus(200);
+        $this->getJson('/shipping/check-pincode?pincode=302001')
+            ->assertStatus(200)
+            ->assertJsonPath('totals.shipping_total', 88.5);
+
+        // Above ₹2,000, shipping becomes free (₹0)
+        $this->postJson('/cart/add', ['product_id' => $cheapProduct->id, 'quantity' => 3])->assertStatus(200);
+        $this->getJson('/shipping/check-pincode?pincode=302001')
+            ->assertStatus(200)
+            ->assertJsonPath('totals.shipping_total', 0);
+
+        // Clear guest cart before logged-in customer checkout
+        $this->delete('/cart/clear');
 
         Http::assertSent(function ($request) {
             return str_contains($request->url(), 'track.delhivery.com/c/api/pin-codes/json/')

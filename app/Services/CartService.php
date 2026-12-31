@@ -331,11 +331,22 @@ class CartService extends BaseService
         $netSubtotal = max(0.0, $subtotal - $discountTotal);
 
         $shippingTotal = 0.0;
-        if ($selectedShipping && $netSubtotal > 0) {
-            $freeAbove = $selectedShipping->free_above_amount !== null ? (float) $selectedShipping->free_above_amount : null;
-            $shippingTotal = ($freeAbove !== null && $netSubtotal >= $freeAbove)
-                ? 0.0
-                : (float) $selectedShipping->cost;
+        if ($netSubtotal > 0) {
+            $freeThreshold = 2000.0;
+            if ($selectedShipping && $selectedShipping->free_above_amount !== null) {
+                $freeThreshold = max(2000.0, (float) $selectedShipping->free_above_amount);
+            }
+
+            if ($netSubtotal >= $freeThreshold) {
+                $shippingTotal = 0.0;
+            } else {
+                $quote = session('delhivery_shipping_quote');
+                if (is_array($quote) && isset($quote['charge']) && is_numeric($quote['charge']) && (float) $quote['charge'] > 0) {
+                    $shippingTotal = round((float) $quote['charge'], 2);
+                } elseif ($selectedShipping) {
+                    $shippingTotal = (float) $selectedShipping->cost;
+                }
+            }
         }
 
         $gstRate = (float) Setting::getValue('gst_percentage', 0);

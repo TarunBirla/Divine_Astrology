@@ -24,7 +24,7 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useTailwind();
 
         View::composer('layouts.app', function ($view) {
-            $announcement = 'Complimentary Pan-India Shipping on Orders Above ₹1,499 • Energized & Ethically Sourced Crystals';
+            $announcement = 'Complimentary Pan-India Shipping on Orders Above ₹2,000 • Energized & Ethically Sourced Crystals';
             $siteName = 'Crystal ऊर्जा';
             $headerMenus = collect();
             $headerCategories = collect();

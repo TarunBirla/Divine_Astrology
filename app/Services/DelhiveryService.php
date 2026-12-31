@@ -179,6 +179,68 @@ class DelhiveryService extends BaseService
         }
     }
 
+    public function calculateShippingCharge(string $destPincode, int $weightGrams = 150): array
+    {
+        $cleanPin = preg_replace('/\D+/', '', $destPincode);
+        if (strlen((string) $cleanPin) !== 6) {
+            return ['ok' => false, 'charge' => null, 'message' => 'Invalid 6-digit PIN code.'];
+        }
+
+        $cfg = $this->getConfig();
+        if (! $cfg['enabled']) {
+            return ['ok' => false, 'charge' => null, 'message' => 'Delhivery API is not configured.'];
+        }
+
+        $weight = max(150, $weightGrams);
+        $query = [
+            'md' => 'S',
+            'ss' => 'Delivered',
+            'd_pin' => $cleanPin,
+            'o_pin' => $cfg['origin_pincode'],
+            'cgm' => $weight,
+            'pt' => 'Pre-paid',
+            'cod' => 0,
+        ];
+
+        $url = $cfg['base_url'] . '/api/kinko/v1/invoice/charges/.json';
+
+        try {
+            $response = Http::withHeaders([
+                'Authorization' => 'Token ' . $cfg['api_token'],
+                'Accept' => 'application/json',
+            ])->timeout(15)->get($url, $query);
+
+            $json = $response->json() ?? [];
+            $first = is_array($json) && isset($json[0]) && is_array($json[0]) ? $json[0] : (is_array($json) ? $json : []);
+            $rawAmount = $first['total_amount'] ?? ($first['gross_amount'] ?? null);
+            $ok = $response->successful() && is_numeric($rawAmount) && (float) $rawAmount > 0;
+            $charge = $ok ? round((float) $rawAmount, 2) : null;
+
+            $this->writeLog(
+                null,
+                'rate_quote',
+                null,
+                $cleanPin,
+                $query,
+                is_array($json) ? $json : [],
+                $response->status(),
+                $ok,
+                $ok ? null : 'Unable to parse Delhivery shipping rate.'
+            );
+
+            return [
+                'ok' => $ok,
+                'charge' => $charge,
+                'pincode' => $cleanPin,
+                'weight_grams' => $weight,
+            ];
+        } catch (Throwable $e) {
+            $this->writeLog(null, 'rate_quote', null, $cleanPin, $query, null, null, false, $e->getMessage());
+
+            return ['ok' => false, 'charge' => null, 'message' => $e->getMessage()];
+        }
+    }
+
     public function createShipment(Order $order): array
     {
         $cfg = $this->getConfig();

@@ -62,7 +62,7 @@ class CmsAndSeoTest extends TestCase
             ->assertSee('Shipping Policy')
             ->assertSee('Shipping Charges')
             ->assertSee('FREE Standard Shipping')
-            ->assertSee('1,499')
+            ->assertSee('2,000')
             ->assertDontSee('Divine Aura')
             ->assertDontSee('Section 4:');
         $this->get('/return-and-refund-policy')

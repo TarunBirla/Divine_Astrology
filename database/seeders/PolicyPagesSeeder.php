@@ -257,12 +257,12 @@ HTML,
         <tbody>
             <tr>
                 <td><strong>Prepaid Orders (Domestic)</strong></td>
-                <td>Orders ₹1,499 and above</td>
+                <td>Orders ₹2,000 and above</td>
                 <td><strong>FREE Standard Shipping</strong></td>
             </tr>
             <tr>
                 <td><strong>Prepaid Orders (Domestic)</strong></td>
-                <td>Orders below ₹1,499</td>
+                <td>Orders below ₹2,000</td>
                 <td>Flat ₹70 across India</td>
             </tr>
             <tr>

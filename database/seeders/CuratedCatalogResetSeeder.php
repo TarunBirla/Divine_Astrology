@@ -678,9 +678,9 @@ class CuratedCatalogResetSeeder extends Seeder
             ['code' => 'standard'],
             [
                 'name' => 'Standard Prepaid Shipping',
-                'description' => 'Domestic prepaid shipping across India — FREE for orders ₹1,499 and above; flat ₹70 below ₹1,499.',
+                'description' => 'Domestic prepaid shipping across India — FREE for orders ₹2,000 and above; flat ₹70 below ₹2,000.',
                 'cost' => 70.00,
-                'free_above_amount' => 1499.00,
+                'free_above_amount' => 2000.00,
                 'estimated_days' => '4–7 business days',
                 'is_active' => true,
                 'sort_order' => 1,

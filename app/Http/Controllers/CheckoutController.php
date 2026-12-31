@@ -58,6 +58,34 @@ class CheckoutController extends Controller
         $pincode = trim((string) $request->query('pincode', ''));
         $result = $this->delhiveryService->checkPincodeServiceability($pincode);
 
+        if (! empty($result['serviceable'])) {
+            $summary = $this->cartService->getSummary();
+            $weightGrams = max(150, ((int) ($summary['item_count'] ?? 1)) * 100);
+            $rate = $this->delhiveryService->calculateShippingCharge($result['pincode'], $weightGrams);
+
+            if (! empty($rate['ok']) && isset($rate['charge'])) {
+                session([
+                    'delhivery_shipping_quote' => [
+                        'pincode' => $result['pincode'],
+                        'charge' => (float) $rate['charge'],
+                        'weight_grams' => $weightGrams,
+                    ],
+                ]);
+                $result['delhivery_rate'] = (float) $rate['charge'];
+            } else {
+                session()->forget('delhivery_shipping_quote');
+            }
+
+            $updatedSummary = $this->cartService->getSummary();
+            $result['totals'] = [
+                'subtotal' => $updatedSummary['subtotal'],
+                'discount_total' => $updatedSummary['discount_total'],
+                'shipping_total' => $updatedSummary['shipping_total'],
+                'tax_total' => $updatedSummary['tax_total'],
+                'grand_total' => $updatedSummary['grand_total'],
+            ];
+        }
+
         return response()->json($result, ! empty($result['ok']) ? 200 : 422);
     }
 

@@ -133,7 +133,7 @@ class SeoController extends Controller
             '- **Crystal Consultation:** 10–15 minute focused crystal selection session (₹250).',
             '',
             '## Shipping, Payments & Returns (India)',
-            '- **Prepaid Shipping:** Free standard shipping across India on orders ₹1,499 and above (flat ₹70 below ₹1,499); 1–3 business days dispatch, 5–7 business days metro / 7–10 business days rest of India.',
+            '- **Prepaid Shipping:** Free standard shipping across India on orders ₹2,000 and above (flat ₹70 below ₹2,000); 1–3 business days dispatch, 5–7 business days metro / 7–10 business days rest of India.',
             '- **Payments:** UPI (Google Pay, PhonePe, Paytm, BHIM) and Razorpay. Cash on Delivery (COD) is not available.',
             '- **Returns & Replacements:** Approved for transit damage, manufacturing defects, or incorrect/missing items reported within 24–48 hours with an unedited 360-degree unboxing video.',
             '',

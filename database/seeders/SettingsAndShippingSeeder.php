@@ -14,7 +14,7 @@ class SettingsAndShippingSeeder extends Seeder
     {
         $settings = [
             ['key' => 'site_name', 'value' => 'Crystal ऊर्जा', 'group' => 'general', 'type' => 'string'],
-            ['key' => 'announcement_bar', 'value' => 'Complimentary Pan-India Shipping on Orders Above ₹1,499 • Energized & Ethically Sourced Crystals', 'group' => 'general', 'type' => 'string'],
+            ['key' => 'announcement_bar', 'value' => 'Complimentary Pan-India Shipping on Orders Above ₹2,000 • Energized & Ethically Sourced Crystals', 'group' => 'general', 'type' => 'string'],
             ['key' => 'support_email', 'value' => 'support@crystalurja.in', 'group' => 'contact', 'type' => 'string'],
             ['key' => 'support_phone', 'value' => '+91 9315695557', 'group' => 'contact', 'type' => 'string'],
             ['key' => 'store_address', 'value' => 'Mohan Garden, Uttam Nagar, 110059, New Delhi', 'group' => 'contact', 'type' => 'string'],
@@ -33,9 +33,9 @@ class SettingsAndShippingSeeder extends Seeder
             [
                 'name' => 'Standard Prepaid Shipping',
                 'code' => 'standard',
-                'description' => 'Domestic prepaid shipping across India — FREE for orders ₹1,499 and above; flat ₹70 below ₹1,499.',
+                'description' => 'Domestic prepaid shipping across India — FREE for orders ₹2,000 and above; flat ₹70 below ₹2,000.',
                 'cost' => 70.00,
-                'free_above_amount' => 1499.00,
+                'free_above_amount' => 2000.00,
                 'estimated_days' => '4–7 business days',
                 'is_active' => true,
                 'sort_order' => 1,

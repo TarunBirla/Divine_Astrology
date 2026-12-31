@@ -415,6 +415,20 @@
                         this.pincodeOk = Boolean(data.serviceable);
                         this.pincodeMsg = data.message || 'Checked delivery availability.';
                         if (data.city && !this.form.city) this.form.city = data.city;
+                        if (data.totals) {
+                            this.totals = {
+                                subtotal: Number(data.totals.subtotal || 0),
+                                discount_total: Number(data.totals.discount_total || 0),
+                                shipping_total: Number(data.totals.shipping_total || 0),
+                                tax_total: Number(data.totals.tax_total || 0),
+                                grand_total: Number(data.totals.grand_total || 0),
+                            };
+                            if (this.pincodeOk && data.delhivery_rate && Number(data.totals.shipping_total || 0) > 0) {
+                                this.pincodeMsg += ` Delivery charge: ₹${Number(data.totals.shipping_total).toFixed(0)}.`;
+                            } else if (this.pincodeOk && Number(data.totals.shipping_total || 0) === 0) {
+                                this.pincodeMsg += ' Free delivery applied!';
+                            }
+                        }
                     } catch (e) {
                         this.pincodeOk = false;
                         this.pincodeMsg = 'Could not verify PIN right now.';

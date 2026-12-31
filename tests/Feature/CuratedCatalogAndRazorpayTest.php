@@ -63,11 +63,11 @@ class CuratedCatalogAndRazorpayTest extends TestCase
             $this->assertSame(1399.00, (float) $tree->price, "Expected ₹1,399 for {$tree->name}");
         }
 
-        // Standard Prepaid Shipping synced to Flat ₹70 below ₹1,499 & Free ₹1,499+
+        // Standard Prepaid Shipping synced to Flat ₹70 below ₹2,000 & Free ₹2,000+
         $this->assertDatabaseHas('shipping_methods', [
             'code' => 'standard',
             'cost' => 70.00,
-            'free_above_amount' => 1499.00,
+            'free_above_amount' => 2000.00,
             'is_active' => 1,
         ]);
 

@@ -93,7 +93,7 @@
     <div style="background-color: #4A2852;" class="text-white text-xs tracking-wide">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-center">
             <p class="truncate text-center font-medium">
-                {{ $announcement ?? 'Complimentary Pan-India Shipping on Orders Above ₹1,499 • Energized & Ethically Sourced Crystals' }}
+                {{ $announcement ?? 'Complimentary Pan-India Shipping on Orders Above ₹2,000 • Energized & Ethically Sourced Crystals' }}
             </p>
         </div>
     </div>
