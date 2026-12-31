@@ -181,12 +181,12 @@
                         <div class="flex items-start gap-2.5">
                             <input type="radio" name="payment_method" value="razorpay" x-model="paymentMethod" checked class="mt-0.5 text-celestial focus:ring-champagne">
                             <div class="text-xs">
-                                <span class="font-semibold text-celestial block">Razorpay Instant Checkout (UPI / Cards / NetBanking)</span>
+                                <span class="font-semibold text-celestial block">Instant Online Payment (UPI / Cards / NetBanking)</span>
                                 <span class="text-ink-muted">Pay instantly with GPay, PhonePe, Paytm, Visa/Mastercard, or NetBanking.</span>
                             </div>
                         </div>
                         <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider {{ !empty($razorpay['is_demo']) ? 'bg-amber-100 text-amber-800 border border-amber-200' : (!empty($razorpay['is_test_key']) ? 'bg-[#F3EBF7] text-[#4A2852] border border-[#C8A46B]/60' : 'bg-emerald-100 text-emerald-800 border border-emerald-200') }}">
-                            {{ !empty($razorpay['is_demo']) ? 'Demo Mode' : (!empty($razorpay['is_test_key']) ? 'Razorpay Test' : 'Live Razorpay') }}
+                            {{ !empty($razorpay['is_demo']) ? 'Demo Mode' : (!empty($razorpay['is_test_key']) ? 'Test Mode' : 'Verified') }}
                         </span>
                     </label>
                 </div>
@@ -204,16 +204,32 @@
                         @php
                             $itemStock = $item->variant ? (int) $item->variant->stock_quantity : (int) $item->product->stock_quantity;
                         @endphp
-                        <div class="flex items-center justify-between gap-3 text-xs pb-2.5 border-b border-ivory-deep/60">
-                            <div class="min-w-0">
+                        <div class="flex items-center justify-between gap-3 text-xs pb-2.5 border-b border-ivory-deep/60" x-show="getItemQty({{ $item->id }}, {{ (int) $item->quantity }}) > 0">
+                            <div class="min-w-0 flex-1">
                                 <p class="font-semibold text-celestial truncate">{{ $item->product->name }}</p>
                                 <p class="text-[11px] text-ink-muted">
-                                    Qty: {{ $item->quantity }}
-                                    @if ($item->variant) &bull; {{ $item->variant->name }} @endif
-                                    &bull; <span class="{{ $itemStock <= 3 ? 'text-amber-700 font-semibold' : 'text-emerald-700' }}">{{ $itemStock }} in stock</span>
+                                    @if ($item->variant) {{ $item->variant->name }} &bull; @endif
+                                    <span class="{{ $itemStock <= 3 ? 'text-amber-700 font-semibold' : 'text-emerald-700' }}">{{ $itemStock }} in stock</span>
                                 </p>
+                                <div class="mt-1.5 inline-flex items-center rounded-full border border-ivory-deep bg-ivory-soft/70 px-1 py-0.5 text-[11px]">
+                                    <button
+                                        type="button"
+                                        :disabled="updatingQty"
+                                        @click="updateCheckoutQty({{ $item->id }}, getItemQty({{ $item->id }}, {{ (int) $item->quantity }}) - 1, {{ $itemStock }})"
+                                        class="px-2 py-0.5 font-semibold text-celestial hover:bg-white rounded-full transition disabled:opacity-40"
+                                        aria-label="Decrease quantity"
+                                    >&minus;</button>
+                                    <span class="px-2 font-semibold text-celestial" x-text="getItemQty({{ $item->id }}, {{ (int) $item->quantity }})"></span>
+                                    <button
+                                        type="button"
+                                        :disabled="updatingQty || getItemQty({{ $item->id }}, {{ (int) $item->quantity }}) >= {{ $itemStock }}"
+                                        @click="updateCheckoutQty({{ $item->id }}, getItemQty({{ $item->id }}, {{ (int) $item->quantity }}) + 1, {{ $itemStock }})"
+                                        class="px-2 py-0.5 font-semibold text-celestial hover:bg-white rounded-full transition disabled:opacity-40"
+                                        aria-label="Increase quantity"
+                                    >+</button>
+                                </div>
                             </div>
-                            <span class="font-semibold text-celestial shrink-0">{{ $symbol }}{{ number_format($item->live_line_total, 2) }}</span>
+                            <span class="font-semibold text-celestial shrink-0" x-text="formatMoney(getItemLineTotal({{ $item->id }}, {{ (float) $item->live_line_total }}))">{{ $symbol }}{{ number_format($item->live_line_total, 2) }}</span>
                         </div>
                     @endforeach
                 </div>
@@ -221,32 +237,28 @@
                 <div class="space-y-1.5 text-xs">
                     <div class="flex justify-between text-ink-muted">
                         <span>Subtotal</span>
-                        <span>{{ $symbol }}{{ number_format($summary['subtotal'], 2) }}</span>
+                        <span x-text="formatMoney(totals.subtotal)">{{ $symbol }}{{ number_format($summary['subtotal'], 2) }}</span>
                     </div>
-                    @if ($summary['discount_total'] > 0)
-                        <div class="flex justify-between text-celestial">
-                            <span>Coupon ({{ $summary['coupon']?->code }})</span>
-                            <span>-{{ $symbol }}{{ number_format($summary['discount_total'], 2) }}</span>
-                        </div>
-                    @endif
+                    <div class="flex justify-between text-celestial" x-show="totals.discount_total > 0" @if ($summary['discount_total'] <= 0) x-cloak @endif>
+                        <span>Coupon ({{ $summary['coupon']?->code }})</span>
+                        <span x-text="'-' + formatMoney(totals.discount_total)">-{{ $symbol }}{{ number_format($summary['discount_total'], 2) }}</span>
+                    </div>
                     <div class="flex justify-between text-ink-muted">
                         <span>Delivery</span>
-                        <span>{{ $summary['shipping_total'] > 0 ? ($symbol . number_format($summary['shipping_total'], 2)) : 'Free' }}</span>
+                        <span x-text="totals.shipping_total > 0 ? formatMoney(totals.shipping_total) : 'Free'">{{ $summary['shipping_total'] > 0 ? ($symbol . number_format($summary['shipping_total'], 2)) : 'Free' }}</span>
                     </div>
-                    @if ($summary['tax_total'] > 0)
-                        <div class="flex justify-between text-ink-muted">
-                            <span>Tax</span>
-                            <span>{{ $symbol }}{{ number_format($summary['tax_total'], 2) }}</span>
-                        </div>
-                    @endif
+                    <div class="flex justify-between text-ink-muted" x-show="totals.tax_total > 0" @if ($summary['tax_total'] <= 0) x-cloak @endif>
+                        <span>Tax</span>
+                        <span x-text="formatMoney(totals.tax_total)">{{ $symbol }}{{ number_format($summary['tax_total'], 2) }}</span>
+                    </div>
                     <div class="flex justify-between text-base font-semibold text-celestial pt-2.5 border-t border-ivory-deep">
                         <span>Grand Total</span>
-                        <span>{{ $symbol }}{{ number_format($summary['grand_total'], 2) }}</span>
+                        <span x-text="formatMoney(totals.grand_total)">{{ $symbol }}{{ number_format($summary['grand_total'], 2) }}</span>
                     </div>
                 </div>
 
-                <button type="submit" :disabled="submitting" class="btn-primary w-full justify-center py-3 text-sm">
-                    <span x-text="submitting ? 'Processing Checkout...' : 'Pay Now with Razorpay ({{ $symbol }}{{ number_format($summary['grand_total'], 2) }})'"></span>
+                <button type="submit" :disabled="submitting || updatingQty" class="btn-primary w-full justify-center py-3 text-sm">
+                    <span x-text="submitting ? 'Processing Checkout...' : ('Pay Now (' + formatMoney(totals.grand_total) + ')')">Pay Now ({{ $symbol }}{{ number_format($summary['grand_total'], 2) }})</span>
                 </button>
             </aside>
         </form>
@@ -256,7 +268,7 @@
             <div class="w-full max-w-md rounded-2xl bg-white border border-[#E6DCEB] shadow-2xl overflow-hidden">
                 <div class="bg-[#2B1734] text-white px-5 py-4 flex items-center justify-between">
                     <div>
-                        <span class="text-[10px] uppercase tracking-widest text-[#E6C792] font-semibold">Razorpay Demo Checkout</span>
+                        <span class="text-[10px] uppercase tracking-widest text-[#E6C792] font-semibold">Demo Checkout</span>
                         <h3 class="font-serif text-xl font-semibold text-white">Crystal ऊर्जा Store</h3>
                     </div>
                     <div class="text-right">
@@ -292,6 +304,7 @@
                 razorpayIsDemo: cfg.razorpayIsDemo,
                 createAccount: cfg.createAccount,
                 submitting: false,
+                updatingQty: false,
                 checkingPin: false,
                 pincodeOk: false,
                 pincodeMsg: '',
@@ -300,6 +313,74 @@
                 demoPayload: null,
                 pendingFormEl: null,
                 stockAlert: '',
+                currencySymbol: @json($symbol),
+                totals: {
+                    subtotal: {{ (float) $summary['subtotal'] }},
+                    discount_total: {{ (float) $summary['discount_total'] }},
+                    shipping_total: {{ (float) $summary['shipping_total'] }},
+                    tax_total: {{ (float) $summary['tax_total'] }},
+                    grand_total: {{ (float) $summary['grand_total'] }},
+                },
+                itemMap: @json($summary['items']->mapWithKeys(fn ($i) => [$i->id => ['quantity' => (int) $i->quantity, 'line_total' => (float) $i->live_line_total]])->all()),
+                formatMoney(val) {
+                    const num = Number(val || 0);
+                    return this.currencySymbol + num.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                },
+                getItemQty(id, fallback) {
+                    return this.itemMap[id] ? this.itemMap[id].quantity : fallback;
+                },
+                getItemLineTotal(id, fallback) {
+                    return this.itemMap[id] ? this.itemMap[id].line_total : fallback;
+                },
+                async updateCheckoutQty(itemId, newQty, maxStock) {
+                    if (this.updatingQty) return;
+                    if (newQty > maxStock) {
+                        this.stockAlert = `Only ${maxStock} unit(s) available in stock.`;
+                        return;
+                    }
+                    this.updatingQty = true;
+                    this.stockAlert = '';
+                    try {
+                        const res = await fetch(`/cart/items/${itemId}`, {
+                            method: 'PATCH',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': this.csrfToken(),
+                            },
+                            body: JSON.stringify({ quantity: Math.max(0, newQty) }),
+                        });
+                        const data = await res.json();
+                        if (!res.ok || !data.drawer) {
+                            this.stockAlert = data.message || 'Unable to update quantity.';
+                            return;
+                        }
+                        const d = data.drawer;
+                        if (Number(d.item_count || 0) === 0) {
+                            window.location.href = @json(route('cart.index'));
+                            return;
+                        }
+                        this.totals = {
+                            subtotal: Number(d.subtotal || 0),
+                            discount_total: Number(d.discount_total || 0),
+                            shipping_total: Number(d.shipping_total || 0),
+                            tax_total: Number(d.tax_total || 0),
+                            grand_total: Number(d.grand_total || 0),
+                        };
+                        const nextMap = {};
+                        (d.items || []).forEach((it) => {
+                            nextMap[it.id] = { quantity: Number(it.quantity), line_total: Number(it.line_total) };
+                        });
+                        this.itemMap = nextMap;
+                        if (window.Alpine && Alpine.store('cartDrawer')) {
+                            Alpine.store('cartDrawer').applyPayload(d);
+                        }
+                    } catch (err) {
+                        this.stockAlert = 'Network error while updating quantity. Please try again.';
+                    } finally {
+                        this.updatingQty = false;
+                    }
+                },
                 form: {
                     customer_name: @json(old('customer_name')) || (firstAddr ? firstAddr.full_name : @json(auth()->user()?->name ?? '')),
                     customer_phone: @json(old('customer_phone')) || (firstAddr ? firstAddr.phone : @json(auth()->user()?->phone ?? '')),
@@ -388,7 +469,7 @@
                         });
                         const data = await res.json();
                         if (!res.ok || !data.ok) {
-                            this.stockAlert = data.message || 'Could not initiate Razorpay checkout.';
+                            this.stockAlert = data.message || 'Could not initiate online payment.';
                             this.submitting = false;
                             return;
                         }
@@ -433,7 +514,7 @@
                     try {
                         await this.loadRazorpayScript();
                     } catch (e) {
-                        this.stockAlert = 'Failed to load Razorpay Checkout SDK.';
+                        this.stockAlert = 'Failed to load payment gateway.';
                         this.submitting = false;
                         return;
                     }
@@ -465,12 +546,12 @@
                             },
                         });
                         rzp.on('payment.failed', (resp) => {
-                            self.stockAlert = resp?.error?.description || 'Razorpay payment failed or was cancelled.';
+                            self.stockAlert = resp?.error?.description || 'Payment failed or was cancelled.';
                             self.submitting = false;
                         });
                         rzp.open();
                     } catch (sdkErr) {
-                        this.stockAlert = sdkErr?.message || 'Unable to launch Razorpay checkout popup.';
+                        this.stockAlert = sdkErr?.message || 'Unable to launch payment popup.';
                         this.submitting = false;
                     }
                 },

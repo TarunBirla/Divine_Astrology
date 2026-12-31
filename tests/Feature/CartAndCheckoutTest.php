@@ -39,7 +39,14 @@ class CartAndCheckoutTest extends TestCase
             ->assertRedirect();
 
         $this->get('/cart')->assertStatus(200)->assertSee('DIVINE10');
-        $this->get('/checkout')->assertStatus(200)->assertSee('Checkout');
+        $this->get('/checkout')->assertStatus(200)->assertSee('Checkout')->assertSee('updateCheckoutQty');
+
+        $cartItemId = \App\Models\CartItem::firstOrFail()->id;
+        $this->patchJson("/cart/items/{$cartItemId}", ['quantity' => 3])
+            ->assertStatus(200)
+            ->assertJsonPath('drawer.item_count', 3)
+            ->assertJsonStructure(['drawer' => ['subtotal', 'discount_total', 'shipping_total', 'tax_total', 'grand_total', 'items']]);
+        $this->patchJson("/cart/items/{$cartItemId}", ['quantity' => 2])->assertStatus(200);
 
         $response = $this->post('/checkout', [
             'customer_name' => 'Priya Sharma',

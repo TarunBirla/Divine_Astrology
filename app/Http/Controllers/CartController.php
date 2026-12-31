@@ -126,6 +126,8 @@ class CartController extends Controller
             'item_count' => $summary['item_count'],
             'subtotal' => $summary['subtotal'],
             'discount_total' => $summary['discount_total'],
+            'shipping_total' => $summary['shipping_total'] ?? 0,
+            'tax_total' => $summary['tax_total'] ?? 0,
             'grand_total' => $summary['grand_total'],
             'items' => $summary['items']->map(fn ($item) => [
                 'id' => $item->id,

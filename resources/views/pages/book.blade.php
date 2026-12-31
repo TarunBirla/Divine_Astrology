@@ -173,11 +173,11 @@
 
                         <div class="rounded-xl border border-[#C8A46B]/60 bg-lavender-band/60 px-3.5 py-2.5 flex items-center justify-between gap-2">
                             <div class="text-xs">
-                                <span class="font-semibold text-celestial block">Razorpay Instant Payment</span>
+                                <span class="font-semibold text-celestial block">Instant Online Payment</span>
                                 <span class="text-[11px] text-ink-muted">UPI, Cards, NetBanking &amp; Wallets</span>
                             </div>
                             <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider {{ !empty($razorpay['is_demo']) ? 'bg-amber-100 text-amber-800 border border-amber-200' : (!empty($razorpay['is_test_key']) ? 'bg-[#F3EBF7] text-[#4A2852] border border-[#C8A46B]/60' : 'bg-emerald-100 text-emerald-800 border border-emerald-200') }}">
-                                {{ !empty($razorpay['is_demo']) ? 'Demo Mode' : (!empty($razorpay['is_test_key']) ? 'Razorpay Test' : 'Live Razorpay') }}
+                                {{ !empty($razorpay['is_demo']) ? 'Demo Mode' : (!empty($razorpay['is_test_key']) ? 'Test Mode' : 'Verified') }}
                             </span>
                         </div>
 
@@ -192,7 +192,7 @@
                         :disabled="submitting"
                         class="btn-primary btn-shimmer w-full justify-center py-3 text-sm disabled:opacity-60"
                     >
-                        <span x-text="submitting ? 'Opening Razorpay...' : ('Pay Now with Razorpay (₹' + activeFee.toLocaleString('en-IN') + ')')"></span>
+                        <span x-text="submitting ? 'Processing Payment...' : ('Pay Now (₹' + activeFee.toLocaleString('en-IN') + ')')"></span>
                     </button>
                 </div>
             </form>
@@ -203,7 +203,7 @@
             <div class="w-full max-w-md rounded-2xl bg-white border border-[#E6DCEB] shadow-2xl overflow-hidden">
                 <div class="bg-[#2B1734] text-white px-5 py-4 flex items-center justify-between">
                     <div>
-                        <span class="text-[10px] uppercase tracking-widest text-[#E6C792] font-semibold">Razorpay Demo Checkout</span>
+                        <span class="text-[10px] uppercase tracking-widest text-[#E6C792] font-semibold">Demo Checkout</span>
                         <h3 class="font-serif text-xl font-semibold text-white">Crystal ऊर्जा Consultation</h3>
                     </div>
                     <div class="text-right">
@@ -290,7 +290,7 @@
                         });
                         const data = await res.json();
                         if (!res.ok || !data.ok) {
-                            this.paymentError = data.message || 'Could not initiate Razorpay consultation payment.';
+                            this.paymentError = data.message || 'Could not initiate online payment.';
                             this.submitting = false;
                             return;
                         }
@@ -304,7 +304,7 @@
 
                         await this.openLiveRazorpaySdk(data, formEl);
                     } catch (err) {
-                        this.paymentError = 'Unable to connect to Razorpay gateway. Please try again.';
+                        this.paymentError = 'Unable to connect to payment gateway. Please try again.';
                         this.submitting = false;
                     }
                 },
@@ -335,7 +335,7 @@
                     try {
                         await this.loadRazorpayScript();
                     } catch (e) {
-                        this.paymentError = 'Failed to load Razorpay Checkout SDK.';
+                        this.paymentError = 'Failed to load payment gateway.';
                         this.submitting = false;
                         return;
                     }
@@ -371,7 +371,7 @@
                             },
                         });
                         rzp.on('payment.failed', (resp) => {
-                            self.paymentError = resp?.error?.description || 'Razorpay payment failed or was cancelled.';
+                            self.paymentError = resp?.error?.description || 'Payment failed or was cancelled.';
                             self.submitting = false;
                         });
                         rzp.open();
