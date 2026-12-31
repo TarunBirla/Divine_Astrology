@@ -370,7 +370,10 @@
                         });
                         this.itemMap = nextMap;
                         if (window.Alpine && Alpine.store('cartDrawer')) {
-                            Alpine.store('cartDrawer').applyPayload(d);
+                            const drawerStore = Alpine.store('cartDrawer');
+                            if (typeof drawerStore.applyDrawer === 'function') {
+                                drawerStore.applyDrawer(d);
+                            }
                         }
                     } catch (err) {
                         this.stockAlert = 'Network error while updating quantity. Please try again.';
