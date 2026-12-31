@@ -220,7 +220,8 @@ class DelhiveryService extends BaseService
                     'shipment_width' => '12',
                     'shipment_height' => '8',
                     'shipment_length' => '14',
-                    'pickup_location' => $cfg['pickup_location'],
+                    'shipping_mode' => 'Surface',
+                    'address_type' => 'home',
                 ],
             ],
             'pickup_location' => [
