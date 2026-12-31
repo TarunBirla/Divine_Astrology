@@ -72,7 +72,7 @@
 
             <div class="pt-4 text-center">
                 <a href="{{ route('shop') }}" class="btn-gold px-7 py-3 text-sm inline-flex items-center justify-center gap-2">
-                    Explore Crystal Bracelets &rarr;
+                    Explore Crystals &rarr;
                 </a>
             </div>
         </div>
