@@ -212,9 +212,6 @@
                     </div>
                 </div>
                 <div class="p-5 space-y-4 text-xs">
-                    <div class="rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-amber-900">
-                        <strong>Demo Test Mode Active:</strong> Click <em>Complete Demo Pay</em> to confirm your consultation booking, or configure live Razorpay keys in <code>.env</code> / Admin &rarr; Settings.
-                    </div>
                     <div class="rounded-xl bg-ivory-soft border border-ivory-deep p-3 space-y-1 text-ink-muted">
                         <div><strong>Plan:</strong> <span class="text-celestial" x-text="selectedPlan === 'crystal_10' ? 'Crystal Consultation (10 Min)' : 'Astrology & Personal (40 Min)'"></span></div>
                         <div><strong>Order Ref:</strong> <span class="font-mono text-celestial" x-text="demoPayload?.order_id"></span></div>

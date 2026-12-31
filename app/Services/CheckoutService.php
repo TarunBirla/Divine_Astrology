@@ -39,6 +39,10 @@ class CheckoutService extends BaseService
             }
 
             $user = Auth::user();
+            if ($user && ! User::whereKey($user->id)->exists()) {
+                Auth::logout();
+                $user = null;
+            }
             $isGuest = $user === null;
             $newlyRegistered = false;
             $normalizedEmail = strtolower(trim($data['customer_email']));
@@ -112,7 +116,7 @@ class CheckoutService extends BaseService
                 ]);
             }
 
-            $order = Order::create([
+            $orderPayload = [
                 'order_number' => $this->generateOrderNumber(),
                 'tracking_token' => Str::random(64),
                 'user_id' => $user?->id,
@@ -138,7 +142,19 @@ class CheckoutService extends BaseService
                 'currency' => config('divine.currency', 'INR'),
                 'status' => 'pending',
                 'customer_notes' => $data['customer_notes'] ?? null,
-            ]);
+            ];
+
+            try {
+                $order = Order::create($orderPayload);
+            } catch (\Illuminate\Database\QueryException $e) {
+                if (($orderPayload['user_id'] ?? null) !== null && str_contains($e->getMessage(), 'orders_user_id_foreign')) {
+                    $orderPayload['user_id'] = null;
+                    $orderPayload['is_guest'] = true;
+                    $order = Order::create($orderPayload);
+                } else {
+                    throw $e;
+                }
+            }
 
             $stockReport = [];
 

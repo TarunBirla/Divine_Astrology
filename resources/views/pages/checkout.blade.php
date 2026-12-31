@@ -277,9 +277,6 @@
                     </div>
                 </div>
                 <div class="p-5 space-y-4 text-xs">
-                    <div class="rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-amber-900">
-                        <strong>Demo Test Mode Active:</strong> Click <em>Simulate Successful Payment</em> to complete order verification, or switch to Live Mode in Admin &rarr; Settings anytime.
-                    </div>
                     <div class="rounded-xl bg-ivory-soft border border-ivory-deep p-3 space-y-1 text-ink-muted">
                         <div><strong>Order Ref:</strong> <span class="font-mono text-celestial" x-text="demoPayload?.order_id"></span></div>
                         <div><strong>Payment Ref:</strong> <span class="font-mono text-celestial" x-text="demoPayload?.demo_payment_id"></span></div>
