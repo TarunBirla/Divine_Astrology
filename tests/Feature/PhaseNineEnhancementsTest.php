@@ -309,7 +309,7 @@ class PhaseNineEnhancementsTest extends TestCase
             ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
             ->assertHeader('X-XSS-Protection', '1; mode=block')
             ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
-            ->assertHeader('Cross-Origin-Opener-Policy', 'same-origin')
+            ->assertHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups')
             ->assertHeader('Content-Security-Policy');
         $this->assertStringContainsString('https://checkout.razorpay.com', (string) $home->headers->get('Content-Security-Policy'));
         $this->assertStringContainsString('https://api.razorpay.com', (string) $home->headers->get('Content-Security-Policy'));
