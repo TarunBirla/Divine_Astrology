@@ -88,7 +88,20 @@ class AdminPanelTest extends TestCase
             ->get('/admin/products')
             ->assertStatus(200)
             ->assertSee('adminProductsManager')
+            ->assertSee('All Product Types')
+            ->assertSee('Product Type')
             ->assertSee(json_encode(route('admin.products.bulk-destroy')), false);
+
+        $pt = \App\Models\ProductType::create(['name' => 'Test Stones Type', 'slug' => 'test-stones-type', 'is_active' => true]);
+        $extraA->productTypes()->attach($pt->id);
+
+        $this->actingAs($admin)
+            ->getJson('/admin/products?product_type_id=' . $pt->id)
+            ->assertStatus(200)
+            ->assertJsonPath('ok', true)
+            ->assertJsonPath('total', 1)
+            ->assertSee('Bulk Delete Item A')
+            ->assertDontSee('Bulk Delete Item B');
 
         $this->actingAs($admin)
             ->deleteJson(route('admin.products.bulk-destroy'), ['ids' => [$extraA->id, $extraB->id]])

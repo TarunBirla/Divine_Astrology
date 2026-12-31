@@ -17,15 +17,49 @@
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-4 mb-2">
-            <form method="GET" class="flex flex-wrap items-center gap-2">
-                <input type="text" name="q" value="{{ request('q') }}" placeholder="Search name or SKU..." class="input-luxury !w-60 !py-2">
-                <select name="category_id" class="input-luxury !w-48 !py-2">
-                    <option value="">All Categories</option>
-                    @foreach ($categories as $cat)
-                        <option value="{{ $cat->id }}" @selected((string) request('category_id') === (string) $cat->id)>{{ $cat->name }}</option>
+            <form method="GET" @submit.prevent="fetchProducts(1)" class="flex flex-wrap items-center gap-2">
+                <input
+                    type="text"
+                    name="q"
+                    x-model="filters.q"
+                    @input.debounce.300ms="fetchProducts(1)"
+                    placeholder="Search name or SKU..."
+                    class="input-luxury !w-56 !py-2"
+                >
+                <select
+                    name="product_type_id"
+                    x-model="filters.product_type_id"
+                    @change="fetchProducts(1)"
+                    class="input-luxury !w-48 !py-2"
+                >
+                    <option value="">All Product Types</option>
+                    @foreach ($productTypes as $pt)
+                        <option value="{{ $pt->id }}">{{ $pt->name }}</option>
                     @endforeach
                 </select>
-                <button type="submit" class="btn-secondary !py-2 !px-4">Filter</button>
+                <select
+                    name="category_id"
+                    x-model="filters.category_id"
+                    @change="fetchProducts(1)"
+                    class="input-luxury !w-48 !py-2"
+                >
+                    <option value="">All Categories</option>
+                    @foreach ($categories as $cat)
+                        <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+                    @endforeach
+                </select>
+                <button type="submit" class="btn-secondary !py-2 !px-4" :disabled="loading">
+                    <span x-text="loading ? 'Searching...' : 'Filter'"></span>
+                </button>
+                <button
+                    type="button"
+                    x-show="filters.q || filters.category_id || filters.product_type_id"
+                    x-cloak
+                    @click="resetFilters()"
+                    class="text-xs font-semibold text-ink-muted hover:text-celestial px-2 py-2"
+                >
+                    Reset
+                </button>
             </form>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -44,7 +78,14 @@
             </div>
         </div>
 
-        <div class="card-luxury overflow-hidden">
+        <div class="flex items-center justify-between text-xs text-ink-muted px-1">
+            <p>
+                Showing <strong class="text-celestial" x-text="countLabel"></strong>
+            </p>
+            <span x-show="loading" x-cloak class="text-celestial font-medium">Updating...</span>
+        </div>
+
+        <div class="card-luxury overflow-hidden transition-opacity" :class="loading ? 'opacity-60' : ''">
             <div class="overflow-x-auto">
                 <table class="w-full text-sm text-left">
                     <thead class="bg-ivory-soft text-xs uppercase text-ink-muted border-b border-ivory-deep">
@@ -59,89 +100,42 @@
                                 >
                             </th>
                             <th class="px-4 py-3.5">Product</th>
-                            <th class="px-5 py-3.5">Category</th>
-                            <th class="px-5 py-3.5">Price</th>
-                            <th class="px-5 py-3.5">Stock</th>
-                            <th class="px-5 py-3.5">Status</th>
+                            <th class="px-4 py-3.5">Product Type</th>
+                            <th class="px-4 py-3.5">Category</th>
+                            <th class="px-4 py-3.5">Price</th>
+                            <th class="px-4 py-3.5">Stock</th>
+                            <th class="px-4 py-3.5">Status</th>
                             <th class="px-5 py-3.5 text-right">Actions</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-ivory-deep/60" id="admin-products-tbody">
-                        @forelse ($products as $product)
-                            @php
-                                $thumbUrl = $product->primaryImage?->url;
-                            @endphp
-                            <tr
-                                data-product-row="{{ $product->id }}"
-                                x-show="!removedIds.includes({{ $product->id }})"
-                                :class="selectedIds.includes({{ $product->id }}) ? 'bg-ivory-soft/60' : ''"
-                            >
-                                <td class="pl-5 pr-2 py-3.5 align-middle">
-                                    <input
-                                        type="checkbox"
-                                        value="{{ $product->id }}"
-                                        :checked="selectedIds.includes({{ $product->id }})"
-                                        @change="toggleOne({{ $product->id }}, $event.target.checked)"
-                                        aria-label="Select {{ $product->name }}"
-                                        class="h-4 w-4 rounded border-ivory-deep text-celestial focus:ring-celestial"
-                                    >
-                                </td>
-                                <td class="px-4 py-3.5">
-                                    <div class="flex items-center gap-3">
-                                        @if ($thumbUrl)
-                                            <img
-                                                src="{{ $thumbUrl }}"
-                                                alt="{{ $product->name }}"
-                                                width="44"
-                                                height="44"
-                                                loading="lazy"
-                                                class="h-11 w-11 rounded-xl border border-ivory-deep object-cover shrink-0 bg-ivory-soft"
-                                            >
-                                        @else
-                                            <div class="h-11 w-11 rounded-xl border border-ivory-deep bg-ivory-soft flex items-center justify-center text-ink-subtle shrink-0">
-                                                <i data-lucide="gem" class="w-4 h-4"></i>
-                                            </div>
-                                        @endif
-                                        <div class="min-w-0">
-                                            <p class="font-semibold text-celestial truncate">{{ $product->name }}</p>
-                                            <p class="text-xs text-ink-subtle">SKU: {{ $product->sku }} &bull; {{ $product->variants_count }} variant(s)</p>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td class="px-5 py-3.5 text-ink-muted">{{ $product->category?->name ?? '—' }}</td>
-                                <td class="px-5 py-3.5 font-semibold text-celestial">₹{{ number_format((float) $product->price, 0) }}</td>
-                                <td class="px-5 py-3.5">{{ $product->stock_quantity }}</td>
-                                <td class="px-5 py-3.5">
-                                    <x-badge variant="{{ $product->is_active ? 'sage' : 'neutral' }}">{{ $product->is_active ? 'Active' : 'Draft' }}</x-badge>
-                                </td>
-                                <td class="px-5 py-3.5 text-right whitespace-nowrap" @submit.prevent="deleteSingle($event, {{ $product->id }})">
-                                    <x-admin-actions
-                                        :viewUrl="route('product.show', $product->slug)"
-                                        viewTarget="_blank"
-                                        viewTitle="View on Storefront"
-                                        :editUrl="route('admin.products.edit', $product)"
-                                        :deleteUrl="route('admin.products.destroy', $product)"
-                                        confirmText="Delete this product?"
-                                    />
-                                </td>
-                            </tr>
-                        @empty
-                            <tr><td colspan="7" class="px-5 py-8 text-center text-ink-muted">No products found.</td></tr>
-                        @endforelse
+                    <tbody class="divide-y divide-ivory-deep/60" id="admin-products-tbody" x-ref="tbody">
+                        @include('admin.products._rows', ['products' => $products])
                     </tbody>
                 </table>
             </div>
         </div>
-        <x-pagination :paginator="$products" />
+
+        <div x-ref="pagination" @click="handlePaginationClick($event)">
+            <x-pagination :paginator="$products" />
+        </div>
     </div>
 
     @push('scripts')
         <script>
             function adminProductsManager() {
                 return {
+                    filters: {
+                        q: @json((string) request('q', '')),
+                        category_id: @json((string) request('category_id', '')),
+                        product_type_id: @json((string) request('product_type_id', '')),
+                    },
                     allIds: @json($products->pluck('id')->values()->all()),
+                    totalCount: {{ $products->total() }},
+                    firstItem: {{ $products->firstItem() ?? 0 }},
+                    lastItem: {{ $products->lastItem() ?? 0 }},
                     selectedIds: [],
                     removedIds: [],
+                    loading: false,
                     deleting: false,
                     toastMessage: '',
                     toastError: false,
@@ -150,6 +144,14 @@
                     },
                     get allVisibleSelected() {
                         return this.visibleIds.length > 0 && this.visibleIds.every((id) => this.selectedIds.includes(id));
+                    },
+                    get countLabel() {
+                        const effectiveTotal = Math.max(0, this.totalCount - this.removedIds.length);
+                        if (effectiveTotal === 0) return '0 products';
+                        const shown = Math.max(0, this.visibleIds.length);
+                        const start = this.firstItem > 0 ? this.firstItem : 1;
+                        const end = Math.min(effectiveTotal, start + Math.max(0, shown - 1));
+                        return `${start}–${end} of ${effectiveTotal} product${effectiveTotal === 1 ? '' : 's'}`;
                     },
                     toggleAll(checked) {
                         this.selectedIds = checked ? [...this.visibleIds] : [];
@@ -164,6 +166,63 @@
                     showToast(msg, isError = false) {
                         this.toastMessage = msg;
                         this.toastError = isError;
+                    },
+                    resetFilters() {
+                        this.filters.q = '';
+                        this.filters.category_id = '';
+                        this.filters.product_type_id = '';
+                        this.fetchProducts(1);
+                    },
+                    handlePaginationClick(event) {
+                        const link = event.target.closest('a[href]');
+                        if (!link) return;
+                        event.preventDefault();
+                        const url = new URL(link.href, window.location.origin);
+                        const page = parseInt(url.searchParams.get('page') || '1', 10) || 1;
+                        this.fetchProducts(page);
+                    },
+                    async fetchProducts(page = 1) {
+                        this.loading = true;
+                        const params = new URLSearchParams();
+                        if (this.filters.q.trim() !== '') params.set('q', this.filters.q.trim());
+                        if (this.filters.product_type_id !== '') params.set('product_type_id', this.filters.product_type_id);
+                        if (this.filters.category_id !== '') params.set('category_id', this.filters.category_id);
+                        if (page > 1) params.set('page', String(page));
+
+                        const qs = params.toString();
+                        const fetchUrl = @json(route('admin.products.index')) + (qs ? `?${qs}` : '');
+
+                        try {
+                            const res = await fetch(fetchUrl, {
+                                headers: {
+                                    'Accept': 'application/json',
+                                    'X-Requested-With': 'XMLHttpRequest',
+                                },
+                            });
+                            const data = await res.json();
+                            if (!res.ok || !data.ok) {
+                                this.showToast('Unable to load products.', true);
+                                return;
+                            }
+
+                            this.$refs.tbody.innerHTML = data.tbody_html;
+                            this.$refs.pagination.innerHTML = data.pagination_html || '';
+                            this.allIds = data.ids || [];
+                            this.totalCount = Number(data.total || 0);
+                            this.firstItem = Number(data.first_item || 0);
+                            this.lastItem = Number(data.last_item || 0);
+                            this.removedIds = [];
+                            this.selectedIds = [];
+
+                            window.history.replaceState({}, '', fetchUrl);
+                            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                                window.lucide.createIcons();
+                            }
+                        } catch (e) {
+                            this.showToast('Network error while filtering products.', true);
+                        } finally {
+                            this.loading = false;
+                        }
                     },
                     async deleteSelected() {
                         if (this.selectedIds.length === 0 || this.deleting) return;

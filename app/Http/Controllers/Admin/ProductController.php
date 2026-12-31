@@ -20,9 +20,9 @@ use Illuminate\View\View;
 
 class ProductController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request): JsonResponse|View
     {
-        $query = Product::with(['category', 'primaryImage'])->withCount('variants');
+        $query = Product::with(['category', 'primaryImage', 'productTypes'])->withCount('variants');
 
         if ($search = trim((string) $request->input('q'))) {
             $query->where(fn ($q) => $q->where('name', 'like', "%{$search}%")->orWhere('sku', 'like', "%{$search}%"));
@@ -32,10 +32,28 @@ class ProductController extends Controller
             $query->where('category_id', $categoryId);
         }
 
-        $products = $query->latest()->paginate(15)->withQueryString();
-        $categories = Category::orderBy('name')->get();
+        if ($productTypeId = $request->input('product_type_id')) {
+            $query->whereHas('productTypes', fn ($q) => $q->where('product_types.id', $productTypeId));
+        }
 
-        return view('admin.products.index', compact('products', 'categories'));
+        $products = $query->latest()->paginate(15)->withQueryString();
+
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'ok' => true,
+                'tbody_html' => view('admin.products._rows', compact('products'))->render(),
+                'pagination_html' => view('components.pagination', ['paginator' => $products])->render(),
+                'ids' => $products->pluck('id')->values()->all(),
+                'total' => $products->total(),
+                'first_item' => $products->firstItem() ?? 0,
+                'last_item' => $products->lastItem() ?? 0,
+            ]);
+        }
+
+        $categories = Category::orderBy('name')->get();
+        $productTypes = ProductType::orderBy('sort_order')->orderBy('name')->get();
+
+        return view('admin.products.index', compact('products', 'categories', 'productTypes'));
     }
 
     public function create(): View
