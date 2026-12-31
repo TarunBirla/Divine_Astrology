@@ -10,6 +10,7 @@ use App\Models\Meaning;
 use App\Models\ProductType;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class CatalogDiscoveryController extends Controller
@@ -23,7 +24,12 @@ class CatalogDiscoveryController extends Controller
             ->get()
             ->map(function (Category $cat) {
                 $cat->products_count = \App\Models\Product::active()
-                    ->where('category_id', $cat->id)
+                    ->where(function ($q) use ($cat) {
+                        $q->where('category_id', $cat->id);
+                        if (Schema::hasTable('category_product')) {
+                            $q->orWhereHas('categories', fn ($cq) => $cq->where('categories.id', $cat->id));
+                        }
+                    })
                     ->count();
 
                 return $cat;
@@ -43,7 +49,12 @@ class CatalogDiscoveryController extends Controller
 
         $products = \App\Models\Product::with(['primaryImage', 'category', 'variants'])
             ->active()
-            ->whereIn('category_id', $categoryIds)
+            ->where(function ($q) use ($categoryIds) {
+                $q->whereIn('category_id', $categoryIds);
+                if (Schema::hasTable('category_product')) {
+                    $q->orWhereHas('categories', fn ($cq) => $cq->whereIn('categories.id', $categoryIds));
+                }
+            })
             ->orderBy('id')
             ->paginate(24);
 

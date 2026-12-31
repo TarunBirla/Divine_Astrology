@@ -10,6 +10,7 @@ use App\Models\Product;
 use App\Models\ProductType;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class ShopController extends Controller
@@ -32,7 +33,12 @@ class ShopController extends Controller
             if ($category) {
                 $childIds = $category->children()->pluck('id')->all();
                 $allIds = array_merge([$category->id], $childIds);
-                $query->whereIn('category_id', $allIds);
+                $query->where(function ($q) use ($allIds) {
+                    $q->whereIn('category_id', $allIds);
+                    if (Schema::hasTable('category_product')) {
+                        $q->orWhereHas('categories', fn ($cq) => $cq->whereIn('categories.id', $allIds));
+                    }
+                });
             }
         }
 

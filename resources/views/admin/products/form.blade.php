@@ -73,13 +73,17 @@
                 <div class="card-luxury p-6 space-y-4">
                     <h2 class="font-serif text-xl font-semibold text-celestial">Organization</h2>
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1">Category</label>
-                        <select name="category_id" class="input-luxury">
-                            <option value="">Select Category</option>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-1.5">Categories (Multi-select)</label>
+                        <div class="max-h-40 overflow-y-auto space-y-1.5 text-xs border border-ivory-deep rounded-xl p-3">
+                            @php
+                                $selectedCategories = $product->exists
+                                    ? $product->categories->pluck('id')->merge(array_filter([$product->category_id]))->unique()->values()->all()
+                                    : array_filter([old('category_id')]);
+                            @endphp
                             @foreach ($categories as $cat)
-                                <option value="{{ $cat->id }}" @selected((string) old('category_id', $product->category_id) === (string) $cat->id)>{{ $cat->name }}</option>
+                                <label class="flex items-center gap-2"><input type="checkbox" name="categories[]" value="{{ $cat->id }}" @checked(in_array($cat->id, old('categories', $selectedCategories)))>{{ $cat->name }}</label>
                             @endforeach
-                        </select>
+                        </div>
                     </div>
 
                     <div>

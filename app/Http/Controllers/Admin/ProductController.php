@@ -14,6 +14,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -22,14 +23,19 @@ class ProductController extends Controller
 {
     public function index(Request $request): JsonResponse|View
     {
-        $query = Product::with(['category', 'primaryImage', 'productTypes'])->withCount('variants');
+        $query = Product::with(['category', 'categories', 'primaryImage', 'productTypes'])->withCount('variants');
 
         if ($search = trim((string) $request->input('q'))) {
             $query->where(fn ($q) => $q->where('name', 'like', "%{$search}%")->orWhere('sku', 'like', "%{$search}%"));
         }
 
         if ($categoryId = $request->input('category_id')) {
-            $query->where('category_id', $categoryId);
+            $query->where(function ($q) use ($categoryId) {
+                $q->where('category_id', $categoryId);
+                if (Schema::hasTable('category_product')) {
+                    $q->orWhereHas('categories', fn ($cq) => $cq->where('categories.id', $categoryId));
+                }
+            });
         }
 
         if ($productTypeId = $request->input('product_type_id')) {
@@ -78,8 +84,14 @@ class ProductController extends Controller
         $validated['is_new_arrival'] = $request->boolean('is_new_arrival');
         $validated['is_trending'] = $request->boolean('is_trending');
 
+        $categoryIds = $this->resolveCategoryIds($request, $validated['category_id'] ?? null);
+        $validated['category_id'] = $categoryIds[0] ?? null;
+
         $product = Product::create($validated);
 
+        if (Schema::hasTable('category_product')) {
+            $product->categories()->sync($categoryIds);
+        }
         $product->productTypes()->sync($request->input('product_types', []));
         $product->giftingCategories()->sync($request->input('gifting_categories', []));
 
@@ -99,7 +111,7 @@ class ProductController extends Controller
 
     public function edit(Product $product): View
     {
-        $product->load(['images', 'variants', 'productTypes', 'giftingCategories']);
+        $product->load(['images', 'variants', 'categories', 'productTypes', 'giftingCategories']);
 
         return view('admin.products.form', [
             'product' => $product,
@@ -121,6 +133,9 @@ class ProductController extends Controller
         $validated['is_new_arrival'] = $request->boolean('is_new_arrival');
         $validated['is_trending'] = $request->boolean('is_trending');
 
+        $categoryIds = $this->resolveCategoryIds($request, $validated['category_id'] ?? null);
+        $validated['category_id'] = $categoryIds[0] ?? null;
+
         $oldStock = (int) $product->stock_quantity;
         $product->update($validated);
         $newStock = (int) $product->stock_quantity;
@@ -136,6 +151,9 @@ class ProductController extends Controller
             ]);
         }
 
+        if (Schema::hasTable('category_product')) {
+            $product->categories()->sync($categoryIds);
+        }
         $product->productTypes()->sync($request->input('product_types', []));
         $product->giftingCategories()->sync($request->input('gifting_categories', []));
 
@@ -243,6 +261,8 @@ class ProductController extends Controller
     {
         return $request->validate([
             'category_id' => ['nullable', 'exists:categories,id'],
+            'categories' => ['nullable', 'array'],
+            'categories.*' => ['integer', 'exists:categories,id'],
             'name' => ['required', 'string', 'max:180'],
             'slug' => ['nullable', 'string', 'max:200'],
             'sku' => ['required', 'string', 'max:80', 'unique:products,sku,' . ($ignoreId ?? 'NULL')],
@@ -292,6 +312,15 @@ class ProductController extends Controller
         }
 
         return $slug;
+    }
+
+    private function resolveCategoryIds(Request $request, mixed $fallbackCategoryId = null): array
+    {
+        if ($request->has('categories')) {
+            return array_values(array_unique(array_filter(array_map('intval', (array) $request->input('categories', [])))));
+        }
+
+        return $fallbackCategoryId ? [(int) $fallbackCategoryId] : [];
     }
 
     private function recordInventoryTransaction(array $attributes): void

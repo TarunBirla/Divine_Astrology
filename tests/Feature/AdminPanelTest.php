@@ -55,6 +55,26 @@ class AdminPanelTest extends TestCase
 
         $product = Product::where('sku', 'DA-TOW-CIT-900')->firstOrFail();
 
+        // Assign product to multiple categories and verify it appears in both categories
+        $catOne = \App\Models\Category::create(['name' => 'Multi Cat One', 'slug' => 'multi-cat-one', 'is_active' => true]);
+        $catTwo = \App\Models\Category::create(['name' => 'Multi Cat Two', 'slug' => 'multi-cat-two', 'is_active' => true]);
+
+        $this->actingAs($admin)->put("/admin/products/{$product->id}", [
+            'name' => 'Citrine Prosperity Tower',
+            'sku' => 'DA-TOW-CIT-900',
+            'price' => 1899,
+            'stock_quantity' => 15,
+            'low_stock_threshold' => 3,
+            'is_active' => 1,
+            'categories' => [$catOne->id, $catTwo->id],
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('category_product', ['product_id' => $product->id, 'category_id' => $catOne->id]);
+        $this->assertDatabaseHas('category_product', ['product_id' => $product->id, 'category_id' => $catTwo->id]);
+        $this->get('/category/multi-cat-one')->assertStatus(200)->assertSee('Citrine Prosperity Tower');
+        $this->get('/category/multi-cat-two')->assertStatus(200)->assertSee('Citrine Prosperity Tower');
+        $this->get('/shop?category=multi-cat-two')->assertStatus(200)->assertSee('Citrine Prosperity Tower');
+
         $this->actingAs($admin)->post("/admin/products/{$product->id}/variants", [
             'name' => 'Tall 4-Inch',
             'sku' => 'DA-TOW-CIT-900-4IN',

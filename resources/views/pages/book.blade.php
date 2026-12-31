@@ -127,7 +127,7 @@
                             <p class="font-semibold text-celestial">How Your Consultation Works</p>
                             <ul class="space-y-1.5 list-disc pl-4">
                                 <li>Submit your preferred plan and contact details on this page.</li>
-                                <li>Receive instant confirmation of your order by email and our team will contact you within 25-48 hours</li>
+                                <li>Receive instant confirmation of your order by email and our team will contact you within 12-24 hours</li>
                                 <li>Ankita Garg&apos;s team coordinates with you directly on WhatsApp/phone for your personal session.</li>
                             </ul>
                         </div>

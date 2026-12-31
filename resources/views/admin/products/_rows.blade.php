@@ -50,7 +50,15 @@
                 <span class="text-ink-muted">—</span>
             @endif
         </td>
-        <td class="px-4 py-3.5 text-ink-muted">{{ $product->category?->name ?? '—' }}</td>
+        <td class="px-4 py-3.5 text-ink-muted">
+            @php
+                $catNames = $product->categories->pluck('name')->filter()->values();
+                if ($catNames->isEmpty() && $product->category) {
+                    $catNames = collect([$product->category->name]);
+                }
+            @endphp
+            {{ $catNames->isNotEmpty() ? $catNames->implode(', ') : '—' }}
+        </td>
         <td class="px-4 py-3.5 font-semibold text-celestial">₹{{ number_format((float) $product->price, 0) }}</td>
         <td class="px-4 py-3.5">{{ $product->stock_quantity }}</td>
         <td class="px-4 py-3.5">
