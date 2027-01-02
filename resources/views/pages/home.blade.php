@@ -344,7 +344,8 @@
         </div>
     </section>
 
-    {{-- 7. Reviews Section --}}
+    {{-- 7. Reviews Section (temporarily hidden) --}}
+    @if (false)
     <section class="bg-lavender-band py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12">
@@ -383,6 +384,7 @@
             </div>
         </div>
     </section>
+    @endif
 
     {{-- 8. Certifications & Authenticity Standards --}}
     <section class="bg-white py-20">
