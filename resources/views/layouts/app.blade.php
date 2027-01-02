@@ -791,14 +791,14 @@
             <span>Book</span>
         </a>
         <button type="button" @click="$store.cartDrawer.toggle()" class="mobile-app-tab">
-            <span class="relative">
+            <span class="relative inline-flex items-center justify-center w-5 h-5">
                 <i data-lucide="shopping-bag" class="w-5 h-5"></i>
                 <span
                     data-bag-badge
                     x-show="$store.cartDrawer.count > 0"
                     x-text="$store.cartDrawer.count"
                     x-cloak
-                    class="absolute -top-1.5 -right-2.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-celestial px-1 text-[9px] font-bold text-white"
+                    class="absolute -top-1.5 -right-2.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-celestial px-1 text-[9px] font-bold leading-none text-white pointer-events-none"
                 ></span>
             </span>
             <span>Bag</span>
