@@ -13,7 +13,7 @@
                 '@id' => route('home') . '#founder-1',
                 'name' => 'Ankita Garg',
                 'jobTitle' => 'Co-Founder & CEO, Certified Crystal Healer & Lal Kitab Astrologer',
-                'image' => url(asset('images/thumbs/founders/ankita-600.jpg')),
+                'image' => url(asset('images/thumbs/founders/ankita-600.jpg')) . '?v=2',
                 'url' => url('/about-us'),
                 'worksFor' => ['@id' => $orgId],
                 'knowsAbout' => ['Crystal Healing', 'Lal Kitab Astrology', 'Rudraksha', 'Tarot & Numerology'],
@@ -53,8 +53,8 @@
                     <div class="founder-card-head">
                         <div class="founder-avatar-wrap">
                             <img
-                                src="{{ asset('images/thumbs/founders/ankita-320.jpg') }}"
-                                srcset="{{ asset('images/thumbs/founders/ankita-320.jpg') }} 320w, {{ asset('images/thumbs/founders/ankita-600.jpg') }} 600w"
+                                src="{{ asset('images/thumbs/founders/ankita-320.jpg') }}?v=2"
+                                srcset="{{ asset('images/thumbs/founders/ankita-320.jpg') }}?v=2 320w, {{ asset('images/thumbs/founders/ankita-600.jpg') }}?v=2 600w"
                                 sizes="(max-width: 399px) 260px, 300px"
                                 width="300"
                                 height="300"
